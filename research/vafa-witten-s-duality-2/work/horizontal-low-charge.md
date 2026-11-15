@@ -1,6 +1,6 @@
 # A point-Quot model for the first semistable coefficient
 
-Date: 2026-11-15. Status: geometric and deformation-class reduction, awaiting independent review. The generalized horizontal coefficients at $c_2=2,4$ have not yet been evaluated. The new result replaces the charge-two pair moduli by a specific point-Quot scheme and identifies the exact difference between its usual obstruction theory and the required horizontal one.
+Date: 2026-11-15. Status: geometric and deformation-class reduction, awaiting independent review. The charge-two coefficient has now been proved zero in [the collision calculation](horizontal-collision.md); $c_2=4$ remains unresolved. This note preserves the point-Quot identification, virtual tangent class, and intermediate routes that led to that calculation.
 
 Work on a very general $E(3)$ with $\operatorname{NS}(X)=\mathbb ZB\oplus\mathbb ZF$, $B^2=-3$, $BF=1$, $K_X=F$, and $H=2B+\beta F$ for odd $\beta>8$. The tensor and polarization comparisons already recorded in [stability.md](stability.md) permit coefficientwise use of this polarization.
 
@@ -225,6 +225,6 @@ Thus even the first possible slope-stable locally free sheaves have repeated gen
 
 The charge-four coefficient is not computed by the charge-two Quot model. Its additional locally free and vertical-modification strata require separate treatment.
 
-## Next exact calculation
+## Completed charge-two continuation
 
-For $c_2=2$, the remaining numerical problem is the virtual Euler integral on the explicit proper scheme $\operatorname{Quot}^{2}_X(M_L^\vee)$ with the horizontal obstruction theory (1), concentrated at point collision. A comparison with Stark's standard Quot cycle or an explicit local excess-cone calculation would make it a finite tautological integral. The standard Quot invariant, the negative sheaf virtual dimension, and the vanishing on the distinct-point open set do not yet prove that this integral is zero.
+The [collision calculation](horizontal-collision.md) evaluates this integral as zero using Siebert's formula and the full Fulton class. It retains two upper Fulton components beyond the standard virtual cycle, then uses an exact flag-cycle identity and a genus-one projective-bundle integral. Thus a global splitting of obstruction theories and the speculative varying-rank polynomial argument above are unnecessary. The proof also removes the Picard-rank-two restriction on the charge-two conclusion. The next unevaluated coefficient is $c_2=4$.

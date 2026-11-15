@@ -125,6 +125,8 @@ $$
 
 Thus the rank-two $E(3)$ charge $(c,n)=(0,2)$, with $d=-1$, is a particularly useful test: all of its horizontal contribution would come from the higher-relative-Chern part if it were nonzero. A direct geometric vanishing calculation for that charge would be new evidence, but it would not alone prove the vanishing of the correction for every charge.
 
+That direct calculation has now been completed in [the charge-two collision note](horizontal-collision.md), proving the horizontal coefficient is zero. It uses the full Fulton class of the point-Quot scheme and does not assume the higher terms in (4) vanish individually. The general comparison problem above therefore remains.
+
 No counterexample to the single-class comparison has been produced here. The conclusion is the precise gap in the proposed proof, not a claim that the comparison is false.
 
 ## Divisible K3 test

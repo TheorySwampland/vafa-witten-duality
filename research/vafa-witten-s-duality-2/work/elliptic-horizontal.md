@@ -2,6 +2,8 @@
 
 Date: 2026-11-15. Status: exact finite-coefficient vanishing and a remaining all-coefficient identity; awaiting independent review. The target is the normalized horizontal difference $I_0-I_F$ on the rank-two $E(3)$ example in [the elliptic target](elliptic-target.md). No full vanishing theorem is claimed here.
 
+Continuation: [the point-collision calculation](horizontal-collision.md) now proves the previously uncovered $c_2=2$ zero-flux coefficient vanishes. Together with the results below, $I_0=O(q)$ and $I_F=O(q^3)$ as formal support statements. The $c_2=4$ coefficient of $I_0$, at exponent $q^1$, is the first remaining comparison.
+
 ## Exact cancellation within the Mochizuki range
 
 Use $K=F$, $\chi(\mathcal O_X)=3$, $F^2=0$, and the only Seiberg–Witten basic classes $0,F$, with values $1,-1$. For determinant $c=mF$ and second Chern class $N$,

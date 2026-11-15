@@ -1,6 +1,6 @@
 # Charge-two horizontal pair as a point Quot scheme
 
-Date: 2026-11-15. Status: geometric and K-theoretic reduction; awaiting independent review. This note concerns $X=E(3)$, rank two, $c_1=0$, $c_2=2$. It identifies the complete horizontal Joyce–Song moduli scheme and eliminates its distinct-support contribution. The remaining collision integral is not evaluated here.
+Date: 2026-11-15. Status: geometric and K-theoretic reduction; awaiting independent review. This note concerns $X=E(3)$, rank two, $c_1=0$, $c_2=2$. It identifies the horizontal Joyce–Song moduli scheme and eliminates its distinct-support contribution. The subsequent [collision calculation](horizontal-collision.md) evaluates the entire horizontal coefficient as zero.
 
 ## Choice of polarization
 
@@ -147,7 +147,7 @@ $$
 
 The rank check is useful: standard Quot virtual dimension is $2(N-1)$, while (4) has rank $2N-4=\operatorname{vd}(E)+\chi(E\otimes L)-1$. Therefore the original sheaf virtual dimension $-1$ does not by itself force this pair virtual class to vanish.
 
-Equation (4) is an exact K-class calculation. To use a standard Quot formula for the desired virtual integral one must additionally compare the obstruction theories or their cones, not only these K-classes.
+Equation (4) is an exact K-class calculation. The standard virtual cycle alone does not recover the required virtual cycle by a single Chern-class multiplication. The subsequent [Fulton-class argument](horizontal-collision.md) supplies a different complete route: the common underlying scheme and virtual tangent K-class determine the virtual cycle once the full Fulton class, including its upper components, is retained.
 
 ## Distinct support vanishes
 
