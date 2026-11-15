@@ -2,6 +2,8 @@
 
 Date: 2026-11-15. Status: new special-family S-transformation derived from quoted geometric theorems; awaiting independent review. This proves the analytic and transformation statements for one linear combination of electric sectors. It does not prove them for the individual PSU functions in the original proposition.
 
+Continuation: [Yoshioka's all-coprime fiber-degree theorem](elliptic-coprime-degree.md) now evaluates every nonzero fiber-degree flux and extends the result below to every nonzero electric Fourier projection. The derivation here remains the direct degree-one case.
+
 ## Result
 
 Let $X=E(n)$, $n\geq3$, be a regular elliptic surface with section $B$, only irreducible nodal singular fibers, no multiple fibers, and fiber class $F$. Fix a prime $r$, put $\zeta=\exp(2\pi i/r)$, and choose
