@@ -1,0 +1,258 @@
+\documentclass[11pt]{article}
+\usepackage{fullpage}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[english]{babel}
+\usepackage[left=3cm,right=3cm,top=3cm,bottom=4cm]{geometry}
+\usepackage{caption}
+
+\usepackage{tikz,tikz-cd}
+\usetikzlibrary{snakes}
+\usetikzlibrary{decorations.pathmorphing,shapes}
+\usetikzlibrary{positioning}
+\usepackage{braket}
+\usepackage{mathtools,stmaryrd}
+\newcommand\hmmax{0}
+\newcommand\bmmax{0}
+\SetSymbolFont{stmry}{bold}{U}{stmry}{m}{n}
+\usepackage{lmodern,bm,bbm,mathrsfs}
+\usepackage{manfnt}
+
+\usepackage{enumitem}
+\newcounter{dummy}
+\makeatletter
+\newcommand{\customitem}[1][]{\item[#1]\refstepcounter{dummy}\def\@currentlabel{#1}}
+\makeatother
+
+\usepackage[scr=esstix]{mathalfa}
+
+\usepackage[backref=page, colorlinks=true, linkcolor=blue, citecolor=red, menucolor=green]{hyperref}
+\setcounter{tocdepth}{2}
+
+%\usepackage[textsize=tiny]{todonotes}
+
+%\newcommand\todoA[1]{\todo[color=violet]{#1}}%use this to highlight assumptions for later listing
+
+%\newcommand{\noteHL}[1]{{\color{purple} \textbf{HL.} #1}}
+%\newcommand{\noteNK}[1]{{\color{orange} \textbf{NK.} #1}}
+%\newcommand{\noteFT}[1]{{\color{magenta} \textbf{FT.} #1}}
+% Environments------------------------------------------------------------------------------------------------------------------------------------------------------------------
+\newtheorem*{theorem}{Theorem}
+\newtheorem*{corollary}{Corollary}
+\newtheorem*{lemma}{Lemma}
+\newtheorem*{proposition}{Proposition}
+\newtheorem*{conjecture}{Conjecture}
+
+\theoremstyle{definition}
+\newtheorem*{definition}{Definition}
+\newtheorem*{remark}{Remark}
+\newtheorem*{claim}{Claim}
+\newtheorem*{construction}{Construction}
+\newtheorem*{example}{Example}
+\newtheorem*{notation}{Notation}
+\newtheorem*{assumption}{Assumption}
+
+\renewcommand{\bar}[1]{\overline{#1}}
+\newcommand{\cat}[1]{\mathscr{#1}}
+\renewcommand{\hat}[1]{\widehat{#1}}
+\newcommand{\lie}[1]{\mathfrak{#1}}
+\newcommand{\labeleq}[1]{\stackrel{\mathclap{\normalfont\mbox{#1}}}{=}}
+\renewcommand{\tilde}[1]{\widetilde{#1}}
+\renewcommand{\vec}[1]{\bm{{#1}}}
+\newcommand{\bA}{\mathbb{A}}
+\newcommand{\bC}{\mathbb{C}}
+\newcommand{\bE}{\mathbb{E}}
+\newcommand{\bF}{\mathbb{F}}
+\newcommand{\bh}{\mathbbm{h}}
+\newcommand{\bk}{\mathbbm{k}}
+\newcommand{\bK}{\mathbb{K}}
+\newcommand{\bfK}{\mathbf{K}}
+\newcommand{\bL}{\mathbb{L}}
+\newcommand{\bM}{\mathbb{M}}
+\newcommand{\bN}{\mathbb{N}}
+\newcommand{\bP}{\mathbb{P}}
+\newcommand{\bQ}{\mathbb{Q}}
+\newcommand{\bR}{\mathbb{R}}
+\newcommand{\bT}{\mathbb{T}}
+\newcommand{\bZ}{\mathbb{Z}}
+\newcommand{\cA}{\mathcal{A}}
+\newcommand{\cB}{\mathcal{B}}
+\newcommand{\cC}{\mathcal{C}}
+\newcommand{\cE}{\mathcal{E}}
+\newcommand{\cF}{\mathcal{F}}
+\newcommand{\cG}{\mathcal{G}}
+\newcommand{\cH}{\mathcal{H}}
+\newcommand{\PcH}{\,{}^{\cat{P}}\!\mathcal{H}}
+\newcommand{\cI}{\mathcal{I}}
+\newcommand{\cK}{\mathcal{K}}
+\newcommand{\cL}{\mathcal{L}}
+\newcommand{\cM}{\mathcal{M}}
+\newcommand{\cN}{\mathcal{N}}
+\newcommand{\cO}{\mathcal{O}}
+\newcommand{\cOb}{\mathcal{O}b}
+\newcommand{\cQ}{\mathcal{Q}}
+\newcommand{\cT}{\mathcal{T}}
+\newcommand{\cV}{\mathcal{V}}
+\newcommand{\cW}{\mathcal{W}}
+\newcommand{\cZ}{\mathcal{Z}}
+\newcommand{\fB}{\mathfrak{B}}
+\newcommand{\fc}{\mathfrak{c}}
+\newcommand{\fC}{\mathfrak{C}}
+\newcommand{\ff}{\mathfrak{f}}
+\newcommand{\fF}{\mathfrak{F}}
+\newcommand{\fK}{\mathfrak{K}}
+\newcommand{\fk}{\mathfrak{k}}
+\newcommand{\fM}{\mathfrak{M}}
+\newcommand{\fMum}{\mathfrak{Mum}}
+\newcommand{\fn}{\mathfrak{n}}
+\newcommand{\fN}{\mathfrak{N}}
+\newcommand{\fQ}{\mathfrak{Q}}
+\newcommand{\fS}{\mathfrak{S}}
+\newcommand{\fW}{\mathfrak{W}}
+\newcommand{\fX}{\mathfrak{X}}
+\newcommand{\fY}{\mathfrak{Y}}
+\newcommand{\fZ}{\mathfrak{Z}}
+\newcommand{\scE}{\mathscr{E}}
+\newcommand{\scF}{\mathscr{F}}
+\newcommand{\scI}{\mathscr{I}}
+\newcommand{\sA}{\mathsf{A}}
+\newcommand{\sB}{\mathsf{B}}
+\newcommand{\se}{\mathsf{e}}
+\newcommand{\spt}{\mathsf{p}}
+\newcommand{\sG}{\mathsf{G}}
+\newcommand{\sN}{\mathsf{N}}
+\newcommand{\sP}{\mathsf{P}}
+\newcommand{\sS}{\mathsf{S}}
+\newcommand{\sT}{\mathsf{T}}
+\newcommand{\sU}{\mathsf{U}}
+\newcommand{\sV}{\mathsf{V}}
+\newcommand{\sVW}{\mathsf{VW}}
+\newcommand{\svw}{\mathsf{vw}}
+\newcommand{\sY}{\mathsf{Y}}
+\newcommand{\sZ}{\mathsf{Z}}
+\newcommand{\sz}{\mathsf{z}}
+\newcommand{\BS}{\mathrm{BS}}
+\newcommand{\DT}{\mathrm{DT}}
+\newcommand{\PT}{\mathrm{PT}}
+\newcommand{\vw}{\mathrm{vw}}
+\newcommand{\inert}{\mathrm{inert}}
+\newcommand{\loc}{\mathrm{loc}}
+\newcommand{\pe}{\mathrm{pe}}
+\newcommand{\pl}{\mathrm{pl}}
+\newcommand{\pt}{\mathrm{pt}}
+\newcommand{\red}{\mathrm{red}}
+\newcommand{\sst}{\mathrm{sst}}
+\newcommand{\st}{\mathrm{st}}
+\newcommand{\vac}{\mathbf{1}}
+\newcommand{\vir}{\mathrm{vir}}
+\newcommand{\Pn}{\,{}^{\cat{P}}\!n}
+\newcommand\blackbullet{\raisebox{-.1ex}{\scalebox{1.5}{$\bullet$}}}
+\DeclareMathOperator{\ad}{ad}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\Ext}{Ext}
+\DeclareMathOperator{\cExt}{\mathcal{E}\!{\it xt}}
+\DeclareMathOperator{\ch}{ch}
+\DeclareMathOperator{\CH}{CH}
+\DeclareMathOperator{\Char}{char}
+\DeclareMathOperator{\cocone}{cocone}
+\DeclareMathOperator{\Pcoker}{{}^{\cat{P}}\!coker}
+\DeclareMathOperator{\coker}{coker}
+\DeclareMathOperator{\cone}{cone}
+\DeclareMathOperator{\ev}{ev}
+\DeclareMathOperator{\fix}{\mathsf{fix}}
+\DeclareMathOperator{\Fr}{Fr}
+\DeclareMathOperator{\fr}{fr}
+\DeclareMathOperator{\cFr}{\mathcal{F}{\it r}}
+\DeclareMathOperator{\Frac}{Frac}
+\DeclareMathOperator{\Frs}{Frs}
+\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\Hilb}{Hilb}
+\DeclareMathOperator{\fHilb}{\mathfrak{Hilb}}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\cHom}{\mathcal{H}{\it om}}
+\DeclareMathOperator{\id}{id}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\inj}{inj}
+\DeclareMathOperator{\Jac}{Jac}
+\DeclareMathOperator{\Kah}{K\ddot{a}h}
+\DeclareMathOperator{\NS}{NS}
+\DeclareMathOperator{\Per}{\cat{Per}}
+\DeclareMathOperator{\PGL}{PGL}
+\DeclareMathOperator{\Pic}{Pic}
+\DeclareMathOperator{\fPic}{\mathfrak{Pic}}
+\DeclareMathOperator{\pr}{pr}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\Res}{Res}
+\DeclareMathOperator{\rk}{rk}
+\DeclareMathOperator{\SO}{SO}
+\DeclareMathOperator{\Spec}{Spec}
+\DeclareMathOperator{\SU}{SU}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\Sym}{Sym}
+\DeclareMathOperator{\td}{td}
+\DeclareMathOperator{\tot}{tot}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\vdim}{vdim}
+\DeclareMathOperator{\VW}{VW}
+\DeclarePairedDelimiter{\inner}{\langle}{\rangle}
+\newcommand{\abs}[1]{\left| #1 \right|}
+\DeclarePairedDelimiterX{\lseries}[1]{(}{)}{\mkern-2mu\delimsize(#1\delimsize)\mkern-2mu}
+\DeclarePairedDelimiterX{\pseries}[1]{[}{]}{\mkern-2mu\delimsize[#1\delimsize]\mkern-2mu}
+
+\newcommand\bigbullet{\raisebox{-.1ex}{\scalebox{1.5}{$\bullet$}}}
+
+\tikzset{%
+  vertex/.style={shape=circle,fill=black,minimum size=6pt,inner sep=0},
+  framing/.style={shape=rectangle,fill=black,minimum size=6pt,inner sep=0},
+  baseline={([yshift=-0.8ex]current bounding box.center)}
+}
+
+\title{Wall-crossing for invariants of equivariant 3CY categories}
+\author{Nikolas Kuhn, Henry Liu, Felix Thimm}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+   We provide a wall-crossing framework for operational enumerative
+   invariants of equivariant 3-Calabi--Yau categories arising from
+   virtual cycles. The strategy follows ideas of Joyce's ``universal''
+   wall-crossing framework \cite{Joyce2021}, using the authors'
+   symmetrized pullback technique to preserve the symmetry of the
+   (almost-perfect) obstruction theories throughout. As an
+   application, we define and study wall-crossings of simple type
+   between operational equivariant Donaldson--Thomas (DT),
+   Pandharipande--Thomas (PT), and Bryan--Steinberg (BS) vertices. In
+   particular, we give an explicit DT/PT descendent vertex
+   correspondence in the Calabi--Yau limit. As another application, we
+   construct and prove wall-crossing formulas for operational refined
+   semistable Vafa--Witten invariants.
+\end{abstract}
+
+\tableofcontents
+
+\input{introduction.tex}
+
+\input{background.tex}
+
+\input{semistable_invariants.tex}
+
+\input{wall_crossing.tex}
+
+\input{additional_features.tex}
+
+\input{DT-PT-BS.tex}
+
+\input{VW.tex}
+
+\phantomsection
+\addcontentsline{toc}{section}{References}
+
+\begin{small}
+\bibliographystyle{alpha}
+\bibliography{paper}
+\end{small}
+
+\end{document}

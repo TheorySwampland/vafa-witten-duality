@@ -1,0 +1,1460 @@
+\section{Introduction}
+
+\subsection{General motivation}
+
+\subsubsection{} %origins of/traditional wall-crossing
+
+Enumerative geometry studies (virtual) invariants of moduli spaces of
+objects of interest: curves, quiver representations, and coherent
+sheaves, among others. For these invariants to be finite and
+well-defined, we restrict to stable objects of a given topological
+type $\alpha$, e.g. Gieseker-stable sheaves whose Chern character is
+$\alpha$. Since stability conditions often come in families, a natural
+question is: how do the invariants change as the stability condition
+varies?
+
+The goal of this paper is to provide a formula describing exactly this
+change. Such formulas are called {\it wall-crossing formulas} due to
+the prototypical setting where there is a geometric space of stability
+conditions with a wall-and-chamber decomposition such that enumerative
+invariants are locally constant within each chamber. Walls typically
+consist of those stability conditions for which {\it strictly
+  semistable} objects, i.e. semistable but not stable objects, exist.
+
+\subsubsection{}
+
+Historically, the study of {\it variation of GIT} \cite{Dolgachev1998,
+  Thaddeus1996} --- the dependence of GIT quotients $X \sslash_\cL G$
+on the choice of polarization $\cL$ --- formed one source of interest
+in wall-crossing phenomena. The basic ``master space'' or ``symplectic
+cut'' technique \cite{Kalkman1995, Lerman1995} first used to obtain
+wall-crossing formulas in this setting\footnote{Independently of
+\cite{Kalkman1995, Lerman1995}, Jeffrey and Kirwan \cite{Jeffrey1995}
+established a different technique which produces the same
+wall-crossing formula. This technique is now known as {\it
+  Jeffrey--Kirwan integration} and consequently may be viewed as a
+special form of wall-crossing.} forms the crucial foundation for the
+more sophisticated machinery in this paper.
+
+Interest in {\it BPS state counting} from physics, particularly in
+those 4d supersymmetric gauge theories arising from compactifying
+string theory on a Calabi--Yau $3$-fold --- see \cite{Denef2000}, for
+example --- led to Joyce--Song and Kontsevich--Soibelman's results
+\cite{Joyce2012, Kontsevich2010} on {\it generalized Donaldson--Thomas
+  (DT) invariants} and their wall-crossing formulas. In contrast to
+integrals over GIT quotients, these invariants are ``motivic'' and
+count objects in categories which are suitably ``$3$-Calabi--Yau
+(3CY)''. Their wall-crossing formula is written in terms of the
+product in a motivic {\it Hall algebra}, and is the precursor to the
+wall-crossing formula in this paper.
+
+\subsubsection{}
+
+In this paper, we study enumerative invariants of {\it equivariant 3CY
+  categories} which arise from {\it virtual cycles}, instead of
+motivic invariants, and provide a geometric framework which works
+equally well in equivariant cohomology and equivariant K-theory.
+Applied to the category of coherent sheaves on a smooth projective
+Calabi--Yau $3$-fold, in non-equivariant cohomology, we immediately
+recover the Joyce--Song wall-crossing formula
+\cite{Joyce2012}.\footnote{When the stable(=semistable) locus is a
+proper scheme with a symmetric perfect obstruction theory, its motivic
+and virtual cycle invariants coincide \cite[Theorem
+  4.18]{Behrend2009}.}
+
+As the (equivariant) K-theoretic setting requires more technical care,
+we focus on it for the majority of this paper. Recent work of Joyce
+\cite{Joyce2021} provides the desired geometric framework in ordinary
+cohomology and for categories which are ``$\le 2$-dimensional''. Tools
+for its extension to equivariant K-theory, in particular a definition
+of an appropriate {\it equivariant K-homology} functor, were developed
+by the second author in \cite{liu_eq_k_theoretic_va_and_wc}. Tools for
+its extension to equivariant 3CY categories, in particular the {\it
+  symmetrized pullback} operation on symmetric obstruction theories,
+were developed by the authors in \cite{klt_dtpt}. Thus, most of the
+new technical content in this paper lies in the synthesis of these
+tools with Joyce's machinery in full generality.
+
+\subsubsection{}
+
+A hallmark of DT-type theories is that their moduli stacks are
+naturally equipped with {\it symmetric} or {\it self-dual} obstruction
+theories \cite{Behrend2008}. (More strongly, perhaps the moduli stacks
+are even $(-1)$-shifted symplectic \cite{Pantev2013}, though we will
+not use this formalism.)
+
+Although the setup in this paper encapsulates much more than the world
+of DT-type theories, it remains crucial throughout to work with
+obstruction theories which are symmetric up to an overall equivariant
+weight $\kappa \neq 1$, for the simple reason that they are
+automatically {\it perfect} on stable loci (see
+Lemma~\ref{lem:perfect-symmetric-obstruction-theory}) and therefore
+may be used to construct virtual cycles; otherwise, there is no
+mechanism in general to rule out the presence of higher obstructions.
+Thus, it is important to consistently symmetrize or preserve the
+symmetry of objects related to the obstruction theory and virtual
+cycle.
+
+In particular, one such example of symmetrization is the
+aforementioned symmetrized pullback operation on symmetric obstruction
+theories. It forms the technical backbone of this paper and requires
+us to use the more general notion of {\it almost-perfect obstruction
+  theory (APOT)} of Kiem and Savvas \cite{kiem_savvas_apot}. Master
+space wall-crossing in the 3CY setting therefore constitutes a highly
+non-trivial and interesting application of their techniques.
+
+\subsubsection{}
+\label{sec:intro-lie-bracket}
+
+A surprising observation by Joyce in \cite{Joyce2021} is that, for
+moduli stacks of {\it linear} objects with obstruction theories that
+are bilinear functions of the universal family, the complicated term
+in wall-crossing formulas obtained by master space techniques may be
+naturally interpreted as a {\it vertex algebra} structure on the
+(equivariant) (K-)homology of the moduli stack, and the wall-crossing
+formulas are naturally written in terms of the induced Lie bracket
+$[-, -]$ \cite[\S 4]{Borcherds1986}. This geometrically-constructed
+Lie bracket $[-, -]$ is, morally, the replacement for the motivic Hall
+algebra in the earlier Joyce--Song machinery, and it is the key player
+in the wall-crossing formulas in both \cite{Joyce2021} and this paper.
+
+There exists a significant amount of work attempting to control
+enumerative quantities via certain actions of quantum groups on the
+cohomology or K-theory of moduli spaces; see \cite{Okounkov2018} for
+an introduction. We hope that the vertex algebras in this paper may be
+used similarly, to obtain constraints of a different flavor than what
+is offered by quantum groups. We expect the two structures to be
+compatible whenever they are comparable \cite{Liu2025}. Equivariant
+and multiplicative refinements of vertex algebras, inspired by the
+natural extension of \cite{Joyce2021} to equivariant K-theory, were
+defined and explored in \cite{liu_eq_k_theoretic_va_and_wc}.
+
+\subsubsection{}
+
+Finally, we emphasize that the wall-crossing formula proved in this
+paper is an equality of {\it operational K-homology classes}, not just
+of numerical quantities. To be precise, typical K-theoretic
+wall-crossing formulas arising from master space techniques have the
+form
+\begin{equation} \label{eq:master-space-numerical-wcf}
+  \chi(M_+, i_+^*\cE) - \chi(M_-, i_-^*\cE) = \chi(\bM_0, \cE')
+\end{equation}
+where $i_\pm\colon M_\pm \subset \fM$ are two different
+semistable=stable loci, $\cE$ is a perfect complex on $\fM$, and
+$f\colon \bM_0 \to \fM$ is some auxiliary space constructed from $\fM$
+with $\cE'$ constructed explicitly from $f^*\cE$. We view this instead
+as an equality of {\it operators} such as $\chi(M_\pm, i_\pm^*(-))$.
+Such operators have the opposite functorial properties as perfect
+complexes, e.g. pullbacks of perfect complexes become pushforwards of
+these operators. Our wall-crossing formula takes place in an {\it
+  (torus-equivariant) operational K-homology theory}
+$K_\circ^{\sT}(-)$ consisting of such operators. The operational
+analogue of \eqref{eq:master-space-numerical-wcf}, in our setting, is
+\[ (i_+)_* \chi(M_+, -) - (i_-)_* \chi(M_-, -) = [\phi, \psi], \]
+where $[-, -]$ is the Lie bracket mentioned in
+\S\ref{sec:intro-lie-bracket}, and $\phi$ and $\psi$ are some
+operators such that $[\phi, \psi](\cE)$ is exactly the right hand side
+of \eqref{eq:master-space-numerical-wcf}.
+
+Operational wall-crossing formulas are stronger than numerical ones
+like \eqref{eq:master-space-numerical-wcf}, but weaker than possible
+wall-crossing formulas for classes in a ``genuine'' K-homology theory
+which may contain classes like $\cO_{M_\pm}$ or virtual structure
+sheaves $\cO_{M_\pm}^{\vir}$. For standard applications to enumerative
+geometry, we believe operational wall-crossing formulas suffice.
+
+\subsection{The geometric setting}
+
+\subsubsection{}
+\label{sec:abelian-category-moduli-stack}
+
+Let $\cat{A}$ be a Noetherian abelian category which is $\bC$-linear,
+meaning that its morphism sets are $\bC$-vector spaces. Assume that
+$\cat{A}$ admits a moduli stack
+\[ \fM = \bigsqcup_{\alpha \in K(\cat{A})} \fM_\alpha \]
+which is Artin and locally of finite type. Here $K(\cat{A})$ is an
+appropriate quotient of the Grothendieck group $K_0(\cat{A})$, and
+$\fM_\alpha$ is the component parameterizing objects of class
+$\alpha$. Direct sum and composition with scaling automorphisms induce
+maps
+\begin{align}
+  \Phi_{\alpha,\beta} &\colon \fM_\alpha \times \fM_\beta \to \fM_{\alpha+\beta} \nonumber \\
+  \Psi_\alpha &\colon [\pt/\bC^\times] \times \fM_\alpha \to \fM_\alpha \label{eq:psi}
+\end{align}
+respectively, which make $\fM$ into a graded monoidal stack
+(Definition~\ref{def:graded-monoidal-stack}) --- roughly, a monoid
+object in the category of Artin stacks, with
+$[\pt/\bC^\times]$-action.
+
+\subsubsection{}
+\label{sec:equivariant-3CY-category}
+
+Let $\sT = (\bC^\times)^r$ for $r > 0$. Throughout this paper, there
+will be a distinguished $\sT$-weight
+\[ 1 \neq \kappa \in \Hom(\sT, \bC^\times) \]
+such that $\kappa^{1/2}$ does not exist, and we let $\tilde\sT \to
+\sT$ be a double cover where $\kappa^{1/2}$ does exist. We say that
+$\cat{A}$ is a {\it $\sT$-equivariant 3CY category} if $\fM$ admits a
+$\sT$-action \cite{Romagny2005}, commuting with $\Psi$ (so that the
+$\sT$-action descends to $\fM_\alpha^\pl$ and makes $\Pi^\pl_\alpha$
+equivariant), and there are $\sT$-equivariant perfect complexes
+\[ \scE_{\alpha,\beta} \text{ on } \fM_\alpha \times \fM_\beta, \]
+for every $\alpha$ and $\beta$, satisfying the following properties.
+\begin{itemize}
+\item (Bilinear) Let $\cL$ be the weight-$1$ line bundle on
+  $[\pt/\bC^\times]$. Then there are isomorphisms
+  \begin{gather}\label{intro:eq:bilinear-element}
+  \begin{aligned}
+    (\Phi_{\alpha,\beta} \times \id)^*(\scE_{\alpha+\beta,\gamma}) &\cong \scE_{\alpha,\gamma} \oplus \scE_{\beta,\gamma}, \qquad &(\Psi_\alpha \times \id)^*(\scE_{\alpha,\beta}) &\cong \cL^\vee \boxtimes \scE_{\alpha,\beta}, \\
+    (\id \times \Phi_{\beta,\gamma})^*(\scE_{\alpha,\beta+\gamma}) &\cong \scE_{\alpha,\beta} \oplus \scE_{\alpha,\gamma}, \qquad &(\id \times \Psi_\beta)^*(\scE_{\alpha,\beta}) &\cong \cL \boxtimes \scE_{\alpha,\beta}.
+  \end{aligned}
+\end{gather}
+
+\item ($\kappa$-symmetric) Let $(12)\colon \fM_\beta \times \fM_\alpha
+  \to \fM_\alpha \times \fM_\beta$ swap the two factors. Then there
+  are isomorphisms
+  \[ \Xi_{\alpha,\beta}\colon \scE_{\beta,\alpha} \xrightarrow{\sim} \kappa^{-1} \otimes (12)^*\scE_{\alpha,\beta}^\vee[-3] \]
+  compatible with $\Phi$ and $\Psi$, e.g. there are commutative diagrams
+  \[ \begin{tikzcd}[column sep=huge]
+      (\Phi_{\alpha,\beta} \times \id)^*(\scE_{\alpha+\beta,\gamma}) \ar{r}{(\Phi_{\alpha,\beta} \times \id)^*\Xi_{\gamma,\alpha+\beta}} \ar{d}{\cong} & (\Phi_{\alpha,\beta} \times \id)^*(\kappa^{-1} \otimes (12)^*\scE_{\gamma,\alpha+\beta}^\vee[-3]) \ar{d}{\cong}\\
+      \scE_{\alpha,\gamma}\boxplus \scE_{\beta,\gamma} \ar{r}{\Xi_{\gamma,\alpha}\boxplus\Xi_{\gamma,\beta}} & (\kappa^{-1} \otimes (12)^*\scE_{\gamma,\alpha}^\vee[-3])\boxplus (\kappa^{-1} \otimes (12)^*\scE_{\gamma,\beta}^\vee[-3])
+  \end{tikzcd} \]
+  for every $\alpha, \beta$, where the vertical arrows are given by
+  the first isomorphism in \eqref{intro:eq:bilinear-element}. The
+  analogous diagrams corresponding to the other isomorphisms in
+  \eqref{intro:eq:bilinear-element} must also commute.
+
+\item (Obstruction theory) Let $\Delta\colon \fM \hookrightarrow \fM
+  \times \fM$ be inclusion of the diagonal. Then there are
+  $\sT$-equivariant obstruction theories
+  (Definition~\ref{def:obstruction-theory})
+  \begin{equation} \label{eq:obstruction-theory}
+    \varphi_\alpha\colon \Delta^*\scE_{\alpha,\alpha}^\vee[-1] \to \bL_{\fM_\alpha}
+  \end{equation}
+  compatible with $\Phi$, i.e. there are commutative diagrams
+  \begin{equation*}
+    \begin{tikzcd}[column sep=huge]
+      \Phi_{\alpha,\beta}^*\Delta^*\scE_{\alpha+\beta,\alpha+\beta}^\vee[-1] \ar{r}{\Phi_{\alpha,\beta}^*\varphi_{\alpha+\beta}} \ar{d} & \Phi_{\alpha,\beta}^*\bL_{\fM_{\alpha+\beta}} \ar{d}\\
+      \Delta^*\scE_{\alpha,\alpha}^\vee[-1]\boxplus \Delta^*\scE_{\beta,\beta}^\vee[-1] \ar{r}{\varphi_\alpha\boxplus\varphi_\gamma} & \bL_{\fM_\alpha}\boxplus\bL_{\fM_\beta}
+    \end{tikzcd}
+  \end{equation*}
+  for every $\alpha, \beta$. Here, the upper-left corner of the
+  diagram is identified with
+  $(\Delta^*\scE_{\alpha,\alpha}^\vee[-1]\boxplus
+  \Delta^*\scE_{\beta,\beta}^\vee[-1])\oplus
+  \scE_{\alpha,\beta}^\vee[-1] \oplus
+  (12)^*\scE_{\beta,\alpha}^\vee[-1]$ using
+  \eqref{intro:eq:bilinear-element}, so that the left vertical arrow
+  is the projection, and the right vertical arrow is the natural
+  morphism of cotangent complexes.
+\end{itemize}
+In particular, $\fM$ becomes a graded monoidal $\sT$-stack with
+symmetric bilinear element
+(Definition~\ref{def:graded-monoidal-stack}). We let
+\[ \chi(\alpha, \beta) \coloneqq \rank \scE_{\alpha,\beta}. \]
+
+Note that this is completely different from the usual notion of
+``$d$-Calabi--Yau category'' in the literature.
+
+\subsubsection{}
+
+\begin{example}
+  Here is the prototypical example of this setup. Let $X$ be a smooth
+  quasi-projective $3$-fold with $\sT$-action, which is {\it
+    equivariantly Calabi--Yau} in the sense that its canonical bundle
+  is
+  \[ \cK_X \cong \kappa \otimes \cO_X, \]
+  as $\sT$-equivariant sheaves, for some $\sT$-weight $\kappa \neq 1$.
+  Let $\cat{A} = \cat{Coh}(X)$ be the category of compactly-supported
+  coherent sheaves on $X$, and define $K(\cat{A}) \subset H^*(X; \bQ)$
+  to be the image of the Chern character. The moduli stack $\fM$ of
+  $\cat{A}$ is an Artin stack locally of finite type \cite[Theorem
+    2.1.1]{Lieblich2006a}, and its monoidal structures
+  $\Phi_{\alpha,\beta}$ and $\Psi_\alpha$ are given by direct sum and
+  (composition with) scaling automorphisms of sheaves. Let
+  $\scE_{\alpha,\beta} \coloneqq R\pi_*R\cHom(\scF_\alpha,
+  \scF_\beta)$ where $\scF_\alpha, \scF_\beta$ are the (pullbacks of
+  the) universal families on $\pi\colon \fM_\alpha \times \fM_\beta
+  \times X$ for $\fM_\alpha$ and $\fM_\beta$ respectively. This is
+  obviously bilinear, Serre duality makes it $\kappa$-symmetric, and
+  it forms a natural $\sT$-equivariant obstruction theory on
+  $\fM_\alpha$ via the Atiyah class \cite{Ricolfi2021,Kuhn2024}.
+\end{example}
+
+\subsubsection{}
+
+For $\alpha \neq 0$, let $\fM_\alpha^\pl$ denote the {\it
+  $\bC^\times$-rigidification} \cite{Abramovich2008} of $\fM_\alpha$
+with respect to the group $\bC^\times$ of scaling automorphisms.
+Roughly, this means to quotient by the $[\pt/\bC^\times]$-action given
+by $\Psi$, so that there is a natural $\bC^\times$-gerbe
+\[ \Pi^\pl_\alpha\colon \fM_\alpha \to \fM_\alpha^\pl. \]
+We make the assumption that
+\begin{itemize}
+\item (rigidified obstruction theory) $\fM_\alpha^\pl$ has a
+  $\sT$-equivariant $\kappa$-symmetric obstruction theory
+  \begin{equation} \label{eq:obstruction-theory-pl}
+    \varphi_\alpha^\pl\colon \bE_\alpha^\pl \to \bL_{\fM_\alpha^\pl}
+  \end{equation}
+  which is $\kappa$-symmetrically compatible
+  (Definition~\ref{def:obstruction-theories-compatibility}) under
+  $\Pi^\pl_\alpha$ with \eqref{eq:obstruction-theory}.
+\end{itemize}
+In practice, this can often be obtained from
+\eqref{eq:obstruction-theory} using
+Lemma~\ref{lem:obstruction-theory-pl}. \footnote{Conversely, if a
+symmetric obstruction theory \eqref{eq:obstruction-theory-pl} is given
+such that $\bE_\alpha^\pl = -\scE_{\alpha,\alpha}^\vee + \cO - \kappa
+\cO^\vee$ in K-theory, then it is in fact unnecessary to check that
+\eqref{eq:obstruction-theory} is an obstruction theory. This is
+because \eqref{eq:obstruction-theory} is only ever used to construct
+symmetric obstruction theories on auxiliary stacks
+(Definition~\ref{def:auxiliary-stack}) via symmetrized pullback
+(Theorem~\ref{thm:APOTs}\ref{it:APOT-sym-pullback}). So, whenever a
+symmetrized pullback along a smooth morphism $f$ of $\varphi_\alpha$
+is desired, one can simply take the symmetrized pullback along the
+smooth morphism $\Pi^\pl \circ f$ of $\varphi_\alpha^\pl$.}
+
+\subsubsection{}
+
+A {\it weak stability condition} is a function $\tau$ from effective
+classes $\alpha \neq 0$ into some totally-ordered set, such that if
+$\alpha = \beta + \gamma$ is a decomposition into effective classes
+$\beta,\gamma \neq 0$ then either
+\begin{equation} \label{eq:stability-condition}
+  \tau(\beta) \ge \tau(\alpha) \ge \tau(\gamma) \;\text{ or }\; \tau(\beta) \le \tau(\alpha) \le \tau(\gamma),
+\end{equation}
+which we refer to as the {\it weak see-saw property}. This is weaker
+than the traditional notion of {\it stability condition}, which
+satisfies the {\it see-saw property}: either $\tau(\beta) >
+\tau(\alpha) > \tau(\gamma)$ or $\tau(\beta) = \tau(\alpha) =
+\tau(\gamma)$ or $\tau(\beta) < \tau(\alpha) < \tau(\gamma)$.
+
+Given $E \in \cat{A}$ of class $\alpha$, the notation $\tau(E)$ means
+$\tau(\alpha)$, and we refer to it as the {\it ($\tau$-)slope} of $E$.
+Let $C(\cat A) \subset K(\cat A)$ be the cone of non-zero effective
+classes. It is convenient to write $\alpha > \beta$ if $\alpha - \beta
+\in C(\cat A)$.
+
+An object $E \in \cat{A}$ is {\it $\tau$-stable} (resp. {\it
+  $\tau$-semistable}) if $\tau(E') < \tau(E/E')$ (resp. $\tau(E') \le
+\tau(E/E')$) for all sub-objects $0 \neq E' \subsetneq E$ and is {\it
+  strictly $\tau$-semistable} if it is $\tau$-semistable but not
+$\tau$-stable. Let
+\[ \fM_\alpha^\st(\tau) \subset \fM_\alpha^{\sst}(\tau) \subset \fM_\alpha^\pl \]
+be the moduli substacks parameterizing $\tau$-stable and
+$\tau$-semistable objects, respectively. Since stable objects in
+$\cat{A}$ only have scaling automorphisms, and those are removed by
+rigidification, $\fM_\alpha^\st(\tau)$ is an algebraic space.
+
+\subsection{Summary of main results}
+
+\subsubsection{}
+
+The overall strategy can be summarized as follows. It is difficult to
+directly define enumerative invariants of $\fM^{\sst}_\alpha(\tau)$
+since strictly $\tau$-semistable objects of class $\alpha$ may exist,
+and, furthermore, master space techniques for wall-crossing work best
+only at {\it simple} walls, i.e. semistable objects decompose into at
+most two pieces at the wall, and typically walls will not be simple.
+Instead, we assume that appropriate {\it framing functors} $\Fr$ exist
+--- roughly, exact functors from an open subcategory of $\cat{A}$ to
+vector spaces --- using which we construct auxiliary categories
+$\tilde{\cat{A}}^{Q(\Fr)}$ of ``objects framed by a quiver $Q$'',
+whose moduli stack of objects of class $\alpha$ with framing dimension
+vector $\vec d$ is denoted $\tilde\fM^{Q(\Fr)}_{\alpha,\vec d}$ (see
+\S\ref{sec:auxiliary-stacks}). For appropriate $Q$:
+\begin{itemize}
+\item there is a weak stability condition $\tau^Q$ on
+  $\tilde{\cat{A}}^{Q(\Fr)}$, compatible with $\tau$, with no strictly
+  $\tau^Q$-semistable objects;
+\item the forgetful map $\pi\colon \tilde\fM^{Q(\Fr)}_{\alpha,\vec d}
+  \to \fM_\alpha$ is smooth, and the symmetric obstruction theory on
+  $\fM$ admits a symmetrized pullback to symmetric APOTs on all
+  semistable=stable loci on $\tilde\fM^{Q(\Fr)}_{\alpha,\vec d}$,
+  yielding (symmetrized) virtual cycles;
+\item a wall-crossing problem between $\tau$ and $\mathring \tau$ on
+  $\cat{A}$ lifts to a wall-crossing problem between $\tau^Q$ and
+  $\mathring \tau^Q$, which may (and will, for us) have more walls,
+  but each wall will be simple.
+\end{itemize}
+Thus we may define enumerative invariants of
+$\tilde\fM^{Q(\Fr),\sst}_{\alpha,\vec d}(\tau^Q)$ and study their
+wall-crossing via master space techniques. Such an approach was
+pioneered by Mochizuki \cite{Mochizuki2009} in his study of Donaldson
+invariants, and later generalized in \cite{Joyce2021}. Finally,
+enumerative invariants of the original semistable loci
+$\fM^{\sst}_\alpha(\tau)$ may be defined formally, as a ``logarithm''
+of the enumerative invariants on $\tilde\fM^{Q(\Fr),\sst}_{\alpha,\vec
+  d}(\tau^Q)$. That these {\it semistable invariants} are well-defined
+and independent of choices is the first main theorem of this paper
+(Theorem~\ref{thm:sst-invariants}). Ultimately, the wall-crossing
+formula (Theorem~\ref{thm:wcf}) is written in terms of the semistable
+invariants.
+
+\subsubsection{}
+
+\begin{assumption} \label{assump:semistable-invariants}
+  Let $\tau$ be a weak stability condition on $\cat{A}$. We make the
+  following technical assumptions, in order to construct semistable
+  invariants. 
+  \begin{enumerate}[label = (\alph*)]
+  \item \label{assump:it:tau-artinian} $\cat{A}$ admits {\it
+    $\tau$-Harder--Narasimhan (HN) filtrations}: a non-zero object $A
+    \in \cat{A}$ admits a finite chain of sub-objects $0 = A_0
+    \subsetneq A_1 \subsetneq \cdots \subsetneq A_n = A$ whose factors
+    $B_j \coloneqq A_j/A_{j-1}$ are $\tau$-semistable and $\tau(B_1) >
+    \tau(B_2) > \cdots > \tau(B_n)$.\footnote{In \cite[Assumption
+        5.2(a)]{Joyce2021}, Joyce obtains $\tau$-HN filtrations by
+      assuming $\cat{A}$ is {\it $\tau$-Artinian}, i.e. that there is
+      no infinitely strictly descending chain of objects $\cdots
+      \subsetneq A_3 \subsetneq A_2 \subsetneq A_1 = A$ in $\cat{A}$
+      with $\tau(A_{n+1}) \ge \tau(A_n/A_{n+1})$ for all $n \ge 1$.
+      This is a strictly stronger assumption; the existence of
+      $\tau$-HN filtrations is all that is genuinely used in
+      wall-crossing.}
+
+  \item \label{assump:it:semistable-loci} $\tau$-(semi)stability is
+    {\it open}: $\fM^{\st}_\alpha(\tau) \subset
+    \fM^{\sst}_\alpha(\tau) \subset \fM_\alpha^\pl$ are open substacks
+    of finite type for all $\alpha \in C(\cat{A})$.
+
+  \item \label{assump:it:framing-functor} There exists a set $\Frs$ of
+    framing functors (Definition~\ref{bg:def:framing-functor}) such
+    that for any finite collection of classes $\{\alpha_i\}_{i \in I}
+    \subset C(\cat{A})$, there exists $\Fr \in \Frs$ such that
+    $\fM_{\alpha_i}^{\sst}(\tau) \subset \fM_{\alpha_i}^{\Fr,\pl}$ for
+    all $i \in I$.
+  \end{enumerate}
+  For our weak stability conditions on auxiliary stacks (see
+  Definition~\ref{def:flag-invariant}), we furthermore assume the
+  following.
+  \begin{enumerate}[resume, label = (\alph*)]
+  \item \label{assump:it:rank-function} There exists a ``rank
+    function'' $r\colon C(\cat{A}) \to \bZ$ such that
+    \begin{itemize}
+    \item if $A \in \cat{A}$ is $\tau$-semistable then $r(A) > 0$,
+      and moreover
+    \item if $A' \subsetneq A$ has $\tau(A') = \tau(A/A')$ then $r(A)
+      = r(A') + r(A/A')$ and $r(A'), r(A/A') > 0$.
+    \end{itemize}
+
+  \item \label{assump:it:semi-weak-stability} Let $0 < \beta < \alpha$
+    be the classes of $\tau$-semistable objects $0 \neq B \subsetneq
+    A$ in $\cat{A}$ with $\tau(\beta) = \tau(\alpha-\beta)$. Then for
+    the class $\beta'$ of any sub-object $0 \neq B' \subsetneq
+    B$: \footnote{It is straightforward to prove that this condition
+    is equivalent to: $\tau(\beta') = \tau(\alpha-\beta')$ if and only
+    if $\tau(\beta') = \tau(\beta-\beta')$; see
+    Lemma~\ref{wc:lem:R-sets}\ref{it:R-sets-ii}. We present them in
+    their current form in order to match better with the more general
+    condition in Assumption~\ref{es:assump:semistable-invariants}.}
+    \begin{itemize}
+    \item $\tau(\beta') = \tau(\alpha-\beta') < \tau(\beta-\beta')$
+      does not occur;
+    \item $\tau(\beta') < \tau(\alpha-(\beta-\beta')) =
+      \tau(\beta-\beta')$ does not occur.
+    \end{itemize}
+  \end{enumerate}
+  Finally, we need to be able to construct virtual cycles and their
+  enumerative invariants.
+  \begin{enumerate}[resume, label = (\alph*)]
+  \item \label{assump:it:properness} The following algebraic spaces
+    are proper and have the resolution property (see
+    Remark~\ref{rem:localization-resolution-property}):
+    \begin{itemize}
+    \item $\fM_\alpha^{\sst}(\tau)^\sT$ for all $\alpha \in
+      C(\cat{A})$ with no strictly $\tau$-semistable
+      objects; \footnote{This assumption is only used to obtain
+        Theorem~\ref{thm:sst-invariants}\ref{item:vss-no-strictly-semistables}
+        and can be omitted otherwise.}
+    \item $\tilde\fM_{\alpha,1}^{Q(\Fr),\sst}(\tau^Q)^\sT$ (the
+      auxiliary stack in Definition~\ref{def:pair-invariant}) for all
+      $\alpha \in C(\cat{A})$ and $\Fr \in \Frs$;
+    \item $\bM_\alpha^{\sT_w}$ (the master space in
+      Proposition~\ref{prop:pairs-master-space-fixed-loci}) for all
+      $w$ in Lemma~\ref{lem:master-space-no-poles}, and all $\alpha
+      \in C(\cat{A})$ and $\Fr_1, \Fr_2 \in \Frs$.
+    \end{itemize}
+  \end{enumerate}
+\end{assumption}
+
+\subsubsection{}
+
+\begin{theorem}[Operational semistable invariants] \label{thm:sst-invariants}
+  Suppose $\tau$ is a weak stability condition on $\cat{A}$ for which
+  Assumption~\ref{assump:semistable-invariants} holds. Then there
+  exists a unique collection
+  \begin{equation}
+    \left(\sz_{\alpha}(\tau)\in K_{\circ}^{\tilde{\sT}}(\fM_{\alpha})^\pl_{\loc,\bQ}\right)_{\alpha\in C(\cat{A})}
+  \end{equation}
+  of operational K-homology classes satisfying the following properties:
+  \begin{enumerate}[label = (\roman*)]
+  \item \label{item:vss-support} $\sz_\alpha(\tau)$ is supported on
+    $(\Pi^\pl_\alpha)^{-1}(\fM_\alpha^{\sst}(\tau))$;
+  \item \label{item:vss-no-strictly-semistables} for any $\alpha$ for
+    which $\fM_\alpha^{\st}(\tau) = \fM_{\alpha}^{\sst}(\tau)$, 
+    \[ (\Pi^\pl_\alpha)_*\sz_{\alpha}(\tau) = \chi\left(\fM^{\sst}_{\alpha}(\tau), \hat\cO^{\vir}_{\fM_{\alpha}^{\sst}(\tau)}\otimes -\right); \]
+  \item \label{item:vss-isomorphic-moduli} if $\tau'$ is another
+    weak stability condition on $\cat{A}$ for which
+    Assumption~\ref{assump:semistable-invariants} holds, and
+    $\fM_\alpha^{\sst}(\tau) = \fM_\alpha^{\sst}(\tau')$ for all
+    $\alpha$, then $\sz_\alpha(\tau) = \sz_\alpha(\tau')$ for all
+    $\alpha$;
+  \item \label{item:vss-pairs-relation} for any framing functor $\Fr
+    \in \Frs$ such that $\fM_\alpha^{\sst}(\tau) \subset
+    \fM_\alpha^{\Fr,\pl}$, in the notation of
+    Definition~\ref{def:pair-invariant} and \S\ref{sec:pairs-maps},
+    \begin{equation} \label{eq:sstable-def-intro}
+      I_*\tilde\sZ_{\alpha,1}^{\Fr}(\tau^Q) = \sum_{\substack{n>0 \\ \alpha = \alpha_1+\cdots+\alpha_n\\ \forall i: \,\tau(\alpha_i) = \tau(\alpha)\\ \;\;\fM_{\alpha_i}^{\sst}(\tau) \neq \emptyset}} \frac{1}{n!} \left[\iota^Q_*\sz_{\alpha_n}(\tau), \left[\cdots,\left[\iota^Q_*\sz_{\alpha_2}(\tau), \left[\iota^Q_*\sz_{\alpha_1}(\tau), \partial\right]\right]\cdots\right]\right]
+    \end{equation}
+    in
+    $K_\circ^{\tilde\sT}(\tilde\fM^{Q(\Fr)}_{\alpha,1})^\pl_{\loc,\bQ}$,
+    with Lie bracket $[-, -]$ defined by
+    Theorem~\ref{thm:auxiliary-stack-vertex-algebra}.
+  \end{enumerate}
+\end{theorem}
+
+To be clear, the Lie brackets on the right hand side of
+\eqref{eq:sstable-def-intro} depend non-trivially on $\Fr$ via the
+dimension function $\fr$.
+
+The existence of the rank function
+(Assumption~\ref{assump:semistable-invariants}\ref{assump:it:rank-function}),
+along with \ref{item:vss-support}, ensures that the sum in
+\eqref{eq:sstable-def-intro} is a finite sum.
+  
+\subsubsection{}
+
+\begin{remark}
+  Theorem~\ref{thm:sst-invariants} is analogous to \cite[Theorem
+    5.7]{Joyce2021}, but property~\ref{item:vss-pairs-relation} is
+  slightly different. Namely, for us, the formula
+  \eqref{eq:sstable-def-intro} which implicitly defines the semistable
+  invariants $\sz_\alpha(\tau)$ takes place on the auxiliary stack
+  $\tilde\fM_{\alpha,1}^{Q(\Fr),\pl}$, not the original stack
+  $\fM_\alpha^{\pl}$. This is not merely an aesthetic choice. Although
+  there is a natural forgetful map between these stacks, pushforward
+  along this map is not a Lie algebra homomorphism and therefore does
+  {\it not} recover a Joyce-style formula from ours. The 3CY setting,
+  working with symmetric obstruction theories, behaves fundamentally
+  differently from Joyce's setting and genuinely requires our version
+  of the formula; see Remarks~\ref{rem:joyce-lie-bracket-vs-ours-1}
+  and \ref{rem:joyce-lie-bracket-vs-ours-2}.
+\end{remark}
+
+\subsubsection{}
+\label{sec:universal-coefficients}
+
+\begin{definition}[Universal coefficients] \label{def:universal-coefficients}
+  Let $n \ge 1$ and $\alpha_1, \ldots, \alpha_n$ be effective classes.
+  If for all $i = 1, \ldots, n-1$, either
+  \begin{enumerate}[label=(\alph*)]
+  \item \label{it:S-case-1} $\tau(\alpha_i) \le \tau(\alpha_{i+1})$
+    and $\tau'(\alpha_1 + \cdots + \alpha_i) >
+    \tau'(\alpha_{i+1} + \cdots + \alpha_n)$, or
+  \item \label{it:S-case-2} $\tau(\alpha_i) > \tau(\alpha_{i+1})$
+    and $\tau'(\alpha_1 + \cdots + \alpha_i) \le
+    \tau'(\alpha_{i+1} + \cdots + \alpha_n)$,
+  \end{enumerate}
+  then define $S(\alpha_1, \ldots, \alpha_n; \tau, \tau')
+  \coloneqq (-1)^r$ where $r$ is the number of $i = 1, \ldots, n-1$
+  satisfying \ref{it:S-case-1}. Otherwise define $S(\alpha_1, \ldots,
+  \alpha_n; \tau, \tau') \coloneqq 0$.
+
+  We use $S$ to define universal coefficients $U$. A {\it double
+    grouping} is a choice of integers
+  \begin{align*}
+    0 &= a_0 < a_1 < \cdots < a_m = n, \qquad \text{ for some } 1 \le m \le n, \\
+    0 &= b_0 < b_1 < \cdots < b_l = m, \qquad \text{ for some } 1 \le l \le m,
+  \end{align*}
+  which defines classes $\beta_i \coloneqq \alpha_{a_{i-1}+1} + \cdots
+  + \alpha_{a_i}$ and $\gamma_j \coloneqq \beta_{b_{j-1}+1} + \cdots +
+  \beta_{b_j}$. A double grouping is {\it $(\tau,
+    \tau')$-permissible} if:
+  \begin{itemize}
+  \item ($\tau$-permissible) $\tau(\beta_i) = \tau(\alpha_j)$ for
+    every $1 \le i \le m$ and $a_{i-1} < j \le a_i$;
+  \item ($\tau'$-permissible) $\tau'(\gamma_j) =
+    \tau'(\alpha_1 + \cdots + \alpha_n)$ for every $1 \le j \le
+    l$.
+  \end{itemize}
+  Then, summing over $(\tau,\tau')$-permissible double groupings,
+  define
+  \[ U(\alpha_1, \ldots, \alpha_n; \tau, \tau') \coloneqq \sum_{\text{groupings}} \frac{(-1)^{l-1}}{l} \cdot \prod_{j=1}^l S(\beta_{b_{j-1}+1}, \ldots, \beta_{b_j}; \tau,\tau') \cdot \prod_{i=1}^m \frac{1}{(a_i - a_{i-1})!}. \]
+  Finally, we use $U$ to implicitly define universal coefficients
+  $\tilde U$, using the following Lemma~\ref{lem:Utilde-definition}.
+\end{definition}
+
+\subsubsection{}
+
+\begin{lemma}[{\cite[Theorem 5.4]{joyce-config-iv}}] \label{lem:Utilde-definition}
+  Let $L$ be a free graded Lie algebra over $\bQ$ generated by symbols
+  $\epsilon(\beta)$ of degree $\beta$, for all effective classes
+  $\beta$. Then, assuming that the right hand sum below has finitely
+  many non-zero terms, there exist $\tilde U(\alpha_1, \ldots,
+  \alpha_n; \tau, \tau') \in \bQ$ such that
+  \begin{equation} \label{eq:U-vs-Utilde}
+    \begin{aligned}
+      &\sum_{\substack{n \ge 1\\\alpha = \alpha_1+\cdots+\alpha_n}} \tilde U(\alpha_1,\ldots,\alpha_n; \tau, \tau') \left[\left[ \cdots \left[[\epsilon(\alpha_1), \epsilon(\alpha_2)], \epsilon(\alpha_3)\right], \ldots\right], \epsilon(\alpha_n)\right] \\
+      &= \sum_{\substack{n \ge 1\\\alpha = \alpha_1+\cdots+\alpha_n}} U(\alpha_1,\ldots,\alpha_n; \tau, \tau') \epsilon(\alpha_1) \epsilon(\alpha_2) \cdots \epsilon(\alpha_n)
+    \end{aligned}
+  \end{equation}
+  in the universal enveloping algebra of $L$, i.e. after expanding
+  $[f, g] = fg - gf$.
+\end{lemma}
+
+\subsubsection{}
+
+\begin{definition}[Dominance conditions] \label{def:dominates-at}
+  Let $\tau$ and $\mathring\tau$ be two weak stability conditions. We
+  say {\it $\tau$ dominates $\mathring\tau$} if, for any $\alpha_1,
+  \alpha_2 \in C(\cat{A})$,
+  \[ \mathring\tau(\alpha_1) \le \mathring\tau(\alpha_2) \implies \tau(\alpha_1) \le \tau(\alpha_2). \]
+  
+  Given a class $\alpha \in C(\cat{A})$, we say {\it $\tau$ dominates
+    $\mathring{\tau}$ at $\alpha$}, if for any decomposition $\alpha =
+  \alpha_1 + \cdots + \alpha_n$, $\alpha_1, \ldots, \alpha_n \in
+  C(\cat{A})$, with either
+  \begin{enumerate}[label=(\alph*)]
+  \item \label{it:wcf-U-case-i} $U(\alpha_1, \ldots, \alpha_n; \tau,
+    \mathring\tau) \neq 0$ and $\fM_{\alpha_i}^{\sst}(\tau)\neq
+    \emptyset$ for $i = 1, \ldots, n$, or
+  \item \label{it:wcf-U-case-ii} $U(\alpha_1, \ldots, \alpha_n;
+    \mathring\tau, \tau) \neq 0$ and
+    $\fM_{\alpha_i}^{\sst}(\mathring\tau) \neq \emptyset$ for $i =
+    1, \ldots, n$,
+  \end{enumerate}
+  then $\tau(\alpha_i) = \tau(\alpha)$ for all $i = 1, \ldots, n$,
+  and in case \ref{it:wcf-U-case-ii} we also have
+  $\fM_{\alpha_i}^{\sst}(\mathring\tau) \subset
+  \fM_{\alpha_i}^{\sst}(\tau)$ for $i = 1, \ldots, n$.
+
+  Finally, given a class $\alpha \in C(\cat{A})$, define the sets
+  \begin{align*}
+    R_{\alpha} &= \{\alpha\} \cup \{\beta \in C(\cat{A}) : \alpha-\beta\in C(\cat{A}), \, \tau(\beta) = \tau(\alpha-\beta), \, \fM_{\beta}^{\sst}(\tau), \fM_{\alpha-\beta}^{\sst}(\tau)\neq \emptyset\}, \\
+    \mathring R_{\alpha} &= \{\alpha\} \cup \{\beta \in C(\cat{A}) : \alpha-\beta\in C(\cat{A}), \, \mathring\tau(\beta) = \mathring\tau(\alpha-\beta), \, \fM_{\beta}^{\sst}(\mathring\tau), \fM_{\alpha-\beta}^{\sst}(\mathring\tau)\neq \emptyset\}.
+  \end{align*}
+  We say {\it $\tau$ weakly dominates $\mathring{\tau}$ at $\alpha$}
+  if $\mathring R_\alpha \subseteq R_\alpha$ and, for any $\beta\in
+  \mathring{R}_\alpha$, we have
+  $\fM_\beta^\sst(\mathring{\tau})\subseteq \fM_\beta^\sst(\tau)$.
+\end{definition}
+
+It is easy to see that if $\tau$ dominates $\mathring{\tau}$, then
+$\tau$-stable implies $\mathring\tau$-stable implies
+$\mathring\tau$-semistable implies $\tau$-semistable. Less obviously,
+if $\tau$ dominates $\mathring{\tau}$, then it also dominates
+$\mathring{\tau}$ at any $\alpha \in C(\cat{A})$ \cite[Thm.
+  3.11]{Joyce2021}. Finally, if $\tau$ dominates $\mathring\tau$ at
+$\alpha$, then it also weakly dominates $\mathring\tau$ at $\alpha$
+\cite[Prop. 10.2]{Joyce2021} (see also
+Lemma~\ref{wc:lem:R-sets}\ref{it:R-sets-i}).
+
+\subsubsection{}
+
+\begin{assumption} \label{assump:wall-crossing}
+  Let $\tau$ and $\mathring\tau$ be weak stability conditions on
+  $\cat{A}$. We make the following technical assumptions, for all
+  $\alpha \in C(\cat{A})$, in order to obtain a wall-crossing formula.
+  \begin{enumerate}[label = (\alph*)]
+  \item \label{assump:it:tau-circ} The weak stability condition $\tau$
+    satisfies Assumption~\ref{assump:semistable-invariants}. In
+    addition, $\cat{A}$ admits $\mathring\tau$-HN filtrations
+    (Assumption~\ref{assump:semistable-invariants}\ref{assump:it:tau-artinian})
+    and $\mathring\tau$-(semi)stability is open
+    (Assumption~\ref{assump:semistable-invariants}\ref{assump:it:semistable-loci}).
+
+  \item \label{assump:it:lambda} For any $\alpha$, there exists a
+    group homomorphism
+    \[ \lambda\colon K(\cat{A})\to \bR \]
+    such that for any class $\beta \in R_\alpha$, we have
+    $\lambda(\beta) > 0$ (resp. $\lambda(\beta) < 0$) if and only if
+    $\mathring\tau(\beta) > \mathring\tau(\alpha-\beta)$ (resp.
+    $\mathring\tau(\beta) <
+    \mathring\tau(\alpha-\beta)$). \footnote{This is a slightly weaker
+      condition on $\lambda$ than in \cite[Assumption
+        5.2(d)]{Joyce2021} where $\mathring\tau(\beta)$ is compared
+      with $\mathring\tau(\alpha)$ instead of
+      $\mathring\tau(\alpha-\beta)$. This weaker condition is needed
+      to ensure the auxiliary weak stability conditions in
+      \eqref{wc:eq:joyce-framed-stack-stability} are genuinely weak
+      stability conditions. Where necessary, we explicitly indicate
+      how this affects our proof of the dominant wall-crossing formula
+      in \S\ref{sec:wall-crossing}, in comparison to Joyce's
+      proof.\label{footnote:lambda}}
+
+  \item \label{assump:it:properness-wcf} The following algebraic
+    spaces are proper and have the resolution property (see
+    Remark~\ref{rem:localization-resolution-property}):
+    \begin{itemize}
+    \item $\tilde\fM_{\alpha,\vec d}^{\vec Q(\Fr),\sst}(\tau_x^s)^\sT$
+      (the auxiliary stack in Definition~\ref{def:flag-invariant}) for
+      all $\Fr \in \Frs$ and $(\alpha, \vec d)$ with no strictly
+      $\tau^s_x$-semistable objects; \footnote{It is enough to satisfy
+      this assumption for $(s, x) \in [0,1] \times \{0\}$ and $(s,x)
+      \in \{0,1\} \times [-1,0]$. By
+      Lemma~\ref{lem:sst-pair}\ref{it:sst-pair-a}, this subsumes the
+      properness assumption on
+      $\tilde\fM_{\alpha,1}^{Q(\Fr),\sst}(\tau^Q)^\sT$ in
+      Assumption~\ref{assump:semistable-invariants}\ref{assump:it:properness}.}
+    \item $\bM_{\alpha,\vec d}^{\sT_w}$ for all $w$ in
+      Lemma~\ref{lem:master-space-no-poles}, where $\bM_{\alpha,\vec
+        d}$ is the master space in the proof of
+      Proposition~\ref{wc:prop:horizontal-wc}, for all classes
+      $(\alpha,\vec d)$ and $\Fr \in \Frs$.
+    \end{itemize}
+  \end{enumerate}
+\end{assumption}
+
+\subsubsection{}
+
+\begin{theorem}[Dominant wall-crossing formula] \label{thm:wcf}
+  Let $\tau$ and $\mathring\tau$ be weak stability conditions on
+  $\cat{A}$ for which Assumption~\ref{assump:wall-crossing} holds.
+  Suppose $\tau$ weakly dominates $\mathring{\tau}$ at $\alpha \in
+  C(\cat{A})$. Then the operational semistable invariants of
+  Theorem~\ref{thm:sst-invariants} satisfy
+  \begin{equation} \label{eq:wcf}
+    \sz_\alpha(\mathring\tau) = \sum_{\substack{n>0\\\alpha = \alpha_1 + \cdots + \alpha_n\\\forall i:\, \tau(\alpha_i) = \tau(\alpha)\\\fM^{\sst}_{\alpha_i}(\tau)\neq \emptyset}}\tilde U\left(\alpha_1,\dots,\alpha_n;\tau,\mathring\tau\right)\left[\left[\cdots\left[\sz_{\alpha_1}(\tau),\sz_{\alpha_2}(\tau)\right],\cdots\right],\sz_{\alpha_n}(\tau)\right]
+  \end{equation}
+  in $K_\circ^{\tilde\sT}(\fM_\alpha)^\pl_{\loc,\bQ}$, with Lie
+  bracket $[-, -]$ defined by
+  Theorem~\ref{thm:mVOA-monoidal-stack-lie-algebra} (or
+  Theorem~\ref{thm:auxiliary-stack-vertex-algebra}).
+\end{theorem}
+
+As in Theorem~\ref{thm:sst-invariants}, the existence of the rank
+function ensures that the sum is finite.
+
+\subsubsection{}
+
+\begin{remark} \label{intro:remark:dominant-wcf-conditions}
+  Theorem~\ref{thm:wcf} is analogous to \cite[Theorem 5.8]{Joyce2021},
+  but the dominance condition for $\tau$ and $\mathring\tau$ is
+  weaker; Joyce assumes that $\tau$ dominates $\mathring{\tau}$ at
+  $\alpha$. Joyce's assumption in fact unnecessary, and even Joyce's
+  proof of his wall-crossing formula uses only the weak dominance
+  condition except in the proof of \cite[Prop. 10.13]{Joyce2021}. The
+  analogous step in our proof is
+  Lemma~\ref{lem:sst-pair}\ref{it:sst-pair-b}, which we prove with
+  only the weak dominance condition.
+\end{remark}
+
+\subsubsection{}
+\label{sec:general-wall-crossing}
+
+Morally, one should imagine that $\tau$ and $\mathring\tau$ originate
+from a family of weak stability conditions with a wall-and-chamber
+decomposition, and the dominance condition expresses that $\tau$ is a
+weak stability condition on some wall and $\mathring\tau$ is a weak
+stability condition in an adjacent chamber. Clearly, a
+``chamber-to-chamber'' wall-crossing problem may be factorized into
+two ``chamber-to-wall'' wall-crossing problems. Using the transitivity
+property (Lemma~\ref{wc:lem:U-properties}\ref{it:U-composition}) of
+the universal coefficients $\tilde U$, the dominant wall-crossing
+formula immediately implies the {\it general wall-crossing formula}
+\[ \sz_\alpha(\tau') = \sum_{\substack{n>0\\\alpha = \alpha_1 + \cdots + \alpha_n\\\forall i:\, \fM^{\sst}_{\alpha_i}(\tau)\neq \emptyset}}\tilde U\left(\alpha_1,\dots,\alpha_n;\tau,\tau'\right)\left[\left[\cdots\left[\sz_{\alpha_1}(\tau),\sz_{\alpha_2}(\tau)\right],\cdots\right],\sz_{\alpha_n}(\tau)\right] \]
+between any two weak stability conditions $\tau$ and $\tau'$ connected
+by a path of dominant wall-crossings; see \cite[Assumption 5.3, \S
+  11]{Joyce2021} for details.
+
+\subsubsection{}
+
+\begin{remark}
+  We believe that
+  Assumptions~\ref{assump:semistable-invariants}\ref{assump:it:tau-artinian},
+  \ref{assump:it:semistable-loci}, and
+  \ref{assump:wall-crossing}\ref{assump:it:tau-circ} are genuinely
+  important for studying wall-crossing, while
+  Assumptions~\ref{assump:semistable-invariants}\ref{assump:it:framing-functor},
+  \ref{assump:it:rank-function}, \ref{assump:it:semi-weak-stability},
+  and \ref{assump:wall-crossing}\ref{assump:it:lambda} are only
+  artifacts of our (and Joyce's \cite{Joyce2021}) geometric setup for
+  proving the wall-crossing formula. Namely, the latter assumptions
+  are only really used to construct auxiliary moduli stacks and weak
+  stability conditions on them (Definition~\ref{def:flag-invariant};
+  see also Remark~\ref{rem:joyce-framed-stack-stability}), and future
+  work may render them unnecessary.
+
+  For readers familiar with \cite[Assumption 5.2]{Joyce2021}, note
+  that
+  Assumption~\ref{assump:semistable-invariants}\ref{assump:it:rank-function}
+  is weaker and
+  Assumption~\ref{assump:semistable-invariants}\ref{assump:it:semi-weak-stability}
+  is new (see footnote~\ref{footnote:joyce-framed-stack-stability}).
+  Note that
+  Assumption~\ref{assump:semistable-invariants}\ref{assump:it:semi-weak-stability}
+  is automatically satisfied if $\tau$ is a stability condition.
+
+  Both
+  Assumptions~\ref{assump:semistable-invariants}\ref{assump:it:rank-function}
+  and \ref{assump:it:semi-weak-stability} only need to be checked on
+  the classes of sub- and quotient objects of $\tau$-semistable
+  objects; both $r$ and $\lambda$ only need to be defined on such
+  classes. Often, such sub- and quotient objects remain
+  $\tau$-semistable, so that it suffices to define $r$ and $\lambda$
+  only on $\tau$-semistable objects. In fact, if $r$ only needs to be
+  defined for finitely many classes $\beta$, then we can take it to be
+  the dimension function $\fr$ of a framing functor $\Fr$ such that
+  $\fM_{\beta}^{\sst}(\tau) \subset \fM_{\beta}^{\Fr,\pl}$ for all
+  such $\beta$ (which exists by
+  Assumption~\ref{assump:semistable-invariants}\ref{assump:it:framing-functor});
+  e.g. the injectivity condition $\End(E)
+  \hookrightarrow \End(\Fr(E))$ on $\Fr$ yields the desired positivity
+  of $r$.
+\end{remark}
+
+\subsubsection{}
+\label{sec:comparison-with-joyce-song}
+
+This wall-crossing framework can be viewed as a (K-)homological
+generalization, as well as a $\kappa$-refinement, of the {\it motivic}
+wall-crossing framework by Joyce--Song \cite{Joyce2012} and
+Kontsevich--Soibelman \cite{Kontsevich2010}. Namely, our wall-crossing
+formula \eqref{eq:wcf} has the exact same shape as \cite[Theorem
+  3.14]{Joyce2012}, and evaluation of our operational K-homology
+classes on $\cO$ is the analogue of the Joyce--Song \cite[Theorem
+  5.14]{Joyce2012} and the Kontsevich--Soibelman \cite[Theorem
+  2]{Kontsevich2010} integration maps. In particular, the formula (see
+Proposition~\ref{prop:rigidity})
+\[ [\phi_\alpha, \psi_\beta](\cO) = [\chi(\alpha,\beta)]_\kappa \cdot \phi_\alpha(\cO) \psi_\beta(\cO) \]
+is (the $\kappa$-refinement of) the Lie bracket for the quantum torus
+underlying both Joyce--Song \cite[Def. 5.13]{Joyce2012} and
+Kontsevich--Soibelman's \cite[\S 4.2]{Kontsevich2010} frameworks. Here
+$[n]_\kappa$ is the {\it (symmetric) quantum integer}
+\begin{equation} \label{eq:quantum-integer}
+  [n]_\kappa \coloneqq (-1)^{n-1} \frac{\kappa^{\frac{n}{2}} - \kappa^{-\frac{n}{2}}}{\kappa^{\frac{1}{2}} - \kappa^{-\frac{1}{2}}} \in \bZ[\kappa^{\pm\frac{1}{2}}],
+\end{equation}
+which satisfies $\lim_{\kappa \to 1} [n]_\kappa = (-1)^{n-1} n$. The
+slightly unconventional sign $(-1)^{n-1}$ is a stylistic choice to
+save on signs elsewhere.
+
+Recall that motivic enumerative invariants are defined (for
+semistable=stable loci) using Behrend functions, in contrast to our
+enumerative invariants defined using virtual cycles. The two
+approaches agree when the underlying stable locus is proper
+\cite{Behrend2009}, explaining why our wall-crossing formula matches
+those of Joyce--Song and Kontsevich--Soibelman. However, they disagree
+in general, and there is some indication that virtual cycles may be
+the correct approach to consider in physics, see e.g. \cite[\S
+  1.10]{Tanaka2020}.
+
+\subsubsection{}
+\label{sec:generalizations}
+
+In \S\ref{sec:additional-features}, we provide the following
+generalizations of Theorems~\ref{thm:sst-invariants} and
+\ref{thm:wcf}.
+\begin{itemize}
+\item (\S\ref{sec:cohomological-version}) Cohomological versions
+  exist, of exactly the same shape. Invariants live in
+  $A^\sT_*(\fM)^\pl_{\loc,\bQ}$ where $A^\sT_*(-)$ is dual to {\it
+    equivariant operational Chow cohomology} in the same way
+  $K_\circ^\sT(-)$ is dual to $K^\circ_\sT(-)$. There is a notion of
+  additive equivariant vertex algebra, and we explain how to replace
+  all K-theoretic ingredients with cohomological analogues. More
+  general cohomology theories may also be used; see
+  Remark~\ref{rem:cohomology-theory}.
+
+\item (\S\ref{sec:restrictions}) The abelian category $\cat{A}$ may be
+  replaced by an exact subcategory $\cat{B} \subset \cat{A}$ closed
+  under isomorphisms and direct summands. Furthermore, the moduli
+  stack $\fM$ of $\cat{B}$ may be replaced by certain locally closed
+  moduli substacks $\fN \subset \fM$ closed under direct sums and
+  summands. For example, $\fM$ may be some moduli of sheaves on a
+  space $X$ and $\fN$ the moduli substack of those sheaves with
+  prescribed restriction to a divisor $D \subset X$ (see e.g.
+  \S\ref{sec:intro:equivariant-vertices}). Finally, with some care, we
+  need only require that all assumptions hold for a subset
+  $C(\cat{B})_{\pe} \subset C(\cat{B})$ of ``permissible'' classes,
+  not necessarily closed under direct sum.
+
+\item (\S\ref{sec:reduced-obstruction-theories}) We may also consider
+  wall-crossing for {\it (Kiem--Li) reduced virtual cycles} and their
+  enumerative invariants, in the setting where the obstruction theory
+  on $\fM_\alpha$ comes with $o_\alpha\in \bZ_{\ge 0}$ cosections. The
+  wall-crossing formula for such reduced invariants is actually
+  simpler because its sum contains an additional constraint $o_\alpha
+  = o_{\alpha_1} + \cdots + o_{\alpha_n}$. In English, the two sides
+  of the wall-crossing formula are reduced by some number of
+  cosections, and, if these numbers don't match, the resulting term
+  vanishes. Our setup for reduced virtual cycles follows
+  \cite{Kiem2013}, generalizing the setup in \cite{Joyce2021}.
+\end{itemize}
+
+\subsubsection{}
+\label{sec:joyce-comparison-and-differences}
+
+Our 3CY wall-crossing framework and proof strategy is based on and
+closely follows Joyce's ``universal wall-crossing'' framework
+\cite{Joyce2021}. In a nutshell, Joyce's moduli stacks all carry {\it
+  perfect} obstruction theories, while we ensure throughout that ours
+carry {\it symmetric} obstruction theories. We highlight three main
+technical differences.
+
+First, the auxiliary stacks and master spaces are equipped with
+symmetric APOTs, compatible with the one on $\fM$, via a {\it
+  symmetrized pullback} operation
+(Theorem~\ref{thm:APOTs}\ref{it:APOT-sym-pullback}) on obstruction
+theories, constructed in the authors' earlier work \cite{klt_dtpt}.
+This is non-trivial even without symmetrization. Joyce circumvents
+this by assuming the existence of derived versions of all moduli
+stacks and morphisms between them.
+
+Consequently, the key geometric wall-crossing steps
+(Theorems~\ref{thm:pairs-master-relation} and
+\ref{wc:prop:horizontal-wc}) must be written in terms of the Lie
+bracket on the (operational K-homology of) auxiliary stacks. In
+Joyce's setting, they may be written using only the Lie bracket on the
+(homology of the) original stack $\fM$. As explained in
+Remark~\ref{rem:joyce-lie-bracket-vs-ours-1}, this is an inevitable
+symptom of symmetrization.
+
+Consequently, in the proof of the wall-crossing formula
+(Theorem~\ref{thm:wcf}), many results may be proved directly in the
+operational K-homology of the auxiliary stacks instead of in an
+artificial Lie algebra. This makes some of the vanishing results more
+complicated, notably Lemma~\ref{wc:lem:vanishing-basic}, but leads to
+a more conceptual proof.
+
+\subsection{Summary of applications}
+
+\subsubsection{}
+\label{sec:wcf-pure-type-setting}
+
+In \S\ref{sec:wall-crossings-simple-type}, we study the simplest
+non-trivial case of our wall-crossing formula (Theorem~\ref{thm:wcf}):
+a continuous family of weak stability conditions $\{\tau_t\}_{t \in
+  [-1,1]}$ which is ``of simple type''
+(Definition~\ref{def:wall-crossing-simple-type}). One may imagine that
+$\{\tau_t\}_t$ arises from a family of weak Bridgeland stability
+conditions with central charges as depicted in
+Figure~\ref{fig:wc-simple-type} involving effective classes of type
+$A$ and of type $B$. Roughly, there is only one wall, at $t=0$, and at
+this wall objects of type $A$ may split off strictly
+$\tau_0$-semistable pieces of type $B$.
+
+\begin{figure}[!ht]
+  \centering
+  \captionsetup{width=.8\linewidth}
+  \includegraphics[scale=1.1]{figures/wc-simple-type.pdf}
+  \caption{A one-parameter family of weak stability conditions
+    defining a wall-crossing problem of simple type. Central charges
+    of all classes not of type $A$ and $B$ stay constant and far away
+    from central charges of classes of type $A$ and $B$.}
+  \label{fig:wc-simple-type}
+\end{figure}
+
+\subsubsection{}
+
+\begin{proposition} \label{prop:wcf-simple-type}
+  Let $\{\tau_t\}_{t \in [-1,1]}$ define a wall-crossing problem of
+  simple type. For any class $\alpha \in A$,
+  \begin{equation} \label{eq:wcf-simple-type}
+    \sz_\alpha(\tau_1) = \sum_{\substack{n \ge 0\\\alpha = \alpha' + \beta_1 + \cdots + \beta_n\\\alpha' \in A, \; \forall k: \, \beta_k \in B}} \frac{1}{n!} \left[\left[\cdots[\sz_{\alpha'}(\tau_{-1}), \sz_{\beta_1}(\tau_{-1})], \ldots\right], \sz_{\beta_n}(\tau_{-1})\right].
+  \end{equation}
+\end{proposition}
+
+This is essentially a calculation of the universal coefficients
+$\tilde U$, and is proved from first principles in
+\S\ref{sec:wall-crossings-simple-type}.
+
+By introducing a grading or otherwise so that all the following
+expressions are well-defined, we may define
+\[ \sz^A(\tau_t) \coloneqq \sum_{\alpha \in A} \sz_\alpha(\tau_t), \quad \sz^B(\tau_t) \coloneqq \sum_{\beta \in B} \sz_\beta(\tau_t), \]
+and use the operator notation $\ad(x)(-) \coloneqq [x, -]$ to write
+\eqref{eq:wcf-simple-type} more cleanly as
+\[ \sz^A(\tau_1) = \exp\left(-\ad(\sz^B(\tau_{-1}))\right) \sz^A(\tau_{-1}). \]
+
+\subsubsection{}
+\label{sec:DT-theories}
+
+In \S\ref{sec:DT-PT} and \S\ref{sec:PT-BS}, we apply
+Proposition~\ref{prop:wcf-simple-type} to Donaldson--Thomas-type
+theories counting curves in smooth quasi-projective 3-folds $X$:
+\begin{itemize}
+\item the {\it Donaldson--Thomas} ({\it DT}) theory \cite{Maulik2006}
+  of ideal sheaves $\cI_C$ of $1$-dimensional subschemes $C
+  \subset X$;
+\item the {\it Pandharipande--Thomas} ({\it PT}) theory
+  \cite{Pandharipande2009} of {\it stable pairs} $\cO_X
+  \xrightarrow{s} \cF$ on $X$, meaning that $\coker(s)$ is
+  $0$-dimensional and $\cF$ is pure $1$-dimensional;
+\item if $\pi\colon X \to X_0$ is a resolution of singularities of
+  relative dimension $\le 1$, the {\it Bryan--Steinberg} ({\it
+    $\BS(\pi)$}) theory of {\it $\pi$-stable pairs} $\cO_X
+  \xrightarrow{s} \cF$ on $X$, meaning that $R\pi_*\coker(s)$ is a
+  $0$-dimensional sheaf and $\cF$ is $1$-dimensional and admits only
+  the zero map from sheaves $\cT$ such that $R\pi_*\cT$ is a
+  $0$-dimensional sheaf \cite{Bryan2016}.
+\end{itemize}
+Viewing an ideal sheaf $\cI_C$ also as a pair $\cO_X
+\twoheadrightarrow \cO_C$, these are three (weak) stability chambers
+for pairs $\cO_X \to \cF$ on $X$ with proper support and $\dim\supp\cF
+\le 1$. The DT/PT chambers and PT/BS chambers are related by
+wall-crossings of simple type, well-studied due to their relevance to
+e.g. rationality problems \cite{Bridgeland2011,Pandharipande2013} and
+the DT crepant resolution conjecture \cite{Bryan2012,Beentjes2022}.
+
+When $X$ is toric, the bulk of the complexity in these wall-crossings
+may be captured by certain quasi-projective ``model'' geometries.
+Generating series of their associated universal enumerative
+invariants, called {\it vertices}, have a long history in mathematical
+physics \cite{Aganagic2005, Iqbal2008, Li2009,Iqbal2009}, with rich
+connections to Gromov--Witten theory \cite{Maulik2011}, geometric
+representation theory \cite{Okounkov2017}, and statistical mechanics
+\cite{Okounkov2006,Jenne2021}, for a non-representative sample. We
+summarize their construction in \S\ref{sec:intro:equivariant-vertices}
+below; see \S\ref{sec:DT-PT} and \S\ref{sec:PT-BS} for details.
+
+\subsubsection{}
+\label{sec:intro:equivariant-vertices}
+
+For DT/PT, consider $\bC^3 \subset X \coloneqq (\bP^1)^3$ with the
+scaling action of $\sT \coloneqq (\bC^\times)^3$ and with
+$\sT$-invariant boundary divisors at infinity denoted $\iota_i\colon
+D_i \to (\bP^1)^3$ for $i=1,2,3$. For $M \in \{\DT, \PT\}$ and integer
+partitions $\lambda,\mu,\nu$ specifying $\sT$-fixed points in
+$\Hilb(D_i)$ for $i = 1,2,3$, let
+\[ M_{(\lambda,\mu,\nu),n}^{\sst} = \left\{ M\text{-stable } [\cO_X \xrightarrow{s} \cF] : \begin{array}{c}\ch(\cF) = (0,0,\beta,n), \\ L^1\iota_i^*\cF = 0 \text{ for } i=1,2,3, \\ ({[\cO_{D_i} \xrightarrow{s} \iota_i^*\cF]})_{i=1}^3 = (\lambda,\mu,\nu)\end{array}\right\} \]
+where $\beta \coloneqq (|\lambda|,|\mu|,|\nu|) \in H_2((\bP^1)^3;
+\bZ)$. These moduli spaces carry symmetric perfect obstruction
+theories, using which we define the (``3-legged'') {\it DT} and {\it
+  PT vertices}
+\begin{equation} \label{eq:DT-PT-vertices}
+  \sV_{\lambda,\mu,\nu}^M \coloneqq \sum_{n \in \bZ} Q^n \chi\left(M_{(\lambda,\mu,\nu),n}^{\sst}, \hat\cO^\vir \otimes -\right).
+\end{equation}
+
+For PT/BS, consider $\cA_m \times \bC \subset X \coloneqq \cA_m \times
+\bP^1$, where $\pi\colon \cA_m \times \bP^1 \to \bC^2/\bZ_{m+1} \times
+\bP^1$ is the minimal smooth crepant resolution, with the action of
+$\sT \coloneqq (\bC^\times)^3$ induced from its natural action on
+$\bC^2 \times \bP^1$, and $\sT$-invariant boundary divisor at infinity
+denoted $\iota\colon D \to \cA_m \times \bP^1$. For $M \in \{\PT,
+\BS\}$ and integer partitions $\lambda_1,\ldots,\lambda_{m+1}$
+specifying a $\sT$-fixed point $\vec\lambda =
+(\lambda_1,\ldots,\lambda_{m+1})$ in $\Hilb(\cA_m)$, let
+\[ M_{\vec\lambda,\beta_{\cA},n}^{\sst} = \left\{ M\text{-stable } [\cO_X \to \cF] : \begin{array}{c}\ch(\cF) = (0,0,(\beta_{\bP}, \beta_{\cA}),n), \\ L^1\iota^*\cF = 0 \\ {[\cO_D \xrightarrow{s} \iota^*\cF]} = \vec\lambda \end{array}\right\} \]
+where $\beta_{\bP} \coloneqq \textstyle\sum_{i=1}^m |\lambda_i| \in
+H_2(\bP^1; \bZ)$. These again carry symmetric perfect obstruction
+theories, using which we define the (``1-legged'') {\it PT$(\pi)$} and
+{\it BS$(\pi)$ vertices} \footnote{While $\bC^3$ is the only basic
+building block for DT-type theories of smooth toric $3$-folds, the
+basic building blocks of DT-type theories of toric crepant resolutions
+are crepant resolutions of $[\bC^3/G]$ where $G \subset \SO(3)$ or $G
+\subset \SU(2)$ is a finite subgroup \cite[Lemma 24]{Bryan2009}, and
+there should be a BS vertex for each such basic crepant resolution.
+Thus, $\pi$ must be recorded in the notation.}
+\begin{equation} \label{eq:PT-BS-vertices}
+  \sV_{\vec\lambda}^{M(\pi)} \coloneqq \sum_{\substack{\beta_{\cA} \in H_2(\cA_m; \bZ)\\n \in \bZ}} A^{\beta_{\cA}} Q^n \chi\left(M_{\vec\lambda,\beta_{\cA},n}^{\sst}, \hat\cO^\vir \otimes -\right).
+\end{equation}
+
+These DT/PT and $\PT(\pi)$/$\BS(\pi)$ vertices agree with those of
+\cite[\S 4]{Maulik2006} (DT), \cite[\S 4]{Pandharipande2009a} (PT),
+and \cite[\S 2.2]{Liu2021} ($\BS(\pi)$).
+
+\subsubsection{}
+
+\begin{theorem}[Operational equivariant vertex correspondences] \label{thm:vertex-correspondences} 
+  \leavevmode
+  \begin{enumerate}[label=(\roman*)]
+  \item \label{it:dt-pt-vertex} (DT/PT) For all $\lambda, \mu, \nu$,
+    \begin{equation} \label{eq:DT-PT}
+      I_*\sV_{\lambda,\mu,\nu}^{\DT} = \exp\left(\ad(\sz)\right) I_*\sV_{\lambda,\mu,\nu}^{\PT}
+    \end{equation}
+    where $\sz \coloneqq \sum_{m \in \bZ} \sz_m Q^m$ is a series of
+    K-homology classes independent of $\lambda, \mu, \nu$.
+  \item \label{it:pt-bs-vertex} (PT/BS) For all $\vec\lambda$,
+    \begin{equation} \label{eq:PT-BS}
+      I_*\sV_{\vec\lambda}^{\PT(\pi)} = \bigg(\prod^{\rightarrow}_{s \in \bQ_{>0}} \exp\left(\ad(\sz^{\pi,s})\right)\bigg) I_*\sV_{\vec\lambda}^{\BS(\pi)},
+    \end{equation}
+    where $\sz^{\pi,s} \coloneqq \sum_{\mu(\beta_{\cA},n)=s}
+    \sz_{\beta_{\cA},n}^{\pi,s} A^{\beta_{\cA}} Q^n$ (see
+    \S\ref{sec:PT-BS-WCF-proof} and Remark~\ref{rem:PT-BS-wcf-shape})
+    is a series of K-homology classes independent of $\vec\lambda$.
+  \end{enumerate}
+\end{theorem}
+
+These are equalities of formal series in $Q$ (and $A$) valued in
+$\tilde\sT$-equivariant K-homology. The discussion of
+\S\ref{sec:cohomological-version} applies, yielding the same results
+in homology as well.
+
+The proof of \ref{it:dt-pt-vertex} in \S\ref{sec:DT-PT} is more or
+less a review of the content of \cite[\S 6.1]{klt_dtpt}, which builds
+on the setup of \cite{toda_dtpt}. The analogous proof of
+\ref{it:pt-bs-vertex} in \S\ref{sec:PT-BS} is new and is inspired by
+the setup of \cite{Toda2013}.
+
+\subsubsection{}
+\label{sec:intro:primary-vertex-correspondences}
+
+Evaluating \eqref{eq:DT-PT} and \eqref{eq:PT-BS} on the trivial
+cohomology/K-theory classes $1$ or $\cO$ immediately produces the {\it
+  equivariant primary vertex correspondences} (see
+\S\ref{sec:DT-PT-consequences} and \S\ref{sec:PT-BS-consequences})
+\begin{align}
+  \sV_{\lambda,\mu,\nu}^{\DT}(\cO) &= \sV_{\emptyset,\emptyset,\emptyset}^{\DT}(\cO) \cdot \sV_{\lambda,\mu,\nu}^{\PT}(\cO), \label{eq:DT-PT-primary} \\
+  \sV_{\vec\lambda}^{\PT(\pi)}(\cO) &= \sV_{\vec\emptyset}^{\PT(\pi)}(\cO) \cdot \sV_{\vec\lambda}^{\BS(\pi)}(\cO), \label{eq:PT-BS-primary}
+\end{align}
+where $\emptyset$ is the trivial integer partition and $\vec\emptyset
+\coloneqq (\emptyset,\ldots,\emptyset)$. Note here, that $\sV_{\vec\emptyset}^{\PT(\pi)}$ only fixes an empty curve class in the $\bP^1$-direction and hence corresponds to the PT invariants counting exceptional curves. While the (K-theoretic) DT/PT
+primary vertex correspondence \eqref{eq:DT-PT-primary} had previously
+existed in the literature as a conjecture \cite[Conjecture
+  4]{Pandharipande2009a} \cite[Equation (16)]{Nekrasov2016} --- and
+was proved by the authors ``by hand'' in \cite{klt_dtpt} --- the
+(K-theoretic) PT/BS primary vertex correspondence
+\eqref{eq:PT-BS-primary} is genuinely new and is a significant
+refinement of previous non-equivariant cohomological results for
+compact CY 3-folds \cite{Toda2013} \cite[Theorem 6]{Bryan2016}
+\cite[\S 1.1]{Beentjes2022}. Combined with the BS/quasimaps primary
+vertex correspondence \cite{Liu2021}, it completes the K-theoretic
+refinement of a connection between the quantum cohomology of
+$\Hilb(\cA_m)$ and sheaf counting on $\cA_m \times \bP^1$
+\cite{Maulik2009, Maulik2011}.
+
+\subsubsection{}
+
+In \S\ref{sec:DT-descendent-transformations}, we go one step beyond
+the simplest case of \S\ref{sec:intro:primary-vertex-correspondences}
+and evaluate \eqref{eq:DT-PT} and \eqref{eq:PT-BS} on products of
+cohomological {\it descendent classes}
+\begin{equation} \label{eq:DT-descendents}
+  \tau_n(\xi) \coloneqq \pi_{\fN *}((\ch_n(\scF^\pl) \cup \pi_X^*(\xi)) \cap \pi_{\fN}^*(-)) \in A_{\sT}^{n-3+\deg \xi}(\fN^\pl; \bQ),
+\end{equation}
+for $n \ge 0$ and homogeneous $\xi \in \CH^{\sT}_*(X)$. Here
+$\scF^\pl$ is the universal sheaf of $\cF$ on $\fN^\pl \times X$ (see
+Definition~\ref{def:DT-rigidified-descendents}), and $\pi_{\fN}$ and
+$\pi_X$ are projections to the two factors. The task of understanding
+integrals of polynomials in descendent classes, as well as structures
+in the algebra of descendent classes themselves, has a long history
+\cite{Pandharipande2018} motivated by the analogous (apparently
+harder) task for {\it Gromov--Witten (GW) theory}, see e.g.
+\cite{Maulik2006a,Pandharipande2018a}, along with the celebrated GW/DT
+correspondence \cite{Maulik2011}.
+
+Certainly, one may also consider K-theoretic descendents and analogues
+of the following Corollary~\ref{cor:descendent-correspondences} and
+Theorem~\ref{thm:DT-PT-descendents}. But because K-theoretic
+descendents are rather obscure in the current literature, this will be
+addressed more comprehensively in future work instead.
+
+\subsubsection{}
+
+\begin{corollary}[Equivariant cohomological descendent vertex correspondences] \label{cor:descendent-correspondences}
+  Let
+  \[ (\sV, \sV_0, \sV') = (\sV_{\lambda,\mu,\nu}^{\DT}, \sV_{\emptyset,\emptyset,\emptyset}^{\DT}, \sV_{\lambda,\mu,\nu}^{\PT}) \text{ or } (\sV_{\vec\lambda}^{\PT(\pi)}, \sV_{\vec\emptyset}^{\PT(\pi)}, \sV_{\vec\lambda}^{\BS(\pi)}). \]
+  For a monomial $\ff$ in the descendents $\{\tau_n(\xi) : n > 0, \,
+  \xi \in \CH^{\sT}_*(X)\}$,
+  \[ \sV(\ff) = \sum_{\ff'} c_{\ff}^{\ff'}(\sV_0) \cdot \sV'(\ff') \]
+  for monomials $\ff'$ and coefficients $c_{\ff}^{\ff'}(\sV_0)$ whose
+  $Q^n$ coefficient is a polynomial, over $\bQ$, in
+  \[ (\sV_0)_m(\ff'') \text{ for } m \le n \text{ and monomials } \ff'' \]
+  where $(\sV_0)_m$ denotes the coefficient of $Q^m$ in $\sV_0$.
+\end{corollary}
+
+The coefficients $c_{\ff}^{\ff'}(\sV_0)$ are inexplicit but are
+effectively computable. The existence of {\it some} expressions
+$c_{\ff}^{\ff'}(\sV_0)$, not necessarily a polynomial in the $\DT_0$
+or $\PT_0(\pi)$ descendent vertices, was a folklore conjecture
+probably already anticipated by \cite{Pandharipande2009}.
+
+\subsubsection{}
+
+\begin{theorem}[Explicit equivariant cohomological DT/PT descendent vertex correspondence] \label{thm:DT-PT-descendents}
+  Let
+  \[ \tau^{(k)}(\xi) \coloneqq \sum_{n \ge 0} k^{n-3+\deg \xi} \tau_n(\xi). \]
+  Let $\spt \in \CH_0^\sT(X)$ be the class of $0 \in \bC^3 \subset X$
+  and
+  \[ \sigma\{k_1, \ldots, k_N\} \coloneqq \prod_{i=1}^N (1 - \tau^{(k_i)}(\spt)). \]
+  Then, for integers $N \ge 0$ and $k_1, \ldots, k_N \in \bZ$,
+  \begin{equation} \label{eq:DT-PT-descendent-transformation}
+    \begin{aligned}
+      \sV_{\lambda,\mu,\nu}^{\DT}\left(\sigma\{k_i\}_{i \in \underline{N}}\right) \equiv \sum_{\substack{n>0\\m_1,\ldots,m_n>0\\ S_1 \sqcup \cdots \sqcup S_n = \underline{N}\\ \forall i: \, S_i^1 \sqcup \cdots \sqcup S_i^{m_i} = S_i}}
+      &(-1)^n \cdot \sV_{\lambda,\mu,\nu}^{\PT}\Big(\sigma\big\{\sum_{j \in S_i} k_j\big\}_{i=1}^n\Big) \cdot \sV_{\emptyset,\emptyset,\emptyset}^{\DT}(1) \\[-2.5em]
+      &\quad \cdot \prod_{i=1}^n (m_i-1)! \prod_{j=1}^{m_i} \frac{\sV_{\emptyset,\emptyset,\emptyset}^{\DT}\left(\sigma\{k_\ell\}_{\ell \in S_i^j}\right)}{-\sV_{\emptyset,\emptyset,\emptyset}^{\DT}(1)} \bmod{\hbar}
+    \end{aligned}
+  \end{equation}
+  where $\underline{N} \coloneqq \{1, \ldots, N\}$, all set partitions
+  are into non-empty subsets (i.e. all $S_i^j \neq \emptyset$), and
+  $\hbar \in \bh^2_\sT$ is the Calabi--Yau weight.
+\end{theorem}
+  
+The notation $\{-\}$ reminds us that $\sigma$ depends only on the set
+$\{k_1, \ldots, k_N\}$ and not the ordering of its elements.
+
+\subsubsection{}
+
+\begin{remark}
+  We comment on various aspects of
+  \eqref{eq:DT-PT-descendent-transformation}.
+
+  First, one can use \eqref{eq:DT-PT-descendent-transformation} to
+  effectively obtain a descendent vertex correspondence (modulo
+  $\hbar$) for arbitrary descendents; see
+  Remark~\ref{rem:DT-PT-descendents-basis}.
+
+  Second, vertices may be glued together to form partition functions
+  for toric geometries $X$. This gluing is compatible with
+  \eqref{eq:DT-PT-descendent-transformation} and produces a descendent
+  correspondence at the level of partition functions; see
+  Remark~\ref{rem:DT-PT-partition-functions}.
+
+  Third, the formula \eqref{eq:DT-PT-descendent-transformation} takes
+  place in the Calabi--Yau limit $\hbar \to 0$, which is well-defined
+  \cite[\S 4.10]{Maulik2006} and greatly simplifies (descendent)
+  vertices, but even in this simplified setting we are unaware of any
+  previously-known general formulas or conjectures. The previous
+  state-of-the-art appears to be \cite[Conjecture
+    5.3.1]{Oblomkov2019}, which is the $N=1$ case (i.e. one descendent
+  insertion) of Theorem~\ref{thm:DT-PT-descendents}. \footnote{To be
+  precise, Hagborg--Oblomkov's conjecture is a transformation formula
+  for {\it $\sT$-equivariant} and {\it capped} vertices with one
+  descendent insertion. Capped vertices are related to our vertices by
+  a change of basis known as the {\it capping operator} \cite[\S
+    2.3]{Maulik2011}, which becomes the identity operator upon taking
+  $\hbar \to 0$.}
+
+  Finally, we produce formulas like
+  \eqref{eq:DT-PT-descendent-transformation} by explicitly computing
+  the Lie bracket evaluated on descendents. Such explicit computations
+  can be done equally well without taking the Calabi--Yau limit, and
+  also for PT/BS descendent vertices. As the resulting formulas will
+  be much more complicated, we computed only the simplest case,
+  i.e. DT/PT in the Calabi--Yau limit.
+\end{remark}
+
+\subsubsection{}
+
+In \S\ref{sec:VW}, we apply our main results to {\it Vafa--Witten (VW)
+  theory}, which we view as a flavor of DT theory with reduced virtual
+cycles. As constructed mathematically by Tanaka and Thomas
+\cite{Tanaka2017,Tanaka2020}, VW invariants count Gieseker-stable
+compactly-supported sheaves on a local surface, with an appropriately
+symmetrically-reduced symmetric obstruction theory. Moreover, in
+\cite{Thomas2020}, Thomas provides a generalization to K-theory which
+{\it refines} these VW invariants. This is a natural setting where our
+K-theoretic wall-crossing framework is applicable, and indeed we
+apply it to define and study {\it operational refined semistable VW
+  invariants} $\svw_\alpha(H)$ in equivariant K-homology. Their
+evaluations $\svw_\alpha(H)(\cO)$ recover the numerical refined
+semistable VW invariants of \cite{Thomas2020, liu_ss_vw}.\footnote{To
+  avoid confusion, note that our $\svw_\alpha(H)(\cO)$ is called
+  $\sVW_\alpha(t)$ in these references, and their notation
+  $\svw_\alpha(t)$ denotes the {\it Behrend-weighted Euler
+    characteristic} version of VW invariants, which are ``incorrect''
+  and do not appear in this paper.}
+
+In physics, Vafa and Witten \cite{Vafa1994} originally introduced and
+studied these numerical (unrefined) invariants in order to test the
+prediction from S-duality that appropriate generating series of VW
+invariants are modular forms. In recent years, this prediction has
+attracted growing mathematical interest, see e.g. \cite{Goettsche2022,
+  Jiang2022, Goettsche2025}, and we expect our results to enable the
+study of modularity phenomena at the level of operational K-homology
+classes.
+
+\subsubsection{}
+\label{sec:intro-VW-setup}
+
+We briefly introduce the notation necessary to state the main
+Theorems~\ref{thm:sst-invariants} and \ref{thm:wcf} in the setting of
+VW theory. See \S\ref{sec:VW-setup} for details.
+
+Let $S$ be a smooth projective surface and let $C_+(S) \subset
+H^{\text{even}}(S; \bQ)$ be the sub-monoid of Chern characters $(r,
+c_1, \ch_2)$ of coherent sheaves on $S$ with rank $r > 0$. For each
+$\alpha = (r, c_1, \ch_2) \in C_+(S)$, choose a line bundle
+$\cL(\alpha) \in \Pic(S)$ such that $c_1(\cL(\alpha)) = c_1$, such
+that $\cL(\alpha+\beta) = \cL(\alpha) \otimes \cL(\beta)$ for all
+$\alpha, \beta \in C_+(S)$. Define the moduli stacks
+\[ \fN_{\alpha,\cL(\alpha)} \coloneqq \left\{\text{Higgs pairs } (\bar\cE, \phi) : \begin{array}{c} \alpha = (\rank \bar\cE, c_1(\bar\cE), \ch_2(\bar\cE)) \\ \det \bar\cE = \cL(\alpha), \, \tr \phi = 0 \end{array}\right\} \]
+parameterizing {\it fixed determinant} and {\it trace-free} Higgs
+sheaves. These moduli stacks carry the natural action of $\sT
+\coloneqq \bC^\times$ scaling the Higgs field $\phi$ with $\sT$-weight
+denoted $\kappa$, and $\sT$-equivariant symmetric obstruction theories
+which may be used to construct virtual cycles on stable loci. For
+brevity, we write $\fN_{\alpha,\cL}$ instead of
+$\fN_{\alpha,\cL(\alpha)}$.
+
+Let $H$ be a polarization of $S$, and let $\tau^H$ denote $H$-Gieseker
+stability for Higgs pairs (Definition~\ref{def:VW-stability}).
+Conventional VW theory uses Gieseker stability, but one may consider
+other variations such as slope stability, Uhlenbeck stability
+\cite{Tajakka2023}, and more exotic stability conditions. The
+following results are stated for $\tau^H$ but hold equally well for
+slope stability (which is used in their proofs).
+
+\subsubsection{}
+
+\begin{theorem}[Operational refined semistable VW invariants] \label{thm:VW-sst-invariants}
+  There exists a unique collection
+  \[ \left(\svw_\alpha(H) \in K_\circ^{\tilde\sT}(\fN_{\alpha,\cL})^\pl_{\loc,\bQ}\right)_{\alpha \in C_+(S)} \]
+  of operational K-homology classes satisfying the following
+  properties:
+  \begin{enumerate}[label = (\roman*)]
+  \item $\svw_\alpha(H)$ is supported on
+    $(\Pi_\alpha^\pl)^{-1}(\fN_{\alpha,\cL}^{\sst}(\tau^H))$;
+  \item for any $\alpha$ where $\fN_{\alpha,\cL}^{\sst}(\tau^H) =
+    \fN_{\alpha,\cL}^{\st}(\tau^H)$,
+    \[ (\Pi_\alpha^\pl)_*\svw_\alpha(H) = \chi\left(\fN^{\sst}_{\alpha,\cL}(\tau^H), \hat\cO^{\vir}_{\fN_{\alpha,\cL}^{\sst}(\tau^H)} \otimes -\right); \]
+  \item if $H'$ is another polarization, and
+    $\fN_{\alpha,\cL}^{\sst}(\tau^H) =
+    \fN_{\alpha,\cL}^{\sst}(\tau^{H'})$ for all $\alpha$, then
+    $\svw_\alpha(H) = \svw_\alpha(H')$ for all $\alpha$;
+  \item for integers $k \gg 0$ \footnote{It suffices to take $k$ such
+  that $\cE(k)$ is globally generated for any $H$-Gieseker semistable
+  sheaf $\cE$ of class $\alpha$} and the \emph{refined pairs
+  invariant} $\tilde\sVW_\alpha(H; k)$ associated to the refined pairs
+    stack $\pi\colon \tilde\fN_{(\alpha,\cL),1}^{Q(k)} \to
+    \fN_{\alpha,\cL}$ (\S\ref{sec:VW-auxiliary-stack}),
+    \begin{enumerate}[label = (\arabic*)]
+    \item if $h^1(\cO_S) = h^2(\cO_S) = 0$, then
+      \begin{equation} \label{eq:VW-sst-invariants-pg-zero}
+        I_*\tilde\sVW_\alpha(H; k) = \sum_{\substack{n>0 \\ \alpha = \alpha_1+\cdots+\alpha_n\\ \forall i: \,\tau^H(\alpha_i) = \tau^H(\alpha)}} \frac{1}{n!} \left[\iota^Q_*\svw_{\alpha_n}(H), \left[\cdots,\left[\iota^Q_*\svw_{\alpha_2}(H), \left[\iota^Q_*\svw_{\alpha_1}(H), \partial\right]\right]\cdots\right]\right],
+      \end{equation}
+    \item otherwise if $h^2(\cO_S) \neq 0$ then
+      \begin{equation} \label{eq:VW-sst-invariants-pg-positive}
+        \pi_*I_*\tilde\sVW_\alpha(H; k) = [\chi(\alpha(k))]_\kappa \cdot \svw_\alpha(H),
+      \end{equation}
+      and if $h^1(\cO_S) \neq 0$ then the same holds \emph{modulo $(1
+        - \kappa)^{h^1(\cO_S)}$} (see \S\ref{sec:VW-proof-end}).
+    \end{enumerate}
+  \end{enumerate}
+\end{theorem}
+
+Note that if $\tau^H(\alpha_i) = \tau^H(\alpha)$ and $\rank \alpha >
+0$ then $\rank \alpha_i > 0$ as well, so indeed the right hand side of
+\eqref{eq:VW-sst-invariants-pg-zero} is well-defined. (Rank zero
+objects have strictly larger $\tau^H$; see
+Definition~\ref{def:VW-stability}.)
+
+\subsubsection{}
+
+\begin{theorem}[Wall-crossing formula for operational refined semistable VW invariants] \label{thm:VW-WCF}
+  Let $H_1$ and $H_2$ be two polarizations on $S$.
+  \begin{enumerate}[label = (\arabic*)]
+  \item If $h^1(\cO_S) = h^2(\cO_S) = 0$, then
+    \begin{equation} \label{eq:VW-WCF-pg-zero}
+      \svw_\alpha(H_2) = \sum_{\substack{n > 0 \\ \alpha = \alpha_1 + \cdots + \alpha_n\\\forall i: \rank(\alpha_i) > 0}} \tilde U(\alpha_1,\ldots,\alpha_n; \tau^{H_1}, \tau^{H_2}) \left[\left[\cdots\left[\svw_{\alpha_1}(H_1),\svw_{\alpha_2}(H_1)\right],\cdots\right],\svw_{\alpha_n}(H_1)\right].
+    \end{equation}
+
+  \item Otherwise if $h^2(\cO_S) \neq 0$, then
+    \[ \svw_\alpha(H_2) = \svw_\alpha(H_1) \]
+    and if $h^1(\cO_S) \neq 0$ then the same holds \emph{modulo $(1 -
+      \kappa)^{h^1(\cO_S)}$} (see \S\ref{sec:VW-proof-end}).
+  \end{enumerate}
+\end{theorem}
+
+The proofs of Theorems~\ref{thm:VW-sst-invariants} and
+\ref{thm:VW-WCF} are given in \S\ref{sec:VW-WCF}. The independence on
+$H$ when $h^2(\cO_S) > 0$ agrees with a similar result in Donaldson
+theory \cite[\S 2.5]{Witten1994} and with expectations from physics
+(in unrefined Vafa--Witten theory) \cite[\S 5]{Vafa1994}.
+
+\subsubsection{}
+
+\begin{corollary}[Numerical refined semistable VW invariants and their wall-crossing formulas] \label{cor:numerical-VW}
+  \leavevmode
+  \begin{enumerate}[label = (\roman*)]
+  \item \label{it:numerical-VW-sst-invariants} There exist
+    $\vw_\alpha(H) \in \bQ(\kappa^{\frac{1}{2}})$, namely
+    $\vw_\alpha(H) \coloneqq \svw_\alpha(H)(\cO)$, such that:
+    \begin{enumerate}[label = (\arabic*)]
+    \item if $h^1(\cO_S) = h^2(\cO_S) = 0$, then
+      \begin{equation} \label{eq:numerical-VW-sst-invariants-pg-zero}
+        \tilde\sVW_\alpha(H; k)(\cO) = \sum_{\substack{n>0 \\ \alpha = \alpha_1+\cdots+\alpha_n\\ \forall i: \,\tau^H(\alpha_i) = \tau^H(\alpha)}} \frac{1}{n!} \prod_{i=1}^n \Big[\chi(\alpha_i(k)) + \chi\Big(\alpha_i, \sum_{j=1}^{i-1} \alpha_j\Big)\Big]_\kappa \vw_{\alpha_i}(H);
+      \end{equation}
+    \item otherwise if $h^2(\cO_S) \neq 0$ then
+      \[ \tilde\sVW_\alpha(H; k)(\cO) = [\chi(\alpha(k))]_\kappa \cdot \vw_\alpha(H), \]
+      and if $h^1(\cO_S) \neq 0$ then the same holds \emph{modulo $(1 -
+      \kappa)^{h^1(\cO_S)}$} (see \S\ref{sec:VW-proof-end}).
+    \end{enumerate}
+
+  \item \label{it:numerical-VW-WCF} Given two polarizations $H_1$ and
+    $H_2$ on $S$:
+    \begin{enumerate}[label = (\arabic*)]
+    \item if $h^1(\cO_S) = h^2(\cO_S) = 0$, then
+      \begin{equation} \label{eq:numerical-VW-WCF-pg-zero}
+        \vw_\alpha(H_2) = \sum_{\substack{n > 0 \\ \alpha = \alpha_1 + \cdots + \alpha_n\\\forall i: \rank(\alpha_i) > 0}} \tilde U(\alpha_1,\ldots,\alpha_n; \tau^{H_1}, \tau^{H_2}) \prod_{i=1}^n \Big[\chi\Big(\alpha_i, \sum_{j=1}^{i-1} \alpha_j\Big)\Big]_\kappa \vw_{\alpha_i}(H);
+      \end{equation}
+    \item otherwise if $h^2(\cO_S) \neq 0$ then $\vw_\alpha(H_2) =
+      \vw_\alpha(H_1)$, and if $h^1(\cO_S) \neq 0$ then the same holds
+      \emph{modulo $(1 - \kappa)^{h^1(\cO_S)}$} (see
+      \S\ref{sec:VW-proof-end}).
+    \end{enumerate}
+  \end{enumerate}
+\end{corollary}
+
+Part~\ref{it:numerical-VW-sst-invariants} is the main theorem of
+\cite{liu_ss_vw}, originally a conjecture of
+\cite{Thomas2020}. \footnote{In the $h^1(\cO_S)$ case, Thomas
+  conjectures that the caveat ``modulo $(1 - \kappa)^{h^1(\cO_S)}$''
+  is unnecessary. We are unsure whether this is true.} Thus
+Theorem~\ref{thm:VW-sst-invariants} may be viewed as the ``true''
+source of such numerical VW invariants.
+
+Part~\ref{it:numerical-VW-WCF} is new, although when $h^2(\cO_S) > 0$
+it was known in special cases as a consequence of a universality
+theorem for semistable=stable numerical VW invariants \cite[Cor.
+  1.12]{Laarakker2020}.
+
+\subsection{Notation, conventions, acknowledgements}
+
+\subsubsection{}
+
+We work over $\bC$. All Artin stacks, i.e. algebraic stacks, are
+assumed to be locally of finite type. Given an algebraic group $\sG$
+(i.e. group scheme of finite type), let $\cat{Art}_\sG$ be the strict
+$2$-category of Artin stacks with $\sG$-action \cite{Romagny2005}. We
+will rarely use the $2$-categorical structure. Equalities of morphisms
+will take place in the homotopy category of $\cat{Art}_\sG$. When
+$\sG$ is trivial, we omit the subscript $\sG$ from all relevant
+objects.
+
+\subsubsection{}
+
+Where reasonable, we align our notation with Joyce's notation
+\cite{Joyce2021}. Furthermore, we use the following notational
+conventions.
+\begin{itemize}
+\item If $\fX = \bigsqcup_\alpha \fX_\alpha$ is a stack and $\cF$ is
+  an object on $\fX$, then $\cF_\alpha$ is the restriction of $\cF$ to
+  the component $\fX_\alpha$, and similarly for morphisms from $\fX$.
+
+\item If $f$ is a function of classes $\alpha$, and $E \in \cat{A}$ is
+  an object, it is often convenient to write $f(E)$ to mean $f$
+  applied to the class of $E$.
+
+\item In tuples, e.g. of real numbers, an entry $*$ denotes an
+  arbitrary valid value. For example, the condition $\ch(I) = (1, 0,
+  *, *)$ denotes the conditions $\ch_0(I) = 1$ and $\ch_1(I) = 0$.
+
+\item The $i$-th cohomology sheaf of $E \in D\cat{Coh}(X)$ is denoted
+  $\cH^i(E) \in \cat{Coh}(X)$, while its $i$-th hypercohomology is
+  denoted $H^i(X, E) \in \cat{Vect}_{\bC}$ or $H^i(E)$ for short. In
+  particular, if $\cE \in \cat{Coh}(X)$, its sheaf cohomology is
+  denoted $H^i(\cE)$. Let $h^i(\cE) \coloneqq \dim H^i(\cE)$.
+\end{itemize}
+
+\subsubsection{}
+
+This project is very much inspired by the monumental work
+\cite{Joyce2021} of Joyce. A significant portion of the content in
+\S\ref{sec:semistable-invariants} and \S\ref{sec:wall-crossing} is
+based on the framework presented there.
+
+During the arduous two-year-long course of this project, we benefited
+from fruitful discussions with Dominic Joyce, Ivan Karpov, Miguel
+Moreira, Georg Oberdieck, and Richard Thomas. H.L. would also like to
+thank Yukinobu Toda for drawing attention to \cite{Toda2013}. The name
+``inert''
+(Assumption~\ref{es:assump:semistable-invariants}\ref{es:assump:it:inert-classes})
+was suggested by Gemini 3.
+
+N.K. was supported by Research Council of Norway grant number 302277 -
+”Orthogonal gauge duality and non-commutative
+geometry” and by EPSRC grant number EP/X040674/1. H.L. was
+supported by World Premier International Research Center Initiative
+(WPI), MEXT, Japan.
