@@ -2,6 +2,8 @@
 
 Date: 2026-11-15. Status: conditional reduction using the proved SU formula, awaiting independent review. This gives an explicit equality still to prove; it does not evaluate its geometric left-hand side.
 
+Continuation: [odd fiber-degree evaluation](elliptic-twisted.md) now proves the entire displayed eta term in the remaining target from those fluxes alone. [Section translation](elliptic-monodromy.md) cancels the nonalgebraic fiber-degree-zero contribution. On a very general $E(3)$ with Picard lattice $\langle B,F\rangle$, the only remaining condition for this individual electric sector is $I_0=I_F$. The [electric projection](elliptic-projection.md) already proves the exact analytic S-relation for the difference of electric sectors $B$ and $B+F$, and extends that projected relation to all primes on $E(n)$.
+
 ## Fixed example
 
 Take the elliptic surface $X=E(3)$ described in [the explicit-formula note](explicit-formula.md), with section $B$, fiber $F$, only irreducible nodal singular fibers, and no multiple fibers. Let $r=2$ and choose $H=2B+\beta F$ with $\beta>6$ odd. Then $\chi(\mathcal O_X)=3$, $e(X)=36$, $K_X=F$, and $B^2=-3$. This is an allowed surface, polarization, prime and algebraic electric class for the task.
