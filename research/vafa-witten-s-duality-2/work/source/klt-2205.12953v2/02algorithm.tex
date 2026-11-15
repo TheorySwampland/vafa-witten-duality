@@ -1,0 +1,309 @@
+
+
+\section{Nakajima--Yoshioka blow-up algorithm} \label{sec: NY blow-up}
+
+
+
+In \cite{NY_PCSOB3}, Nakajima and Yoshioka introduced an algorithm to express certain tautological integrals on $\Mhatc$ in terms of similar integrals on $M(c+n[\pt])$ for various $n$, which applies in Situation \ref{sit: framed main}. The results necessary to apply the algorithm in Situation \ref{sit: H-stable} were established in \cite{KT_Blowup}. In this section we will review the Nakajima--Yoshioka blow-up algorithm in both situations simultaneously and draw some conclusions. First, we recall the concept of $m$-stable sheaves.
+
+\begin{definition}[\textit{$m$-stable sheaves}]
+    \cite[Lem. 3.29]{KT_Blowup} \& \cite[\S 1.1]{NY_PCSOB3}
+    Let $m\in \ZZ$. We denote by $\Mhatmc{m}$ the moduli stack of $m$-stable sheaves which parameterises: 
+	\begin{enumerate}
+    	\item 
+    	\textit{In Situation \ref{sit: H-stable}:}  Sheaves $E$ on $\Xhat$ with Chern character $\chat$ such that
+		the torsion-free quotient of the coherent sheaf $p_*E$ is $H$-stable on $X$, and such that $\Hom(\mathcal{O}_C(-m),E)=0$ and $\Hom(E,\mathcal{O}_C(-m-1))=0$.
+		\item 
+		\textit{In Situation \ref{sit: framed main}:}
+		Framed sheaves $(E,\Phi)$ on $\PPhat^2$ such that $\ch(E)=\chat$ and $E$ is
+		torsion-free away from the exceptional divisor $C$, and such that $\Hom(\mathcal{O}_C(-m),E)=0$ and $\Hom(E,\mathcal{O}_C(-m-1))=0$. 
+	\end{enumerate}
+\end{definition}
+
+
+\begin{rem}\label{rem: extending integral to m-stable}
+    The discussion preceding Notation \ref{not: integral notation} also holds for $M = \Mhatmc{m}$: In Situation \ref{sit: H-stable}, they are proper Deligne--Mumford stacks with a canonical perfect obstruction theory. In Situation \ref{sit: framed main}, they are smooth, quasi-projective varieties and carry a canonical $\torus$-action with isolated fixed points. In either case, the (virtual) dimension is the same as the one of $\Mhatc$.  Hence, we can extend the integral notation from Notation \ref{not: integral notation}  to  $M = \Mhatmc{m}$. 
+\end{rem}
+
+In order to simplify the exposition, we will only state the results of this section for spaces of $m$-stable sheaves. This is justified by the following result. 
+
+\begin{prop} \label{prop: stable as m-stable} 
+    Suppose we are in either Situation \ref{sit: H-stable} or \ref{sit: framed main}.
+	\begin{enumerate}[label=(\roman*)]
+		\item \cite[Prop. 3.25 \& Cor. 3.27]{KT_Blowup} \& \cite[Prop. 3.3]{NY_PCSOB2}\label{mstabi}
+		If $\chat$ is of the form $p^*c$ then there is a natural isomorphism $p_*(-):\Mhatmc{0} \overset{\sim}{\rightarrow} \Mc$ whose inverse is $p^*(-):\Mc \overset{\sim}{\rightarrow}  \Mhatmc{0}$.
+		\item \cite[Prop. 3.37]{NY_PCSOB2} \& \cite[Prop. 7.1]{NY_PCSOB1}\label{mstabii} For each $c$ there is an $m'\geq  0$ such that $\Mhatmc{m}=\Mhatc$ for all $m\geq m'$. 
+		\item In Situation \ref{sit: H-stable}, the isomorphisms in \ref{mstabi} and \ref{mstabii} preserve the perfect obstruction theories. In Situation \ref{sit: framed main}, the isomorphisms are compatible with the $\torus$-equivariant structure.  
+	\end{enumerate}
+\end{prop}
+
+The Nakajima--Yoshioka blow-up algorithm will be applied to integrals with the following type of integrand classes. 
+
+\begin{notation} \label{not: phi notation}
+    Suppose we are in either Situation \ref{sit: H-stable} or \ref{sit: framed main} and let $M$ be $\Mhatmc{m}$ with $\pi:\Xhat \times M \rightarrow M$ as the projection.
+    We use the symbol $\Phi$ to denote a rule that associates a class $\Phi(\mathcal{F})\in A^*(M)$ to each coherent sheaf $\mathcal{F}$ on $\Xhat\times M$. 
+    More precisely, we require that $\Phi(\mathcal{F})$ is given as a power series in classes of the form $\pi_{*}(c_{i_1}(\mathcal{F})\cdots c_{i_N}(\mathcal{F})\cdot\alpha)$ for some list of integers $(i_1,\ldots,i_N)$ and some Chow class $\alpha\in A^*(\Xhat)$.
+    
+    We also use this notation in the more general setting where $M'$ is a smooth projective scheme over $M$ that either carries an obstruction theory compatible with the one on $M$ (in Situation \ref{sit: H-stable}) or a $\torus$-action for which the map $M' \to M$ is equivariant (in Situation \ref{sit: framed main}).
+\end{notation}
+
+
+ \begin{ex} \label{ex: RHom}
+    In both Situation \ref{sit: H-stable} and \ref{sit: framed main}, any polynomial in Chern classes of  $\Tvir$,
+    $\relhom(\mathcal{E},C_m)$ or 
+    $\relhom(C_m,\mathcal{E})$ will satisfy the conditions of Notation \ref{not: phi notation} for $\Phi(\mathcal{E})$. This follows from the virtual and equivariant versions of the Grothendieck-Riemann-Roch Theorem, and the characterisation of the respective tangent bundles given by Remark \ref{rem: extending integral to m-stable} and the discussion preceding Notation \ref{not: integral notation}.
+ \end{ex}
+
+
+In what follows, it will be useful to better understand the $K$-theory classes mentioned in Example \ref{ex: RHom}. 
+
+\begin{lem} \label{lem: RHom properties}
+    Suppose we are in Situation \ref{sit: H-stable} or \ref{sit: framed main} and consider the moduli space $M=\Mhatmc{m_0}$ with universal sheaf $\mathcal{E}$ and projection $\pi:\Xhat\times M\to M$. Then we have:
+    \begin{enumerate}[label = (\roman*)]
+        \item\label{RHomprop1} For any $m\in \ZZ$, the respective $K$-theoretic ranks of $\relhom(\mathcal{E},C_m)[1]$ and 
+        $\relhom(C_m,\mathcal{E})[1]$ are given by
+        \[
+            rm+(\chat_1, [C]) 
+            \hspace{1em}\mbox{and}\hspace{1em}
+             r(m+1)+(\chat_1, [C] ).
+        \]
+        \item \label{RHomprop2} For $m=m_0$, we have the vector bundles:\vspace{0.3em}
+        
+        $\relhom(\mathcal{E},C_m)[1] = \Ext^1_{\pi}(\mathcal{E},C_m)$ and \vspace{0.3em}
+        
+        $\relhom(C_{m-1},\mathcal{E})[1]=\Ext^1_{\pi}(C_{m-1},\mathcal{E}).$\vspace{0.3em}
+        \item \label{RHomprop3}
+        Suppose that $\chat$ satisfies $(\chat_1,[C]) = 0$, and consider the space $\Mhatmc{0}$. Then for $m\in \ZZ$  we have the following  identities of $K$-theory classes:
+    	\begin{align*}
+    	    &\relhom(C_{m},\mathcal{E}) 
+    	    =
+    	    -\tT_1\tT_2R\Gamma(C_{m+1})^{\vee}\otimes\,     \relhom(C_{0},\mathcal{E}), \mbox{ and }
+    	    \\
+    	    &\relhom(\mathcal{E}, C_{m}) 
+    	    =
+    		-R\Gamma(C_m)\, \otimes \, \relhom(C_{0},\mathcal{E})^\vee \,.
+    	\end{align*}
+       In Situation \ref{sit: framed main} this uses the equivariant structure defined in the \hyperlink{sec: basic notation}{Basic} \hyperlink{sec: basic notation}{Notation}, and the $R\Gamma(C_m)$ are $\torus$-representations explicitly given by \eqref{eq: pushforward formula}.
+    	In Situation \ref{sit: H-stable}, the identity holds if one replaces both $\tT_1$ and $\tT_2$ with the trivial line bundle.
+    	
+    	\item \label{RHomprop4} Let $m_1, m_2$ be integers. The object $R\Hom_{\Xhat}(C_{m_1},C_{m_2})$ has $K$-theoretic rank equal to $-1$. In Situation \ref{sit: framed main}, the $K$-theory class of $R\Hom_{\Xhat}(C_{m_1},C_{m_2})$ equals a sum of terms of the form $\pm \tT_1^i\tT_2^j$. 
+    \end{enumerate}
+\end{lem}
+\begin{proof}
+    Point \ref{RHomprop1} follows from a Grothendieck--Riemann--Roch computation. Point \ref{RHomprop2} follows from the definition of $m$-stability as explained prior to Lemma 3.22 in \cite[p. 79]{NY_PCSOB2}. For point \ref{RHomprop3}, using Bott's formula for pushforwards in equivariant $K$-theory, we have for any $E\in K^{T^{2}}(\PPhat^2)$:
+    \[R\Gamma(E) = \sum_F \frac{\iota_F^*(E)}{\Lambda_{-1} \T^*_{F}\PPhat^2}, \]
+    where the sum ranges over the torus fixed points of $\PPhat^2$.
+    Using this, one can compute
+    \begin{equation}\label{eq: pushforward formula}
+    \begin{aligned}R\Gamma(\mathcal{O}_C(m))& = \frac{\tT_1^{-m}-\tT_1^{-m-1}}{1-\tT_1^{-1}-\tT_1\tT_2^{-1}+\tT_2^{-1}}+\frac{\tT_2^{-m}-\tT_2^{-m-1}}{1-\tT_2^{-1}-\tT_2\tT_1^{-1}+\tT_1^{-1}}\\
+    &= \begin{dcases}
+    -\tT_1\tT_2 \, \left(\sum_{i=0}^{-m-2}\tT_1^{i}\tT_2^{-m-2-i}\right),  & \mbox{ if } m<0;\mbox{ and} \\
+    (\tT_1\tT_2)^{-m}\left(\sum_{i=0}^m\tT_1^i\tT_2^{m-i}\right), & \mbox{ if } m\geq 0.
+    \end{dcases}
+    \end{aligned}
+    \end{equation}
+    By the equivariant localization formula in $K$-theory, we also have  $Rp_*(\mathcal{O}_C(m)) = R\Gamma(\mathcal{O}_C(m)) \mathcal{O}_{\pt}$. These facts also hold non-equivariantly on any surface if one imposes $\tT_1=\tT_2=\CC$. Now, \ref{RHomprop3} follows from a calculation using equivariant Serre duality and the observation that, on $\Mhat^0(p^*c)$, we have the adjunction formula $\relhom(p^*\mathcal{F},C_m) = \relhom(\mathcal{F},p_*C_m)$, where $\mathcal{F}$ is the universal sheaf over $\PP^2\times M_{\PP^2}(c)$. Point \ref{RHomprop4} follows similarly, using that $K$-theoretically, we have $C_m = \mathcal{O}_{\Xhat}((m+1)\,C)-\mathcal{O}_{\Xhat}(mC)$ .
+\end{proof}
+
+The Nakajima--Yoshioka blow-up algorithm allows us to express intersections of the form  $\int_{\Mhatmc{m}}\Phi(\mathcal{E})$  in terms of integrals over $M(c')$ for various $c'$. Indeed, it gives a consistent way to compute classes $\Phi_n(\mathcal{E})$ such that
+\[
+\int_{\Mhatmc{m}}\Phi(\mathcal{E}) 
+= 
+\sum_{n\geq 0} \int_{M(c+n\pt)}\Phi_n(\mathcal{E}).
+\]
+For special choices of $\Phi$, we can say much more about the classes $\Phi_n$ (see Theorem \ref{thm: omega_j structure theorem}). We now state the key components of the algorithm.
+
+
+\begin{thm}[Wall-Crossing Formula] \cite[Thm. 1.1]{KT_Blowup} \& \cite[Thm. 1.5]{NY_PCSOB3} \label{thm: wall crossing}
+    Suppose we are in Situation \ref{sit: H-stable} or \ref{sit: framed main}, and let $\Phi(\mathcal{E})$ be as in Notation \ref{not: phi notation}. Then we have the following identity:
+    \begin{align*}
+        &\int_{\Mhatmc{m+1}}\Phi(\mathcal{E}) - \int_{\Mhatmc{m}}\Phi(\mathcal{E}) 
+        \\
+        &=
+        \sum_{j > 0}\frac{1}{j!} \int_{\Mhat^m(\chat-j\eCH_m)} \Res\limits_{h_{j}=0} \cdots \Res\limits_{h_1=0}
+        \,\Phi\Big(\mathcal{E}\oplus \bigoplus_{i=1}^j C_m\otimes \eLB^{-h_i}\Big)
+        \,\Psi_m^j(\mathcal{E}),
+    \end{align*}
+    where $C_m := \mathcal{O}_C(-m-1)$, $\eCH_m := \ch(C_m)$, and where
+    \[
+        \Psi_m^j(\mathcal{E})
+        :=
+        \dfrac{\prod_{1\leq i_1\neq i_2\leq j}(h_{i_1}-h_{i_2})}{\prod_{i=1}^j \Eu(-\relhom(\mathcal{E},C_m)\, \eLB^{-h_i}) \Eu(-\relhom(C_m,\mathcal{E})\,\eLB^{h_i}) }.
+    \]
+\end{thm}
+
+
+
+\begin{rem} \label{rem: wall crossing remarks}
+    In regards to Theorem \ref{thm: wall crossing}:
+    \begin{enumerate}
+        \item The notation for taking the residue at $h_i=0$  means: \textit{Taking the coefficient of $h_i^{-1}$ after expanding at $h_i=0$.}
+        \item
+            We have written the right hand side of Theorem \ref{thm: wall crossing} as an infinite sum. However, from Remark \ref{rem: extending integral to m-stable} and the discussion preceding Notation \ref{not: integral notation} we know that the (virtual) dimension of $\Mhat^m(\chat-j\eCH_m)$ decreases strictly as $j\gg 0$ increases. Hence, for any choice of $\chat$, the right hand side is a finite sum. 
+    \end{enumerate}
+\end{rem}
+
+\begin{rem}
+In the version of Theorem \ref{thm: wall crossing} stated in \cite{NY_PCSOB3}, only the action of a certain sub-torus of $\widetilde{T}=(\CC^{*})^{r+2}$ is considered. In correspondence with H. Nakajima, it was explained to us that this restriction is inessential, and that the results still hold when one considers the whole $\widetilde{T}$-action. 
+\end{rem}
+
+\begin{lem}[Twisting by $\mathcal{O}(C)$] \label{lem: Twisting by O(C)}
+    \cite[Rem. 3.31]{KT_Blowup} \& \cite[\S 1.5.4.]{NY_PCSOB3}
+    Suppose we are in Situation \ref{sit: H-stable} or \ref{sit: framed main}. For each $n\in \ZZ$, there is a natural isomorphism
+    \[
+        \Mhatmc{m}\xrightarrow{\sim} \Mhat^{m+n}\big(\chat\cdot \ch(\mathcal{O}_{\Xhat}(nC)\big)
+    \]
+    defined by sending a family of $m$-stable sheaves $\mathcal{F}$ to its twist  $\mathcal{F}(n C)$. In Situation \ref{sit: H-stable}, this isomorphism preserves the perfect obstruction theory and in Situation \ref{sit: framed main}, it is compatible with the $\torus$-equivariant structure.  
+\end{lem}
+
+
+\begin{rem}
+    Using the notation of Lemma \ref{lem: Twisting by O(C)}, suppose that $\widetilde{c} = \chat\cdot \ch(\mathcal{O}_{\Xhat}(nC))$. Then we have $(\widetilde{c}_1,[C]) = (\chat_1, [C]) - rn$. 
+\end{rem}
+
+The final ingredient is the following.
+
+\begin{prop}[Grassmann-Bundle Formula] \label{prop: Gr bundle formula} 
+    Suppose that we are in Situation \ref{sit: H-stable} or \ref{sit: framed main}, and that $\chat$ satisfies $(\chat_1,[C]) = -k$ for some $0< k< r$. Let $\Phi(\mathcal{E})$ be as in Notation \ref{not: phi notation}. Then 
+    \[
+        \int_{\Mhatmc{1}} \Phi(\mathcal{E}) 
+        = 
+        \frac{1}{{k}!}
+        \int_{\Mhat^1(\chat - {k} \eCH_0)}
+        \,\Res_{h_{{k}}=0}\cdots \Res_{h_1=0}
+        \Phi\Big(\mathcal{E}\oplus \bigoplus_{i=1}^{{k}} C_0 \otimes \eLB^{-h_i}\Big) \,\overline{\Psi}^{{k}}(\mathcal{E}),
+    \]
+    where $C_0 = \mathcal{O}_C(-1)$ and where 
+    \[
+        \overline{\Psi}^{{k}}(\mathcal{E}) := \dfrac{\prod_{1\leq i_1\neq i_2\leq {k}}(h_{i_1}-h_{i_2})}{\prod_{i=1}^{k}  \Eu(-\relhom(C_{0},\mathcal{E})\,\eLB^{h_i})}.
+    \]
+\end{prop}
+\begin{proof}
+    This is a reformulation of the results from \cite[Thm. 1.2 \& Prop. 3.36]{KT_Blowup} and \cite[Prop. 1.2]{NY_PCSOB3}. More precisely, by the results in \cite{KT_Blowup} and \cite{NY_PCSOB3}, we have 
+    \[\int_{\Mhatmc{1}} \Phi(\mathcal{E}) 
+        = \int_{\Mhat^1(\chat - {k} \eCH_0)} q_*\Phi(q^*\mathcal{E}\oplus  C_0\otimes\mathcal{V}), \]
+    where $q:\operatorname{Gr}({k}, \Ext^1_{\pi}(C_{0},\mathcal{E}) ) \to \Mhat^1(\chat - {k} \eCH_0)$ is the relative Grassmannian of ${k}$-planes and $\mathcal{V}$ is the associated universal sub-bundle. 
+    
+    Let $r$ denote the rank of $\Ext^1_{\pi}(C_0,\mathcal{E})$. 
+    By the formula of \cite[Example 1]{DP_Flag}, $q_*\Phi(q^*\mathcal{E}\oplus  C_0 \otimes\mathcal{V})$ is equal to the following expression:
+    \[
+        \operatorname{Coeff}_{h_1^{r-1}\cdots h_k^{r-k}}\hspace{-4pt}\left[{\Phi\Big(q^*\mathcal{E} \oplus \bigoplus_{i=1}^k C_0\otimes \eLB^{-h_i}\Big) \hspace{-5pt}\prod_{1\leq i_1 < i_2 \leq k} (h_{i_1}-h_{i_2}) \hspace{-3pt}\prod_{1\leq i\leq k}} {s_{\frac{1}{h_i}}(\Ext^1_{\pi}(C_0,\mathcal{E}))}\right]
+    \]  
+    Here, $s_{1/h_i}$ denotes the Segre polynomial in the variable $1/h_i$. We have
+    \[
+        s_{\frac{1}{h_i}}\big(\Ext^1_{\pi}(C_0,\mathcal{E})\,\eLB^{h_i}\big) =h_i^{r} \Eu\big(\Ext^1_{\pi}(C_0,\mathcal{E})\,\eLB^{h_i}\big)^{-1},
+    \]
+    and $\Ext^1_{\pi}(C_0,\mathcal{E}) = -\relhom(C_{0},\mathcal{E})$,
+    from which we find that $q_*\Phi(q^*\mathcal{E}\oplus  C_0 \otimes\mathcal{V})$ is 
+    \begin{align}
+        \operatorname{Coeff}_{h_1^{-1}\cdots h_k^{-k}}\hspace{-4pt}\left[\frac{\Phi\Big(q^*\mathcal{E} \oplus \bigoplus_{i=1}^k C_0\otimes \eLB^{-h_i}\Big) \prod_{1\leq i_1 < i_2 \leq k} (h_{i_1}-h_{i_2}) } {\Eu(-\relhom(C_{0},\mathcal{E})\,\eLB^{h_i})}\right].
+        \label{eq: Grassmannian formula as coeff}
+    \end{align}
+
+    
+    We claim that averaging the expression in \eqref{eq: Grassmannian formula as coeff} over all permutations of $1,\ldots,k$ recovers the iterated residue term in the statement of the proposition. Indeed, in our case the expansion at $h_1 = \ldots = h_k = 0$ is independent of the ordering of the $h_i$, so the iterated residue is simply the coefficient of $h_1^{-1}\cdots h_k^{-1}$. Now the claim  follows from the Vandermonde identity
+    \[\sum_{\sigma\in \Sigma_k}\operatorname{sgn} \sigma\; h_{\sigma 1}^0\ldots h_{\sigma k}^{k-1} = \prod_{1\leq i_1<i_2\leq k}(h_{i_2}-h_{i_1}).\]
+\end{proof}
+
+
+\begin{alg}[Blow-Up Algorithm For Single Terms] \label{alg: NY blow-up single term}
+    Let $0\leq \ell < r$ and $n\geq 0$ be integers
+    and set 
+    $\chat :=p^*c-\ell \eCH_0 + n[\pt]$.
+    
+    \begin{itemize}[leftmargin=2em]
+        \item[$\blacktriangleright$] 
+        \noindent{\ttfamily INPUT:} The input  for the algorithm is an integral of the form
+        \[
+            \int_{\Mhatmc{m}} \Phi(\mathcal{E}).
+        \]
+        \item[$\blacktriangleright$] 
+        \noindent{\ttfamily OUTPUT:} The output is an identity of the form
+        \[
+                \int_{\Mhatmc{m}}\Phi(\mathcal{E})
+                = 
+                \int_{M(c+n[\pt])}\Phi'(\mathcal{E}) 
+                + 
+                \sum_{i\in I} 
+                \int_{M_i}\Phi_i(\mathcal{E}),
+        \]
+        where
+        \begin{enumerate}[label=(\roman*)]
+            \item
+            $\Phi'$ is as in Notation \ref{not: phi notation}, and is zero if $0<\ell<r$. 
+            \item
+            $I$ is a finite collection indexing pairs $(M_i,\Phi_i)$ where $\Phi_i$ is as in Notation \ref{not: phi notation} and $M_i$ is of the form $\Mhat^{m_i}(b_i)$ with $b_i=p^*c-\ell_i \eCH_0 + n_i[\pt]$ for integers $0\leq \ell_i < r$ and $n_i\in \ZZ$ such that 
+                $
+                    \vdim\,\Mhat^{m_i}(b_i) 
+                    ~<~
+                    \vdim\,\Mhatmc{m}.
+                $
+        \end{enumerate}
+        \item[$\blacktriangleright$] 
+        \noindent{\ttfamily PROCEDURE:}
+        The algorithm proceeds as follows:
+        \begin{enumerate}[label=\Alph*]
+            \item  \label{singlefirststep}
+            Use Theorem \ref{thm: wall crossing} a total of $m-1$ times to obtain the expression:
+            \[
+                \hspace{2em}\int_{\Mhatmc{m}} \Phi(\mathcal{E}) 
+                = 
+                \int_{\Mhatmc{0}}\Phi(\mathcal{E})
+                +
+                \sum_{\tilde{m}=0}^{m-1}
+                \sum_{j>0}
+                \int_{\Mhat^{\tilde{m}}(\chat-j\eCH_0+j\tilde{m}[\pt])}\Phi_{\tilde{m},j}(\mathcal{E}).
+            \]
+            Here, we also used $\epsilon_m = \epsilon_0 - m[\pt]$ from the \hyperlink{sec: basic notation}{Basic Notation}. 
+            \item\label{singlesecstep}
+            If $\ell=0$, then we apply Proposition \ref{prop: stable as m-stable} to the first term on the right-hand side of step \ref{singlefirststep}. The second term on the right-hand side of step \ref{singlefirststep} becomes the collection indexed by $I$. We apply Lemma \ref{lem: Twisting by O(C)} for each term if necessary to obtain moduli spaces of the desired form. More precisely, for the term in the sum corresponding to indices $\tilde{m}$ and $j$, we apply the lemma for the twist by $\mathcal{O}(\lfloor j/r\rfloor C)$. This completes the algorithm in the case $\ell=0$. 
+            \item \label{singlethirdstep}
+            If $0 < \ell < r$, then we twist the first term on the right-hand side of step \ref{singlefirststep} by $\mathcal{O}(C)$ and apply Lemma \ref{lem: Twisting by O(C)}. The resulting term has Chern character $\chat + r \eCH_0 + \ell [\pt]$ and  satisfies the conditions of Proposition \ref{prop: Gr bundle formula} with $k = r-\ell$. Applying Proposition \ref{prop: Gr bundle formula} strictly decreases the virtual dimension. The term $\int_{\Mhatmc{0}} \Phi(\mathcal{E})$ from step \ref{singlefirststep} becomes
+            \[
+                \int_{\Mhat^1(p^*c + (n+\ell)[\pt])}\Phi''(\mathcal{E}). 
+            \]
+            This, and the remaining terms from step \ref{singlefirststep}, become the collection indexed by $I$ (observing that $\Phi' =0$ in this case). As detailed in Step \ref{singlesecstep}, we apply Lemma \ref{lem: Twisting by O(C)} for various twists to bring the remaining terms in $I$ into the desired form. This completes the algorithm.  
+        \end{enumerate}
+    \end{itemize}
+\end{alg}
+
+\begin{alg}[\textit{Nakajima--Yoshioka Blow-Up Algorithm}]\label{alg: NY blow-up (full)}
+    Let $\ell \geq 0$ be an integer
+    and suppose
+    $\chat :=p^*c-\ell \eCH_0$.
+    \begin{itemize}[leftmargin=2em]
+        \item[$\blacktriangleright$]
+        \noindent{\ttfamily INPUT:} The input  for the algorithm is an integral of the form
+        \[
+            \int_{\Mhatmc{m}} \Phi(\mathcal{E}).
+        \]
+        \item[$\blacktriangleright$]
+        \noindent{\ttfamily OUTPUT:} The output is an identity of the form
+        \[
+            \int_{\Mhatmc{m}}\Phi(\mathcal{E}) 
+            = 
+            \sum_{n\geq 0} \int_{M(c+n[\pt])}\Phi'_n(\mathcal{E}).
+        \]
+        \item[$\blacktriangleright$]
+        \noindent{\ttfamily PROCEDURE:}
+        The algorithm proceeds as follows:
+        \begin{enumerate}[label=\Alph*]
+            \item 
+            We can assume $0\leq \ell <r$ by applying Lemma \ref{lem: Twisting by O(C)} an appropriate number of times. Apply  Algorithm \ref{alg: NY blow-up single term} to obtain
+            \[
+                \int_{\Mhatmc{m}}\Phi(\mathcal{E})
+                = 
+                \int_{M(c)}\Phi'_0(\mathcal{E}) 
+                + 
+                \sum_{i\in I} 
+                \int_{M_i}\Phi_i(\mathcal{E}).
+        \]
+            \item \label{totalstepii}
+             Apply  Algorithm \ref{alg: NY blow-up single term} to those terms indexed by $i\in I$ for which $M_i$ has maximal virtual dimension, and remove those terms from $I$. Collect the resulting output terms of type (i) to form $\Phi_n'$ for the appropriate $n$ (since the virtual dimensions of the spaces appearing in the algorithm are bounded above by $M(c)$, one automatically has $n\geq 0$). Collect the resulting output terms of type (ii) of lower virtual dimension and add those terms to $I$.  We now use $I$ to denote the indexing set for this new collection. 
+             \item 
+             Iterate Step \ref{totalstepii} until $I$ indexes the empty set. This will terminate, because after each step, $I$ is finite and the maximal virtual dimension of the moduli spaces indexed by $I$ decreases at each step.  
+        \end{enumerate}
+    \end{itemize}
+    
+\end{alg}
+

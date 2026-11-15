@@ -2,7 +2,7 @@
 
 Research date: 2026-11-15. **Status: unresolved; exploration remains active. All new deductions await independent review.**
 
-The research proceeds under the corrected normalization in [the authoritative input](../input/23-vafa-witten-s-duality.md). The previous quartic-K3 counterexample is inapplicable. On the specified elliptic surfaces, every flux of nonzero fiber degree is evaluated at every prime rank. The new rank-two theorem on a very general $E(3)$ proves $Z_0=Z_1=I_F=0$ at every charge and vanishing of every odd-charge $I_0$ coefficient. Its proof treats complete proper twisted moduli, including their torsion-free boundary. This special case now reduces to the generalized even-charge zero-flux horizontal series, beginning at $c_2=4$. The general proposition remains unresolved.
+The research proceeds under the corrected normalization in [the authoritative input](../input/23-vafa-witten-s-duality.md). The previous quartic-K3 counterexample is inapplicable. On the specified elliptic surfaces, every flux of nonzero fiber degree is evaluated at every prime rank. The new rank-two theorem on a very general $E(3)$ proves $Z_0=Z_1=I_F=0$ at every charge and vanishing of every odd-charge $I_0$ coefficient, including all torsion-free boundary objects. A refined polynomial argument also proves minimal-positive-charge horizontal vanishing at every prime rank on $E(n)$, $n\ge3$. The rank-two $E(3)$ case now reduces to the generalized even-charge zero-flux horizontal series, beginning at $c_2=4$. The general proposition remains unresolved.
 
 ## All-prime elliptic projection
 
@@ -84,9 +84,20 @@ Together with the evaluated sectors and translation cancellation, this equality 
 
 The [surface-class comparison](../work/horizontal-comparison.md) identifies the normalized horizontal coefficient as $e^{\mathrm{vir}}(P_\nu^0)/\chi_\nu$. Its expansion contains Joyce's homogeneous surface-class Euler pairing plus explicit higher-relative-Chern terms. Their general semistable vanishing is not proved; the charge-two result computes their total contribution in that example without assuming termwise vanishing.
 
-The [charge-four classification](../work/horizontal-charge-four.md) gives exactly three double-dual types: the trivial bundle with a length-four point defect, a charge-two Serre bundle with a length-two defect, and a slope-stable charge-four bundle. It provides proper Quot/GIT models and an explicit affine-line extension stratum. The entire [slope-stable bundle locus](../work/charge-four-bundle.md) is smooth of dimension seven and has ordinary Euler characteristic zero, including doubled and nodal supporting fibers. At the generic punctual–Serre attachment, the [local-cone calculation](../work/charge-four-gluing.md) proves the exact formal equation $(tu,tv)$ and computes its Segre and virtual-cycle combination. Deep collision loci and global gluing remain. The open Euler calculation cannot replace this virtual-class operation.
+The [charge-four classification](../work/horizontal-charge-four.md) gives exactly three double-dual types: the trivial bundle with a length-four point defect, a charge-two Serre bundle with a length-two defect, and a slope-stable charge-four bundle. It provides proper Quot/GIT models and an explicit affine-line extension stratum. The entire [slope-stable bundle locus](../work/charge-four-bundle.md) is smooth of dimension seven and has ordinary Euler characteristic zero. The [generic attachment](../work/charge-four-gluing.md) has the exact formal equation $(tu,tv)$. The deeper [same-fiber attachment](../work/charge-four-same-fiber.md), with four distinct points on one smooth fiber, has equation $(\sigma u,\sigma va,\sigma vb)$ and contains all three components. Both Segre and virtual-cycle combinations are calculated. Coincident points, nodal support and the global integral remain; open Euler additivity cannot replace that operation.
 
-At every rank $r>1$ on $E(n)$, $n\ge2$, the [minimal-charge theorem](../work/minimal-charge.md) proves that no semistable trivial-determinant sheaf has $0<c_2<r$, and that all sheaves at $c_2=r$ are evaluation kernels of length-$r$ point sheaves. The [family continuation](../work/horizontal-fulton-route.md) upgrades this to a functorial point-Quot presentation of the horizontal pair scheme, including nonreduced bases, and gives its precise obstruction correction. On $E(3)$ only three Fulton components occur at every rank. At rank three the standard component vanishes. The [pencil-incidence formula](../work/pencil-incidence.md) packages the remainder as a global localized-Euler operation and reduces its regular part to the explicit collision factor $2\Delta_{123}-h(\Delta_{12}+\Delta_{13}+\Delta_{23})$. Nonregular modules and nodal fibers remain; this higher-rank integral is not yet evaluated.
+The [ordinary obstruction theorem](../work/ordinary-obstruction.md) extends unobstructedness to every slope-stable rank-two zero-determinant sheaf at every charge on this very general surface. Thus the remaining obstruction is on the slope-strict locus. Its double dual is either trivial or a Serre extension with its unique section, and the note gives the exact all-charge Gieseker condition on the image of that section in the point defect. This is a geometric restriction on the remaining correction, not a virtual Euler decomposition.
+
+At every rank $r>1$ on $E(n)$, $n\ge2$, the [minimal-charge theorem](../work/minimal-charge.md) proves that no semistable trivial-determinant sheaf has $0<c_2<r$, and that all sheaves at $c_2=r$ are evaluation kernels of length-$r$ point sheaves. The [family continuation](../work/horizontal-fulton-route.md) upgrades this to a functorial point-Quot presentation, including nonreduced bases. The [pencil-incidence formula](../work/pencil-incidence.md) gives its precise localized-Euler operation and explicit regular collision factors. A separate refined argument now evaluates the total minimal-charge integral as zero at every prime rank for $n\ge3$; the former rank-three numerical target is complete.
+
+The [refined framing theorem](../work/framing-genus.md) proves a more general cutoff. For a fixed prime-rank charge with surface virtual dimension $d$, let $g$ be the gcd of all sufficiently large framing dimensions. The common normalized refined horizontal invariant has denominator dividing the quantum integer $[g]$, and an integral palindromic numerator of degree at most $d+g-1$. Therefore it vanishes when $d<1-g$. On $E(n)$, $n\ge3$, determinant zero and second Chern class $N$, an explicit ample polarization gives $g=\gcd(r,N)$, so
+
+$$
+2rN-(r^2-1)n<1-\gcd(r,N)
+\quad\Longrightarrow\quad H_{r,0,N}(y)=0.
+$$
+
+This is a statement about the entire generalized horizontal invariant, including the higher-relative-Chern correction. It uses refined framing independence for both total and vertical contributions and polynomiality of the virtual genus on the proper pair space. Together with the charge-two borderline calculation, it proves $H_{r,0,r}(y)=0$ for every prime $r$ and $n\ge3$. At rank two, $E(3)$ and $N=4$, the same argument leaves an integral palindromic polynomial of degree eight with five free coefficients, so it does not establish the missing vanishing by a large-framing limit.
 
 ## Zero-fiber electric sector
 
@@ -127,6 +138,19 @@ $$
 
 This deduction allows meromorphic poles and does not assume negative-weight holomorphy. The earlier nonzero meromorphic test functions violate $Z_0=I_F$ and are excluded by geometry. With the new theorem, three of the four series already vanish. The full target on this surface is therefore equivalent to the single remaining statement $I_0=0$. Its only possible terms are even second Chern classes, and the completed charges zero and two give the form $I_0=qA(q^2)$.
 
+## Generalized blowup route
+
+The [odd-exceptional theorem](../work/exceptional-horizontal.md) proves the stable horizontal series $\widehat I_e$ is zero at every charge after blowing up a point on a smooth fiber away from the section. It extends the twisted cover argument to the blowup and matches its twisted and ordinary determinants through Mochizuki's numerical inputs.
+
+A generalized horizontal blowup identity would give
+
+$$
+0=\widehat I_e=\frac{\Theta_{A_1,1}}{\eta^2}I_0,
+\qquad \frac{\Theta_{A_1,1}}{\eta^2}=2q^{1/6}(1+O(q)),
+$$
+
+and hence $I_0=0$. The [source investigation](../work/divisible-blowup-source.md) identifies the precise missing extension: the published virtual blowup proof assumes a coprime base determinant, while a stable odd-exceptional bundle can push forward to $I_x\oplus I_x$. Its universal exceptional coefficients are already formally independent of all point-descendant variables. What remains is a trace-compatible framed or perverse wall identity for the actual generalized horizontal pair invariant. Killing the extra positive-rank split terms and identifying the same exceptional operator would complete this route; that operational construction is not yet proved.
+
 ## Analytic progress
 
 The [new analytic estimate](../work/convergence.md) improves the earlier failure of a fixed-contour limit argument. Shrinking the contour with the coefficient number gives
@@ -165,7 +189,9 @@ The [self-dual defect calculation](../work/self-dual-defect.md) restricts that d
 
 The [ribbon trace](../work/ribbon-trace.md) gives exact all-size insertion kernels, and the [ribbon moment identity](../work/ribbon-bound.md) cancels their high polynomial growth. The new [classical-profile calculation](../work/classical-profile.md) evaluates the full bulk one-point trace by theta functions, derives a classical profile factorization, and computes its first connected correction. It then sums the complete one-transfer first response over every background partition and every ribbon length. Both needed Laurent coefficients, $u$ and $u^{-1}$, are explicit contour expressions involving logarithms and a dilogarithm, with positive cusp-convergence radius.
 
-This includes the proper rational contribution previously missing from the bare-sector argument. The [profile Ward calculation](../work/profile-ward.md) also establishes fixed-mass convergence and pole cancellation. The [two-edge calculation](../work/two-edge-response.md) evaluates the complete connected rank-three sector with one ribbon on each distinct color edge as a convergent double contour, including all contact moves. The [diagonal calculation](../work/diagonal-response.md) also evaluates the complete equal-partition connected sector: an exact rank-one factorization cancels its arm/leg terms after the connected expression is assembled. It evaluates the full first-response subtraction as well. Only the one-edge second insertions and same-edge two-transfer sector remain; no convergence claim is made for the full $R_3$.
+This includes the proper rational contribution previously missing from the bare-sector argument. The [profile Ward calculation](../work/profile-ward.md) establishes fixed-mass convergence and pole cancellation. The [two-edge calculation](../work/two-edge-response.md) evaluates the complete connected rank-three sector with one ribbon on each distinct edge, including all contacts. The [diagonal calculation](../work/diagonal-response.md) evaluates the complete equal-partition connected sector and the full first-response subtraction. The [same-edge block calculation](../work/same-edge-response.md) also evaluates the contact-inclusive double-creation contribution with positive convergence radius.
+
+The sole unclosed analytic term is now the explicit [physical Ext-ratio variation](../work/regular-variation.md), expressed through linear Heisenberg currents and a quartic fermion Jack connection. Its Fourier/contact trace still requires evaluation or a convergence bound. A tempting direct same-edge contact shortcut failed and is preserved with a counterexample; the corrected creation-operator calculation includes those contacts. No full $R_3$ convergence or quadratic identity is claimed.
 
 ## Modular reduction
 
@@ -173,6 +199,6 @@ The [modular constraint note](../work/modular-constraint.md) combines the exact 
 
 ## Remaining target
 
-The full proposition still requires each individual electric sector on every specified surface and prime rank, actual cusp convergence, global meromorphic continuation, and its exact S-identity. On rank-two very general $E(3)$, all residual twisted series and the nonzero fiber-line horizontal series are now zero. The remaining target is the generalized even-charge zero-flux horizontal series, starting at $c_2=4$. The parallel analytic target is the remaining one-edge second-response terms of $R_3$. No general resolution or counterexample is claimed.
+The full proposition still requires each individual electric sector on every specified surface and prime rank, actual cusp convergence, global meromorphic continuation, and its exact S-identity. On rank-two very general $E(3)$, the only remaining series is the generalized even-charge zero-flux horizontal one. Its next coefficient is $c_2=4$; the generalized blowup wall identity offers an all-charge route. The parallel analytic target is the explicit regular-variation trace in $R_3$. No general resolution or counterexample is claimed.
 
 The [research-state record](../work/README.md) lists the durable derivations and continuation targets. The unit remains active, with no claimed general resolution.

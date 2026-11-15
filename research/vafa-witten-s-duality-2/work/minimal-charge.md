@@ -2,6 +2,8 @@
 
 Date: 2026-11-15. Status: new all-rank geometric deduction, awaiting independent review. The minimal-charge moduli is identified below; its horizontal virtual Euler number is not evaluated in general.
 
+Continuation: [the refined framing argument](framing-genus.md) now proves that this horizontal invariant is identically zero, including its refinement, at every prime rank on $E(n)$ for $n\ge3$. Its rank-two $E(3)$ borderline uses the completed collision calculation. The geometric model below remains valid; its prime-rank numerical evaluation is no longer open.
+
 ## Result
 
 Let $X=E(n)$, $n\ge2$, be a regular elliptic surface over $\mathbb P^1$ with section, integral fibers, no multiple fibers, and

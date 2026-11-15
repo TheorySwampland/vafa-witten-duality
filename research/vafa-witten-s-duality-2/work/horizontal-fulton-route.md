@@ -2,6 +2,8 @@
 
 Date: 2026-11-15. Status: functorial family identification and a general virtual-cycle reduction; awaiting independent review. This develops the [minimal-charge classification](minimal-charge.md) rather than repeating its pointwise proof. It supplies a new finite intersection problem at rank three and a uniform restriction on the missing Fulton components. No all-coefficient horizontal vanishing theorem is claimed.
 
+Continuation: [the refined framing theorem](framing-genus.md) now evaluates the total minimal-charge horizontal invariant as zero at every prime rank for $n\ge3$, including rank three on $E(3)$. Thus the residual integral below has known zero total value in those cases. The separate upper Fulton cycles are not identified with zero, and their geometric formulas remain useful for higher-charge work.
+
 ## Relative family
 
 Let $X=E(n)$, $n\ge2$, have a section, irreducible fibers and no multiple fibers. Write $F$ for its fiber and $K_X=(n-2)F$. Fix a rank $r$ and a fiber-suitable polarization as in the minimal-charge note. That note identifies every semistable sheaf of charge $(r,0,r)$ as

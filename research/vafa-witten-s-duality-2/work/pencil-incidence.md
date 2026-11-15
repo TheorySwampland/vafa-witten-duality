@@ -2,6 +2,8 @@
 
 Date: 2026-11-15. Status: an exact localized-Euler packaging and a regular-locus collision formula; awaiting independent review. The resulting integral has not been evaluated. This continues [the minimal-charge Fulton route](horizontal-fulton-route.md), without replacing its horizontal obstruction theory by the standard Quot theory.
 
+Continuation: [the refined framing argument](framing-genus.md) proves that the total integral is zero at every prime rank in the stated minimal-charge problem. The formulas below describe its geometric localization; they do not assert that every localized term separately vanishes. Its former rank-three numerical target is complete.
+
 ## Global localized integral
 
 Work on $X=E(3)$ and at charge $(r,0,r)$, with $r\ge3$. Put

@@ -1,0 +1,315 @@
+
+
+\section{Proof of the blowup formula for the \texorpdfstring{$\chi_y$}{χy}-genus} \label{sec: equivariant proof}
+
+In this section, we prove our main theorem, Theorem \ref{thm: main theorem}. For this, we apply Theorem \ref{thm: omega_j structure theorem} to the class $\Theta_y$ giving rise to the $\chi_y$-genus. Then, it is clearly enough to show that each power series $\Omega_n$ is constant and equal to the coefficient of $q^n$ in the power series $\mathsf{Y}_k$ appearing in Theorem \ref{thm: main theorem}. 
+To do this, we use the fact that by \eqref{eq: Gamma recursive}, the $\Omega_n$ can be uniquely determined from the equivariant theory of framed moduli spaces in Situation \ref{sit: framed main}.
+
+
+\begin{rem}
+	An easier version of the proof using the total Chern class $\Theta(-)= c(-)$ in place of $\Theta_y$ gives a direct proof of the blowup formula for virtual Euler characteristics. 
+\end{rem}
+
+In the rest of this section, we work in Situation $B$ and we let $\{\Omega_n\}$ denote the collection of power series obtained from Theorem \ref{thm: omega_j structure theorem} by the choice $\Theta=\Theta_y$. Note that, by definition, these are power series with coefficients in $\coeffs= \QQ(y)$.
+We recall the $\torus$-action on the moduli spaces $\Mc$ and $\Mhatc$ from \cite{NY_ICOB1}. 
+
+
+\begin{definition}[\textit{$\torus$-Action}]
+\label{def: torus action}
+\cite[\S 2 -- \S 3]{NY_ICOB1}
+Let $M$ be one of $\Mc$ or $\Mhatc$ and let $(E,\varphi) \in M$ be a framed sheaf. For $(t_1,t_2,e_1,\ldots,e_r)\in \torus \cong (\CC^*)^{2+r}$ we define the following:
+\begin{enumerate}
+    \item 
+    In the case of $M = \Mc$: Let $F_{t_1,t_2}$ denote the automorphism of $\PP^2$ defined via $[z_0:z_1:z_2] \mapsto [z_0 : t_1z_1:t_2z_2]$. In the case of $M=\Mhatc$: We denote again by $F_{t_1,t_2}$ the unique lift of this automorphism to $\widehat{\PP}^2$.
+    \item
+    In either case, we let $\varphi_{(t_1,t_2,e_1,\ldots,e_r)}$ denote the composition
+    \[
+        (F_{t_1,t_2}^{-1})^*E|_{\ell_\infty}\overset{(F_{t_1,t_2}^{-1})^*\varphi}{\longrightarrow} (F_{t_1,t_2}^{-1})^*\mathcal{O}_{\ell_{\infty}}^{\oplus r}
+        \overset{\sim}{\longrightarrow}
+        \mathcal{O}_{\ell_{\infty}}^{\oplus r}
+        \overset{\sim}{\longrightarrow}
+        \mathcal{O}_{\ell_{\infty}}^{\oplus r}
+    \]
+    where the middle arrow comes from the $(\CC^*)^2$-action on $\PP^2$ (respectively $\PPhat^2$), and the last arrow is $(x_1,\ldots,x_r)\mapsto (e_1x_1,\ldots,e_r x_r)$. 
+\end{enumerate}
+The action of $\torus$ on $M$ is defined by
+\[
+    (t_1,t_2,e_1,\ldots,e_r)\cdot(E,\varphi) 
+    = 
+    \big(\,(F_{t_1,t_2}^{-1})^*E,~ \varphi_{(t_1,t_2,e_1,\ldots,e_r)}\, \big). 
+\]
+\end{definition}
+
+
+\begin{notation}[\textit{$\torus$-Representations}]\label{not: T representations}
+We denote by $\tT_i$ and $\eT_a$, the one dimensional $\torus$-modules given respectively by
+\[
+    (t_1,t_2,e_1,\ldots,e_r)\mapsto t_i
+    \hspace{1cm}\mbox{and}\hspace{1cm}
+    (t_1,t_2,e_1,\ldots,e_r)\mapsto e_a.
+\]
+\end{notation}
+
+We now recall the description of the torus fixed points of the moduli spaces of framed sheaves on $\PP^2$ and $\PPhat^2$ given in \cite{NY_ICOB1}. We also recall their description of the equivariant $K$-theory class given by the restriction of the tangent bundle to each fixed point. The results are as follows:
+
+\begin{thm}\cite[Prop. 2.9 \& Thm. 2.11]{NY_ICOB1} \label{thm: fixed point and tangent spaces}
+Let $c = r - n[\pt]$ for $n\geq 0$ an integer. Then we have:
+\begin{enumerate}
+	\item The fixed points of $M(c)$ are in bijection to the set of $r$-tuples of Young diagrams $\bm{Y}=(Y_1,\ldots,Y_r)$ satisfying $\sum_{i=1}^r\abs{Y_i} = n$.	
+	\item Let $\bm{Y} =(Y_1,\ldots,Y_r)$ correspond to a fixed point of $M(c)$. The equivariant $K$-theory class of the restricted tangent bundle $\T_{M(c)}|_{\bm{Y}}$ is given by 
+    \[
+    	\sum_{a,b = 1}^ r \N^{\bm{Y}}_{a,b}(\tT_1,\tT_2),
+    \]
+    where $\N^{\bm{Y}}_{a,b}(\tT_1,\tT_2)$ is given by
+    \[
+        \eT_{b}\,\eT_{a}^{-1}\times \left\{\sum_{s\in Y_{a}}\left(\tT_1^{-l_{Y_{b}}(s)}\tT_2^{a_{Y_{a}}(s)+1}\right) + \sum_{t\in Y_{b}} \left(\tT_1^{l_{Y_{a}}(t)+1} \tT_2^{-a_{Y_{b}}(t) }\right) \right\}.
+    \]
+    Here, $a_Y (i,j) := \lambda_i -j$ and  $l_Y (i,j) :=  \lambda^t_j -i$ are the \emph{arm length} and \emph{leg length} of the box $(i,j)$ in $Y$, where $\lambda$ is the partition associated to $Y$ with transpose $\lambda^t$. 
+\end{enumerate}
+\end{thm}
+
+
+\begin{thm}\cite[Prop. 3.2 \& Thm. 3.4]{NY_ICOB1} \label{thm: fixed point and tangent spaces blowup}
+    Let $k,n\in \ZZ$ be integers and $\eCH_0 = [C]-\frac{1}{2}[\pt]$. If $\chat = r + k\eCH_0 - n [\pt]$, then we have:
+	\begin{enumerate}
+		\item The fixed points of $\Mhatc$ are in natural bijection to the set of triples $(\bm{Y},\bm{Z},\bm{k})$, where  $\bm{Y}=(Y_1,\ldots,Y_r)$ and $\bm{Z}=(Z_1,\ldots,Z_r)$ are $r$-tuples of Young diagrams and $\bm{k}=(k_1,\ldots,k_r)\in \ZZ^r$ such that 
+		\[
+		    \hspace{4em}\sum k_i = k,
+		    \hspace{1em}\mbox{and}\hspace{1em}
+		    \sum_{j=1}^r \big(\abs{Y_i} +\abs{Z_i}\big)+ \frac{1}{2r}\sum_{1\leq i<j\leq r}(k_i-k_j)^2 = n + \frac{k(r-k)}{2r}.
+		\]
+		\item Let $F$ be the fixed point of $\Mhatc$ given by $(\bm{Y},\bm{Z},\bm{k})$. The equivariant $K$-theory class of the restricted tangent bundle $\T_{\Mhatc}|_{F}$ is given by 
+		\[
+    		\sum_{a,b = 1}^r \mathrm{L}_{a,b}(\tT_1,\tT_2) 
+    		+
+    		\tT_1^{k_{b}-k_{a}} \N^{\bm{Y}}_{a,b}(\tT_1,\tT_2/\tT_1) 
+    		+
+    		\tT_2^{k_{b}-k_{a}}\N^{\bm{Z}}_{a,b}(\tT_1/\tT_2,\tT_2),
+		\]
+		where the expressions $N_{a,b}$ are defined as in Theorem \ref{thm: fixed point and tangent spaces} and 
+		\[
+            \mathrm{L}_{a,b}(\tT_1,\tT_2) = \eT_{b}\,\eT_{a}^{-1}\times \begin{dcases}\sum_{\substack{i,j\geq 0 \\ i+j\leq k_{a}-k_{b}-1}} \tT_1^{-i}\tT_2^{-j}, & \mbox{ if } k_{a} > k_{b};\\
+			\sum_{\substack{i,j\geq 0 \\ i+j\leq k_{b}-k_{a}-2}} \tT_1^{i+1}\tT_2^{j+1}, & \mbox{ if } k_{a} +1 < k_{b};\\
+			0, & \mbox { otherwise.}
+		    \end{dcases}
+		\]
+	\end{enumerate}
+\end{thm}
+
+\begin{ex}\label{rem: moduli spaces base cases}
+    From the dimension formula $c_1^2-2r\ch_2$, one can see that the spaces $M(r+0)$ and $\Mhat(r+0)$ consist of a collection of reduced points, while the spaces $\Mhat(r-k\eCH_0)$ are empty for $k>0$. From Theorems \ref{thm: fixed point and tangent spaces} and \ref{thm: fixed point and tangent spaces blowup}, it follows that in fact $M(r+0)$ and $\Mhat(r+0)$ consist of a single reduced point. Moreover, the universal sheaf $\mathcal{E}_0$ on $\PP^2\times M(r)\simeq\PP^2$ is isomorphic to a direct sum $\bigoplus_{i=1}^r\mathcal{O}_{\PP^2}\eT_i$. It follows that $\relhom(\mathcal{O}_{\pt},\mathcal{E}
+    _0)\simeq \bigoplus_{i=1}^r \eT_i$.
+\end{ex}
+\begin{prop}
+\label{prop: Gamma's are constant}
+The collection $\{\Omega_n\}$ obtained from applying Theorem \ref{thm: omega_j structure theorem} (the Weak Structure Theorem) to $\Theta = \Theta_y$ is a collection of elements from $\coeffs\psl\varepsilon_1,\varepsilon_2\psr$, where $\coeffs=\QQ(y)$. 
+\end{prop}
+\begin{proof}
+We prove by induction on $n$ that the $\Omega_n$ are constant in $\nu_1,\ldots,\nu_r$. For this, we use the inductive formula \eqref{eq: Gamma recursive}. For $n_0=0$, we get that 
+\[\Omega_0 = \int_{\Mhat(r-k\eCH_0)}\Theta(T^{\vir}).\]
+By Example \ref{rem: moduli spaces base cases}, the right hand side is equal to zero if $k\neq 0$, and equal to one if $k=0$ , therefore $\Omega_0$ is constant in either case. 
+Now let $n_0>0$ be fixed, and suppose we know that $\Omega_n$ lies in $\coeffs\psl\varepsilon_1,\varepsilon_2\psr$ for each $n<n_0$. 
+Then \eqref{eq: Gamma recursive} becomes 
+\begin{equation}\label{eq:Sigma constancy}
+	\Omega_{n_0}\left(\bigoplus_{i=1}^r \mathcal{O}_{\PP^2}\,\eT_i\right)
+	=
+	\int_{\Mhat(r-n_0[\pt]-k\epsilon_0)}\Theta(\T)- \sum_{n=0}^{n_0-1}\Omega_n \int_{M(r+(n-n_0)[\pt])}\Theta(\T).
+\end{equation}
+By Example \ref{rem: moduli spaces base cases}, we know that the left hand side is a power series in the variables $\{c_1(\eT_1),\ldots, c_1(\eT_r), c_1(\tT_1),c_1(\tT_2)\}$ which is symmetric in the $c_1(\eT_i)$ variables. We may equivalently write it as a power series in the variables $d_i := \ch(\eT_i)-1$ and $s_i:= \ch(\tT_i)-1$ via the substitutions $c_1(\eT_i) = \operatorname{log}(1+d_i)$ and $c_1(\tT_i) = \operatorname{log}(1+s_i)$, where we use the formal power series expansion of $\operatorname{log}(1+x)$. 
+
+We more closely examine the right hand side of \eqref{eq:Sigma constancy}. By definition of integration as a sum over fixed points, 
+we can rewrite each integral appearing on the right hand side as a sum 
+\[\sum_G \frac{\Theta(\T|_{G})}{\Eu(\T|_G)},\]
+where $G$ ranges over the fixed points of a given moduli space. 
+Note that for a nontrivial $\torus$-equivariant line bundle $L$ with $\alpha = c_1(L)$, we have
+\[\frac{\Theta_y(L)}{\Eu(L)} = \frac{1-ye^{-\alpha}}{1-e^{-\alpha}} = \frac{1}{\alpha}\operatorname{td}(\alpha) (1-ye^{-\alpha}).\]
+In particular, this fraction is well-defined. Write $e_i:=\ch(\eT_i)$ and $t_i:=\ch(\tT_i)$.
+Using Theorems \ref{thm: fixed point and tangent spaces} and \ref{thm: fixed point and tangent spaces blowup}, and examining the formulas given there, we find that each integral is a sum of products over terms of the form
+\[\frac{1-y(e_a/e_b) t_1^{i} t_2^{j}}{1-(e_a/ e_b) t_1^{i} t_2^{j}},\]
+where $a,b\in \{1,\ldots,r\}$, and where $(i,j)\neq (0,0)$ if $a=b$. We may rewrite each such term as a fraction of two coprime elements in $\coeffs[e_1,\ldots,e_r,t_1,t_2]$ by cancelling the potential negative powers of $e_b,t_1$ and $t_2$ appearing in numerator and denominator. After doing this, for each fraction with $a\neq b$ the denominator is now of one of the forms
+\begin{equation}\label{eq:appearingtemrs}
+e_b-e_at_1^it_2^j,\quad e_bt_1^{-i}-e_at_2^j,\quad e_b t_2^{-j}-e_at_1^i, \mbox{ or}\quad e_b t_1^{-i}t_2^{-j}-e_a,\end{equation}
+depending on which of the indices $i,j$ are positive. For $a=b$, the resulting denominator is a polynomial in only $t_1,t_2$. By the Gauss Lemma, each polynomial \eqref{eq:appearingtemrs} is irreducible in $\coeffs[e_1,\ldots,e_r,t_1,t_2]$ if $a\neq b$. Moreover, each such polynomial vanishes at $e_1= \cdots = e_r=t_1=t_2 = 1$. Changing variables to $d_i:=e_i-1$ and $s_i:=t_i-1$, we find that each expression in \eqref{eq:appearingtemrs} with $a\neq b$ gives rise to an irreducible polynomial that vanishes at the origin in $\coeffs[d_1,\ldots,d_r,s_1,s_2]$.
+
+
+
+Multiplying both sides of \eqref{eq:Sigma constancy} with all the denominators of the form \eqref{eq:appearingtemrs} appearing in the right hand side, we obtain an equality of the form 
+\begin{equation*}%\label{eq : polyrelref}
+P(d_1,\ldots,d_r,s_1,s_2)\, \Omega_{n_0}(d_1,\ldots,d_r,s_1,s_2) = Q(d_1,\ldots,d_r,s_1,s_2)
+\end{equation*}
+in the power series ring $\coeffs\psl s_1,s_2,d_1,\ldots,d_r\psr$, where $P$ and $Q$ are polynomials, and where the total degree of $Q$ with respect to the $d_i$ is at most the total degree of $P$ with respect to the $d_i$. Moreover, we may clear the common irreducible polynomial factors of $P$ and $Q$ and assume that they are relatively prime. We claim that then, $P$ and $Q$ are constant in the $d_i$. Indeed, $P$ is a product of terms \eqref{eq:appearingtemrs} and terms not involving the $d_i$, so each irreducible factor of $P$ that involves the $d_i$ satisfies the assumption of Lemma \ref{lem : polydivisible} below. Then, by that lemma, each such factor must also divide $Q$ as a polynomial, contradicting our relatively-prime assumption. It follows that also $\Omega = Q/P$ is independent of the $d_i$, which is what we wanted to show.  
+\end{proof}
+
+\begin{lem}\label{lem : polydivisible}
+Let $P,Q\in k[x_1,\ldots,x_n]$ be elements of a polynomial ring over the field $k$. Suppose that $P$ is irreducible and vanishes at the origin. Then if $P$ divides $Q$ in the power series ring $k\psl x_1,\ldots,x_n\psr$, it already divides $Q$ in $k[x_1,\ldots,x_n]$.
+\end{lem}
+\begin{proof}
+Let $I=(x_1,\ldots,x_n)$ be the ideal of the origin and consider the localization $k[x_1,\ldots,x_n]_I$. Since the completion $k[x_1,\ldots,x_n]_I\to k\psl x_1,\ldots,x_n\psr$ is faithfully flat, it follows that $P$ divides $Q$ in the power series ring if and only if it does so in the localization.\footnote{Note that the divisibility can be restated as the inclusion of ideals $(P)\subseteq (P,Q)$ being an isomorphism. By flatness the ideals play well with base change. By faithful flatness isomorphisms are preserved and reflected under base change.} In particular, there is some equality of the form $P\,R_1 = Q\, R_2$ in $k[x_1,\ldots,x_n]$, where $R_2\not\in I$. Since $P\in I$ by assumption, it cannot divide $R_2$, therefore $P$ divides $Q$ by unique factorization.   
+\end{proof}
+
+Using Proposition \ref{prop: Gamma's are constant}, one can already deduce Theorem \ref{thm: main theorem} for the Gieseker moduli spaces by taking appropriate limits in the $\varepsilon_i$-variables. We want to go further and prove the desired formula in Situation \ref{sit: framed main}. This will use the following result, which is nothing but a restatement of the rank $1$ case of Theorem \ref{thm: main theorem} for the framed moduli spaces.
+
+
+\begin{prop}\label{prop: rank1blowup}
+Let $\mathsf{W}(t_1,t_2,y,q)$ be the rank one (i.e. $r=1$) generating series for equivariant $\chi_y$-genera on the moduli spaces of framed sheaves on $\PP^2$. More precisely,
+\[\mathsf{W}(t_1,t_2,y,q):= \sum_{Y}\prod_{s\in Y}\left( \Theta_y(\tT_1^{-l_{Y}(s)}\tT_2^{a_Y(s)+1})\, \Theta_y(\tT_1^{l_{Y}(s)+1}\tT_2^{-a_Y(s)})\right) q^{\abs{Y}},\]
+where the sum ranges over all Young-diagrams $Y$.
+Then 
+\[\frac{W(t_1,t_2/t_1,y,q)\, W(t_1/t_2,t_2,y,q)}{W(t_1,t_2,y,q)}= \prod_{n=1}^{\infty}(1-(yq)^n)^{-1}.\]
+\end{prop}
+
+\begin{proof}
+Using the definition of $\Theta_y$, we find that
+
+\[\mathsf{W}(t_1,t_2,y,q) = \sum_{Y}\left(\prod_{s\in Y}\frac{1-y \,t_1^{l_{Y}(s)}t_2^{-1-a_Y(s)}}{1-t_1^{l_{Y}(s)}t_2^{-1-a_Y(s)}} \frac{1-y\,t_1^{-1-l_{Y}(s)}t_2^{a_Y(s)}}{1-t_1^{-1-l_{Y}(s)}t_2^{a_Y(s)}}\right) q^{\abs{Y}}.\]
+We define a function $\widetilde{\mathsf{W}}:=\widetilde{\mathsf{W}}(t,q,u,T)$ by renaming variables as follows:\footnote{Warning: The symbol $q$ plays different roles before and after the change of variables. The usage after the change of variables is in accordance with that from \cite{Ra_Wa}.}
+\[
+    t_1\mapsto t,\quad t_2\mapsto q^{-1},\quad y\mapsto u, \quad q\mapsto T/u.
+\]
+Then 
+\[\widetilde{\mathsf{W}}(t,q,u,T) = \sum_{Y}\left(\prod_{s\in Y} \frac{(1-u\, t^{l_Y(s)}q^{1+a_Y(s)})\,(1-u^{-1}t^{1+l_Y(s)}q^{a_Y(s)})}{(1-t^{l_Y(s)}q^{1+a_Y(s)})\,(1-t^{1+l_Y(s)}q^{a_Y(s)})}  \right)T^{\abs{Y}}.\]
+
+The desired formula now becomes 
+\begin{equation}\label{eq:rank1lemma}\frac{\widetilde{\mathsf{W}}(tq,q,u,T)\,\widetilde{\mathsf{W}}(t,tq,u,T)}{\widetilde{\mathsf{W}}(t,q,u,T)} = \prod_{n=1}^{\infty} (1-T^n)^{-1}.\end{equation}
+By the $(q, t)$-Nekrasov–Okounkov formula \cite[Thm. 1.3]{Ra_Wa}, we have the product expansion
+
+\[\widetilde{\mathsf{W}}(t,q,u,T) = \prod_{i,j,k\geq 1}\frac{(1-uq^it^{j-1}T^k)(1-u^{-1}q^{i-1}t^j T^k)}{(1-q^{i-1}t^{j-1}T^k)(1-q^it^j T^k)}.\]
+Expanding each occurrence of $\widetilde{\mathsf{W}}$ according to this formula and keeping track of all the factors proves \eqref{eq:rank1lemma}.
+\end{proof}
+
+\begin{proof}[{Proof of Theorem \ref{thm: main theorem} (the Main Theorem)}]
+Proposition \ref{prop: Gamma's are constant} states that each element of the collection $\{\Omega_n\}$ is a power series only in $c_1(\tT_1)$ and $c_1(\tT_2)$ over $\coeffs$. In particular, each $\Omega_n(\mathcal{E})$ is pulled back from $A^*(\pt)$ and does not involve any of the equivariant parameters $e_i$.
+Consequently, the main equation from Theorem \ref{thm: omega_j structure theorem} (the Weak Structure Theorem) implies that we have a relation of generating series
+\begin{align}
+    \label{eq: main theorem proof gen fun}
+    \sum_n \int_{\Mhat(r-k\epsilon_0-n[\pt])}\Theta(\T) \, q^{2r n-k(r+k)} 
+    =
+    \Big(\sum_n \Omega_n\, q^{2rn}\Big)
+    \cdot
+    \sum _n\int_{M(r-n[\pt])}\Theta(\T) \, q^{2r n}.
+\end{align}
+We wish to show that $\sum_n \Omega_n q^n$ is equal to $\mathsf{Y}_k$ as defined in the statement of the Main Theorem. 
+To do this, we will evaluate the equivariant integrals on both sides of equation \eqref{eq: main theorem proof gen fun} and specialize the equivariant parameters corresponding to the $\eT_i$.
+
+
+The integrals arising in equation \eqref{eq: main theorem proof gen fun} are computed by summing over the fixed points of the associated moduli spaces. By Theorems \ref{thm: fixed point and tangent spaces} and \ref{thm: fixed point and tangent spaces blowup} the contribution from each fixed point is a product of terms of the form $\theta(e_{b}/e_{a}\,t_1^{i_1}t_{2}^{i_2})$, where
+\[
+    \theta(x)
+    :=
+    \frac{1-y\,x^{-1}}{1-x^{-1}},
+\]
+ with $e_i=\ch(\eT_i)$ and $t_i=\ch(\tT_i)$.
+Now, taking limits in a fixed order, we observe
+    \begin{align}\label{eq: e limits in order}
+        \lim_{e_r\to 0}\cdots \lim_{e_{1}\to 0}
+        \theta\big(e_{b}/e_{a}\,t_1^{i_1}t_{2}^{i_2}\big)~
+        = 
+        \begin{cases}
+        	1, &\mbox{ if } a < b \\
+        	y, &\mbox{ if } a > b \\
+        	\dfrac{1-y\, t_1^{-i_1}t_2^{-i_2}}{1-t_1^{-i_1}t_2^{-i_2}}=\theta(t_1^{i_1}t_2^{i_2}),& \mbox{ if } a = b. 
+        \end{cases}
+    \end{align}
+
+
+We now consider the generating series associated to the moduli spaces $\Mc$. By the definition of the integral notation from Notation \ref{not: integral notation} combined with Theorem \ref{thm: fixed point and tangent spaces} (i) we have:
+\[
+    \sum_n\int_{M(r-n[\pt])}\Theta(\T) \, q^{ 2rn}
+    =
+    \sum_{\bm{Y}} \Theta\big(\T|_{\bm{Y}}\big)
+    \, q^{2r\sum_{i=1}^r \abs{Y_i}},
+\]
+where the sum ranges over $r$-tuples of Young-diagrams $\bm{Y} = (Y_1,\ldots,Y_r)$. Now, by Theorem \ref{thm: fixed point and tangent spaces} (ii), we can compute $\Theta\big(\T|_{\bm{Y}}\big)$ to be:
+\begin{align*}
+     \prod_{a,b = 1}^r
+     \left(
+        \prod_{s\in Y_{a}} \Theta\Big(\eT_{b}/\eT_{a} \tT_1^{-l_{Y_{b}}(s)}\tT_2^{a_{Y_{a}}(s)+1} \Big) 
+        \times
+        \prod_{t\in Y_{b}} \Theta\Big(\eT_{b}/\eT_{a} \tT_1^{l_{Y_{a}}(t) +1 }\tT_2^{-a_{Y_{b}}(t)} \Big) 
+     \right). 
+\end{align*}
+Using equation \eqref{eq: e limits in order} gives that 
+$\lim_{e_r\to 0}\cdots \lim_{e_{1}\to 0}\Theta\big(\T|_{\bm{Y}}\big)$ 
+is equal to:
+\begin{gather*}
+    \prod_{1\leq b < a \leq r} 
+    y^{\abs{Y_{a}}+\abs{Y_{b}}}
+    ~\cdot~
+    \prod_{a = 1}^r \prod_{s\in Y_{a}}
+    \theta\Big(t_1^{-l_{Y_{a}}(s)}t_2^{a_{Y_{a}}(s)+1}\Big) \theta\Big(t_1^{l_{Y_{a}}(s)+1}t_2^{-a_{Y_{a}}(s)}\Big)\\
+    = \prod_{a=1}^r \left(y^{(r-1)\abs{Y_a}} \prod_{s\in Y_a} \theta\Big(t_1^{-l_{Y_{a}}(s)}t_2^{a_{Y_{a}}(s)+1}\Big) \theta\Big(t_1^{l_{Y_{a}}(s)+1}t_2^{-a_{Y_{a}}(s)}\Big)\right).
+\end{gather*}
+We conclude that:
+\begin{equation}
+\label{eq:limitframedP2}
+\begin{aligned}
+    &\lim_{e_r\to 0}\cdots \lim_{e_{1}\to 0}~
+    \sum_n\int_{M(r-n[\pt])}\Theta(T) \; q^{2rn}\\
+    =& \left(
+    \sum_{Y} \left( \prod_{s\in Y} \theta\Big(t_1^{-l_{Y}(s)}t_2^{a_{Y}(s)+1}\Big) \theta\Big(t_1^{l_{Y_{a}}(s)+1}t_2^{-a_{Y_{a}}(s)}\Big)\right)(q^{2r}y^{r-1})^{\abs{Y}}\right)^r\\
+    =&\centering \left(\mathsf{W}(t_1,t_2,y,y^{r-1}q^{2r})\right)^r,
+\end{aligned}
+\end{equation}
+where $\mathsf{W}$ is as in Proposition \ref{prop: rank1blowup}.
+
+We now consider the generating series associated to the moduli spaces $\Mhatc$. By the definition of the integral notation from Notation \ref{not: integral notation} combined with Theorem \ref{thm: fixed point and tangent spaces blowup} (i) we have:
+\begin{equation}    \label{eq: Mhat gen fun comp}
+\begin{gathered}
+    \sum_n \int_{\Mhat(r-n[\pt]-k\epsilon_0)}\Theta(\T) \; q^{2rn-k(r+k)}\\  
+    =~
+    \sum_{(\bm{Y},\bm{Z},\bm{k})} \Theta(\T|_{(\bm{Y},\bm{Z},\bm{k})}) q^{2r\sum_{i=1}^r(\abs{Y_i}+\abs{Z_i})+ \sum_{1\leq i<j\leq r} (k_i-k_j)^2}.
+\end{gathered}\end{equation}
+Consider a fixed triple $(\bm{Y},\bm{Z},\bm{k})$. In the notation of Theorem \ref{thm: fixed point and tangent spaces blowup} (ii), we have
+\begin{align*}
+    \lim_{e_r\to 0}\cdots \lim_{e_{1}\to 0}
+	\Theta(\mathrm{L}_{a,b}(\tT_1,\tT_2)) 
+	&= 
+    {\begin{cases}
+    	y^{\binom{k_{a}-k_{b}+1}{2}}  &, \mbox{ if } a > b \mbox{ and } k_{a}>k_{b}\\
+    	y^{\binom{k_{b}-k_{a}}{2}}  &, \mbox{ if } a > b \mbox{ and } k_{a}+1<k_{b}\\
+    	 1 &, \mbox{ else.}
+    \end{cases}}\\
+    &= {\begin{cases}
+    y^{(k_{a}-k_{b})^2/2}y^{(k_{a}-k_{b})/2} &, \mbox{ if } a > b;\\
+    1 &, \mbox{ else.}
+    \end{cases}}
+\end{align*}
+In particular, we have the identity
+\[
+    \lim_{e_r\to 0}\cdots \lim_{e_{1}\to 0}
+    \prod_{a,b 
+    =1}^r\Theta(\mathrm{L}_{a,b}(\tT_1,\tT_2)) 
+    ~=~ 
+    y^{\sum_{a>b}(k_{a}-k_{b})^2/2}y^{\sum_{a>b}(k_{a}-k_{b})/2 }.
+\]
+
+Proceeding as before for $\N^{\bm{Y}}_{a,b}(-,-)$ gives that $\lim_{e_r\to 0}\cdots \lim_{e_{1}\to 0}\Theta(\T|_{(\bm{Y},\bm{Z},\bm{k})})$ is equal to
+\begin{align*}
+    &\prod_{a = 1}^r\left( 
+    y^{\abs{Y_a}(r-1)}
+    \prod_{s\in Y_{a}}
+    \theta\Big(t_1^{-l_{Y_{a}}(s)}(t_2/t_1)^{a_{Y_{a}}(s)+1}\Big) \theta\Big(t_1^{l_{Y_{a}}(s)+1}(t_2/t_1)^{-a_{Y_{a}}(s)}\Big)\right)
+    \\
+    &~\cdot~
+    \prod_{a=1}^r\left(  
+    y^{\abs{Z_a}(r-1)}
+    \prod_{s\in Z_{a}}
+    \theta\Big((t_1/t_2)^{-l_{Z_{a}}(s)}t_2^{a_{Z_{a}}(s)+1}\Big) \theta\Big((t_1/t_2)^{l_{Z_{a}}(s)+1}t_2^{-a_{Z_{a}}(s)}\Big)\
+    \right)
+    \\
+    &~\cdot~
+    y^{\sum_{a>b}(k_{a}-k_{b})^2/2}y^{\sum_{a<b}(k_{a}-k_{b})/2 }.
+\end{align*}
+Now, considering the generating series on the left hand side of \eqref{eq: Mhat gen fun comp}, we see that we can separate the sums over pairs of $r$-tuples of Young diagrams into $2r$ sums over Young diagrams after taking limits in the $e_i$.  In conclusion, we find that the limiting series is equal to
+\begin{align*}
+    \lim_{e_r\to 0}\cdots \lim_{e_1\to 0} \sum_n \int_{\Mhat(r-n[\pt]-k\epsilon_0)}&\Theta(\T) \; q^{2rn-k(r+k)}
+    \\
+    =&~
+    \Big( \mathsf{W}(t_1/t_2,t_2,y,y^{r-1}q^{2r})\cdot \mathsf{W}(t_1,t_2/t_1,y,y^{r-1}q^{2r})\Big)^r 
+    \\
+    &~\cdot~
+    \sum_{k_1+\cdots+k_r = k} (q^2y)^{\sum_{ i<j} (k_i-k_j)^2/2 } \, y^{\sum_{ i<j} (k_i-k_j)/2 }.
+\end{align*}
+Comparing this to equation \eqref{eq:limitframedP2} and using Proposition \ref{prop: rank1blowup} gives the desired result.
+\end{proof}
+
