@@ -1,6 +1,26 @@
 # A scalar modular remainder on E(3)
 
-Date: 2026-11-15. Status: exact reformulation and a new vanishing equivalence, awaiting independent review. The new geometric identity $Z_0=I_F$ eliminates the meromorphic ambiguity allowed by the earlier constraints. No all-coefficient geometric vanishing is proved here.
+Date: 2026-11-15. Status: exact reformulation and a vanishing equivalence, awaiting independent review. The geometric identity $Z_0=I_F$ eliminates the meromorphic ambiguity allowed by the earlier constraints. The subsequent endomorphism-cover theorem proves $Z_0=Z_1=I_F=0$; only the even-charge part of $I_0$ remains.
+
+## Current reduction
+
+The [endomorphism-cover theorem](endomorphism-cover.md) now proves $Z_0=Z_1=0$ at every coefficient, and the [determinant comparison](twisted-boundary.md) gives $I_F=0$ and all odd-charge $I_0$ coefficients zero. Together with the completed charges zero and two,
+
+$$
+I_0(\tau)=qA(q^2)
+$$
+
+for an unevaluated formal series $A$. The first possible term corresponds to $c_2=4$. The formulas below reduce to
+
+$$
+U_0=\tfrac12I_0-\tfrac1{16}D_2,\qquad U_F=\tfrac1{16}D_2,
+\qquad F_0^{\mathrm{PSU}}=I_0+2^{32}D_0,\quad
+F_F^{\mathrm{PSU}}=I_0-2^{32}D_0.
+$$
+
+The nonzero-degree electric identity requires $I_0=I_F=0$. Conversely, $I_0=0$ leaves only the evaluated eta expressions, which satisfy every clause of the target for the four algebraic fluxes. Thus the full rank-two target on the very general $E(3)$ is now equivalent to the single remaining statement $I_0=0$. Its generalized even-charge coefficients are not evaluated by the twisted-moduli theorem.
+
+The scalar and trace arguments below record the stronger modular restriction discovered before the two shell series were evaluated. Their conclusions remain correct; their analytic countermodels are excluded by the proved geometry.
 
 ## Remaining geometric data
 

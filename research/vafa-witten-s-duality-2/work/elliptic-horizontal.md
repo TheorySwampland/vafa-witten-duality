@@ -4,6 +4,8 @@ Date: 2026-11-15. Status: exact finite-coefficient vanishing and a remaining all
 
 Continuation: [the point-collision calculation](horizontal-collision.md) proves the $c_2=2$ zero-flux coefficient vanishes. The newer [determinant comparison](twisted-boundary.md) proves $I_0=I_F$ at every odd second Chern class and identifies $Z_0=I_F$ at every coefficient. The finite vanishing argument below remains valid. The current support bounds are $I_0=O(q)$ and $I_F=O(q^3)$, and the $c_2=4$ coefficient of $I_0$, at exponent $q^1$, is the first remaining comparison.
 
+Further continuation: [the endomorphism-cover theorem](endomorphism-cover.md) proves $Z_0=Z_1=0$ and hence $I_F=0$ and every odd-charge $I_0$ coefficient zero. Only even zero-flux horizontal charges remain. The finite-range and failed ample-twist arguments below document the earlier route; they do not limit the new all-coefficient conclusion for $I_F$.
+
 ## Exact cancellation within the Mochizuki range
 
 Use $K=F$, $\chi(\mathcal O_X)=3$, $F^2=0$, and the only Seiberg–Witten basic classes $0,F$, with values $1,-1$. For determinant $c=mF$ and second Chern class $N$,

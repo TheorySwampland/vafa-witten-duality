@@ -2,6 +2,8 @@
 
 Date: 2026-11-15. Status: new all-coefficient geometric comparison and an exact finite localization calculation; awaiting independent review. The general S-duality proposition remains unresolved.
 
+Continuation: [the endomorphism-cover theorem](endomorphism-cover.md) now proves $Z_0=Z_1=0$ at every charge. Combined with the comparisons below, it gives $I_F=0$ and vanishing of every odd-charge $I_0$ coefficient. The finite calculations in this note are retained as exact earlier boundary results; higher twisted coefficients are no longer an open target.
+
 The first twisted shell is identified with an existing horizontal series:
 
 $$

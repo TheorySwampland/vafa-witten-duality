@@ -2,7 +2,7 @@
 
 Research date: 2026-11-15. **Status: unresolved; exploration remains active. All new deductions await independent review.**
 
-The research proceeds under the corrected normalization in [the authoritative input](../input/23-vafa-witten-s-duality.md). The previous quartic-K3 counterexample is inapplicable. On the specified elliptic surfaces, every flux of nonzero fiber degree is evaluated at every prime rank. On rank-two $E(3)$, a new exact determinant comparison identifies $Z_0=I_F$ and proves $I_0=I_F$ at every odd charge. Combining that geometric identity with the modular-group relations shows that the full target on a very general $E(3)$ is equivalent to vanishing of four residual series. This vanishing and the general proposition remain unresolved.
+The research proceeds under the corrected normalization in [the authoritative input](../input/23-vafa-witten-s-duality.md). The previous quartic-K3 counterexample is inapplicable. On the specified elliptic surfaces, every flux of nonzero fiber degree is evaluated at every prime rank. The new rank-two theorem on a very general $E(3)$ proves $Z_0=Z_1=I_F=0$ at every charge and vanishing of every odd-charge $I_0$ coefficient. Its proof treats complete proper twisted moduli, including their torsion-free boundary. This special case now reduces to the generalized even-charge zero-flux horizontal series, beginning at $c_2=4$. The general proposition remains unresolved.
 
 ## All-prime elliptic projection
 
@@ -68,7 +68,7 @@ $$
 -i2^{16}\eta((\tau+1)/2)^{-36}+I_0-I_F.
 $$
 
-The [horizontal note](../work/elliptic-horizontal.md) proves vanishing for $I_F$ coefficients with $c_2<6$ and for $I_0$ at odd $c_2<6$ and $c_2=0$. The [point-collision calculation](../work/horizontal-collision.md) proves $[q^{-1}]I_0=0$, the strictly semistable $c_2=2$ coefficient. The new [determinant comparison](../work/twisted-boundary.md) proves equality of $I_0$ and $I_F$ at every odd second Chern class, without evaluating the universal functions. Their difference is therefore supported only at even charges. Its first remaining coefficient is $c_2=4$, at exponent $q^1$.
+The [point-collision calculation](../work/horizontal-collision.md) proves $[q^{-1}]I_0=0$, the strictly semistable $c_2=2$ coefficient, in addition to the known charge-zero vanishing. The [determinant comparison](../work/twisted-boundary.md) proves equality of $I_0$ and $I_F$ at every odd second Chern class, without evaluating the universal functions. The complete twisted vanishing theorem below now gives $I_F=0$, so every odd-charge $I_0$ coefficient vanishes. The first remaining coefficient is $c_2=4$, at exponent $q^1$.
 
 The charge-two proof uses the explicit point-Quot scheme, Siebert's formula for the full Fulton class, and an exact ordered-flag cycle identity. The terms reduce to a projective-bundle integral over the canonical elliptic fiber. Homogeneity and invariance under tensoring the source bundle force that integral to vanish. This avoids the previously proposed global splitting of obstruction theories and extends the result to all the stated sectioned $E(3)$ surfaces with irreducible fibers, without a Picard-rank-two restriction. The [incidence derivation](../work/collision-incidence.md) gives the same cycle calculation on a smooth support-diagonal resolution.
 
@@ -84,15 +84,31 @@ Together with the evaluated sectors and translation cancellation, this equality 
 
 The [surface-class comparison](../work/horizontal-comparison.md) identifies the normalized horizontal coefficient as $e^{\mathrm{vir}}(P_\nu^0)/\chi_\nu$. Its expansion contains Joyce's homogeneous surface-class Euler pairing plus explicit higher-relative-Chern terms. Their general semistable vanishing is not proved; the charge-two result computes their total contribution in that example without assuming termwise vanishing.
 
-The new [charge-four classification](../work/horizontal-charge-four.md) gives exactly three double-dual types: the trivial bundle with a length-four point defect, a charge-two Serre bundle with a length-two defect, and a slope-stable charge-four bundle. It provides proper Quot/GIT models and an explicit affine-line extension stratum with attachment to the punctual type. The entire [slope-stable bundle locus](../work/charge-four-bundle.md) is smooth of dimension seven and has ordinary Euler characteristic zero, including doubled and nodal supporting fibers. The full proper pair space has components of different dimensions. Its horizontal virtual Euler number still requires their scheme-theoretic attachment and Fulton class; the open Euler calculation cannot be substituted for that operation.
+The [charge-four classification](../work/horizontal-charge-four.md) gives exactly three double-dual types: the trivial bundle with a length-four point defect, a charge-two Serre bundle with a length-two defect, and a slope-stable charge-four bundle. It provides proper Quot/GIT models and an explicit affine-line extension stratum. The entire [slope-stable bundle locus](../work/charge-four-bundle.md) is smooth of dimension seven and has ordinary Euler characteristic zero, including doubled and nodal supporting fibers. At the generic punctual–Serre attachment, the [local-cone calculation](../work/charge-four-gluing.md) proves the exact formal equation $(tu,tv)$ and computes its Segre and virtual-cycle combination. Deep collision loci and global gluing remain. The open Euler calculation cannot replace this virtual-class operation.
 
-At every rank $r>1$ on $E(n)$, $n\ge2$, the [minimal-charge theorem](../work/minimal-charge.md) proves that no semistable trivial-determinant sheaf has $0<c_2<r$, and that all sheaves at $c_2=r$ are evaluation kernels of length-$r$ point sheaves. The [family continuation](../work/horizontal-fulton-route.md) upgrades this to a functorial point-Quot presentation of the horizontal pair scheme, including nonreduced bases, and gives its precise obstruction correction. On $E(3)$ only three Fulton components occur at every rank. At rank three the standard component vanishes, leaving two localized tautological integrals on single-fiber support. These are a new finite higher-rank target, not a completed vanishing calculation.
+At every rank $r>1$ on $E(n)$, $n\ge2$, the [minimal-charge theorem](../work/minimal-charge.md) proves that no semistable trivial-determinant sheaf has $0<c_2<r$, and that all sheaves at $c_2=r$ are evaluation kernels of length-$r$ point sheaves. The [family continuation](../work/horizontal-fulton-route.md) upgrades this to a functorial point-Quot presentation of the horizontal pair scheme, including nonreduced bases, and gives its precise obstruction correction. On $E(3)$ only three Fulton components occur at every rank. At rank three the standard component vanishes. The [pencil-incidence formula](../work/pencil-incidence.md) packages the remainder as a global localized-Euler operation and reduces its regular part to the explicit collision factor $2\Delta_{123}-h(\Delta_{12}+\Delta_{13}+\Delta_{23})$. Nonregular modules and nodal fibers remain; this higher-rank integral is not yet evaluated.
 
 ## Zero-fiber electric sector
 
-The [twisted-sector reduction](../work/fiber-zero-twisted.md) uses actual marked-section monodromy and explicit smooth Weierstrass comparison surfaces. On rank-two $E(3)$, all nonalgebraic zero-fiber sectors are one of two geometric series $Z_0,Z_1$. The new [boundary comparison](../work/twisted-boundary.md) proves $Z_0=I_F$ at every coefficient. Its key step is to twist an algebraic representative of the nontrivial shell and a fiber-line representative so that their squares, canonical pairings and all Mochizuki numerical inputs agree, while the required positivity holds. The twist is chosen separately for each coefficient. A second comparison gives the all-odd-charge $I_0=I_F$ result above.
+The [twisted-sector reduction](../work/fiber-zero-twisted.md) identifies all nonalgebraic zero-fiber sectors with two geometric series $Z_0,Z_1$. The new [endomorphism-cover theorem](../work/endomorphism-cover.md) proves
 
-An independent exact toric localization calculation evaluates the virtual-dimension-nine odd-shell coefficient as $42174-42174=0$. The resulting support bounds are $Z_0=I_F=O(q^3)$ and $Z_1=O(q^{5/2})$. These are formal bounds; the remaining series have not been proved convergent.
+$$
+Z_0=Z_1=0
+$$
+
+at every charge on a very general $E(3)$. This is a complete virtual-Euler vanishing argument, rather than a calculation on a smooth open locus.
+
+The [twisted obstruction argument](../work/twisted-spectral.md) uses the nontrivial order-two Brauer class to exclude rank-one twisted subobjects. Every rank-two object is therefore stable. A nonzero trace-free canonical-valued endomorphism would split the Brauer class over a rational quadratic extension of the elliptic base; Ulmer's theorem and a torsor descent argument exclude that extension. Thus the entire proper moduli space is smooth, including non-locally-free sheaves, and its virtual Euler number is its ordinary Euler number.
+
+In even fiber degree, the generic endomorphism algebra is a quadratic field whose smooth projective curve has positive genus. Its integral order defines a canonical finite double cover of the base for each sheaf. The [family construction](../work/spectral-family.md) gives an algebraic support map on finitely many strata at each fixed charge. A fixed-cover fiber has a finite étale marking double cover, on which the generalized Jacobian acts by tensoring the associated rank-one module. Stabilizers lie in the affine kernel of the map to the normalization's positive-dimensional Jacobian. Every orbit therefore has Euler characteristic zero. Constructible Euler integration and descent through the marking torsor prove the claimed vanishing on the complete moduli space. This module construction retains boundary objects without a Fourier–Mukai sheaf assumption.
+
+The [determinant comparison](../work/twisted-boundary.md) proves $Z_0=I_F$ at every coefficient. Its key step twists representatives so that their squares, canonical pairings and all Mochizuki numerical inputs agree, while the required positivity holds. A second comparison gives $I_0=I_F$ at every odd charge. Consequently the new theorem yields
+
+$$
+I_F=0,\qquad [q^{N-3}]I_0=0\quad(N\text{ odd}).
+$$
+
+The earlier exact toric localization calculation, including the cancellation $42174-42174=0$ at virtual dimension nine, is retained with reproducible code and source provenance. The new theorem subsumes those finite twisted support bounds. The zero twisted series have all required analytic properties; convergence of the remaining $I_0$ is not established.
 
 For a very general surface, put $J=I_0+I_F$, $M_0=2^{32}+2^{16}-2$, and $M_1=2^{32}-2^{16}$. Once $I_0=I_F$, the remaining zero-electric transformation is the single coupled relation
 
@@ -109,7 +125,7 @@ $$
 I_0=I_F=Z_0=Z_1=0.
 $$
 
-This deduction allows meromorphic poles and does not assume negative-weight holomorphy. The earlier nonzero meromorphic test functions violate $Z_0=I_F$ and are excluded by the new geometry. The equivalence does not prove geometric vanishing: it identifies the exact remaining requirement, and any nonzero coefficient would disprove this special case.
+This deduction allows meromorphic poles and does not assume negative-weight holomorphy. The earlier nonzero meromorphic test functions violate $Z_0=I_F$ and are excluded by geometry. With the new theorem, three of the four series already vanish. The full target on this surface is therefore equivalent to the single remaining statement $I_0=0$. Its only possible terms are even second Chern classes, and the completed charges zero and two give the form $I_0=qA(q^2)$.
 
 ## Analytic progress
 
@@ -149,7 +165,7 @@ The [self-dual defect calculation](../work/self-dual-defect.md) restricts that d
 
 The [ribbon trace](../work/ribbon-trace.md) gives exact all-size insertion kernels, and the [ribbon moment identity](../work/ribbon-bound.md) cancels their high polynomial growth. The new [classical-profile calculation](../work/classical-profile.md) evaluates the full bulk one-point trace by theta functions, derives a classical profile factorization, and computes its first connected correction. It then sums the complete one-transfer first response over every background partition and every ribbon length. Both needed Laurent coefficients, $u$ and $u^{-1}$, are explicit contour expressions involving logarithms and a dilogarithm, with positive cusp-convergence radius.
 
-This includes the proper rational contribution previously missing from the bare-sector argument. The [profile Ward calculation](../work/profile-ward.md) also establishes fixed-mass convergence and pole cancellation. A further [two-edge calculation](../work/two-edge-response.md) evaluates the complete connected rank-three sector with one ribbon on each distinct color edge as a convergent double contour. The connected subtraction cancels all single-profile corrections, leaving the thermal cross-covariance and an explicit endpoint interaction. Both ribbon-length sums and all contact moves are included. Equal-partition and same-edge second-response sectors remain; no convergence claim is made for the full $R_3$.
+This includes the proper rational contribution previously missing from the bare-sector argument. The [profile Ward calculation](../work/profile-ward.md) also establishes fixed-mass convergence and pole cancellation. The [two-edge calculation](../work/two-edge-response.md) evaluates the complete connected rank-three sector with one ribbon on each distinct color edge as a convergent double contour, including all contact moves. The [diagonal calculation](../work/diagonal-response.md) also evaluates the complete equal-partition connected sector: an exact rank-one factorization cancels its arm/leg terms after the connected expression is assembled. It evaluates the full first-response subtraction as well. Only the one-edge second insertions and same-edge two-transfer sector remain; no convergence claim is made for the full $R_3$.
 
 ## Modular reduction
 
@@ -157,6 +173,6 @@ The [modular constraint note](../work/modular-constraint.md) combines the exact 
 
 ## Remaining target
 
-The full proposition still requires each individual electric sector on every specified surface and prime rank, actual cusp convergence, global meromorphic continuation, and its exact S-identity. On rank-two $E(3)$ the next horizontal coefficient is $c_2=4$; all odd-charge comparisons are complete, but the required all-series vanishing remains. The parallel analytic target is the remaining second-response sectors of $R_3$, with the grouped-residue approach retained as another route. No general resolution or counterexample is claimed.
+The full proposition still requires each individual electric sector on every specified surface and prime rank, actual cusp convergence, global meromorphic continuation, and its exact S-identity. On rank-two very general $E(3)$, all residual twisted series and the nonzero fiber-line horizontal series are now zero. The remaining target is the generalized even-charge zero-flux horizontal series, starting at $c_2=4$. The parallel analytic target is the remaining one-edge second-response terms of $R_3$. No general resolution or counterexample is claimed.
 
 The [research-state record](../work/README.md) lists the durable derivations and continuation targets. The unit remains active, with no claimed general resolution.
