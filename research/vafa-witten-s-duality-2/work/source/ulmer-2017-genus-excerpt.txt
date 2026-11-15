@@ -1,0 +1,118 @@
+Douglas Ulmer, Rational curves on elliptic surfaces.
+Journal of Algebraic Geometry 26 (2017), 357-377.
+DOI: https://doi.org/10.1090/jag/680
+Author-published PDF: https://dlulmer.github.io/research/papers/2017a.pdf
+Author index linking this PDF: https://dlulmer.github.io/research/index.html
+Retrieved 2026-11-15.
+Local PDF: ulmer-2017-rational-curve.pdf
+SHA256: 70215ba5a8c94912bc01dc21d26997084091cf478f03fdae49e8843317dafe70
+Extraction: pdftotext -layout; mathematical glyphs may be imperfect.
+Applicability: The published theorem concerns rational curves. The low-genus
+fiberwise differential argument in ../low-genus-source.md is a new deduction.
+The final published degree-one branch calculation differs from arXiv v3.
+
+
+Proposition 4.4, printed page 368 (PDF page 12)
+===============================================
+
+           4.4. Proposition. Let p(t) ∈ C[t] be a polynomial of degree ≤ d − 3 and
+     let
+                                                                              
+                                 (t − λ)dtdx (α − βt)dsdx (2d βx)dsdt
+                  ω = p(t)                  +            +                         .
+                                      2y          2y           2y
+     Then ω is a regular 2-form on a neighborhood of s = 0 in Z o , and it extends
+     to a section of φ∗ (Ω2Z ) over a neighborhood of 0 ∈ A1s . Similarly,
+                                                i · · · dsN ∧ ω
+                                      ds1 · · · ds
+
+     extends to a section of Φ∗ (ΩN
+                                  X
+                                    +1
+                                       ) in a neighborhood of b ∈ B.
+        Proof. Let f = x3 +(a+sã)x+(b+sb̃)−y 2 . It is obvious that fy ω = −2yω
+     is everywhere regular on Z o . Straightforward calculations (sketched below)
+     show that fx ω, fs ω, and ft ω are also everywhere regular on Z o . Since Z o
+     is smooth in a neighborhood of s = 0, this shows that ω is a regular 2-form
+     on that neighborhood. That it extends to a neighborhood of s = 0 in Z
+     follows from similar calculations. The last sentence of the proposition follows
+     immediately from what precedes it.
+
+
+Basis statement in 4.5, printed page 369 (PDF page 13)
+======================================================
+
+        4.5. Note that we have constructed (d − 2)N linearly independent sections
+     of Φ∗ (ΩNX
+                +1
+                   ) in a neighborhood of b. The dimension count in Proposition 4.2
+     shows that they are a basis. It is evident that at a general point x ∈ X , these
+     sections span a subspace of the ﬁber of ΩN  X
+                                                   +1
+                                                      of dimension N .
+
+
+Corollary 5.2, printed page 371 (PDF page 15)
+=============================================
+
+        5.2. Corollary. The image of the composed rational map
+                                         i     j×k
+                                     C −→ X −→ P1j × P1k
+     is a rational curve which meets A1j × A1k and maps with positive degree to P1j .
+         Proof. Indeed, Proposition 5.1 shows that the ﬁbers of (j × k) ◦ i have
+     dimension at least N , so its image is a curve or a point. It cannot be a point
+     because for any b ∈ B, the image of {b} × P1 in Eb is a rational multisection
+     which is not the zero section, and the image of this curve in P1j × P1k maps
+     surjectively to the factor P1j . It is thus a curve which maps with positive
+     degree to P1j , and it is clearly rational. Moreover, the subset of Eb where
+     k = ∞ is the zero section, so the image of (j × k) ◦ i meets the ﬁnite part of
+     P1j × P1k .                                                                  
+
+
+Branch-value dominance, printed page 372 (PDF page 16)
+======================================================
+
+     The map P1t → P1j sends t to j = 6912A(t)3 /(4A(t)3 + 27B(t)2 ). For a generic
+     b this has degree 12d and is branched in triples over j = 0, in pairs over
+     j = 1728, and has a single ramiﬁcation point with index e = 2 over 10d − 2
+     other values of j. As b varies, these 10d − 2 points ﬁll out an open set in
+     the (10d − 2)th symmetric power of P1 . (See [CD86, 3.1 and 3.3].)
+
+
+Degree-one case and odd branch count, printed page 373 (PDF page 17)
+====================================================================
+
+        We now consider two cases depending on whether the degree of Z → P1j is 1
+     or > 1. If the degree is 1, then Z is the graph of a rational function k = f (j).
+     Let Z̃ ⊂ F be i(Υb (b × P1 )), so that Z̃ is the unique component of Ψ−1  b (Z)
+     with positive degree over Pt . Then Z̃ is the graph of the rational function
+                                  1
+
+
+                                           B(t)
+                                      x=        f (j(t)).
+                                           A(t)
+
+     We claim that for general b, Z̃ meets the curve Ỹ with odd multiplicity in > 4
+     points. This implies that the inverse image of Z̃ in Eb is irreducible and has
+     positive geometric genus, a contradiction. To check the claim, assume that b
+     is such that B has distinct zeroes and let β be the order of vanishing of f at
+     j = 1728. Then Z̃ is the graph of
+
+                                           B(t)2β+1
+                                     x=             g(t)
+                                             A(t)
+
+     where g(t) is regular and non-zero at the zeroes of B. If β < 0, then Z̃ meets
+     x = ∞ with odd multiplicity at the 6d zeroes of B, establishing our claim. So
+     we may assume β ≥ 0. The restriction of x3 + Ax + B to Z̃ is
+
+                           B(t)6β+3
+                                    g(t)3 + B(t)2β+1 g(t) + B(t).
+                            A(t)3
+
+     If β > 0, this vanishes simply at the 6d zeroes of B. If β = 0, it also vanishes
+     simply at zeroes of B where g(t) = −1. Finally, if β = 0 and t is a zero of B
+     where g(t) = −1, then a short calculation shows that for most A, the function
+     under consideration vanishes to order 3. Thus, for generic b, Z̃ meets the
+     branch locus Ỹ to odd order in 6d points, yielding the desired contradiction.

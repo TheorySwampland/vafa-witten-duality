@@ -2,7 +2,7 @@
 
 Research date: 2026-11-15. **Status: unresolved; exploration remains active. All new deductions await independent review.**
 
-The research proceeds under the corrected normalization in [the authoritative input](../input/23-vafa-witten-s-duality.md). The previous quartic-K3 counterexample is inapplicable. On the specified elliptic surfaces, every flux of nonzero fiber degree is evaluated at every prime rank. The new rank-two theorem on a very general $E(3)$ proves $Z_0=Z_1=I_F=0$ at every charge and vanishing of every odd-charge $I_0$ coefficient, including all torsion-free boundary objects. A refined polynomial argument also proves minimal-positive-charge horizontal vanishing at every prime rank on $E(n)$, $n\ge3$. The rank-two $E(3)$ case now reduces to the generalized even-charge zero-flux horizontal series, beginning at $c_2=4$. The general proposition remains unresolved.
+The research proceeds under the corrected normalization in [the authoritative input](../input/23-vafa-witten-s-duality.md). The previous quartic-K3 counterexample is inapplicable. On the specified elliptic surfaces, every flux of nonzero fiber degree is evaluated at every prime rank. At rank two and every height $n\ge3$, the new genus and endomorphism-cover arguments prove that all even-fiber nontrivial Brauer invariants vanish on very general $E(n)$. An explicit comparison family then gives $I_F=0$ and vanishing of every odd-charge $I_0$ coefficient on all sectioned nodal $E(n)$. A refined polynomial argument also proves minimal-positive-charge horizontal vanishing at every prime rank. The even-charge zero-flux horizontal series remains; on $E(3)$ its first unknown coefficient is $c_2=4$. The general proposition is unresolved.
 
 ## All-prime elliptic projection
 
@@ -138,6 +138,28 @@ $$
 
 This deduction allows meromorphic poles and does not assume negative-weight holomorphy. The earlier nonzero meromorphic test functions violate $Z_0=I_F$ and are excluded by geometry. With the new theorem, three of the four series already vanish. The full target on this surface is therefore equivalent to the single remaining statement $I_0=0$. Its only possible terms are even second Chern classes, and the completed charges zero and two give the form $I_0=qA(q^2)$.
 
+## Extension to every elliptic height
+
+The new [low-genus theorem](../work/low-genus-bisection.md) proves that every irreducible bisection on a very general sectioned $E(n)$, $n\ge3$, has geometric genus at least $n-2$. This is a deduction from Ulmer's explicit global differential forms, not a statement attributed to his published rational-curve theorem. If a genus-$g<n-2$ family dominated the surface moduli, those forms would produce $n-2$ independent holomorphic one-forms on each normalized curve unless all their pullbacks vanished. Vanishing puts the family in Ulmer's distribution. The fixed image in the $(j,k)$ plane is then forced to be a rational graph, and its Weierstrass equation has odd branching at all $6n$ zeros of the coefficient $B$, a contradiction. The published source and precise excerpts are retained locally.
+
+A trace-free canonical-valued endomorphism of a nontrivial rank-two twisted sheaf would split its Brauer class over a quadratic base cover of genus at most $n-3$. The new bisection bound and the torsor descent argument exclude that splitting. Thus all these twisted moduli are unobstructed. In even fiber degree their endomorphism-cover normalization has genus at least $n-2$, so the complete Picard-action proof applies and their virtual Euler numbers vanish at every charge.
+
+The [all-height comparison](../work/all-height-horizontal.md) transports that zero to ordinary horizontal invariants. It uses the explicit family
+
+$$
+y^2=x^3+(2+t^{2j}R(t))x+(t^{2j}-R(t)),
+\qquad
+P=(t^{-2j},t^{-3j}+t^j),
+$$
+
+where $j=4k-n\in\{0,\ldots,7\}$ and $k$ is odd. The [family construction](../work/section-comparison-family.md) proves generic nodality and that $a=P-B-(n+j)F$ has square $-8k$ and nonzero mod-two class. Two exact Mochizuki comparisons give
+
+$$
+\boxed{I_F=0,\qquad [q^{N-n}]I_0=0\quad(N\text{ odd})}
+$$
+
+on every sectioned nodal $E(n)$, including surfaces of larger Picard rank. The zero-flux comparison uses odd Euler characteristic and identical universal inputs on the target surface itself, so it does not assume a coprime deformation theorem for zero flux. Even zero-flux charges remain outside this argument.
+
 ## Generalized blowup route
 
 The [odd-exceptional theorem](../work/exceptional-horizontal.md) proves the stable horizontal series $\widehat I_e$ is zero at every charge after blowing up a point on a smooth fiber away from the section. It extends the twisted cover argument to the blowup and matches its twisted and ordinary determinants through Mochizuki's numerical inputs.
@@ -191,7 +213,7 @@ The [ribbon trace](../work/ribbon-trace.md) gives exact all-size insertion kerne
 
 This includes the proper rational contribution previously missing from the bare-sector argument. The [profile Ward calculation](../work/profile-ward.md) establishes fixed-mass convergence and pole cancellation. The [two-edge calculation](../work/two-edge-response.md) evaluates the complete connected rank-three sector with one ribbon on each distinct edge, including all contacts. The [diagonal calculation](../work/diagonal-response.md) evaluates the complete equal-partition connected sector and the full first-response subtraction. The [same-edge block calculation](../work/same-edge-response.md) also evaluates the contact-inclusive double-creation contribution with positive convergence radius.
 
-The sole unclosed analytic term is now the explicit [physical Ext-ratio variation](../work/regular-variation.md), expressed through linear Heisenberg currents and a quartic fermion Jack connection. Its Fourier/contact trace still requires evaluation or a convergence bound. A tempting direct same-edge contact shortcut failed and is preserved with a counterexample; the corrected creation-operator calculation includes those contacts. No full $R_3$ convergence or quadratic identity is claimed.
+The [linear-current calculation](../work/linear-current-response.md) now evaluates every linear Heisenberg term of the physical Ext-ratio variation, with all background, ribbon and contact sums included and a positive convergence radius. Its diagonal terms exhaust the first-response normalization. The sole unclosed analytic term is therefore the explicit quartic Jack-connection trace from [the variation formula](../work/regular-variation.md), with no additional diagonal subtraction. A direct same-edge contact shortcut failed and is preserved with a counterexample; the corrected creation-operator calculation retains those contacts. No full $R_3$ convergence or quadratic identity is claimed.
 
 ## Modular reduction
 
@@ -199,6 +221,6 @@ The [modular constraint note](../work/modular-constraint.md) combines the exact 
 
 ## Remaining target
 
-The full proposition still requires each individual electric sector on every specified surface and prime rank, actual cusp convergence, global meromorphic continuation, and its exact S-identity. On rank-two very general $E(3)$, the only remaining series is the generalized even-charge zero-flux horizontal one. Its next coefficient is $c_2=4$; the generalized blowup wall identity offers an all-charge route. The parallel analytic target is the explicit regular-variation trace in $R_3$. No general resolution or counterexample is claimed.
+The full proposition still requires each individual electric sector on every specified surface and prime rank, actual cusp convergence, global meromorphic continuation, and its exact S-identity. On rank-two very general sectioned $E(n)$, the only unevaluated sector is the generalized even-charge zero-flux horizontal one. At $n=3$ its next coefficient is $c_2=4$; the generalized blowup wall identity offers an all-charge route. The parallel analytic target is the quartic Jack-connection trace in $R_3$. No general resolution or counterexample is claimed.
 
 The [research-state record](../work/README.md) lists the durable derivations and continuation targets. The unit remains active, with no claimed general resolution.
