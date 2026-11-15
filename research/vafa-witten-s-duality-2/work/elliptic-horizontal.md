@@ -2,7 +2,7 @@
 
 Date: 2026-11-15. Status: exact finite-coefficient vanishing and a remaining all-coefficient identity; awaiting independent review. The target is the normalized horizontal difference $I_0-I_F$ on the rank-two $E(3)$ example in [the elliptic target](elliptic-target.md). No full vanishing theorem is claimed here.
 
-Continuation: [the point-collision calculation](horizontal-collision.md) now proves the previously uncovered $c_2=2$ zero-flux coefficient vanishes. Together with the results below, $I_0=O(q)$ and $I_F=O(q^3)$ as formal support statements. The $c_2=4$ coefficient of $I_0$, at exponent $q^1$, is the first remaining comparison.
+Continuation: [the point-collision calculation](horizontal-collision.md) proves the $c_2=2$ zero-flux coefficient vanishes. The newer [determinant comparison](twisted-boundary.md) proves $I_0=I_F$ at every odd second Chern class and identifies $Z_0=I_F$ at every coefficient. The finite vanishing argument below remains valid. The current support bounds are $I_0=O(q)$ and $I_F=O(q^3)$, and the $c_2=4$ coefficient of $I_0$, at exponent $q^1$, is the first remaining comparison.
 
 ## Exact cancellation within the Mochizuki range
 
