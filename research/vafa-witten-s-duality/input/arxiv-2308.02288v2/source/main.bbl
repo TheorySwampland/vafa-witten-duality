@@ -1,0 +1,2661 @@
+% $ biblatex auxiliary file $
+% $ biblatex bbl format version 2.9 $
+% Do not modify the above lines!
+%
+% This is an auxiliary file used by the 'biblatex' package.
+% This file may safely be deleted. It will be recreated by
+% biber as required.
+%
+\begingroup
+\makeatletter
+\@ifundefined{ver@biblatex.sty}
+  {\@latex@error
+     {Missing 'biblatex' package}
+     {The bibliography requires the 'biblatex' package.}
+      \aftergroup\endinput}
+  {}
+\endgroup
+
+
+\refsection{0}
+  \datalist[entry]{nty/global//global/global}
+    \entry{Antieau2016}{article}{}
+      \name{author}{1}{}{%
+        {{hash=713e8daf59a487bd3182cd6eebb14c8c}{%
+           family={Antieau},
+           familyi={A\bibinitperiod},
+           given={Benjamin},
+           giveni={B\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {Walter de Gruyter {GmbH}}%
+      }
+      \strng{namehash}{713e8daf59a487bd3182cd6eebb14c8c}
+      \strng{fullhash}{713e8daf59a487bd3182cd6eebb14c8c}
+      \strng{bibnamehash}{713e8daf59a487bd3182cd6eebb14c8c}
+      \strng{authorbibnamehash}{713e8daf59a487bd3182cd6eebb14c8c}
+      \strng{authornamehash}{713e8daf59a487bd3182cd6eebb14c8c}
+      \strng{authorfullhash}{713e8daf59a487bd3182cd6eebb14c8c}
+      \field{sortinit}{A}
+      \field{sortinithash}{d77c7cdd82ff690d4c3ef13216f92f0b}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Journal für die reine und angewandte Mathematik (Crelles Journal)}
+      \field{month}{1}
+      \field{number}{712}
+      \field{title}{A reconstruction theorem for abelian categories of twisted sheaves}
+      \field{volume}{2016}
+      \field{year}{2016}
+      \field{pages}{175\bibrangedash 188}
+      \range{pages}{14}
+      \verb{doi}
+      \verb 10.1515/crelle-2013-0119
+      \endverb
+    \endentry
+    \entry{AntieauWilliams2014a}{article}{}
+      \name{author}{2}{}{%
+        {{hash=713e8daf59a487bd3182cd6eebb14c8c}{%
+           family={Antieau},
+           familyi={A\bibinitperiod},
+           given={Benjamin},
+           giveni={B\bibinitperiod}}}%
+        {{hash=2d2d24d88f1f9e953535606534df742d}{%
+           family={Williams},
+           familyi={W\bibinitperiod},
+           given={Ben},
+           giveni={B\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {Mathematical Sciences Publishers}%
+      }
+      \strng{namehash}{bfe8cdaf7246d0b5cdec1630e3a888d9}
+      \strng{fullhash}{bfe8cdaf7246d0b5cdec1630e3a888d9}
+      \strng{bibnamehash}{bfe8cdaf7246d0b5cdec1630e3a888d9}
+      \strng{authorbibnamehash}{bfe8cdaf7246d0b5cdec1630e3a888d9}
+      \strng{authornamehash}{bfe8cdaf7246d0b5cdec1630e3a888d9}
+      \strng{authorfullhash}{bfe8cdaf7246d0b5cdec1630e3a888d9}
+      \field{sortinit}{A}
+      \field{sortinithash}{d77c7cdd82ff690d4c3ef13216f92f0b}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Geometry \& Topology}
+      \field{month}{4}
+      \field{number}{2}
+      \field{title}{The period-index problem for twisted topological K-theory}
+      \field{volume}{18}
+      \field{year}{2014}
+      \field{pages}{1115\bibrangedash 1148}
+      \range{pages}{34}
+      \verb{doi}
+      \verb 10.2140/gt.2014.18.1115
+      \endverb
+    \endentry
+    \entry{AntieauWilliams2013}{article}{}
+      \name{author}{2}{}{%
+        {{hash=713e8daf59a487bd3182cd6eebb14c8c}{%
+           family={Antieau},
+           familyi={A\bibinitperiod},
+           given={Benjamin},
+           giveni={B\bibinitperiod}}}%
+        {{hash=2d2d24d88f1f9e953535606534df742d}{%
+           family={Williams},
+           familyi={W\bibinitperiod},
+           given={Ben},
+           giveni={B\bibinitperiod}}}%
+      }
+      \list{publisher}{2}{%
+        {Springer Science}%
+        {Business Media {LLC}}%
+      }
+      \strng{namehash}{bfe8cdaf7246d0b5cdec1630e3a888d9}
+      \strng{fullhash}{bfe8cdaf7246d0b5cdec1630e3a888d9}
+      \strng{bibnamehash}{bfe8cdaf7246d0b5cdec1630e3a888d9}
+      \strng{authorbibnamehash}{bfe8cdaf7246d0b5cdec1630e3a888d9}
+      \strng{authornamehash}{bfe8cdaf7246d0b5cdec1630e3a888d9}
+      \strng{authorfullhash}{bfe8cdaf7246d0b5cdec1630e3a888d9}
+      \field{sortinit}{A}
+      \field{sortinithash}{d77c7cdd82ff690d4c3ef13216f92f0b}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Inventiones Mathematicae}
+      \field{month}{7}
+      \field{number}{1}
+      \field{title}{Unramified division algebras do not always contain Azumaya maximal orders}
+      \field{volume}{197}
+      \field{year}{2013}
+      \field{pages}{47\bibrangedash 56}
+      \range{pages}{10}
+      \verb{doi}
+      \verb 10.1007/s00222-013-0479-7
+      \endverb
+    \endentry
+    \entry{AdJ}{unpublished}{}
+      \name{author}{2}{}{%
+        {{hash=69a473a63b6a5b334a00dacc5c3ef319}{%
+           family={Artin},
+           familyi={A\bibinitperiod},
+           given={Michael},
+           giveni={M\bibinitperiod}}}%
+        {{hash=14af33a8f134ab6a319d614a5a4e4bb6}{%
+           family={Jong},
+           familyi={J\bibinitperiod},
+           given={Aise\bibnamedelima Johan},
+           giveni={A\bibinitperiod\bibinitdelim J\bibinitperiod},
+           prefix={de},
+           prefixi={d\bibinitperiod}}}%
+      }
+      \strng{namehash}{eaaba8561fce0e30e4af8b931a66850a}
+      \strng{fullhash}{eaaba8561fce0e30e4af8b931a66850a}
+      \strng{bibnamehash}{eaaba8561fce0e30e4af8b931a66850a}
+      \strng{authorbibnamehash}{eaaba8561fce0e30e4af8b931a66850a}
+      \strng{authornamehash}{eaaba8561fce0e30e4af8b931a66850a}
+      \strng{authorfullhash}{eaaba8561fce0e30e4af8b931a66850a}
+      \field{sortinit}{A}
+      \field{sortinithash}{d77c7cdd82ff690d4c3ef13216f92f0b}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{note}{Manuscript}
+      \field{title}{Stable orders over surfaces}
+      \field{year}{2004}
+    \endentry
+    \entry{BF}{article}{}
+      \name{author}{2}{}{%
+        {{hash=4017ad5e9af6c6bc496476b8d6196274}{%
+           family={Behrend},
+           familyi={B\bibinitperiod},
+           given={Kai},
+           giveni={K\bibinitperiod}}}%
+        {{hash=d56a34207a036c7f985fb9b555a49dac}{%
+           family={Fantechi},
+           familyi={F\bibinitperiod},
+           given={Barbara},
+           giveni={B\bibinitperiod}}}%
+      }
+      \strng{namehash}{1e29b683b3c5d247cee0ad6f98753117}
+      \strng{fullhash}{1e29b683b3c5d247cee0ad6f98753117}
+      \strng{bibnamehash}{1e29b683b3c5d247cee0ad6f98753117}
+      \strng{authorbibnamehash}{1e29b683b3c5d247cee0ad6f98753117}
+      \strng{authornamehash}{1e29b683b3c5d247cee0ad6f98753117}
+      \strng{authorfullhash}{1e29b683b3c5d247cee0ad6f98753117}
+      \field{sortinit}{B}
+      \field{sortinithash}{276475738cc058478c1677046f857703}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Inventiones Mathematicae}
+      \field{number}{1}
+      \field{title}{The Intrinsic Normal Cone}
+      \field{volume}{128}
+      \field{year}{1997}
+      \field{pages}{45\bibrangedash 88}
+      \range{pages}{44}
+      \verb{doi}
+      \verb 10.1007/s002220050136
+      \endverb
+      \verb{urlraw}
+      \verb https://doi.org/10.1007/s002220050136
+      \endverb
+      \verb{url}
+      \verb https://doi.org/10.1007/s002220050136
+      \endverb
+    \endentry
+    \entry{BLM}{article}{}
+      \name{author}{3}{}{%
+        {{hash=0e8b8d2b11735af1fb3b61a739f421bb}{%
+           family={Bojko},
+           familyi={B\bibinitperiod},
+           given={Arkadij},
+           giveni={A\bibinitperiod}}}%
+        {{hash=210f81b01d5b97b0646e37b32643351c}{%
+           family={Lim},
+           familyi={L\bibinitperiod},
+           given={Woonam},
+           giveni={W\bibinitperiod}}}%
+        {{hash=75ab7bf64087d4eeed04ee6875d209b0}{%
+           family={Moreira},
+           familyi={M\bibinitperiod},
+           given={Miguel},
+           giveni={M\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {Springer}%
+      }
+      \strng{namehash}{13399f00b36ba2d7cccaad14fa23d577}
+      \strng{fullhash}{13399f00b36ba2d7cccaad14fa23d577}
+      \strng{bibnamehash}{13399f00b36ba2d7cccaad14fa23d577}
+      \strng{authorbibnamehash}{13399f00b36ba2d7cccaad14fa23d577}
+      \strng{authornamehash}{13399f00b36ba2d7cccaad14fa23d577}
+      \strng{authorfullhash}{13399f00b36ba2d7cccaad14fa23d577}
+      \field{sortinit}{B}
+      \field{sortinithash}{276475738cc058478c1677046f857703}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Inventiones Mathematicae}
+      \field{month}{2}
+      \field{title}{Virasoro constraints for moduli of sheaves and vertex algebras}
+      \field{volume}{236}
+      \field{year}{2024}
+      \field{pages}{387\bibrangedash 476}
+      \range{pages}{90}
+      \verb{doi}
+      \verb DOI: 10.1007/s00222-024-01245-5
+      \endverb
+    \endentry
+    \entry{Bom}{article}{}
+      \name{author}{1}{}{%
+        {{hash=e2d4fa0eea805e9de7709f9c548753f4}{%
+           family={Bombieri},
+           familyi={B\bibinitperiod},
+           given={Enrico},
+           giveni={E\bibinitperiod}}}%
+      }
+      \list{language}{1}{%
+        {English}%
+      }
+      \strng{namehash}{e2d4fa0eea805e9de7709f9c548753f4}
+      \strng{fullhash}{e2d4fa0eea805e9de7709f9c548753f4}
+      \strng{bibnamehash}{e2d4fa0eea805e9de7709f9c548753f4}
+      \strng{authorbibnamehash}{e2d4fa0eea805e9de7709f9c548753f4}
+      \strng{authornamehash}{e2d4fa0eea805e9de7709f9c548753f4}
+      \strng{authorfullhash}{e2d4fa0eea805e9de7709f9c548753f4}
+      \field{sortinit}{B}
+      \field{sortinithash}{276475738cc058478c1677046f857703}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{issn}{0073-8301}
+      \field{journaltitle}{Publications Math{é}matiques}
+      \field{title}{Canonical models of surfaces of general type}
+      \field{volume}{42}
+      \field{year}{1972}
+      \field{pages}{171\bibrangedash 219}
+      \range{pages}{49}
+      \verb{doi}
+      \verb 10.1007/BF02685880
+      \endverb
+      \keyw{14J10,32J15,14M07,14E25}
+    \endentry
+    \entry{vBr}{article}{}
+      \name{author}{1}{}{%
+        {{hash=b705ddf673b833307a6ad03b94c3c86d}{%
+           family={Bree},
+           familyi={B\bibinitperiod},
+           given={Dirk},
+           giveni={D\bibinitperiod},
+           prefix={van},
+           prefixi={v\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {Cambridge University Press ({CUP})}%
+      }
+      \strng{namehash}{b705ddf673b833307a6ad03b94c3c86d}
+      \strng{fullhash}{b705ddf673b833307a6ad03b94c3c86d}
+      \strng{bibnamehash}{b705ddf673b833307a6ad03b94c3c86d}
+      \strng{authorbibnamehash}{b705ddf673b833307a6ad03b94c3c86d}
+      \strng{authornamehash}{b705ddf673b833307a6ad03b94c3c86d}
+      \strng{authorfullhash}{b705ddf673b833307a6ad03b94c3c86d}
+      \field{sortinit}{B}
+      \field{sortinithash}{276475738cc058478c1677046f857703}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Forum of Mathematics, Sigma}
+      \field{title}{Virasoro constraints for moduli spaces of sheaves on surfaces}
+      \field{volume}{11}
+      \field{year}{2023}
+      \verb{doi}
+      \verb 10.1017/fms.2022.107
+      \endverb
+    \endentry
+    \entry{BGL}{article}{}
+      \name{author}{3}{}{%
+        {{hash=300e3cbda1ab9cd4cf6d8ada4e91f84a}{%
+           family={Bruzzo},
+           familyi={B\bibinitperiod},
+           given={Ugo},
+           giveni={U\bibinitperiod}}}%
+        {{hash=b1a37ea25f5d72939782b7ec659d07c1}{%
+           family={Grassi},
+           familyi={G\bibinitperiod},
+           given={Antonella},
+           giveni={A\bibinitperiod}}}%
+        {{hash=aa5aac2ad2361d1bf1488327eeeb3272}{%
+           family={Lopez},
+           familyi={L\bibinitperiod},
+           given={Angelo\bibnamedelima Felice},
+           giveni={A\bibinitperiod\bibinitdelim F\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {Oxford University Press ({OUP})}%
+      }
+      \strng{namehash}{3c19bac46e918bb4ead5d29736845199}
+      \strng{fullhash}{3c19bac46e918bb4ead5d29736845199}
+      \strng{bibnamehash}{3c19bac46e918bb4ead5d29736845199}
+      \strng{authorbibnamehash}{3c19bac46e918bb4ead5d29736845199}
+      \strng{authornamehash}{3c19bac46e918bb4ead5d29736845199}
+      \strng{authorfullhash}{3c19bac46e918bb4ead5d29736845199}
+      \field{sortinit}{B}
+      \field{sortinithash}{276475738cc058478c1677046f857703}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{International Mathematics Research Notices}
+      \field{month}{2}
+      \field{number}{17}
+      \field{title}{Existence and density of general components of the Noether{–}Lefschetz locus on normal threefolds}
+      \field{volume}{2021}
+      \field{year}{2020}
+      \field{pages}{13416\bibrangedash 13433}
+      \range{pages}{18}
+      \verb{doi}
+      \verb 10.1093/imrn/rnz358
+      \endverb
+    \endentry
+    \entry{Caldararu2000}{thesis}{}
+      \name{author}{1}{}{%
+        {{hash=25bf3c8042ad0afdb3d7eb1b21d135b5}{%
+           family={Căldăraru},
+           familyi={C\bibinitperiod},
+           given={Andrei},
+           giveni={A\bibinitperiod}}}%
+      }
+      \list{institution}{1}{%
+        {Cornell University}%
+      }
+      \strng{namehash}{25bf3c8042ad0afdb3d7eb1b21d135b5}
+      \strng{fullhash}{25bf3c8042ad0afdb3d7eb1b21d135b5}
+      \strng{bibnamehash}{25bf3c8042ad0afdb3d7eb1b21d135b5}
+      \strng{authorbibnamehash}{25bf3c8042ad0afdb3d7eb1b21d135b5}
+      \strng{authornamehash}{25bf3c8042ad0afdb3d7eb1b21d135b5}
+      \strng{authorfullhash}{25bf3c8042ad0afdb3d7eb1b21d135b5}
+      \field{sortinit}{C}
+      \field{sortinithash}{963e9d84a3da2344e8833203de5aed05}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{Derived categories of twisted sheaves on Calabi-Yau manifolds}
+      \field{type}{phdthesis}
+      \field{year}{2000}
+    \endentry
+    \entry{HodgeBook}{book}{}
+      \name{author}{4}{}{%
+        {{hash=ee61be4d6da4d762e7211d920c7f62e1}{%
+           family={Cattani},
+           familyi={C\bibinitperiod},
+           given={Eduardo},
+           giveni={E\bibinitperiod}}}%
+        {{hash=4827e30897c192081cf2b2b109f32e94}{%
+           family={Zein},
+           familyi={Z\bibinitperiod},
+           given={Fouad\bibnamedelima El},
+           giveni={F\bibinitperiod\bibinitdelim E\bibinitperiod}}}%
+        {{hash=9d135db98bec9c99053c8cc96a53f7ee}{%
+           family={A.\bibnamedelimi Griffiths},
+           familyi={G\bibinitperiod},
+           given={Phillip},
+           giveni={P\bibinitperiod\bibinitdelim A\bibinitperiod}}}%
+        {{hash=574291bc606b2cef98f042d738b658ca}{%
+           family={Tráng},
+           familyi={T\bibinitperiod},
+           given={Lê\bibnamedelima Dũng},
+           giveni={L\bibinitperiod\bibinitdelim D\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {Princeton University Press}%
+      }
+      \strng{namehash}{ca71117e2615e967bad541a0d5af5bb5}
+      \strng{fullhash}{f62e48df98eb14b7c4b0206dbb3d29a2}
+      \strng{bibnamehash}{ca71117e2615e967bad541a0d5af5bb5}
+      \strng{authorbibnamehash}{ca71117e2615e967bad541a0d5af5bb5}
+      \strng{authornamehash}{ca71117e2615e967bad541a0d5af5bb5}
+      \strng{authorfullhash}{f62e48df98eb14b7c4b0206dbb3d29a2}
+      \field{sortinit}{C}
+      \field{sortinithash}{963e9d84a3da2344e8833203de5aed05}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{Hodge theory}
+      \field{year}{2014}
+    \endentry
+    \entry{CHM}{article}{}
+      \name{author}{3}{}{%
+        {{hash=bcfc83a635be485d00c356a5c14450e2}{%
+           family={Ciliberto},
+           familyi={C\bibinitperiod},
+           given={Ciro},
+           giveni={C\bibinitperiod}}}%
+        {{hash=38017df6aee91d3bb1c985bade8eb930}{%
+           family={Harris},
+           familyi={H\bibinitperiod},
+           given={Joe},
+           giveni={J\bibinitperiod}}}%
+        {{hash=759ab07af39c6d4b330f2bb6f07ba395}{%
+           family={Miranda},
+           familyi={M\bibinitperiod},
+           given={Rick},
+           giveni={R\bibinitperiod}}}%
+      }
+      \list{publisher}{2}{%
+        {Springer Science}%
+        {Business Media {LLC}}%
+      }
+      \strng{namehash}{e1a1b3627b22fc44eee69a478ac181be}
+      \strng{fullhash}{e1a1b3627b22fc44eee69a478ac181be}
+      \strng{bibnamehash}{e1a1b3627b22fc44eee69a478ac181be}
+      \strng{authorbibnamehash}{e1a1b3627b22fc44eee69a478ac181be}
+      \strng{authornamehash}{e1a1b3627b22fc44eee69a478ac181be}
+      \strng{authorfullhash}{e1a1b3627b22fc44eee69a478ac181be}
+      \field{sortinit}{C}
+      \field{sortinithash}{963e9d84a3da2344e8833203de5aed05}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Mathematische Annalen}
+      \field{month}{12}
+      \field{number}{4}
+      \field{title}{General components of the Noether-Lefschetz locus and their density in the space of all surfaces}
+      \field{volume}{282}
+      \field{year}{1988}
+      \field{pages}{667\bibrangedash 680}
+      \range{pages}{14}
+      \verb{doi}
+      \verb 10.1007/bf01462891
+      \endverb
+    \endentry
+    \entry{CFK}{article}{}
+      \name{author}{2}{}{%
+        {{hash=1ba144e4ab6e22c53332f1a7e2e918bd}{%
+           family={Ciocan-Fontanine},
+           familyi={C\bibinithyphendelim F\bibinitperiod},
+           given={Ionu{ţ}},
+           giveni={I\bibinitperiod}}}%
+        {{hash=72e6505d6f5316f20a2a63cc95f96ae5}{%
+           family={Kapranov},
+           familyi={K\bibinitperiod},
+           given={Mikhail},
+           giveni={M\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {Mathematical Sciences Publishers}%
+      }
+      \strng{namehash}{3e25d0fa4829b1e3c800d2376b506351}
+      \strng{fullhash}{3e25d0fa4829b1e3c800d2376b506351}
+      \strng{bibnamehash}{3e25d0fa4829b1e3c800d2376b506351}
+      \strng{authorbibnamehash}{3e25d0fa4829b1e3c800d2376b506351}
+      \strng{authornamehash}{3e25d0fa4829b1e3c800d2376b506351}
+      \strng{authorfullhash}{3e25d0fa4829b1e3c800d2376b506351}
+      \field{sortinit}{C}
+      \field{sortinithash}{963e9d84a3da2344e8833203de5aed05}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Geometry {\&} Topology}
+      \field{month}{3}
+      \field{number}{3}
+      \field{title}{Virtual fundamental classes via dg{–}manifolds}
+      \field{volume}{13}
+      \field{year}{2009}
+      \field{pages}{1779\bibrangedash 1804}
+      \range{pages}{26}
+      \verb{doi}
+      \verb 10.2140/gt.2009.13.1779
+      \endverb
+    \endentry
+    \entry{Cox_1990}{article}{}
+      \name{author}{1}{}{%
+        {{hash=7baa83ec36a65a43d728d2a05b431472}{%
+           family={Cox},
+           familyi={C\bibinitperiod},
+           given={David\bibnamedelima A.},
+           giveni={D\bibinitperiod\bibinitdelim A\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {JSTOR}%
+      }
+      \strng{namehash}{7baa83ec36a65a43d728d2a05b431472}
+      \strng{fullhash}{7baa83ec36a65a43d728d2a05b431472}
+      \strng{bibnamehash}{7baa83ec36a65a43d728d2a05b431472}
+      \strng{authorbibnamehash}{7baa83ec36a65a43d728d2a05b431472}
+      \strng{authornamehash}{7baa83ec36a65a43d728d2a05b431472}
+      \strng{authorfullhash}{7baa83ec36a65a43d728d2a05b431472}
+      \field{sortinit}{C}
+      \field{sortinithash}{963e9d84a3da2344e8833203de5aed05}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{American Journal of Mathematics}
+      \field{month}{4}
+      \field{number}{2}
+      \field{title}{The Noether-Lefschetz locus of regular elliptic surfaces with section and $p_g \geq 2$}
+      \field{volume}{112}
+      \field{year}{1990}
+      \field{pages}{289}
+      \range{pages}{1}
+      \verb{doi}
+      \verb 10.2307/2374717
+      \endverb
+      \verb{file}
+      \verb :Cox_1990 - The Noether-Lefschetz Locus of Regular Elliptic Surfaces with Section and p g $_geq$2.pdf:PDF
+      \endverb
+    \endentry
+    \entry{DPS}{misc}{}
+      \name{author}{3}{}{%
+        {{hash=5520b854edaacbeec557fb3e9bb23da2}{%
+           family={Dijkgraaf},
+           familyi={D\bibinitperiod},
+           given={Robbert},
+           giveni={R\bibinitperiod}}}%
+        {{hash=429fcf06b484aff6be965cdfb23ffbb3}{%
+           family={Park},
+           familyi={P\bibinitperiod},
+           given={Jae-Suk},
+           giveni={J\bibinithyphendelim S\bibinitperiod}}}%
+        {{hash=ea0ce3b51ed9874afd9978494e9007d4}{%
+           family={J.\bibnamedelimi Schroers},
+           familyi={S\bibinitperiod},
+           given={Bernd},
+           giveni={B\bibinitperiod\bibinitdelim J\bibinitperiod}}}%
+      }
+      \strng{namehash}{81976a80f292ce7ab169d7abba9e2b1a}
+      \strng{fullhash}{81976a80f292ce7ab169d7abba9e2b1a}
+      \strng{bibnamehash}{81976a80f292ce7ab169d7abba9e2b1a}
+      \strng{authorbibnamehash}{81976a80f292ce7ab169d7abba9e2b1a}
+      \strng{authornamehash}{81976a80f292ce7ab169d7abba9e2b1a}
+      \strng{authorfullhash}{81976a80f292ce7ab169d7abba9e2b1a}
+      \field{sortinit}{D}
+      \field{sortinithash}{2ef1bd9a78cc71eb74d7231c635177b8}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{eprintclass}{hep-th}
+      \field{eprinttype}{arXiv}
+      \field{title}{$N=4$ supersymmetric Yang-Mills theory on a Kaehler surface}
+      \field{year}{1999}
+      \verb{eprint}
+      \verb 9801066
+      \endverb
+    \endentry
+    \entry{FG}{article}{}
+      \name{author}{2}{}{%
+        {{hash=d56a34207a036c7f985fb9b555a49dac}{%
+           family={Fantechi},
+           familyi={F\bibinitperiod},
+           given={Barbara},
+           giveni={B\bibinitperiod}}}%
+        {{hash=ff3496baeb566d82fa09a2e023f01b77}{%
+           family={Göttsche},
+           familyi={G\bibinitperiod},
+           given={Lothar},
+           giveni={L\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {Mathematical Sciences Publishers}%
+      }
+      \strng{namehash}{ae6b2d9d7a4fea4f555fbab7ed8a018f}
+      \strng{fullhash}{ae6b2d9d7a4fea4f555fbab7ed8a018f}
+      \strng{bibnamehash}{ae6b2d9d7a4fea4f555fbab7ed8a018f}
+      \strng{authorbibnamehash}{ae6b2d9d7a4fea4f555fbab7ed8a018f}
+      \strng{authornamehash}{ae6b2d9d7a4fea4f555fbab7ed8a018f}
+      \strng{authorfullhash}{ae6b2d9d7a4fea4f555fbab7ed8a018f}
+      \field{sortinit}{F}
+      \field{sortinithash}{669c706c6f1fbf3b5a83d26f1d9e9e72}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Geometry {\&} Topology}
+      \field{month}{1}
+      \field{number}{1}
+      \field{title}{Riemann{–}Roch theorems and elliptic genus for virtually smooth schemes}
+      \field{volume}{14}
+      \field{year}{2010}
+      \field{pages}{83\bibrangedash 115}
+      \range{pages}{33}
+      \verb{doi}
+      \verb 10.2140/gt.2010.14.83
+      \endverb
+    \endentry
+    \entry{Fulton}{book}{}
+      \name{author}{1}{}{%
+        {{hash=205bfcbd8ec5b58401ee1d5cbd94a5de}{%
+           family={Fulton},
+           familyi={F\bibinitperiod},
+           given={William},
+           giveni={W\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {Springer}%
+      }
+      \strng{namehash}{205bfcbd8ec5b58401ee1d5cbd94a5de}
+      \strng{fullhash}{205bfcbd8ec5b58401ee1d5cbd94a5de}
+      \strng{bibnamehash}{205bfcbd8ec5b58401ee1d5cbd94a5de}
+      \strng{authorbibnamehash}{205bfcbd8ec5b58401ee1d5cbd94a5de}
+      \strng{authornamehash}{205bfcbd8ec5b58401ee1d5cbd94a5de}
+      \strng{authorfullhash}{205bfcbd8ec5b58401ee1d5cbd94a5de}
+      \field{sortinit}{F}
+      \field{sortinithash}{669c706c6f1fbf3b5a83d26f1d9e9e72}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{Intersection theory}
+      \field{year}{1998}
+    \endentry
+    \entry{Giraud1971}{book}{}
+      \name{author}{1}{}{%
+        {{hash=106a54b0021d37abd0f3bf365b515c59}{%
+           family={Giraud},
+           familyi={G\bibinitperiod},
+           given={Jean},
+           giveni={J\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {Springer Berlin Heidelberg}%
+      }
+      \strng{namehash}{106a54b0021d37abd0f3bf365b515c59}
+      \strng{fullhash}{106a54b0021d37abd0f3bf365b515c59}
+      \strng{bibnamehash}{106a54b0021d37abd0f3bf365b515c59}
+      \strng{authorbibnamehash}{106a54b0021d37abd0f3bf365b515c59}
+      \strng{authornamehash}{106a54b0021d37abd0f3bf365b515c59}
+      \strng{authorfullhash}{106a54b0021d37abd0f3bf365b515c59}
+      \field{sortinit}{G}
+      \field{sortinithash}{5e8d2bf9d38de41b1528bd307546008f}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{Cohomologie non ab{é}lienne}
+      \field{year}{1971}
+      \verb{doi}
+      \verb 10.1007/978-3-662-62103-5
+      \endverb
+    \endentry
+    \entry{Gott}{misc}{}
+      \name{author}{1}{}{%
+        {{hash=ff3496baeb566d82fa09a2e023f01b77}{%
+           family={Göttsche},
+           familyi={G\bibinitperiod},
+           given={Lothar},
+           giveni={L\bibinitperiod}}}%
+      }
+      \strng{namehash}{ff3496baeb566d82fa09a2e023f01b77}
+      \strng{fullhash}{ff3496baeb566d82fa09a2e023f01b77}
+      \strng{bibnamehash}{ff3496baeb566d82fa09a2e023f01b77}
+      \strng{authorbibnamehash}{ff3496baeb566d82fa09a2e023f01b77}
+      \strng{authornamehash}{ff3496baeb566d82fa09a2e023f01b77}
+      \strng{authorfullhash}{ff3496baeb566d82fa09a2e023f01b77}
+      \field{sortinit}{G}
+      \field{sortinithash}{5e8d2bf9d38de41b1528bd307546008f}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{eprintclass}{math.AG}
+      \field{eprinttype}{arXiv}
+      \field{title}{Blowup formulas for Segre and Verlinde numbers of surfaces and higher rank Donaldson invariants}
+      \field{year}{2021}
+      \verb{eprint}
+      \verb 2109.13144
+      \endverb
+    \endentry
+    \entry{GK2}{article}{}
+      \name{author}{2}{}{%
+        {{hash=ff3496baeb566d82fa09a2e023f01b77}{%
+           family={Göttsche},
+           familyi={G\bibinitperiod},
+           given={Lothar},
+           giveni={L\bibinitperiod}}}%
+        {{hash=914971cf543af5bbf9cde1c400b66613}{%
+           family={Kool},
+           familyi={K\bibinitperiod},
+           given={Martijn},
+           giveni={M\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {International Press of Boston}%
+      }
+      \strng{namehash}{e0204def0e3185c813a69613870c56fa}
+      \strng{fullhash}{e0204def0e3185c813a69613870c56fa}
+      \strng{bibnamehash}{e0204def0e3185c813a69613870c56fa}
+      \strng{authorbibnamehash}{e0204def0e3185c813a69613870c56fa}
+      \strng{authornamehash}{e0204def0e3185c813a69613870c56fa}
+      \strng{authorfullhash}{e0204def0e3185c813a69613870c56fa}
+      \field{sortinit}{G}
+      \field{sortinithash}{5e8d2bf9d38de41b1528bd307546008f}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Communications in Number Theory and Physics}
+      \field{number}{1}
+      \field{title}{A rank 2 Dijkgraaf-Moore-Verlinde-Verlinde formula}
+      \field{volume}{13}
+      \field{year}{2019}
+      \field{pages}{165\bibrangedash 201}
+      \range{pages}{37}
+      \verb{doi}
+      \verb 10.4310/cntp.2019.v13.n1.a6
+      \endverb
+    \endentry
+    \entry{GK3}{article}{}
+      \name{author}{2}{}{%
+        {{hash=ff3496baeb566d82fa09a2e023f01b77}{%
+           family={Göttsche},
+           familyi={G\bibinitperiod},
+           given={Lothar},
+           giveni={L\bibinitperiod}}}%
+        {{hash=914971cf543af5bbf9cde1c400b66613}{%
+           family={Kool},
+           familyi={K\bibinitperiod},
+           given={Martijn},
+           giveni={M\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {International Press of Boston}%
+      }
+      \strng{namehash}{e0204def0e3185c813a69613870c56fa}
+      \strng{fullhash}{e0204def0e3185c813a69613870c56fa}
+      \strng{bibnamehash}{e0204def0e3185c813a69613870c56fa}
+      \strng{authorbibnamehash}{e0204def0e3185c813a69613870c56fa}
+      \strng{authornamehash}{e0204def0e3185c813a69613870c56fa}
+      \strng{authorfullhash}{e0204def0e3185c813a69613870c56fa}
+      \field{sortinit}{G}
+      \field{sortinithash}{5e8d2bf9d38de41b1528bd307546008f}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Pure and Applied Mathematics Quarterly}
+      \field{number}{3-4}
+      \field{title}{Refined $\mathrm{SU}(3)$ Vafa-Witten invariants and modularity}
+      \field{volume}{14}
+      \field{year}{2018}
+      \field{pages}{467\bibrangedash 513}
+      \range{pages}{47}
+      \verb{doi}
+      \verb 10.4310/pamq.2018.v14.n3.a3
+      \endverb
+    \endentry
+    \entry{GK5}{article}{}
+      \name{author}{2}{}{%
+        {{hash=ff3496baeb566d82fa09a2e023f01b77}{%
+           family={Göttsche},
+           familyi={G\bibinitperiod},
+           given={Lothar},
+           giveni={L\bibinitperiod}}}%
+        {{hash=914971cf543af5bbf9cde1c400b66613}{%
+           family={Kool},
+           familyi={K\bibinitperiod},
+           given={Martijn},
+           giveni={M\bibinitperiod}}}%
+      }
+      \strng{namehash}{e0204def0e3185c813a69613870c56fa}
+      \strng{fullhash}{e0204def0e3185c813a69613870c56fa}
+      \strng{bibnamehash}{e0204def0e3185c813a69613870c56fa}
+      \strng{authorbibnamehash}{e0204def0e3185c813a69613870c56fa}
+      \strng{authornamehash}{e0204def0e3185c813a69613870c56fa}
+      \strng{authorfullhash}{e0204def0e3185c813a69613870c56fa}
+      \field{sortinit}{G}
+      \field{sortinithash}{5e8d2bf9d38de41b1528bd307546008f}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Surveys in Differential Geometry}
+      \field{title}{Sheaves on surfaces and virtual invariants}
+      \field{volume}{293}
+      \field{year}{24}
+      \field{pages}{67\bibrangedash 116}
+      \range{pages}{50}
+    \endentry
+    \entry{GK1}{article}{}
+      \name{author}{2}{}{%
+        {{hash=ff3496baeb566d82fa09a2e023f01b77}{%
+           family={Göttsche},
+           familyi={G\bibinitperiod},
+           given={Lothar},
+           giveni={L\bibinitperiod}}}%
+        {{hash=914971cf543af5bbf9cde1c400b66613}{%
+           family={Kool},
+           familyi={K\bibinitperiod},
+           given={Martijn},
+           giveni={M\bibinitperiod}}}%
+      }
+      \list{publisher}{2}{%
+        {Springer Science}%
+        {Business Media {LLC}}%
+      }
+      \strng{namehash}{e0204def0e3185c813a69613870c56fa}
+      \strng{fullhash}{e0204def0e3185c813a69613870c56fa}
+      \strng{bibnamehash}{e0204def0e3185c813a69613870c56fa}
+      \strng{authorbibnamehash}{e0204def0e3185c813a69613870c56fa}
+      \strng{authornamehash}{e0204def0e3185c813a69613870c56fa}
+      \strng{authorfullhash}{e0204def0e3185c813a69613870c56fa}
+      \field{sortinit}{G}
+      \field{sortinithash}{5e8d2bf9d38de41b1528bd307546008f}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Communications in Mathematical Physics}
+      \field{month}{3}
+      \field{number}{1}
+      \field{title}{Virtual Refinements of the Vafa-Witten Formula}
+      \field{volume}{376}
+      \field{year}{2020}
+      \field{pages}{1\bibrangedash 49}
+      \range{pages}{49}
+      \verb{doi}
+      \verb 10.1007/s00220-020-03748-7
+      \endverb
+    \endentry
+    \entry{GK4}{article}{}
+      \name{author}{2}{}{%
+        {{hash=ff3496baeb566d82fa09a2e023f01b77}{%
+           family={Göttsche},
+           familyi={G\bibinitperiod},
+           given={Lothar},
+           giveni={L\bibinitperiod}}}%
+        {{hash=914971cf543af5bbf9cde1c400b66613}{%
+           family={Kool},
+           familyi={K\bibinitperiod},
+           given={Martijn},
+           giveni={M\bibinitperiod}}}%
+      }
+      \strng{namehash}{e0204def0e3185c813a69613870c56fa}
+      \strng{fullhash}{e0204def0e3185c813a69613870c56fa}
+      \strng{bibnamehash}{e0204def0e3185c813a69613870c56fa}
+      \strng{authorbibnamehash}{e0204def0e3185c813a69613870c56fa}
+      \strng{authornamehash}{e0204def0e3185c813a69613870c56fa}
+      \strng{authorfullhash}{e0204def0e3185c813a69613870c56fa}
+      \field{sortinit}{G}
+      \field{sortinithash}{5e8d2bf9d38de41b1528bd307546008f}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Journal of the London Mathematical Society}
+      \field{title}{Virtual Segre and Verlinde numbers of projective surfaces}
+      \field{volume}{106}
+      \field{year}{2022}
+      \field{pages}{1663\bibrangedash 2845}
+      \range{pages}{1183}
+    \endentry
+    \entry{GKL}{article}{}
+      \name{author}{3}{}{%
+        {{hash=ff3496baeb566d82fa09a2e023f01b77}{%
+           family={Göttsche},
+           familyi={G\bibinitperiod},
+           given={Lothar},
+           giveni={L\bibinitperiod}}}%
+        {{hash=914971cf543af5bbf9cde1c400b66613}{%
+           family={Kool},
+           familyi={K\bibinitperiod},
+           given={Martijn},
+           giveni={M\bibinitperiod}}}%
+        {{hash=eb2286051f7f805cdada1f4e759b5833}{%
+           family={Laarakker},
+           familyi={L\bibinitperiod},
+           given={Ties},
+           giveni={T\bibinitperiod}}}%
+      }
+      \strng{namehash}{958cdd3a53d5bc3756cc698f3affe27e}
+      \strng{fullhash}{958cdd3a53d5bc3756cc698f3affe27e}
+      \strng{bibnamehash}{958cdd3a53d5bc3756cc698f3affe27e}
+      \strng{authorbibnamehash}{958cdd3a53d5bc3756cc698f3affe27e}
+      \strng{authornamehash}{958cdd3a53d5bc3756cc698f3affe27e}
+      \strng{authorfullhash}{958cdd3a53d5bc3756cc698f3affe27e}
+      \field{sortinit}{G}
+      \field{sortinithash}{5e8d2bf9d38de41b1528bd307546008f}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Michigan Mathematical Journal}
+      \field{title}{$\mathrm{SU}(r)$ Vafa-Witten invariants, Ramanujan's continued fractions, and cosmic strings}
+      \field{volume}{75}
+      \field{year}{2025}
+      \field{pages}{3\bibrangedash 63}
+      \range{pages}{61}
+      \verb{doi}
+      \verb DOI: 10.1307/mmj/20226202
+      \endverb
+    \endentry
+    \entry{GKW}{article}{}
+      \name{author}{3}{}{%
+        {{hash=ff3496baeb566d82fa09a2e023f01b77}{%
+           family={Göttsche},
+           familyi={G\bibinitperiod},
+           given={Lothar},
+           giveni={L\bibinitperiod}}}%
+        {{hash=914971cf543af5bbf9cde1c400b66613}{%
+           family={Kool},
+           familyi={K\bibinitperiod},
+           given={Martijn},
+           giveni={M\bibinitperiod}}}%
+        {{hash=dfbd6e0defd01c6e17a24c2b7abff8dc}{%
+           family={Williams},
+           familyi={W\bibinitperiod},
+           given={Runako},
+           giveni={R\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {Cambridge University Press ({CUP})}%
+      }
+      \strng{namehash}{14f8b216fa5862a20513b7941fd1c100}
+      \strng{fullhash}{14f8b216fa5862a20513b7941fd1c100}
+      \strng{bibnamehash}{14f8b216fa5862a20513b7941fd1c100}
+      \strng{authorbibnamehash}{14f8b216fa5862a20513b7941fd1c100}
+      \strng{authornamehash}{14f8b216fa5862a20513b7941fd1c100}
+      \strng{authorfullhash}{14f8b216fa5862a20513b7941fd1c100}
+      \field{sortinit}{G}
+      \field{sortinithash}{5e8d2bf9d38de41b1528bd307546008f}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Forum of Mathematics, Sigma}
+      \field{title}{Verlinde formulae on complex surfaces: $K$-theoretic invariants}
+      \field{volume}{9}
+      \field{year}{2021}
+      \verb{doi}
+      \verb 10.1017/fms.2020.50
+      \endverb
+    \endentry
+    \entry{GM}{misc}{}
+      \name{author}{2}{}{%
+        {{hash=ff3496baeb566d82fa09a2e023f01b77}{%
+           family={Göttsche},
+           familyi={G\bibinitperiod},
+           given={Lothar},
+           giveni={L\bibinitperiod}}}%
+        {{hash=777e6f0752446eb22538020655bf778c}{%
+           family={Mellit},
+           familyi={M\bibinitperiod},
+           given={Anton},
+           giveni={A\bibinitperiod}}}%
+      }
+      \strng{namehash}{84f15e59a676a65cb733cf02b6e1d770}
+      \strng{fullhash}{84f15e59a676a65cb733cf02b6e1d770}
+      \strng{bibnamehash}{84f15e59a676a65cb733cf02b6e1d770}
+      \strng{authorbibnamehash}{84f15e59a676a65cb733cf02b6e1d770}
+      \strng{authornamehash}{84f15e59a676a65cb733cf02b6e1d770}
+      \strng{authorfullhash}{84f15e59a676a65cb733cf02b6e1d770}
+      \field{sortinit}{G}
+      \field{sortinithash}{5e8d2bf9d38de41b1528bd307546008f}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{eprintclass}{math.AG}
+      \field{eprinttype}{arXiv}
+      \field{title}{Refined Verlinde and Segre formula for Hilbert schemes}
+      \field{year}{2022}
+      \verb{eprint}
+      \verb 2210.01059
+      \endverb
+    \endentry
+    \entry{GNY3}{article}{}
+      \name{author}{3}{}{%
+        {{hash=ff3496baeb566d82fa09a2e023f01b77}{%
+           family={Göttsche},
+           familyi={G\bibinitperiod},
+           given={Lothar},
+           giveni={L\bibinitperiod}}}%
+        {{hash=dee07b5fccd5097e7226b71f1c72c515}{%
+           family={Nakajima},
+           familyi={N\bibinitperiod},
+           given={Hiraku},
+           giveni={H\bibinitperiod}}}%
+        {{hash=01ce46b0bff4a5a0bdd6bec94ae889f0}{%
+           family={Yoshioka},
+           familyi={Y\bibinitperiod},
+           given={Kōta},
+           giveni={K\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {European Mathematical Society - {EMS} - Publishing House {GmbH}}%
+      }
+      \strng{namehash}{fa63e4e075288461bcde163540de836c}
+      \strng{fullhash}{fa63e4e075288461bcde163540de836c}
+      \strng{bibnamehash}{fa63e4e075288461bcde163540de836c}
+      \strng{authorbibnamehash}{fa63e4e075288461bcde163540de836c}
+      \strng{authornamehash}{fa63e4e075288461bcde163540de836c}
+      \strng{authorfullhash}{fa63e4e075288461bcde163540de836c}
+      \field{sortinit}{G}
+      \field{sortinithash}{5e8d2bf9d38de41b1528bd307546008f}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Publications of the Research Institute for Mathematical Sciences}
+      \field{title}{Donaldson = Seiberg-Witten from Mochizuki's formula and instanton counting}
+      \field{year}{2011}
+      \field{pages}{307\bibrangedash 359}
+      \range{pages}{53}
+      \verb{doi}
+      \verb 10.2977/prims/37
+      \endverb
+    \endentry
+    \entry{GNY1}{article}{}
+      \name{author}{3}{}{%
+        {{hash=ff3496baeb566d82fa09a2e023f01b77}{%
+           family={Göttsche},
+           familyi={G\bibinitperiod},
+           given={Lothar},
+           giveni={L\bibinitperiod}}}%
+        {{hash=dee07b5fccd5097e7226b71f1c72c515}{%
+           family={Nakajima},
+           familyi={N\bibinitperiod},
+           given={Hiraku},
+           giveni={H\bibinitperiod}}}%
+        {{hash=64d6ea55f20f0355add3992ab301fb62}{%
+           family={Yoshioka},
+           familyi={Y\bibinitperiod},
+           given={K{ō}ta},
+           giveni={K\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {International Press of Boston}%
+      }
+      \strng{namehash}{f2423fdd169d7c0956aa295215d1f64f}
+      \strng{fullhash}{f2423fdd169d7c0956aa295215d1f64f}
+      \strng{bibnamehash}{f2423fdd169d7c0956aa295215d1f64f}
+      \strng{authorbibnamehash}{f2423fdd169d7c0956aa295215d1f64f}
+      \strng{authornamehash}{f2423fdd169d7c0956aa295215d1f64f}
+      \strng{authorfullhash}{f2423fdd169d7c0956aa295215d1f64f}
+      \field{sortinit}{G}
+      \field{sortinithash}{5e8d2bf9d38de41b1528bd307546008f}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Journal of Differential Geometry}
+      \field{month}{11}
+      \field{number}{3}
+      \field{title}{Instanton counting and Donaldson invariants}
+      \field{volume}{80}
+      \field{year}{2008}
+      \verb{doi}
+      \verb 10.4310/jdg/1226090481
+      \endverb
+    \endentry
+    \entry{GNY2}{article}{}
+      \name{author}{3}{}{%
+        {{hash=ff3496baeb566d82fa09a2e023f01b77}{%
+           family={Göttsche},
+           familyi={G\bibinitperiod},
+           given={Lothar},
+           giveni={L\bibinitperiod}}}%
+        {{hash=dee07b5fccd5097e7226b71f1c72c515}{%
+           family={Nakajima},
+           familyi={N\bibinitperiod},
+           given={Hiraku},
+           giveni={H\bibinitperiod}}}%
+        {{hash=01ce46b0bff4a5a0bdd6bec94ae889f0}{%
+           family={Yoshioka},
+           familyi={Y\bibinitperiod},
+           given={Kōta},
+           giveni={K\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {International Press of Boston}%
+      }
+      \strng{namehash}{fa63e4e075288461bcde163540de836c}
+      \strng{fullhash}{fa63e4e075288461bcde163540de836c}
+      \strng{bibnamehash}{fa63e4e075288461bcde163540de836c}
+      \strng{authorbibnamehash}{fa63e4e075288461bcde163540de836c}
+      \strng{authornamehash}{fa63e4e075288461bcde163540de836c}
+      \strng{authorfullhash}{fa63e4e075288461bcde163540de836c}
+      \field{sortinit}{G}
+      \field{sortinithash}{5e8d2bf9d38de41b1528bd307546008f}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Pure and Applied Mathematics Quarterly}
+      \field{number}{3}
+      \field{title}{K-theoretic Donaldson invariants via instanton counting}
+      \field{volume}{5}
+      \field{year}{2009}
+      \field{pages}{1029\bibrangedash 1112}
+      \range{pages}{84}
+      \verb{doi}
+      \verb 10.4310/pamq.2009.v5.n3.a5
+      \endverb
+    \endentry
+    \entry{Gre}{article}{}
+      \name{author}{1}{}{%
+        {{hash=ff9c78e8661a28243d263be11012c32a}{%
+           family={Green},
+           familyi={G\bibinitperiod},
+           given={Mark\bibnamedelima L.},
+           giveni={M\bibinitperiod\bibinitdelim L\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {International Press of Boston}%
+      }
+      \strng{namehash}{ff9c78e8661a28243d263be11012c32a}
+      \strng{fullhash}{ff9c78e8661a28243d263be11012c32a}
+      \strng{bibnamehash}{ff9c78e8661a28243d263be11012c32a}
+      \strng{authorbibnamehash}{ff9c78e8661a28243d263be11012c32a}
+      \strng{authornamehash}{ff9c78e8661a28243d263be11012c32a}
+      \strng{authorfullhash}{ff9c78e8661a28243d263be11012c32a}
+      \field{sortinit}{G}
+      \field{sortinithash}{5e8d2bf9d38de41b1528bd307546008f}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Journal of Differential Geometry}
+      \field{month}{1}
+      \field{number}{2}
+      \field{title}{Components of maximal dimension in the Noether-Lefschetz locus}
+      \field{volume}{29}
+      \field{year}{1989}
+      \verb{doi}
+      \verb 10.4310/jdg/1214442876
+      \endverb
+    \endentry
+    \entry{GWZ}{article}{}
+      \name{author}{3}{}{%
+        {{hash=cde426fd51033558e2850565feaef2c2}{%
+           family={Groechenig},
+           familyi={G\bibinitperiod},
+           given={Michael},
+           giveni={M\bibinitperiod}}}%
+        {{hash=3952ccf2b2cc632e9ee489315ee20723}{%
+           family={Wyss},
+           familyi={W\bibinitperiod},
+           given={Dimitri},
+           giveni={D\bibinitperiod}}}%
+        {{hash=6f07f332d7615fb5609e51b2e42a92bb}{%
+           family={Ziegler},
+           familyi={Z\bibinitperiod},
+           given={Paul},
+           giveni={P\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {Springer--Verlag}%
+      }
+      \strng{namehash}{4db2b60ef439945b74d511a9181ecaa0}
+      \strng{fullhash}{4db2b60ef439945b74d511a9181ecaa0}
+      \strng{bibnamehash}{4db2b60ef439945b74d511a9181ecaa0}
+      \strng{authorbibnamehash}{4db2b60ef439945b74d511a9181ecaa0}
+      \strng{authornamehash}{4db2b60ef439945b74d511a9181ecaa0}
+      \strng{authorfullhash}{4db2b60ef439945b74d511a9181ecaa0}
+      \field{sortinit}{G}
+      \field{sortinithash}{5e8d2bf9d38de41b1528bd307546008f}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Inventiones Mathematicae}
+      \field{title}{Mirror symmetry for moduli spaces of Higgs bundles via $p$-adic integration}
+      \field{volume}{221}
+      \field{year}{2020}
+      \field{pages}{505\bibrangedash 596}
+      \range{pages}{92}
+      \verb{doi}
+      \verb 10.1007/s00222-020-00957-8
+      \endverb
+    \endentry
+    \entry{GJT}{article}{}
+      \name{author}{3}{}{%
+        {{hash=127b155d057296f6f735c8b5d979240f}{%
+           family={Gross},
+           familyi={G\bibinitperiod},
+           given={Jacob},
+           giveni={J\bibinitperiod}}}%
+        {{hash=2061b42521b86d65f43a5b606160753b}{%
+           family={Joyce},
+           familyi={J\bibinitperiod},
+           given={Dominic},
+           giveni={D\bibinitperiod}}}%
+        {{hash=81205b8c4438aa3e6bc91dbcd9a847da}{%
+           family={Tanaka},
+           familyi={T\bibinitperiod},
+           given={Yuuji},
+           giveni={Y\bibinitperiod}}}%
+      }
+      \strng{namehash}{12f5303ed9ea80b8d435a07fd3866d93}
+      \strng{fullhash}{12f5303ed9ea80b8d435a07fd3866d93}
+      \strng{bibnamehash}{12f5303ed9ea80b8d435a07fd3866d93}
+      \strng{authorbibnamehash}{12f5303ed9ea80b8d435a07fd3866d93}
+      \strng{authornamehash}{12f5303ed9ea80b8d435a07fd3866d93}
+      \strng{authorfullhash}{12f5303ed9ea80b8d435a07fd3866d93}
+      \field{sortinit}{G}
+      \field{sortinithash}{5e8d2bf9d38de41b1528bd307546008f}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Symmetry, Integrability and Geometry: Methods and Applications (SIGMA)}
+      \field{number}{068}
+      \field{title}{Universal structures in $\mathbb{C}$-linear enumerative invariant theories}
+      \field{volume}{18}
+      \field{year}{2022}
+      \field{pages}{61 pages}
+      \range{pages}{-1}
+    \endentry
+    \entry{HN}{article}{}
+      \name{author}{2}{}{%
+        {{hash=95b4e5920e46b724182d6a84800e8870}{%
+           family={Harder},
+           familyi={H\bibinitperiod},
+           given={Günter},
+           giveni={G\bibinitperiod}}}%
+        {{hash=8ad46a5f037113b1c83ffd7f2ef94a44}{%
+           family={S.\bibnamedelimi Narasimhan},
+           familyi={N\bibinitperiod},
+           given={Mudumbai},
+           giveni={M\bibinitperiod\bibinitdelim S\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {Springer-Verlag}%
+      }
+      \strng{namehash}{b0286c85cfe4ad9a52090c8b443aeb75}
+      \strng{fullhash}{b0286c85cfe4ad9a52090c8b443aeb75}
+      \strng{bibnamehash}{b0286c85cfe4ad9a52090c8b443aeb75}
+      \strng{authorbibnamehash}{b0286c85cfe4ad9a52090c8b443aeb75}
+      \strng{authornamehash}{b0286c85cfe4ad9a52090c8b443aeb75}
+      \strng{authorfullhash}{b0286c85cfe4ad9a52090c8b443aeb75}
+      \field{sortinit}{H}
+      \field{sortinithash}{5f15a7bc777ad49ff15aa4d2831b1681}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Mathematische Annalen}
+      \field{title}{On the cohomology groups of moduli spaces of vector bundles on curves}
+      \field{volume}{212}
+      \field{year}{1975}
+      \field{pages}{2150\bibrangedash 248}
+      \range{pages}{99}
+    \endentry
+    \entry{HT}{article}{}
+      \name{author}{2}{}{%
+        {{hash=044c11ee38ec9311f63c208b2db20b4f}{%
+           family={Hausel},
+           familyi={H\bibinitperiod},
+           given={Tamás},
+           giveni={T\bibinitperiod}}}%
+        {{hash=37fd632ee172b298c810cdfe20ab8eb0}{%
+           family={Thaddeus},
+           familyi={T\bibinitperiod},
+           given={Michael},
+           giveni={M\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {Springer--Verlag}%
+      }
+      \strng{namehash}{2b96546889119e133a94672ea7e4c38b}
+      \strng{fullhash}{2b96546889119e133a94672ea7e4c38b}
+      \strng{bibnamehash}{2b96546889119e133a94672ea7e4c38b}
+      \strng{authorbibnamehash}{2b96546889119e133a94672ea7e4c38b}
+      \strng{authornamehash}{2b96546889119e133a94672ea7e4c38b}
+      \strng{authorfullhash}{2b96546889119e133a94672ea7e4c38b}
+      \field{sortinit}{H}
+      \field{sortinithash}{5f15a7bc777ad49ff15aa4d2831b1681}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Inventiones Mathematicae}
+      \field{title}{Mirror symmetry, Langlands duality, and the Hitchin system}
+      \field{volume}{153}
+      \field{year}{2003}
+      \field{pages}{197\bibrangedash 229}
+      \range{pages}{33}
+      \verb{doi}
+      \verb 10.1007/s00222-003-0286-7
+      \endverb
+    \endentry
+    \entry{Heinloth2005}{article}{}
+      \name{author}{1}{}{%
+        {{hash=5d20a46a6d2322ce7e469d8a4d42ba4c}{%
+           family={Heinloth},
+           familyi={H\bibinitperiod},
+           given={Jochen},
+           giveni={J\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {Elsevier {BV}}%
+      }
+      \strng{namehash}{5d20a46a6d2322ce7e469d8a4d42ba4c}
+      \strng{fullhash}{5d20a46a6d2322ce7e469d8a4d42ba4c}
+      \strng{bibnamehash}{5d20a46a6d2322ce7e469d8a4d42ba4c}
+      \strng{authorbibnamehash}{5d20a46a6d2322ce7e469d8a4d42ba4c}
+      \strng{authornamehash}{5d20a46a6d2322ce7e469d8a4d42ba4c}
+      \strng{authorfullhash}{5d20a46a6d2322ce7e469d8a4d42ba4c}
+      \field{sortinit}{H}
+      \field{sortinithash}{5f15a7bc777ad49ff15aa4d2831b1681}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Comptes Rendus Mathematique}
+      \field{month}{11}
+      \field{number}{10}
+      \field{title}{Twisted Chern classes and $\mathbb{G}_m$-gerbes}
+      \field{volume}{341}
+      \field{year}{2005}
+      \field{pages}{623\bibrangedash 626}
+      \range{pages}{4}
+      \verb{doi}
+      \verb 10.1016/j.crma.2005.09.041
+      \endverb
+    \endentry
+    \entry{HoffmannStuhler2005}{article}{}
+      \name{author}{2}{}{%
+        {{hash=db72a1f9a2b0ba43cf2066685a9fe711}{%
+           family={Hoffmann},
+           familyi={H\bibinitperiod},
+           given={Norbert},
+           giveni={N\bibinitperiod}}}%
+        {{hash=92f52452c760f6bf3db0a34b984aa1c3}{%
+           family={Stuhler},
+           familyi={S\bibinitperiod},
+           given={Ulrich},
+           giveni={U\bibinitperiod}}}%
+      }
+      \list{language}{1}{%
+        {eng}%
+      }
+      \list{publisher}{1}{%
+        {Universiät Bielefeld, Fakultät für Mathematik}%
+      }
+      \strng{namehash}{70fcf76c491a4e6563c74105180c8ff4}
+      \strng{fullhash}{70fcf76c491a4e6563c74105180c8ff4}
+      \strng{bibnamehash}{70fcf76c491a4e6563c74105180c8ff4}
+      \strng{authorbibnamehash}{70fcf76c491a4e6563c74105180c8ff4}
+      \strng{authornamehash}{70fcf76c491a4e6563c74105180c8ff4}
+      \strng{authorfullhash}{70fcf76c491a4e6563c74105180c8ff4}
+      \field{sortinit}{H}
+      \field{sortinithash}{5f15a7bc777ad49ff15aa4d2831b1681}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Documenta Mathematica}
+      \field{title}{Moduli schemes of generically simple Azumaya modules}
+      \field{volume}{10}
+      \field{year}{2005}
+      \field{pages}{369\bibrangedash 389}
+      \range{pages}{21}
+      \verb{file}
+      \verb :HoffmannStuhler2005 - Moduli schemes of generically simple Azumaya modules.pdf:PDF
+      \endverb
+      \verb{urlraw}
+      \verb http://eudml.org/doc/126233
+      \endverb
+      \verb{url}
+      \verb http://eudml.org/doc/126233
+      \endverb
+      \keyw{moduli space; torsion free sheaf; Azumaya module; Brandt groupoid}
+    \endentry
+    \entry{HP}{misc}{}
+      \name{author}{2}{}{%
+        {{hash=47d8ef245ed2772e6f1ea2bab59b9178}{%
+           family={Hoskins},
+           familyi={H\bibinitperiod},
+           given={Victoria},
+           giveni={V\bibinitperiod}}}%
+        {{hash=6974e32b9fdb880a7e9f0e7d423ecece}{%
+           family={Lehalleur},
+           familyi={L\bibinitperiod},
+           given={Simon\bibnamedelima Pepin},
+           giveni={S\bibinitperiod\bibinitdelim P\bibinitperiod}}}%
+      }
+      \strng{namehash}{43af45a7d4d19e48b6461cf76cc8c6f2}
+      \strng{fullhash}{43af45a7d4d19e48b6461cf76cc8c6f2}
+      \strng{bibnamehash}{43af45a7d4d19e48b6461cf76cc8c6f2}
+      \strng{authorbibnamehash}{43af45a7d4d19e48b6461cf76cc8c6f2}
+      \strng{authornamehash}{43af45a7d4d19e48b6461cf76cc8c6f2}
+      \strng{authorfullhash}{43af45a7d4d19e48b6461cf76cc8c6f2}
+      \field{sortinit}{H}
+      \field{sortinithash}{5f15a7bc777ad49ff15aa4d2831b1681}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{eprintclass}{math.AG}
+      \field{eprinttype}{arXiv}
+      \field{title}{Motivic mirror symmetry for Higgs bundles}
+      \field{year}{2022}
+      \verb{eprint}
+      \verb arXiv:2205.15393
+      \endverb
+    \endentry
+    \entry{HL}{book}{}
+      \name{author}{2}{}{%
+        {{hash=62ef5d71962e55d1e2757e1aeb5755c8}{%
+           family={Huybrechts},
+           familyi={H\bibinitperiod},
+           given={Daniel},
+           giveni={D\bibinitperiod}}}%
+        {{hash=263bad0b67c0c6d67f31bc3021ff4a29}{%
+           family={Lehn},
+           familyi={L\bibinitperiod},
+           given={Manfred},
+           giveni={M\bibinitperiod}}}%
+      }
+      \list{location}{1}{%
+        {Cambridge, UK}%
+      }
+      \list{publisher}{1}{%
+        {Cambridge University Press}%
+      }
+      \strng{namehash}{28c532d0b25194bf7b2bec27721ae28c}
+      \strng{fullhash}{28c532d0b25194bf7b2bec27721ae28c}
+      \strng{bibnamehash}{28c532d0b25194bf7b2bec27721ae28c}
+      \strng{authorbibnamehash}{28c532d0b25194bf7b2bec27721ae28c}
+      \strng{authornamehash}{28c532d0b25194bf7b2bec27721ae28c}
+      \strng{authorfullhash}{28c532d0b25194bf7b2bec27721ae28c}
+      \field{sortinit}{H}
+      \field{sortinithash}{5f15a7bc777ad49ff15aa4d2831b1681}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{The geometry of moduli spaces of sheaves}
+      \field{year}{2010}
+    \endentry
+    \entry{HuybrechtsSchroeer2003}{article}{}
+      \name{author}{2}{}{%
+        {{hash=62ef5d71962e55d1e2757e1aeb5755c8}{%
+           family={Huybrechts},
+           familyi={H\bibinitperiod},
+           given={Daniel},
+           giveni={D\bibinitperiod}}}%
+        {{hash=4d4f91b5f1e3f964078cff8c30cc16fa}{%
+           family={Schröer},
+           familyi={S\bibinitperiod},
+           given={Stefan},
+           giveni={S\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {Oxford University Press ({OUP})}%
+      }
+      \strng{namehash}{4b07bfc713cc9a1ffc3981ed0897caf6}
+      \strng{fullhash}{4b07bfc713cc9a1ffc3981ed0897caf6}
+      \strng{bibnamehash}{4b07bfc713cc9a1ffc3981ed0897caf6}
+      \strng{authorbibnamehash}{4b07bfc713cc9a1ffc3981ed0897caf6}
+      \strng{authornamehash}{4b07bfc713cc9a1ffc3981ed0897caf6}
+      \strng{authorfullhash}{4b07bfc713cc9a1ffc3981ed0897caf6}
+      \field{sortinit}{H}
+      \field{sortinithash}{5f15a7bc777ad49ff15aa4d2831b1681}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{International Mathematics Research Notices}
+      \field{number}{50}
+      \field{title}{The Brauer group of analytic K3 surfaces}
+      \field{volume}{2003}
+      \field{year}{2003}
+      \field{pages}{2687}
+      \range{pages}{1}
+      \verb{doi}
+      \verb 10.1155/s1073792803131637
+      \endverb
+      \verb{file}
+      \verb :Huybrechts schroer.pdf:PDF
+      \endverb
+    \endentry
+    \entry{HuybrechtsStellari2005}{article}{}
+      \name{author}{2}{}{%
+        {{hash=62ef5d71962e55d1e2757e1aeb5755c8}{%
+           family={Huybrechts},
+           familyi={H\bibinitperiod},
+           given={Daniel},
+           giveni={D\bibinitperiod}}}%
+        {{hash=7f0740dbbadc4e267890b2b67aef8e41}{%
+           family={Stellari},
+           familyi={S\bibinitperiod},
+           given={Paolo},
+           giveni={P\bibinitperiod}}}%
+      }
+      \list{publisher}{2}{%
+        {Springer Science}%
+        {Business Media {LLC}}%
+      }
+      \strng{namehash}{c31f3213bb0ff89f6560595a136a64b8}
+      \strng{fullhash}{c31f3213bb0ff89f6560595a136a64b8}
+      \strng{bibnamehash}{c31f3213bb0ff89f6560595a136a64b8}
+      \strng{authorbibnamehash}{c31f3213bb0ff89f6560595a136a64b8}
+      \strng{authornamehash}{c31f3213bb0ff89f6560595a136a64b8}
+      \strng{authorfullhash}{c31f3213bb0ff89f6560595a136a64b8}
+      \field{sortinit}{H}
+      \field{sortinithash}{5f15a7bc777ad49ff15aa4d2831b1681}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Mathematische Annalen}
+      \field{month}{6}
+      \field{number}{4}
+      \field{title}{Equivalences of twisted K3 surfaces}
+      \field{volume}{332}
+      \field{year}{2005}
+      \field{pages}{901\bibrangedash 936}
+      \range{pages}{36}
+      \verb{doi}
+      \verb 10.1007/s00208-005-0662-2
+      \endverb
+      \verb{file}
+      \verb :huybrechts stellari.pdf:PDF
+      \endverb
+    \endentry
+    \entry{HuybrechtsThomas2009}{article}{}
+      \name{author}{2}{}{%
+        {{hash=62ef5d71962e55d1e2757e1aeb5755c8}{%
+           family={Huybrechts},
+           familyi={H\bibinitperiod},
+           given={Daniel},
+           giveni={D\bibinitperiod}}}%
+        {{hash=664cbb4e8aac3042a14988f6f1ea00c4}{%
+           family={Thomas},
+           familyi={T\bibinitperiod},
+           given={Richard\bibnamedelima P.},
+           giveni={R\bibinitperiod\bibinitdelim P\bibinitperiod}}}%
+      }
+      \list{publisher}{2}{%
+        {Springer Science}%
+        {Business Media {LLC}}%
+      }
+      \strng{namehash}{d9bd6f747c13c76e303508ab5631f2bc}
+      \strng{fullhash}{d9bd6f747c13c76e303508ab5631f2bc}
+      \strng{bibnamehash}{d9bd6f747c13c76e303508ab5631f2bc}
+      \strng{authorbibnamehash}{d9bd6f747c13c76e303508ab5631f2bc}
+      \strng{authornamehash}{d9bd6f747c13c76e303508ab5631f2bc}
+      \strng{authorfullhash}{d9bd6f747c13c76e303508ab5631f2bc}
+      \field{sortinit}{H}
+      \field{sortinithash}{5f15a7bc777ad49ff15aa4d2831b1681}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Mathematische Annalen}
+      \field{number}{3}
+      \field{title}{Deformation-obstruction theory for complexes via Atiyah and Kodaira{–}Spencer classes}
+      \field{volume}{346}
+      \field{year}{2009}
+      \field{pages}{545\bibrangedash 569}
+      \range{pages}{25}
+      \verb{doi}
+      \verb 10.1007/s00208-009-0397-6
+      \endverb
+    \endentry
+    \entry{Jiang}{article}{}
+      \name{author}{1}{}{%
+        {{hash=60ced69016cb7e534d40988c6c6553f7}{%
+           family={Jiang},
+           familyi={J\bibinitperiod},
+           given={Yunfeng},
+           giveni={Y\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {Elsevier {BV}}%
+      }
+      \strng{namehash}{60ced69016cb7e534d40988c6c6553f7}
+      \strng{fullhash}{60ced69016cb7e534d40988c6c6553f7}
+      \strng{bibnamehash}{60ced69016cb7e534d40988c6c6553f7}
+      \strng{authorbibnamehash}{60ced69016cb7e534d40988c6c6553f7}
+      \strng{authornamehash}{60ced69016cb7e534d40988c6c6553f7}
+      \strng{authorfullhash}{60ced69016cb7e534d40988c6c6553f7}
+      \field{sortinit}{J}
+      \field{sortinithash}{fce5f8d0bd05e8d93f3dbe21c78897ca}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Advances in Mathematics}
+      \field{month}{5}
+      \field{title}{Counting twisted sheaves and $S$-duality}
+      \field{volume}{400}
+      \field{year}{2022}
+      \field{pages}{108332}
+      \range{pages}{1}
+      \verb{doi}
+      \verb 10.1016/j.aim.2022.108332
+      \endverb
+    \endentry
+    \entry{JiangKool2021}{article}{}
+      \name{author}{2}{}{%
+        {{hash=60ced69016cb7e534d40988c6c6553f7}{%
+           family={Jiang},
+           familyi={J\bibinitperiod},
+           given={Yunfeng},
+           giveni={Y\bibinitperiod}}}%
+        {{hash=914971cf543af5bbf9cde1c400b66613}{%
+           family={Kool},
+           familyi={K\bibinitperiod},
+           given={Martijn},
+           giveni={M\bibinitperiod}}}%
+      }
+      \list{publisher}{2}{%
+        {Springer Science}%
+        {Business Media {LLC}}%
+      }
+      \strng{namehash}{60994afd0a51c8791b64f659264d1e67}
+      \strng{fullhash}{60994afd0a51c8791b64f659264d1e67}
+      \strng{bibnamehash}{60994afd0a51c8791b64f659264d1e67}
+      \strng{authorbibnamehash}{60994afd0a51c8791b64f659264d1e67}
+      \strng{authornamehash}{60994afd0a51c8791b64f659264d1e67}
+      \strng{authorfullhash}{60994afd0a51c8791b64f659264d1e67}
+      \field{sortinit}{J}
+      \field{sortinithash}{fce5f8d0bd05e8d93f3dbe21c78897ca}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Mathematische Annalen}
+      \field{month}{11}
+      \field{number}{1-2}
+      \field{title}{Twisted sheaves and $\mathrm{SU}(r)/\mathbb{Z}_r$ Vafa-Witten theory}
+      \field{volume}{382}
+      \field{year}{2021}
+      \field{pages}{719\bibrangedash 743}
+      \range{pages}{25}
+      \verb{doi}
+      \verb 10.1007/s00208-021-02303-6
+      \endverb
+      \verb{file}
+      \verb :2006.10368.pdf:PDF
+      \endverb
+    \endentry
+    \entry{deJong_result_of_Gabber}{misc}{}
+      \name{author}{1}{}{%
+        {{hash=14af33a8f134ab6a319d614a5a4e4bb6}{%
+           family={Jong},
+           familyi={J\bibinitperiod},
+           given={Aise\bibnamedelima Johan},
+           giveni={A\bibinitperiod\bibinitdelim J\bibinitperiod},
+           prefix={de},
+           prefixi={d\bibinitperiod}}}%
+      }
+      \strng{namehash}{14af33a8f134ab6a319d614a5a4e4bb6}
+      \strng{fullhash}{14af33a8f134ab6a319d614a5a4e4bb6}
+      \strng{bibnamehash}{14af33a8f134ab6a319d614a5a4e4bb6}
+      \strng{authorbibnamehash}{14af33a8f134ab6a319d614a5a4e4bb6}
+      \strng{authornamehash}{14af33a8f134ab6a319d614a5a4e4bb6}
+      \strng{authorfullhash}{14af33a8f134ab6a319d614a5a4e4bb6}
+      \field{sortinit}{J}
+      \field{sortinithash}{fce5f8d0bd05e8d93f3dbe21c78897ca}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{note}{Preprint}
+      \field{title}{A result of Gabber}
+    \endentry
+    \entry{Jong2004}{article}{}
+      \name{author}{1}{}{%
+        {{hash=14af33a8f134ab6a319d614a5a4e4bb6}{%
+           family={Jong},
+           familyi={J\bibinitperiod},
+           given={Aise\bibnamedelima Johan},
+           giveni={A\bibinitperiod\bibinitdelim J\bibinitperiod},
+           prefix={de},
+           prefixi={d\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {Duke University Press}%
+      }
+      \strng{namehash}{14af33a8f134ab6a319d614a5a4e4bb6}
+      \strng{fullhash}{14af33a8f134ab6a319d614a5a4e4bb6}
+      \strng{bibnamehash}{14af33a8f134ab6a319d614a5a4e4bb6}
+      \strng{authorbibnamehash}{14af33a8f134ab6a319d614a5a4e4bb6}
+      \strng{authornamehash}{14af33a8f134ab6a319d614a5a4e4bb6}
+      \strng{authorfullhash}{14af33a8f134ab6a319d614a5a4e4bb6}
+      \field{sortinit}{J}
+      \field{sortinithash}{fce5f8d0bd05e8d93f3dbe21c78897ca}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Duke Mathematical Journal}
+      \field{month}{5}
+      \field{number}{1}
+      \field{title}{The period-index problem for the Brauer group of an algebraic surface}
+      \field{volume}{123}
+      \field{year}{2004}
+      \verb{doi}
+      \verb 10.1215/s0012-7094-04-12313-9
+      \endverb
+    \endentry
+    \entry{Joy}{misc}{}
+      \name{author}{1}{}{%
+        {{hash=2061b42521b86d65f43a5b606160753b}{%
+           family={Joyce},
+           familyi={J\bibinitperiod},
+           given={Dominic},
+           giveni={D\bibinitperiod}}}%
+      }
+      \strng{namehash}{2061b42521b86d65f43a5b606160753b}
+      \strng{fullhash}{2061b42521b86d65f43a5b606160753b}
+      \strng{bibnamehash}{2061b42521b86d65f43a5b606160753b}
+      \strng{authorbibnamehash}{2061b42521b86d65f43a5b606160753b}
+      \strng{authornamehash}{2061b42521b86d65f43a5b606160753b}
+      \strng{authorfullhash}{2061b42521b86d65f43a5b606160753b}
+      \field{sortinit}{J}
+      \field{sortinithash}{fce5f8d0bd05e8d93f3dbe21c78897ca}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{eprintclass}{math.AG}
+      \field{eprinttype}{arXiv}
+      \field{title}{Enumerative invariants and wall-crossing formulae in abelian categories}
+      \field{year}{2021}
+      \verb{eprint}
+      \verb 2111.04694
+      \endverb
+    \endentry
+    \entry{JS}{article}{}
+      \name{author}{2}{}{%
+        {{hash=2061b42521b86d65f43a5b606160753b}{%
+           family={Joyce},
+           familyi={J\bibinitperiod},
+           given={Dominic},
+           giveni={D\bibinitperiod}}}%
+        {{hash=4b700700d6d1544366d0d7e9d19bf78b}{%
+           family={Song},
+           familyi={S\bibinitperiod},
+           given={Yinan},
+           giveni={Y\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {American Mathematical Society ({AMS})}%
+      }
+      \strng{namehash}{2561a8970ed91325453dfa540e3ee437}
+      \strng{fullhash}{2561a8970ed91325453dfa540e3ee437}
+      \strng{bibnamehash}{2561a8970ed91325453dfa540e3ee437}
+      \strng{authorbibnamehash}{2561a8970ed91325453dfa540e3ee437}
+      \strng{authornamehash}{2561a8970ed91325453dfa540e3ee437}
+      \strng{authorfullhash}{2561a8970ed91325453dfa540e3ee437}
+      \field{sortinit}{J}
+      \field{sortinithash}{fce5f8d0bd05e8d93f3dbe21c78897ca}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Memoirs of the American Mathematical Society}
+      \field{number}{1020}
+      \field{title}{A theory of generalized Donaldson{–}Thomas invariants}
+      \field{volume}{217}
+      \field{year}{2012}
+      \verb{doi}
+      \verb 10.1090/s0065-9266-2011-00630-1
+      \endverb
+    \endentry
+    \entry{Kim_1991}{article}{}
+      \name{author}{1}{}{%
+        {{hash=c9988ecf6245ab8ccecfd3a7e7f79eeb}{%
+           family={Kim},
+           familyi={K\bibinitperiod},
+           given={Sung-Ock},
+           giveni={S\bibinithyphendelim O\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {American Mathematical Society ({AMS})}%
+      }
+      \strng{namehash}{c9988ecf6245ab8ccecfd3a7e7f79eeb}
+      \strng{fullhash}{c9988ecf6245ab8ccecfd3a7e7f79eeb}
+      \strng{bibnamehash}{c9988ecf6245ab8ccecfd3a7e7f79eeb}
+      \strng{authorbibnamehash}{c9988ecf6245ab8ccecfd3a7e7f79eeb}
+      \strng{authornamehash}{c9988ecf6245ab8ccecfd3a7e7f79eeb}
+      \strng{authorfullhash}{c9988ecf6245ab8ccecfd3a7e7f79eeb}
+      \field{sortinit}{K}
+      \field{sortinithash}{9fd838a31ba64d981e8f44562bd33f89}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Transactions of the American Mathematical Society}
+      \field{month}{1}
+      \field{number}{1}
+      \field{title}{Noether-Lefschetz locus for surfaces}
+      \field{volume}{324}
+      \field{year}{1991}
+      \field{pages}{369\bibrangedash 384}
+      \range{pages}{16}
+      \verb{doi}
+      \verb 10.1090/s0002-9947-1991-1043861-7
+      \endverb
+      \verb{file}
+      \verb :Kim_1991 - Noether-Lefschetz locus for surfaces.pdf:PDF
+      \endverb
+    \endentry
+    \entry{KT1}{article}{}
+      \name{author}{2}{}{%
+        {{hash=914971cf543af5bbf9cde1c400b66613}{%
+           family={Kool},
+           familyi={K\bibinitperiod},
+           given={Martijn},
+           giveni={M\bibinitperiod}}}%
+        {{hash=edacb39aac86eff2698b5f819c21a8b2}{%
+           family={P.\bibnamedelimi Thomas},
+           familyi={T\bibinitperiod},
+           given={Richard},
+           giveni={R\bibinitperiod\bibinitdelim P\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {Foundation Compositio Mathematica}%
+      }
+      \strng{namehash}{4152ec923bc88d6e04ff4db81d582d01}
+      \strng{fullhash}{4152ec923bc88d6e04ff4db81d582d01}
+      \strng{bibnamehash}{4152ec923bc88d6e04ff4db81d582d01}
+      \strng{authorbibnamehash}{4152ec923bc88d6e04ff4db81d582d01}
+      \strng{authornamehash}{4152ec923bc88d6e04ff4db81d582d01}
+      \strng{authorfullhash}{4152ec923bc88d6e04ff4db81d582d01}
+      \field{sortinit}{K}
+      \field{sortinithash}{9fd838a31ba64d981e8f44562bd33f89}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Algebraic Geometry}
+      \field{month}{6}
+      \field{number}{3}
+      \field{title}{Reduced classes and curve counting on surfaces I: theory}
+      \field{volume}{1}
+      \field{year}{2014}
+      \field{pages}{334\bibrangedash 383}
+      \range{pages}{50}
+      \verb{doi}
+      \verb 10.14231/ag-2014-017
+      \endverb
+    \endentry
+    \entry{KT2}{article}{}
+      \name{author}{2}{}{%
+        {{hash=914971cf543af5bbf9cde1c400b66613}{%
+           family={Kool},
+           familyi={K\bibinitperiod},
+           given={Martijn},
+           giveni={M\bibinitperiod}}}%
+        {{hash=edacb39aac86eff2698b5f819c21a8b2}{%
+           family={P.\bibnamedelimi Thomas},
+           familyi={T\bibinitperiod},
+           given={Richard},
+           giveni={R\bibinitperiod\bibinitdelim P\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {Foundation Compositio Mathematica}%
+      }
+      \strng{namehash}{4152ec923bc88d6e04ff4db81d582d01}
+      \strng{fullhash}{4152ec923bc88d6e04ff4db81d582d01}
+      \strng{bibnamehash}{4152ec923bc88d6e04ff4db81d582d01}
+      \strng{authorbibnamehash}{4152ec923bc88d6e04ff4db81d582d01}
+      \strng{authornamehash}{4152ec923bc88d6e04ff4db81d582d01}
+      \strng{authorfullhash}{4152ec923bc88d6e04ff4db81d582d01}
+      \field{sortinit}{K}
+      \field{sortinithash}{9fd838a31ba64d981e8f44562bd33f89}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Algebraic Geometry}
+      \field{month}{6}
+      \field{number}{3}
+      \field{title}{Reduced classes and curve counting on surfaces {II}: calculations}
+      \field{volume}{1}
+      \field{year}{2014}
+      \field{pages}{384\bibrangedash 399}
+      \range{pages}{16}
+      \verb{doi}
+      \verb 10.14231/ag-2014-018
+      \endverb
+    \endentry
+    \entry{LM}{book}{}
+      \name{author}{2}{}{%
+        {{hash=19918b59fac4d39fd1c900512c4dabd6}{%
+           family={Labastida},
+           familyi={L\bibinitperiod},
+           given={José},
+           giveni={J\bibinitperiod}}}%
+        {{hash=dbae7e0e3fe674e8d809a5d57ad8cdeb}{%
+           family={Mariño},
+           familyi={M\bibinitperiod},
+           given={Marcos},
+           giveni={M\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {Springer Verlag}%
+      }
+      \strng{namehash}{39c02a5578a660c00b2fb26e23c50dbd}
+      \strng{fullhash}{39c02a5578a660c00b2fb26e23c50dbd}
+      \strng{bibnamehash}{39c02a5578a660c00b2fb26e23c50dbd}
+      \strng{authorbibnamehash}{39c02a5578a660c00b2fb26e23c50dbd}
+      \strng{authornamehash}{39c02a5578a660c00b2fb26e23c50dbd}
+      \strng{authorfullhash}{39c02a5578a660c00b2fb26e23c50dbd}
+      \field{sortinit}{L}
+      \field{sortinithash}{2c7981aaabc885868aba60f0c09ee20f}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{month}{2}
+      \field{title}{Topological quantum field theory and four manifolds}
+      \field{year}{2005}
+      \verb{doi}
+      \verb https://doi.org/10.1007/1-4020-3177-7
+      \endverb
+    \endentry
+    \entry{Lam1999}{book}{}
+      \name{author}{1}{}{%
+        {{hash=e4c2907862f7b04dfcbb3839b6b0629f}{%
+           family={Lam},
+           familyi={L\bibinitperiod},
+           given={Tsit\bibnamedelima Yuen},
+           giveni={T\bibinitperiod\bibinitdelim Y\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {Springer New York}%
+      }
+      \strng{namehash}{e4c2907862f7b04dfcbb3839b6b0629f}
+      \strng{fullhash}{e4c2907862f7b04dfcbb3839b6b0629f}
+      \strng{bibnamehash}{e4c2907862f7b04dfcbb3839b6b0629f}
+      \strng{authorbibnamehash}{e4c2907862f7b04dfcbb3839b6b0629f}
+      \strng{authornamehash}{e4c2907862f7b04dfcbb3839b6b0629f}
+      \strng{authorfullhash}{e4c2907862f7b04dfcbb3839b6b0629f}
+      \field{sortinit}{L}
+      \field{sortinithash}{2c7981aaabc885868aba60f0c09ee20f}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{Lectures on modules and rings}
+      \field{year}{1999}
+      \verb{doi}
+      \verb 10.1007/978-1-4612-0525-8
+      \endverb
+    \endentry
+    \entry{LT}{article}{}
+      \name{author}{2}{}{%
+        {{hash=bc20e54573d2db853852f86802ab83de}{%
+           family={Li},
+           familyi={L\bibinitperiod},
+           given={Jun},
+           giveni={J\bibinitperiod}}}%
+        {{hash=499838dc01d408a03e13cf16deb18308}{%
+           family={Tian},
+           familyi={T\bibinitperiod},
+           given={Gang},
+           giveni={G\bibinitperiod}}}%
+      }
+      \strng{namehash}{8d0422e6d14f50d91ca16fdcfb8d58e9}
+      \strng{fullhash}{8d0422e6d14f50d91ca16fdcfb8d58e9}
+      \strng{bibnamehash}{8d0422e6d14f50d91ca16fdcfb8d58e9}
+      \strng{authorbibnamehash}{8d0422e6d14f50d91ca16fdcfb8d58e9}
+      \strng{authornamehash}{8d0422e6d14f50d91ca16fdcfb8d58e9}
+      \strng{authorfullhash}{8d0422e6d14f50d91ca16fdcfb8d58e9}
+      \field{sortinit}{L}
+      \field{sortinithash}{2c7981aaabc885868aba60f0c09ee20f}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Journal of the American Mathematical Society}
+      \field{number}{1}
+      \field{title}{Virtual moduli cycles and Gromov-Witten invariants of algebraic varieties}
+      \field{volume}{11}
+      \field{year}{1998}
+      \field{pages}{119\bibrangedash 174}
+      \range{pages}{56}
+    \endentry
+    \entry{Lieblich_2009}{article}{}
+      \name{author}{1}{}{%
+        {{hash=56dd2b570531c3f9b302822fbfe5fbba}{%
+           family={Lieblich},
+           familyi={L\bibinitperiod},
+           given={Max},
+           giveni={M\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {Mathematical Sciences Publishers}%
+      }
+      \strng{namehash}{56dd2b570531c3f9b302822fbfe5fbba}
+      \strng{fullhash}{56dd2b570531c3f9b302822fbfe5fbba}
+      \strng{bibnamehash}{56dd2b570531c3f9b302822fbfe5fbba}
+      \strng{authorbibnamehash}{56dd2b570531c3f9b302822fbfe5fbba}
+      \strng{authornamehash}{56dd2b570531c3f9b302822fbfe5fbba}
+      \strng{authorfullhash}{56dd2b570531c3f9b302822fbfe5fbba}
+      \field{sortinit}{L}
+      \field{sortinithash}{2c7981aaabc885868aba60f0c09ee20f}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Algebra and Number Theory}
+      \field{month}{11}
+      \field{number}{6}
+      \field{title}{Compactified moduli of projective bundles}
+      \field{volume}{3}
+      \field{year}{2009}
+      \field{pages}{653\bibrangedash 695}
+      \range{pages}{43}
+      \verb{doi}
+      \verb 10.2140/ant.2009.3.653
+      \endverb
+      \verb{file}
+      \verb :Lieblich_2009 - Compactified moduli of projective bundles.pdf:PDF
+      \endverb
+    \endentry
+    \entry{Lieblich_2007}{article}{}
+      \name{author}{1}{}{%
+        {{hash=56dd2b570531c3f9b302822fbfe5fbba}{%
+           family={Lieblich},
+           familyi={L\bibinitperiod},
+           given={Max},
+           giveni={M\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {Duke University Press}%
+      }
+      \strng{namehash}{56dd2b570531c3f9b302822fbfe5fbba}
+      \strng{fullhash}{56dd2b570531c3f9b302822fbfe5fbba}
+      \strng{bibnamehash}{56dd2b570531c3f9b302822fbfe5fbba}
+      \strng{authorbibnamehash}{56dd2b570531c3f9b302822fbfe5fbba}
+      \strng{authornamehash}{56dd2b570531c3f9b302822fbfe5fbba}
+      \strng{authorfullhash}{56dd2b570531c3f9b302822fbfe5fbba}
+      \field{sortinit}{L}
+      \field{sortinithash}{2c7981aaabc885868aba60f0c09ee20f}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Duke Mathematical Journal}
+      \field{month}{5}
+      \field{number}{1}
+      \field{title}{Moduli of twisted sheaves}
+      \field{volume}{138}
+      \field{year}{2007}
+      \verb{doi}
+      \verb 10.1215/s0012-7094-07-13812-2
+      \endverb
+    \endentry
+    \entry{Lieblich2008}{article}{}
+      \name{author}{1}{}{%
+        {{hash=56dd2b570531c3f9b302822fbfe5fbba}{%
+           family={Lieblich},
+           familyi={L\bibinitperiod},
+           given={Max},
+           giveni={M\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {Wiley}%
+      }
+      \strng{namehash}{56dd2b570531c3f9b302822fbfe5fbba}
+      \strng{fullhash}{56dd2b570531c3f9b302822fbfe5fbba}
+      \strng{bibnamehash}{56dd2b570531c3f9b302822fbfe5fbba}
+      \strng{authorbibnamehash}{56dd2b570531c3f9b302822fbfe5fbba}
+      \strng{authornamehash}{56dd2b570531c3f9b302822fbfe5fbba}
+      \strng{authorfullhash}{56dd2b570531c3f9b302822fbfe5fbba}
+      \field{sortinit}{L}
+      \field{sortinithash}{2c7981aaabc885868aba60f0c09ee20f}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Compositio Mathematica}
+      \field{month}{1}
+      \field{number}{1}
+      \field{title}{Twisted sheaves and the period-index problem}
+      \field{volume}{144}
+      \field{year}{2008}
+      \field{pages}{1\bibrangedash 31}
+      \range{pages}{31}
+      \verb{doi}
+      \verb 10.1112/s0010437x07003144
+      \endverb
+    \endentry
+    \entry{MOP}{article}{}
+      \name{author}{3}{}{%
+        {{hash=27bd68c0ba4fec8856515621f336cb42}{%
+           family={Marian},
+           familyi={M\bibinitperiod},
+           given={Alina},
+           giveni={A\bibinitperiod}}}%
+        {{hash=231b4257c43258b6edf6b3920b1d0cd7}{%
+           family={Oprea},
+           familyi={O\bibinitperiod},
+           given={Dragos},
+           giveni={D\bibinitperiod}}}%
+        {{hash=2f02afe1e173f227ed429a85728dc4e2}{%
+           family={Pandharipande},
+           familyi={P\bibinitperiod},
+           given={Rahul},
+           giveni={R\bibinitperiod}}}%
+      }
+      \strng{namehash}{66bbb5cc0ef13c636065ae05b2357fcb}
+      \strng{fullhash}{66bbb5cc0ef13c636065ae05b2357fcb}
+      \strng{bibnamehash}{66bbb5cc0ef13c636065ae05b2357fcb}
+      \strng{authorbibnamehash}{66bbb5cc0ef13c636065ae05b2357fcb}
+      \strng{authornamehash}{66bbb5cc0ef13c636065ae05b2357fcb}
+      \strng{authorfullhash}{66bbb5cc0ef13c636065ae05b2357fcb}
+      \field{sortinit}{M}
+      \field{sortinithash}{cfd219b90152c06204fab207bc6c7cab}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Journal of the European Mathematical Society}
+      \field{title}{Higher rank Segre integrals over the Hilbert scheme of points}
+      \field{volume}{24}
+      \field{year}{2022}
+      \field{pages}{2979\bibrangedash 3015}
+      \range{pages}{37}
+    \endentry
+    \entry{MM}{article}{}
+      \name{author}{2}{}{%
+        {{hash=0fc8c946547063372007b5c884a82c4d}{%
+           family={Mari{ñ}o},
+           familyi={M\bibinitperiod},
+           given={Marcos},
+           giveni={M\bibinitperiod}}}%
+        {{hash=8105bf12d343cff53cbe9468c8d06f70}{%
+           family={Moore},
+           familyi={M\bibinitperiod},
+           given={Gregory},
+           giveni={G\bibinitperiod}}}%
+      }
+      \list{publisher}{2}{%
+        {Springer Science}%
+        {Business Media {LLC}}%
+      }
+      \strng{namehash}{64c9829f30b14ceece54d67312a1e5b6}
+      \strng{fullhash}{64c9829f30b14ceece54d67312a1e5b6}
+      \strng{bibnamehash}{64c9829f30b14ceece54d67312a1e5b6}
+      \strng{authorbibnamehash}{64c9829f30b14ceece54d67312a1e5b6}
+      \strng{authornamehash}{64c9829f30b14ceece54d67312a1e5b6}
+      \strng{authorfullhash}{64c9829f30b14ceece54d67312a1e5b6}
+      \field{sortinit}{M}
+      \field{sortinithash}{cfd219b90152c06204fab207bc6c7cab}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Communications in Mathematical Physics}
+      \field{month}{12}
+      \field{number}{1}
+      \field{title}{The Donaldson-Witten function for gauge groups of rank larger than one}
+      \field{volume}{199}
+      \field{year}{1998}
+      \field{pages}{25\bibrangedash 69}
+      \range{pages}{45}
+      \verb{doi}
+      \verb 10.1007/s002200050494
+      \endverb
+    \endentry
+    \entry{MS}{article}{}
+      \name{author}{2}{}{%
+        {{hash=ac0e33f64dc83ce9da13787f1b5a474a}{%
+           family={Mestrano},
+           familyi={M\bibinitperiod},
+           given={Nicole},
+           giveni={N\bibinitperiod}}}%
+        {{hash=cc5a29908c62a451e5c04382f75518ef}{%
+           family={Simpson},
+           familyi={S\bibinitperiod},
+           given={Carlos},
+           giveni={C\bibinitperiod}}}%
+      }
+      \strng{namehash}{9e0ad081ea58a34cd3148293ada204e7}
+      \strng{fullhash}{9e0ad081ea58a34cd3148293ada204e7}
+      \strng{bibnamehash}{9e0ad081ea58a34cd3148293ada204e7}
+      \strng{authorbibnamehash}{9e0ad081ea58a34cd3148293ada204e7}
+      \strng{authornamehash}{9e0ad081ea58a34cd3148293ada204e7}
+      \strng{authorfullhash}{9e0ad081ea58a34cd3148293ada204e7}
+      \field{sortinit}{M}
+      \field{sortinithash}{cfd219b90152c06204fab207bc6c7cab}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Pacific Journal of Mathematics}
+      \field{title}{Irreducibility of the moduli space of stable vector bundles of rank two and odd degree on a very general quintic surface}
+      \field{volume}{293}
+      \field{year}{2018}
+      \field{pages}{121\bibrangedash 172}
+      \range{pages}{52}
+    \endentry
+    \entry{Milne1980}{book}{}
+      \name{author}{1}{}{%
+        {{hash=5a03910998cc6ce862f05ff0a8e974ec}{%
+           family={Milne},
+           familyi={M\bibinitperiod},
+           given={James\bibnamedelima S.},
+           giveni={J\bibinitperiod\bibinitdelim S\bibinitperiod}}}%
+      }
+      \list{location}{1}{%
+        {Princeton, N.J}%
+      }
+      \list{publisher}{1}{%
+        {Princeton University Press}%
+      }
+      \strng{namehash}{5a03910998cc6ce862f05ff0a8e974ec}
+      \strng{fullhash}{5a03910998cc6ce862f05ff0a8e974ec}
+      \strng{bibnamehash}{5a03910998cc6ce862f05ff0a8e974ec}
+      \strng{authorbibnamehash}{5a03910998cc6ce862f05ff0a8e974ec}
+      \strng{authornamehash}{5a03910998cc6ce862f05ff0a8e974ec}
+      \strng{authorfullhash}{5a03910998cc6ce862f05ff0a8e974ec}
+      \field{sortinit}{M}
+      \field{sortinithash}{cfd219b90152c06204fab207bc6c7cab}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{isbn}{9780691082387}
+      \field{title}{Étale cohomology}
+      \field{year}{1980}
+    \endentry
+    \entry{MilneLec}{misc}{}
+      \name{author}{1}{}{%
+        {{hash=5a03910998cc6ce862f05ff0a8e974ec}{%
+           family={Milne},
+           familyi={M\bibinitperiod},
+           given={James\bibnamedelima S.},
+           giveni={J\bibinitperiod\bibinitdelim S\bibinitperiod}}}%
+      }
+      \strng{namehash}{5a03910998cc6ce862f05ff0a8e974ec}
+      \strng{fullhash}{5a03910998cc6ce862f05ff0a8e974ec}
+      \strng{bibnamehash}{5a03910998cc6ce862f05ff0a8e974ec}
+      \strng{authorbibnamehash}{5a03910998cc6ce862f05ff0a8e974ec}
+      \strng{authornamehash}{5a03910998cc6ce862f05ff0a8e974ec}
+      \strng{authorfullhash}{5a03910998cc6ce862f05ff0a8e974ec}
+      \field{sortinit}{M}
+      \field{sortinithash}{cfd219b90152c06204fab207bc6c7cab}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{month}{3}
+      \field{note}{Lecture notes.}
+      \field{title}{Lectures on étale cohomology}
+      \field{year}{2013}
+      \verb{urlraw}
+      \verb https://www.jmilne.org/math/CourseNotes/lec.html
+      \endverb
+      \verb{url}
+      \verb https://www.jmilne.org/math/CourseNotes/lec.html
+      \endverb
+    \endentry
+    \entry{Moc}{book}{}
+      \name{author}{1}{}{%
+        {{hash=0428598604fb8dad02840616e9856bb4}{%
+           family={Mochizuki},
+           familyi={M\bibinitperiod},
+           given={Takuro},
+           giveni={T\bibinitperiod}}}%
+      }
+      \list{location}{1}{%
+        {Berlin}%
+      }
+      \list{publisher}{1}{%
+        {Springer-Verlag}%
+      }
+      \strng{namehash}{0428598604fb8dad02840616e9856bb4}
+      \strng{fullhash}{0428598604fb8dad02840616e9856bb4}
+      \strng{bibnamehash}{0428598604fb8dad02840616e9856bb4}
+      \strng{authorbibnamehash}{0428598604fb8dad02840616e9856bb4}
+      \strng{authornamehash}{0428598604fb8dad02840616e9856bb4}
+      \strng{authorfullhash}{0428598604fb8dad02840616e9856bb4}
+      \field{sortinit}{M}
+      \field{sortinithash}{cfd219b90152c06204fab207bc6c7cab}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{Donaldson type invariants for algebraic surfaces}
+      \field{year}{2009}
+    \endentry
+    \entry{Mor}{book}{}
+      \name{author}{1}{}{%
+        {{hash=53fd9d51094249e336d4e3a02b09b703}{%
+           family={Morgan},
+           familyi={M\bibinitperiod},
+           given={John\bibnamedelima W.},
+           giveni={J\bibinitperiod\bibinitdelim W\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {Princeton University Press}%
+      }
+      \strng{namehash}{53fd9d51094249e336d4e3a02b09b703}
+      \strng{fullhash}{53fd9d51094249e336d4e3a02b09b703}
+      \strng{bibnamehash}{53fd9d51094249e336d4e3a02b09b703}
+      \strng{authorbibnamehash}{53fd9d51094249e336d4e3a02b09b703}
+      \strng{authornamehash}{53fd9d51094249e336d4e3a02b09b703}
+      \strng{authorfullhash}{53fd9d51094249e336d4e3a02b09b703}
+      \field{sortinit}{M}
+      \field{sortinithash}{cfd219b90152c06204fab207bc6c7cab}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{isbn}{0691025975}
+      \field{title}{The Seiberg-Witten equations and applications to the topology of smooth four-manifolds}
+      \field{year}{1996}
+      \field{pages}{128}
+      \range{pages}{1}
+    \endentry
+    \entry{MFK}{book}{}
+      \name{author}{3}{}{%
+        {{hash=275b714ea594482428d9b55ee81df320}{%
+           family={Mumford},
+           familyi={M\bibinitperiod},
+           given={David},
+           giveni={D\bibinitperiod}}}%
+        {{hash=7d54f44da84a40d1e82c6451686ec1bb}{%
+           family={Fogarty},
+           familyi={F\bibinitperiod},
+           given={John},
+           giveni={J\bibinitperiod}}}%
+        {{hash=f4bbd7ccd0250c57c48088142084a597}{%
+           family={Kirwan},
+           familyi={K\bibinitperiod},
+           given={Frances},
+           giveni={F\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {Springer--Verlag}%
+      }
+      \strng{namehash}{4e8f83a7488be9db39a47b67c55ade60}
+      \strng{fullhash}{4e8f83a7488be9db39a47b67c55ade60}
+      \strng{bibnamehash}{4e8f83a7488be9db39a47b67c55ade60}
+      \strng{authorbibnamehash}{4e8f83a7488be9db39a47b67c55ade60}
+      \strng{authornamehash}{4e8f83a7488be9db39a47b67c55ade60}
+      \strng{authorfullhash}{4e8f83a7488be9db39a47b67c55ade60}
+      \field{sortinit}{M}
+      \field{sortinithash}{cfd219b90152c06204fab207bc6c7cab}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{Geometric invariant theory}
+      \field{year}{2002}
+    \endentry
+    \entry{Nes}{misc}{}
+      \name{author}{1}{}{%
+        {{hash=8d402839a7109b5041b8756198f5a499}{%
+           family={Nesterov},
+           familyi={N\bibinitperiod},
+           given={Denis},
+           giveni={D\bibinitperiod}}}%
+      }
+      \strng{namehash}{8d402839a7109b5041b8756198f5a499}
+      \strng{fullhash}{8d402839a7109b5041b8756198f5a499}
+      \strng{bibnamehash}{8d402839a7109b5041b8756198f5a499}
+      \strng{authorbibnamehash}{8d402839a7109b5041b8756198f5a499}
+      \strng{authornamehash}{8d402839a7109b5041b8756198f5a499}
+      \strng{authorfullhash}{8d402839a7109b5041b8756198f5a499}
+      \field{sortinit}{N}
+      \field{sortinithash}{f7242c3ed3dc50029fca1be76c497c7c}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{eprintclass}{math.AG}
+      \field{eprinttype}{arXiv}
+      \field{title}{Enumerative mirror symmetry for moduli spaces of Higgs bundles and S-duality}
+      \field{year}{2023}
+      \verb{eprint}
+      \verb arXiv:2302.08379
+      \endverb
+    \endentry
+    \entry{OT}{article}{}
+      \name{author}{2}{}{%
+        {{hash=14c376e8c7baefd51d7c7ea9d77c91c7}{%
+           family={Oh},
+           familyi={O\bibinitperiod},
+           given={Jeongseok},
+           giveni={J\bibinitperiod}}}%
+        {{hash=edacb39aac86eff2698b5f819c21a8b2}{%
+           family={P.\bibnamedelimi Thomas},
+           familyi={T\bibinitperiod},
+           given={Richard},
+           giveni={R\bibinitperiod\bibinitdelim P\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {Duke University Press}%
+      }
+      \strng{namehash}{cc56d6e3beb864cebecf99562a1b5c78}
+      \strng{fullhash}{cc56d6e3beb864cebecf99562a1b5c78}
+      \strng{bibnamehash}{cc56d6e3beb864cebecf99562a1b5c78}
+      \strng{authorbibnamehash}{cc56d6e3beb864cebecf99562a1b5c78}
+      \strng{authornamehash}{cc56d6e3beb864cebecf99562a1b5c78}
+      \strng{authorfullhash}{cc56d6e3beb864cebecf99562a1b5c78}
+      \field{sortinit}{O}
+      \field{sortinithash}{dad3efd0836470093a7b4a7bb756eb8c}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Duke Mathematical Journal}
+      \field{month}{5}
+      \field{number}{7}
+      \field{title}{Counting sheaves on Calabi–Yau 4-folds, I}
+      \field{volume}{172}
+      \field{year}{2023}
+      \field{pages}{77}
+      \range{pages}{1}
+      \verb{doi}
+      \verb 10.1215/00127094-2022-0059
+      \endverb
+    \endentry
+    \entry{Reede2018}{article}{}
+      \name{author}{1}{}{%
+        {{hash=ff253abe76ad3c83250f7c33702e2f16}{%
+           family={Reede},
+           familyi={R\bibinitperiod},
+           given={Fabian},
+           giveni={F\bibinitperiod}}}%
+      }
+      \list{publisher}{2}{%
+        {Springer Science}%
+        {Business Media {LLC}}%
+      }
+      \strng{namehash}{ff253abe76ad3c83250f7c33702e2f16}
+      \strng{fullhash}{ff253abe76ad3c83250f7c33702e2f16}
+      \strng{bibnamehash}{ff253abe76ad3c83250f7c33702e2f16}
+      \strng{authorbibnamehash}{ff253abe76ad3c83250f7c33702e2f16}
+      \strng{authornamehash}{ff253abe76ad3c83250f7c33702e2f16}
+      \strng{authorfullhash}{ff253abe76ad3c83250f7c33702e2f16}
+      \field{sortinit}{R}
+      \field{sortinithash}{da6b42bd3ab22fee61abed031ee405f7}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Beiträge zur Algebra und Geometrie / Contributions to Algebra and Geometry}
+      \field{month}{6}
+      \field{number}{1}
+      \field{title}{The symplectic structure on the moduli space of line bundles on a noncommutative Azumaya surface}
+      \field{volume}{60}
+      \field{year}{2018}
+      \field{pages}{67\bibrangedash 76}
+      \range{pages}{10}
+      \verb{doi}
+      \verb 10.1007/s13366-018-0406-6
+      \endverb
+      \verb{file}
+      \verb :reede.pdf:PDF
+      \endverb
+    \endentry
+    \entry{Salt}{book}{}
+      \name{author}{1}{}{%
+        {{hash=357672438910a85d29e020afc98f1c87}{%
+           family={Saltman},
+           familyi={S\bibinitperiod},
+           given={D.\bibnamedelimi J.},
+           giveni={D\bibinitperiod\bibinitdelim J\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {Published for the Conference Board of the Mathematical Sciences by the American Mathematical Society}%
+      }
+      \strng{namehash}{357672438910a85d29e020afc98f1c87}
+      \strng{fullhash}{357672438910a85d29e020afc98f1c87}
+      \strng{bibnamehash}{357672438910a85d29e020afc98f1c87}
+      \strng{authorbibnamehash}{357672438910a85d29e020afc98f1c87}
+      \strng{authornamehash}{357672438910a85d29e020afc98f1c87}
+      \strng{authorfullhash}{357672438910a85d29e020afc98f1c87}
+      \field{sortinit}{S}
+      \field{sortinithash}{322b1d5276f2f6c1bccdcd15920dbee6}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{isbn}{0821809792}
+      \field{title}{Lectures on division algebras}
+      \field{year}{1999}
+      \field{pages}{120}
+      \range{pages}{1}
+    \endentry
+    \entry{She}{article}{}
+      \name{author}{1}{}{%
+        {{hash=48c0ed8f7aabf3fc2d0baa2efc5c1c94}{%
+           family={Shen},
+           familyi={S\bibinitperiod},
+           given={Junliang},
+           giveni={J\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {Wiley}%
+      }
+      \strng{namehash}{48c0ed8f7aabf3fc2d0baa2efc5c1c94}
+      \strng{fullhash}{48c0ed8f7aabf3fc2d0baa2efc5c1c94}
+      \strng{bibnamehash}{48c0ed8f7aabf3fc2d0baa2efc5c1c94}
+      \strng{authorbibnamehash}{48c0ed8f7aabf3fc2d0baa2efc5c1c94}
+      \strng{authornamehash}{48c0ed8f7aabf3fc2d0baa2efc5c1c94}
+      \strng{authorfullhash}{48c0ed8f7aabf3fc2d0baa2efc5c1c94}
+      \field{sortinit}{S}
+      \field{sortinithash}{322b1d5276f2f6c1bccdcd15920dbee6}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Journal of the London Mathematical Society}
+      \field{month}{7}
+      \field{number}{2}
+      \field{title}{Cobordism invariants of the moduli space of stable pairs}
+      \field{volume}{94}
+      \field{year}{2016}
+      \field{pages}{427\bibrangedash 446}
+      \range{pages}{20}
+      \verb{doi}
+      \verb 10.1112/jlms/jdw043
+      \endverb
+    \endentry
+    \entry{Sie}{incollection}{}
+      \name{author}{1}{}{%
+        {{hash=a7536a6bd05a2b6e062dd1b9a1a2395a}{%
+           family={Siebert},
+           familyi={S\bibinitperiod},
+           given={Bernd},
+           giveni={B\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {Vieweg$+$Teubner Verlag}%
+      }
+      \strng{namehash}{a7536a6bd05a2b6e062dd1b9a1a2395a}
+      \strng{fullhash}{a7536a6bd05a2b6e062dd1b9a1a2395a}
+      \strng{bibnamehash}{a7536a6bd05a2b6e062dd1b9a1a2395a}
+      \strng{authorbibnamehash}{a7536a6bd05a2b6e062dd1b9a1a2395a}
+      \strng{authornamehash}{a7536a6bd05a2b6e062dd1b9a1a2395a}
+      \strng{authorfullhash}{a7536a6bd05a2b6e062dd1b9a1a2395a}
+      \field{sortinit}{S}
+      \field{sortinithash}{322b1d5276f2f6c1bccdcd15920dbee6}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{booktitle}{Frobenius Manifolds}
+      \field{title}{Virtual fundamental classes, global normal cones and Fulton's canonical classes}
+      \field{year}{2004}
+      \field{pages}{341\bibrangedash 358}
+      \range{pages}{18}
+      \verb{doi}
+      \verb 10.1007/978-3-322-80236-1_13
+      \endverb
+    \endentry
+    \entry{TT}{article}{}
+      \name{author}{2}{}{%
+        {{hash=81205b8c4438aa3e6bc91dbcd9a847da}{%
+           family={Tanaka},
+           familyi={T\bibinitperiod},
+           given={Yuuji},
+           giveni={Y\bibinitperiod}}}%
+        {{hash=edacb39aac86eff2698b5f819c21a8b2}{%
+           family={P.\bibnamedelimi Thomas},
+           familyi={T\bibinitperiod},
+           given={Richard},
+           giveni={R\bibinitperiod\bibinitdelim P\bibinitperiod}}}%
+      }
+      \strng{namehash}{5f7217e9186d8aaaab5fcad726e0d417}
+      \strng{fullhash}{5f7217e9186d8aaaab5fcad726e0d417}
+      \strng{bibnamehash}{5f7217e9186d8aaaab5fcad726e0d417}
+      \strng{authorbibnamehash}{5f7217e9186d8aaaab5fcad726e0d417}
+      \strng{authornamehash}{5f7217e9186d8aaaab5fcad726e0d417}
+      \strng{authorfullhash}{5f7217e9186d8aaaab5fcad726e0d417}
+      \field{sortinit}{T}
+      \field{sortinithash}{6f7aff9db9dcfeb7f95fd5bbd2f78df9}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Journal of Algebraic Geometry}
+      \field{title}{Vafa-Witten invariants for projective surfaces I: stable case}
+      \field{volume}{29}
+      \field{year}{2020}
+      \field{pages}{603\bibrangedash 668}
+      \range{pages}{66}
+    \endentry
+    \entry{VW}{article}{}
+      \name{author}{2}{}{%
+        {{hash=9bb2a2ed1567f070b3932817dc57b53f}{%
+           family={Vafa},
+           familyi={V\bibinitperiod},
+           given={Cumrun},
+           giveni={C\bibinitperiod}}}%
+        {{hash=499139cc4d3fda9ba3955fa766a07270}{%
+           family={Witten},
+           familyi={W\bibinitperiod},
+           given={Edward},
+           giveni={E\bibinitperiod}}}%
+      }
+      \strng{namehash}{f24af82a6b7fe05053e60f9d18d20e35}
+      \strng{fullhash}{f24af82a6b7fe05053e60f9d18d20e35}
+      \strng{bibnamehash}{f24af82a6b7fe05053e60f9d18d20e35}
+      \strng{authorbibnamehash}{f24af82a6b7fe05053e60f9d18d20e35}
+      \strng{authornamehash}{f24af82a6b7fe05053e60f9d18d20e35}
+      \strng{authorfullhash}{f24af82a6b7fe05053e60f9d18d20e35}
+      \field{sortinit}{V}
+      \field{sortinithash}{75dd7385c90b2252c3ae853a80ca853b}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Nuclear Physics B}
+      \field{title}{A strong coupling test of S-duality}
+      \field{volume}{431}
+      \field{year}{1994}
+      \field{pages}{3\bibrangedash 77}
+      \range{pages}{75}
+    \endentry
+    \entry{VoiHL}{incollection}{}
+      \name{author}{1}{}{%
+        {{hash=625f65d83634031135aec419045f16ea}{%
+           family={Voisin},
+           familyi={V\bibinitperiod},
+           given={Claire},
+           giveni={C\bibinitperiod}}}%
+      }
+      \name{editor}{2}{}{%
+        {{hash=847921828bd48751f79a5cbb9f1d0f4e}{%
+           family={Farkas},
+           familyi={F\bibinitperiod},
+           given={Gavril},
+           giveni={G\bibinitperiod}}}%
+        {{hash=36dcd8bceb7f19663b45d78232405dc8}{%
+           family={Morrison},
+           familyi={M\bibinitperiod},
+           given={Ian},
+           giveni={I\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {International Press of Boston Inc}%
+      }
+      \strng{namehash}{625f65d83634031135aec419045f16ea}
+      \strng{fullhash}{625f65d83634031135aec419045f16ea}
+      \strng{bibnamehash}{625f65d83634031135aec419045f16ea}
+      \strng{authorbibnamehash}{625f65d83634031135aec419045f16ea}
+      \strng{authornamehash}{625f65d83634031135aec419045f16ea}
+      \strng{authorfullhash}{625f65d83634031135aec419045f16ea}
+      \strng{editorbibnamehash}{0c64ff32105351f4d246387250d6c78e}
+      \strng{editornamehash}{0c64ff32105351f4d246387250d6c78e}
+      \strng{editorfullhash}{0c64ff32105351f4d246387250d6c78e}
+      \field{sortinit}{V}
+      \field{sortinithash}{75dd7385c90b2252c3ae853a80ca853b}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{booktitle}{Handbook of Moduli: Volume III}
+      \field{series}{Advanced Lectures in Mathematics}
+      \field{title}{Hodge Loci}
+      \field{year}{2013}
+      \field{pages}{507\bibrangedash 546}
+      \range{pages}{40}
+    \endentry
+    \entry{VoiBookII}{book}{}
+      \name{author}{1}{}{%
+        {{hash=625f65d83634031135aec419045f16ea}{%
+           family={Voisin},
+           familyi={V\bibinitperiod},
+           given={Claire},
+           giveni={C\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {Cambridge University Press}%
+      }
+      \strng{namehash}{625f65d83634031135aec419045f16ea}
+      \strng{fullhash}{625f65d83634031135aec419045f16ea}
+      \strng{bibnamehash}{625f65d83634031135aec419045f16ea}
+      \strng{authorbibnamehash}{625f65d83634031135aec419045f16ea}
+      \strng{authornamehash}{625f65d83634031135aec419045f16ea}
+      \strng{authorfullhash}{625f65d83634031135aec419045f16ea}
+      \field{sortinit}{V}
+      \field{sortinithash}{75dd7385c90b2252c3ae853a80ca853b}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{month}{7}
+      \field{title}{Hodge theory and complex algebraic geometry {II}}
+      \field{year}{2003}
+      \verb{doi}
+      \verb 10.1017/cbo9780511615177
+      \endverb
+    \endentry
+    \entry{Yoshioka2006}{incollection}{}
+      \name{author}{1}{}{%
+        {{hash=01ce46b0bff4a5a0bdd6bec94ae889f0}{%
+           family={{Yoshioka}},
+           familyi={Y\bibinitperiod},
+           given={Kōta},
+           giveni={K\bibinitperiod}}}%
+      }
+      \list{language}{1}{%
+        {English}%
+      }
+      \list{publisher}{1}{%
+        {Tokyo: Mathematical Society of Japan}%
+      }
+      \strng{namehash}{01ce46b0bff4a5a0bdd6bec94ae889f0}
+      \strng{fullhash}{01ce46b0bff4a5a0bdd6bec94ae889f0}
+      \strng{bibnamehash}{01ce46b0bff4a5a0bdd6bec94ae889f0}
+      \strng{authorbibnamehash}{01ce46b0bff4a5a0bdd6bec94ae889f0}
+      \strng{authornamehash}{01ce46b0bff4a5a0bdd6bec94ae889f0}
+      \strng{authorfullhash}{01ce46b0bff4a5a0bdd6bec94ae889f0}
+      \field{sortinit}{Y}
+      \field{sortinithash}{b8d711a035f7be9840c721c82920477e}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{booktitle}{Moduli spaces and arithmetic geometry. Papers of the 13th International Research Institute of the Mathematical Society of Japan, Kyoto, Japan, September 8--15, 2004}
+      \field{isbn}{978-4-931469-38-9}
+      \field{title}{Moduli spaces of twisted sheaves on a projective variety}
+      \field{year}{2006}
+      \field{pages}{1\bibrangedash 30}
+      \range{pages}{30}
+      \verb{file}
+      \verb :Yoshioka2006 - Moduli spaces of twisted sheaves on a projective variety.pdf:PDF
+      \endverb
+      \verb{urlraw}
+      \verb https://arxiv.org/abs/math/0411538v2
+      \endverb
+      \verb{url}
+      \verb https://arxiv.org/abs/math/0411538v2
+      \endverb
+      \keyw{14D20 14F05 14J28 14J60}
+    \endentry
+    \entry{Yua}{misc}{}
+      \name{author}{1}{}{%
+        {{hash=b6942a8b5f9cd6a0b6a0005f7e1d84ca}{%
+           family={Yuan},
+           familyi={Y\bibinitperiod},
+           given={Yao},
+           giveni={Y\bibinitperiod}}}%
+      }
+      \strng{namehash}{b6942a8b5f9cd6a0b6a0005f7e1d84ca}
+      \strng{fullhash}{b6942a8b5f9cd6a0b6a0005f7e1d84ca}
+      \strng{bibnamehash}{b6942a8b5f9cd6a0b6a0005f7e1d84ca}
+      \strng{authorbibnamehash}{b6942a8b5f9cd6a0b6a0005f7e1d84ca}
+      \strng{authornamehash}{b6942a8b5f9cd6a0b6a0005f7e1d84ca}
+      \strng{authorfullhash}{b6942a8b5f9cd6a0b6a0005f7e1d84ca}
+      \field{sortinit}{Y}
+      \field{sortinithash}{b8d711a035f7be9840c721c82920477e}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{eprintclass}{math.AG}
+      \field{eprinttype}{arXiv}
+      \field{title}{Rank zero Segre integrals on Hilbert schemes of points on surfaces}
+      \field{year}{2022}
+      \verb{eprint}
+      \verb 2209.06600
+      \endverb
+    \endentry
+  \enddatalist
+\endrefsection
+\endinput
+
