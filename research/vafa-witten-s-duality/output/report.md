@@ -1,4 +1,4 @@
-# S-duality normalization and initial research result
+# S-duality normalization and research result
 
 Research date: 2026-11-15. The entry and authoritative problem have been read in full. The initial exploration found a normalization discrepancy that changes the answer to the stated problem. The calculations below have not received independent review.
 
@@ -82,8 +82,43 @@ remains arbitrary under those relations alone. This freedom affects the zero-det
 
 On the same quintic, the relations do determine the vertical branches with determinant residues \(H\) and \(2H\) as explicit meromorphic eta/theta expressions. The missing horizontal contribution and the full twisted-sector S-transformation remain separate requirements.
 
+The continuation [isolates the missing rank-three datum geometrically](../work/rank-three-route.md). Let \(\mathcal Z\) be the local framed-sheaf series with framing \((1,y^{-1},y^{-2})\), and let
+
+\[
+J=\left.\frac{\mathcal Z(q;x,z/x,y)\mathcal Z(q;x/z,z,y)}{\mathcal Z(q;x,z,y)}\right|_{x=z=1,\;y\to1},
+\]
+
+where the equivariant specialization precedes the cohomological limit. The toric comparison proves \(J=\overline B^{-1}\). The missing conjectural evaluation is exactly
+
+\[
+J^2-SJ+\frac{qW^3}{4S}=0,
+\qquad
+S=q^{1/8}\frac{\Theta_{A_2,0}}{\eta^3},\quad
+W=q^{-5/24}\frac{\Theta_{A_2,1}}{\eta^3},\quad J(0)=1.
+\]
+
+The current blow-up theorem determines a sum of two exceptional-flux terms; this equation determines their product. Framing and Serre-duality symmetries do not provide that additional equation. Complementary SW basic classes make every determinant's full vertical sum symmetric in the two branches. Consequently only the scalar product \(p=uv\), rather than globally meromorphic individual roots, is needed. Proving the displayed equation would settle the rank-three vertical analytic formula on every allowed surface, while leaving the other contributions required for S-duality.
+
 The [obstruction note](../work/obstruction.md) records why torsion, polarization choice, and genericity do not provide the anticipated geometric counterexample. It also derives a smaller exact target for a proof: with \(A=\operatorname{NS}(X)/r\subset V=H^2(X,\mu_r)\), the specified algebraic electric classes control \(r^{\rho}\) sums over cosets of \(A^\perp\), rather than all \(r^{b_2}\) individual flux functions. The cited recent polarization-independence theorem is recorded with its source-version caveat.
+
+## Geometric comparison
+
+The [twisted aggregate continuation](../work/twisted-aggregate-route.md) proves that a flux admits some ample coprime polarization exactly when \(w\notin A^\perp\). All nontrivial-Brauer fluxes failing that test lie in the single zero Fourier coset. Their sum contributes identically to every algebraic electric sector.
+
+More substantially, the note derives a finite-coefficient PGL–SL comparison without coprimality. Start at a prime-rank nontrivial-Brauer fiber and fix finitely many normalized Chern characters. Integrality and Bogomolov's inequality bound the possible equal-slope splitting classes. Uniform negativity of the nearby primitive Hodge subspaces reduces these to a finite set of lattice vectors. None is algebraic at the starting fiber, so a small neighborhood excludes every such slope wall. Relative proper moduli and virtual-cycle compatibility then permit comparison with a nearby Brauer-trivial fiber, where slope stability makes the untwisting agree with ordinary Gieseker stability.
+
+This deduction requires the source's local or dense Noether–Lefschetz hypothesis. The source establishes the required density for smooth degree-\(d\ge4\) hypersurfaces in \(\mathbb P^3\), giving a geometric comparison for every nontrivial-Brauer flux on those surfaces. The comparison fiber may depend on the finite truncation. The result supplies neither closed invariant values nor a single fiber for the infinite series, and it does not resolve the generalized zero-flux sector. The detailed argument is unreviewed.
+
+## Analytic limit
+
+The [analytic convergence note](../work/analytic-route.md) investigates a recent generic convergence theorem for adjoint Nekrasov sums. Its direct transfer through the nonequivariant limit fails for a concrete reason: already on the rank-two toric \(\mathbb P^2\) test product, the coefficient of \(q^n\) has a genuine pole at
+
+\[
+m+n\epsilon_1+\epsilon_2=0.
+\]
+
+Under \((\epsilon_1,\epsilon_2,m)=(s,bs,1)\), these poles approach \(s=0\). Each coefficient is regular at the limit, but no common pole-free disk exists for all coefficients. The generic convergence theorem controls a fixed outer contour; extracting the value at zero also requires the enclosed residues. An exponential bound on their total would suffice for positive cusp-convergence radius. Such a bound remains unproved. This calculation rejects that direct convergence argument; it does not show divergence of the geometric VW series.
 
 ## Next decision
 
-If the literal displayed reference definition governs, the K3 calculation supplies the negative answer, subject to independent review. If the standard vacuum-normalized theory governs, preserve this normalization correction and continue the general research. The most concrete next input is a closed determination or a new functional equation for the free rank-three series, together with geometric control of the twisted aggregate sums. Neither a formal substitution of \(-1/\tau\) nor additional finite coefficient checks would settle those requirements.
+If the literal displayed reference definition governs, the K3 calculation supplies the negative answer, subject to independent review. If the standard vacuum-normalized theory governs, preserve this normalization correction and continue the general research. The concrete next targets are the rank-three local-ratio product identity, a bound on the moving-pole residue sum, and closed ordinary stable-sheaf formulas to feed through the finite-coefficient twisted comparison. None alone settles every required contribution, surface, prime rank, and analytic transformation. Neither a formal substitution of \(-1/\tau\) nor additional finite coefficient checks would settle the original proposition.
