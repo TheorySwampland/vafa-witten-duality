@@ -1,6 +1,6 @@
 # K3 flux calculation
 
-Date: 2026-11-15. Status: explicit calculation, with a normalization issue requiring interpretation of the target. This does not disprove the conventionally normalized Vafa–Witten conjecture.
+Date: 2026-11-15. Status: counterexample to this unit's literal proposition, awaiting independent review. Owner has decided that the literal statement and its prescribed §5.2 normalization govern this unit. Restoring the missing vacuum factor removes this counterexample; the conventionally normalized Vafa–Witten conjecture is outside the completed unit's scope.
 
 ## Source convention
 
@@ -34,7 +34,7 @@ VW^{\mathrm{literal}}_{X,w}=q^{-a_X}F_w.
 
 For a K3 surface, \(a_X=-1/r\). The missing factor is therefore \(q^{-1/r}\), and the literal sector is \(q^{1/r}F_w\). This is not a rank-dependent constant that could be absorbed into the overall Fourier normalization.
 
-The problem explicitly ties its normalization to the 2025 paper's §5.2 but also calls the series normalized. These words should not silently be used to discard the displayed equality in that source. The calculation below records the exact consequence of taking that equality literally, while keeping the standard normalized Tanaka–Thomas SU and untwisted sectors.
+The problem explicitly ties its normalization to the 2025 paper's §5.2 but also calls the series normalized. Owner has resolved this interpretation question in favor of the literal statement. Accordingly, this unit retains the displayed §5.2 equality, together with the standard normalized Tanaka–Thomas SU and untwisted sectors, and the calculation below disproves that proposition.
 
 ## Conventional K3 formula
 
@@ -93,9 +93,9 @@ U_c(-1/\tau)=r^{-12}\tau^{-12}P_c(\tau).
 
 This agrees with the target factor because \(e(X)=24\), \(\chi(\mathcal O_X)=2\), and \(i^{12}=1\). The displayed equation `K3Sdual` at local line 891 instead prints \(r^{-11}\); that exponent does not follow from the same paper's explicit formulas. The correct factor from those formulas is \(r^{-12}\), and this isolated exponent discrepancy is not a counterexample to the target.
 
-The product defining \(\Delta\) converges locally uniformly and is nonzero on \(\mathbb H\). Thus these finite sums are holomorphic on \(\mathbb H\), with the stated convergent fractional-power expansions near the cusp. Multiplication by \(q^{1/r}=\exp(2\pi i\tau/r)\) also preserves these properties. The potential literal counterexample concerns the S transformation, not analytic existence.
+The product defining \(\Delta\) converges locally uniformly and is nonzero on \(\mathbb H\). Thus these finite sums are holomorphic on \(\mathbb H\), with the stated convergent fractional-power expansions near the cusp. Multiplication by \(q^{1/r}=\exp(2\pi i\tau/r)\) also preserves these properties. The literal counterexample concerns the S transformation, not analytic existence.
 
-## Literal rank-two discrepancy
+## Literal rank-two counterexample
 
 Choose a projective K3 surface with \(\operatorname{Pic}(X)=\mathbb ZH\) and \(H^2=4\), for example a very general smooth quartic in \(\mathbb P^3\). Take \(r=2\), \(c_1=0\), and polarization \(H\). This lies in the problem's surface class. Picard rank one ensures the usual genericity condition for the K3 formulas: an equal-slope destabilizing rank-one class for \(c_1=0\) must have first Chern class zero; for \(c_1=H\), equal slope is impossible. Unavoidable proportional strictly semistable classes at \(c_1=0\) are included in the generalized formula.
 
@@ -188,12 +188,12 @@ for name, value in [('U', U), ('P/4096', P/4096),
 PY
 ```
 
-## Interpretation and continuation
+## Conclusion
 
-There are two different propositions to retain:
+Owner has directed this unit to conclude on the literal statement. The result is a counterexample, awaiting independent review:
 
-* With the literal §5.2 equality \(VW_{X,w}=Z^{PGL_r,Eu}_{X,w}\), standard normalized SU theory, and the standard untwisted sectors, the quartic K3 computation above is a counterexample.
-* If §5.2 is understood with the missing vacuum factor restored, the counterexample disappears. The conventional K3 theorem applies, while the general-surface conjecture remains open in this calculation.
+* With the prescribed literal §5.2 equality \(VW_{X,w}=Z^{PGL_r,Eu}_{X,w}\), standard normalized SU theory, and the standard untwisted sectors, the quartic K3 computation above disproves this unit's proposition.
+* Restoring the missing vacuum factor removes the counterexample. The conventional K3 theorem then applies; the corrected general-surface conjecture remains unresolved by this calculation and is outside this unit's scope.
 
 The minimal repair for the nontrivial-Brauer sector is
 
@@ -201,6 +201,8 @@ The minimal repair for the nontrivial-Brauer sector is
 VW_{X,w}(q)=q^{-\chi(\mathcal O_X)/(2r)+rK_X^2/24}Z^{PGL_r,Eu}_{X,w}(q).
 \]
 
-It is not legitimate to promote the literal-source discrepancy into a disproof of this repaired conjecture.
+This result does not disprove the repaired conjecture. Owner has requested no further research on that corrected proposition in this unit.
 
-Extending the K3 proof to general elliptic surfaces requires new enumerative input: the K3 step \(\operatorname{Ext}^2(E,E)_0=0\), deformation to a Hilbert scheme, and equality of virtual and motivic invariants rely on the K3 geometry. The supplied source explicitly distinguishes that equality from the general \(p_g>0\) case at lines 335–339. Within the allowed surface class, smooth projective surfaces with trivial canonical bundle and \(H_1(X,\mathbb Z)=0\) are K3; abelian and bielliptic surfaces fail the first-homology condition, while Enriques surfaces fail \(p_g>0\). Thus merely changing “K3” to “K-trivial” does not supply a new allowed family.
+## Archived extension route
+
+For a possible future unit on the corrected proposition, extending the K3 proof to general elliptic surfaces requires new enumerative input: the K3 step \(\operatorname{Ext}^2(E,E)_0=0\), deformation to a Hilbert scheme, and equality of virtual and motivic invariants rely on the K3 geometry. The supplied source explicitly distinguishes that equality from the general \(p_g>0\) case at lines 335–339. Within the allowed surface class, smooth projective surfaces with trivial canonical bundle and \(H_1(X,\mathbb Z)=0\) are K3; abelian and bielliptic surfaces fail the first-homology condition, while Enriques surfaces fail \(p_g>0\). Thus merely changing “K3” to “K-trivial” does not supply a new allowed family.

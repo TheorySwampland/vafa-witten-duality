@@ -1,6 +1,6 @@
 # Obstruction analysis
 
-Research date: 2026-11-15. Status: reusable reductions, not a proof of the S-duality identity. The normalization discrepancy in the prescribed reference is being handled separately; the lattice and stability arguments below survive either interpretation.
+Research date: 2026-11-15. Status: archived exploratory byproduct, not a proof of the S-duality identity. Owner has selected the literal statement, disproved by the [K3 counterexample](k3-flux.md), as this unit's scope; that result awaits independent review. The reusable lattice and stability reductions below may inform a future unit on the corrected normalization and are not active work here.
 
 ## Polarization
 
@@ -89,6 +89,6 @@ Consequently the proposition alone does not imply an individual-sector S-transfo
 
 Do not identify $V/A^\perp$ with $A$ using the restricted intersection matrix: the latter can be singular modulo $r$. For example, if $\operatorname{NS}(X)=\mathbb Z h$ with $h^2=4$ and $r=2$, then $A\subset A^\perp$ even though $V$ is nondegenerate. Nor is $A^\perp$ the set of nontrivial-Brauer fluxes; trivial Brauer is determined by membership in $A$.
 
-## Consequence
+## Archived future-unit route
 
-No counterexample arose from torsion, the use of wall polarizations, or unavoidable semistability. The useful next step for the standard modular normalization is to control the $r^\rho$ aggregate twisted series above, rather than insist on proving full vector-valued modularity first. This still requires enumerative input and analytic control absent from the elementary Fourier argument. The separate normalization discrepancy must be settled before treating these reductions as an answer to the literal proposition.
+No counterexample arose from torsion, the use of wall polarizations, or unavoidable semistability. For a possible future unit on the standard modular normalization, a useful direction is to control the $r^\rho$ aggregate twisted series above, rather than insist on proving full vector-valued modularity first. This still requires enumerative input and analytic control absent from the elementary Fourier argument. The literal proposition is settled in this unit by the separate K3 normalization counterexample, awaiting independent review.

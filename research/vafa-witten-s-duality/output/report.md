@@ -1,8 +1,10 @@
-# S-duality normalization and research result
+# Counterexample to the literal S-duality proposition
 
-Research date: 2026-11-15. The entry and authoritative problem have been read in full. The initial exploration found a normalization discrepancy that changes the answer to the stated problem. The calculations below have not received independent review.
+Research date: 2026-11-15. **Result: counterexample to the literal proposition. Review status: awaiting independent review.**
 
-**Under the literal displayed nontrivial-Brauer definition in the prescribed reference, with the standard normalized SU and untwisted sectors, the transformation is false already on a quartic K3 in rank two. With the missing vacuum factor restored, this counterexample disappears and the general proposition remains unresolved.** Owner has been asked which convention governs further research; no convention change has been applied to the authoritative input.
+**The literal proposition is false:** a very general quartic K3 surface, rank two, and \(c_1=0\) violate its S-transformation under the literal §5.2 definition of the nontrivial-Brauer sectors, with the prescribed standard SU and untwisted sectors. Restoring the vacuum factor \(q^{a_X}\) removes this counterexample.
+
+Owner has decided that the literal statement governs this unit. This resolves the earlier normalization question and makes the counterexample the unit's result. The Atlas statement will be corrected separately, and the corrected proposition is reserved for a new unit. The authoritative input remains unchanged. The argument below and its supporting calculation await independent review.
 
 ## Normalization discrepancy
 
@@ -24,9 +26,9 @@ Its §5.2, lines 1425–1428, identifies the nontrivial-Brauer sector with this 
 
 The problem simultaneously prescribes the exact §5.2 conventions and calls this series normalized. Restoring the factor is a mathematical correction, not a harmless change of notation. The source comparison and complete K3 calculation are in [the K3 note](../work/k3-flux.md).
 
-## Concrete counterexample under the literal reading
+## Counterexample
 
-Choose a very general smooth quartic K3 with \(\operatorname{Pic}(X)=\mathbb ZH\), \(H^2=4\), and take \(r=2\), \(c_1=0\). These data obey every geometric hypothesis. Write
+Choose a very general smooth quartic K3 with \(\operatorname{Pic}(X)=\mathbb ZH\), \(H^2=4\), and polarization \(H\). Take \(r=2\), \(c_1=0\). Here \(H_1(X,\mathbb Z)=0\), \(p_g(X)=1\), \(\chi(\mathcal O_X)=2\), and \(e(X)=24\), so these data obey every geometric hypothesis. The K3 formula includes the required generalized semistable invariants. Write
 
 \[
 D_2=\Delta(2\tau)^{-1},\qquad
@@ -59,18 +61,20 @@ The strict positivity follows from the nonzero, nonnegative Hilbert-scheme Euler
 
 All series in this example converge near the cusp and are holomorphic on the upper half-plane. The failed clause is the S-transformation itself. The argument is analytic and exact; the numerical illustration in the K3 note is not needed for the proof.
 
-## Corrected formulation
+## Effect of restoring the vacuum factor
 
-For the conventionally normalized conjecture, replace the nontrivial-Brauer identification by
+Restoring the vacuum factor changes the nontrivial-Brauer identification to
 
 \[
 \mathsf{VW}_{X,w}(q)=q^{-\chi(\mathcal O_X)/(2r)+rK_X^2/24}
 Z^{PGL_r,Eu}_{X,w}(q).
 \]
 
-Make the remaining normalization explicit as well: if \(o(w)=0\) and \(\xi\) is an algebraic lift, set \(\mathsf{VW}_{X,w}=r\mathsf{VW}^{SU(r)}_{X,\xi}\) in Jiang–Kool's convention. Keep the Fourier sum and the transformation in the original problem unchanged. This repair agrees with the K3 formulas; it has not been proved here for general surfaces.
+On the rank-two K3 example, \(a_X=-1/2\). This replaces \(A+q^{1/2}N\) by \(A+N\) and restores the established K3 S-transformation. The untwisted convention used throughout is \(\mathsf{VW}_{X,w}=r\mathsf{VW}^{SU(r)}_{X,\xi}\) for an algebraic lift \(\xi\) when \(o(w)=0\). Thus restoring \(q^{a_X}\) removes this counterexample while keeping the Fourier sum and weight factor unchanged. It does not establish the corrected proposition on general surfaces.
 
-## Progress on the corrected question
+## Archived exploratory result
+
+The following three sections preserve work completed before Owner selected the literal statement. These byproducts are not further tasks for this unit. Any investigation of the corrected proposition belongs to the later, separate unit; all deductions retained here remain awaiting independent review.
 
 The [universal-function note](../work/universal-formula.md) derives an explicit free-function parametrization of the proven rank-three symmetry and blow-up relations. In that note's notation,
 
@@ -119,6 +123,6 @@ m+n\epsilon_1+\epsilon_2=0.
 
 Under \((\epsilon_1,\epsilon_2,m)=(s,bs,1)\), these poles approach \(s=0\). Each coefficient is regular at the limit, but no common pole-free disk exists for all coefficients. The generic convergence theorem controls a fixed outer contour; extracting the value at zero also requires the enclosed residues. An exponential bound on their total would suffice for positive cusp-convergence radius. Such a bound remains unproved. This calculation rejects that direct convergence argument; it does not show divergence of the geometric VW series.
 
-## Next decision
+## Unit conclusion
 
-If the literal displayed reference definition governs, the K3 calculation supplies the negative answer, subject to independent review. If the standard vacuum-normalized theory governs, preserve this normalization correction and continue the general research. The concrete next targets are the rank-three local-ratio product identity, a bound on the moving-pole residue sum, and closed ordinary stable-sheaf formulas to feed through the finite-coefficient twisted comparison. None alone settles every required contribution, surface, prime rank, and analytic transformation. Neither a formal substitution of \(-1/\tau\) nor additional finite coefficient checks would settle the original proposition.
+The rank-two quartic K3 calculation is a counterexample to the literal proposition governing this unit. The failure is caused by the missing vacuum factor in the referenced nontrivial-Brauer definition; its restoration removes the exhibited failure. **The unit's result is recorded as awaiting independent review.** The research task is concluded on this literal basis. Correction of the Atlas statement and research on the corrected proposition are reserved for a separate unit, as Owner directed.

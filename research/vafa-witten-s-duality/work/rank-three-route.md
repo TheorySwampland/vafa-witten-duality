@@ -1,12 +1,12 @@
 # Rank-three geometric route
 
-Date: 2026-11-15. Status: exploratory deduction; the decisive new identity below has not been proved. This continues [the universal-function note](universal-formula.md) without repeating its rank-three underdetermination calculation. The research entry was reread in full on resumption.
+Date: 2026-11-15. Status: archived exploratory byproduct; the decisive new identity below has not been proved. Owner has selected the literal statement, disproved by the [K3 counterexample](k3-flux.md), as this unit's scope; that result awaits independent review. This extends [the universal-function note](universal-formula.md) and is retained for a possible future unit on the corrected theory, with no active continuation here. The research entry was reread in full on resumption.
 
 ## Result
 
 The missing rank-three datum can be isolated as one explicit local framed-sheaf partition-function ratio. Its value is fixed by geometry, without assuming S-duality. Evaluating a specified quadratic expression in that ratio would determine the complete rank-three vertical partition function on every allowed surface.
 
-The usual framing symmetries and Serre-duality manipulation do not supply the missing identity. The existing blow-up theorem determines a sum of two exceptional-flux contributions, whereas their product remains undetermined. This distinction identifies a concrete next target for a strengthened blow-up or descendant identity.
+The usual framing symmetries and Serre-duality manipulation do not supply the missing identity. The existing blow-up theorem determines a sum of two exceptional-flux contributions, whereas their product remains undetermined. This distinction identifies a possible future-unit target for a strengthened blow-up or descendant identity.
 
 ## Local ratio
 
@@ -187,8 +187,8 @@ when $d,e\ge0$, and the general integer-exponent case follows by multiplying by 
 
 Therefore a proof of (8) implies convergence near the cusp and meromorphic continuation for all rank-three vertical sectors: substitute the explicit meromorphic functions $s,w,p=w^3/(4s)$ and the known $\mathcal A_3^\chi$. Possible zeros of denominators yield poles, which the target permits. This still leaves the horizontal and twisted-sector comparison required by full S-duality.
 
-## Next step
+## Archived future-unit route
 
-The most focused next calculation is a geometric Ward identity or exceptional-divisor insertion that determines the product in (8), or a direct evaluation of the specialized local ratio (1). The ratio is already defined by all-order localization, so merely recomputing finitely many coefficients would not answer this question.
+A focused calculation for a possible future unit is a geometric Ward identity or exceptional-divisor insertion that determines the product in (8), or a direct evaluation of the specialized local ratio (1). The ratio is already defined by all-order localization, so merely recomputing finitely many coefficients would not answer this question.
 
 A possible analytic reorganization is to study the degree-two term of the logarithm of the local Nekrasov series in the two equivariant parameters. Under the usual regularity expansion, compact toric summation cancels the degree-minus-two and degree-minus-one terms; the surviving gravitational term controls $\log\overline B$. This suggests a genus-one/contact-term calculation, rather than only identifying the Seiberg–Witten prepotential. The required regularity and closed evaluation at the arithmetic-progression framing must still be established in this specialization; this is a route, not a claimed theorem.

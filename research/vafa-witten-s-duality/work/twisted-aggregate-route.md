@@ -1,6 +1,6 @@
 # Twisted aggregate route
 
-Research date: 2026-11-15. This note develops the Fourier projection in [obstruction.md](obstruction.md). Its main new deduction is a finite-coefficient PGL–SL comparison without the coprimality hypothesis, under the same local Noether–Lefschetz hypothesis as the source. A full argument is given below; the deduction remains subject to specialist review. It is not a proof of S-duality or of convergence.
+Research date: 2026-11-15. Status: archived exploratory byproduct. Owner has selected the literal statement, disproved by the [K3 counterexample](k3-flux.md), as this unit's scope; that result awaits independent review. This note develops the Fourier projection in [obstruction.md](obstruction.md) and is retained for a possible future unit on the corrected theory, with no active continuation here. Its main new deduction is a finite-coefficient PGL–SL comparison without the coprimality hypothesis, under the same local Noether–Lefschetz hypothesis as the source. A full argument is given below; the deduction remains subject to specialist review. It is not a proof of S-duality or of convergence.
 
 ## Polarization criterion
 
@@ -142,13 +142,13 @@ For determinant bookkeeping in step 2, the Azumaya-module model has $\operatorna
 
 This deduction removes the numerical coprimality restriction for any prescribed finite truncation of a nontrivial-Brauer series. The comparison fiber and algebraic lift may depend on the truncation. No claim is made that one fiber works for the whole infinite series, or that all fluxes can be made algebraic on a common fiber; the latter is impossible when $p_g>0$.
 
-## Application and remaining issue
+## Archived future-unit application
 
 The source's §5.1 example states that good Noether–Lefschetz points are dense in the family of smooth degree-$d$ surfaces in $\mathbb P^3$ for $d\geq4$. Consequently the finite-coefficient comparison applies to every nontrivial-Brauer flux of every such smooth surface, including $w\in A^\perp$, for all prime ranks. This gives an unconditional geometric reduction to ordinary stable-sheaf virtual Euler numbers on nearby surfaces. It does not give their closed values.
 
 For these families, the previously isolated zero-coset aggregate $U$ is therefore not an intrinsic coprimality obstruction to coefficientwise universality. If a horizontal universal formula is proved for ordinary stable-sheaf moduli and depends only on deformation-invariant topological/Seiberg–Witten data and the appropriate residue of $c$, the comparison transfers that formula coefficient by coefficient to every nontrivial-Brauer sector. Since the flux set is finite, it then transfers to all the target's aggregates. This is a conditional transfer statement about a separately supplied universal formula, not a proof of that formula.
 
-The remaining obstacles are concrete:
+For a possible future unit on the corrected proposition, the remaining obstacles are concrete:
 
 * General allowed surfaces need not lie in a family with the required Noether–Lefschetz density or submersion property. Polarization independence alone supplies no such family.
 * The ordinary stable-sheaf values or universal functions still need to be determined. A geometric comparison to an unknown value is not an evaluation.

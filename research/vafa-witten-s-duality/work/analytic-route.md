@@ -1,6 +1,6 @@
 # Analytic convergence route
 
-Date: 2026-11-15. Status: exploratory deduction, not independently reviewed. This note concerns the conventionally normalized theory and is independent of the missing vacuum factor discussed in the main report.
+Date: 2026-11-15. Status: archived exploratory byproduct, not independently reviewed. Owner has selected the literal statement, disproved by the [K3 counterexample](k3-flux.md), as this unit's scope; that result awaits independent review. This note concerns the corrected conventionally normalized theory and is retained for a possible future unit, with no active continuation here.
 
 ## Result
 
@@ -152,7 +152,7 @@ s_n=-\frac1{n+b}\longrightarrow0.
 
 Each fixed coefficient is still regular at \(s=0\). The pole sequence proves that coefficientwise regularity cannot be strengthened to holomorphy of every coefficient on one fixed neighborhood.
 
-## Remaining analytic estimate
+## Archived future-unit estimate
 
 The generic estimate is still useful on a fixed contour. Set \(\epsilon=(s,bs)\), with \(b\notin\mathbb R\), and keep \(m\ne0\) fixed. Every toric chart changes the pair of equivariant parameters by an integral unimodular matrix, so its lattice is the same \(s(\mathbb Z+b\mathbb Z)\). Framing differences differ from integer multiples of \(m\) by lattice elements. A radius \(\delta>0\) can be chosen so that \(|s|=\delta\) misses every relevant resonance. On this compact circle there is a positive uniform lattice separation, and Le Floch's explicit estimates bound the complete toric \(q^n\)-coefficient by \(\exp(O(\sqrt n\log n))\).
 
@@ -163,6 +163,6 @@ f_n(0)=\frac1{2\pi i}\oint_{|s|=\delta}\frac{f_n(s)}s\,ds
 -\sum_{0<|p|<\delta}\operatorname{Res}_{s=p}\frac{f_n(s)}s.
 \]
 
-The boundary term has the required subexponential estimate. The second term cannot be omitted: the preceding pole family gives explicit interior poles for arbitrarily large \(n\). A bound \(\bigl|\sum_p\operatorname{Res}(f_n/s)\bigr|\leq C_0C_1^n\) would suffice for a positive cusp-convergence radius; a subexponential bound would give radius at least one. Neither estimate has been established here. Factorization formulas for Nekrasov residues are a concrete next tool to investigate.
+The boundary term has the required subexponential estimate. The second term cannot be omitted: the preceding pole family gives explicit interior poles for arbitrarily large \(n\). A bound \(\bigl|\sum_p\operatorname{Res}(f_n/s)\bigr|\leq C_0C_1^n\) would suffice for a positive cusp-convergence radius; a subexponential bound would give radius at least one. Neither estimate has been established here. Factorization formulas for Nekrasov residues are a concrete tool for a possible future unit to investigate.
 
-Even a positive convergence theorem for all vertical universal functions would address only one part of the target. It would not give the horizontal contribution, all twisted aggregate sectors, analytic continuation throughout the upper half-plane, or the exact S-transformation.
+Even a positive convergence theorem for all vertical universal functions would address only one part of the corrected proposition in a future unit. It would not give the horizontal contribution, all twisted aggregate sectors, analytic continuation throughout the upper half-plane, or the exact S-transformation.

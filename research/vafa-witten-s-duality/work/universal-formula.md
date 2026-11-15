@@ -1,6 +1,6 @@
 # Universal-function route
 
-Date: 2026-11-15. Status: exploratory deduction from the supplied references, without independent review. This note concerns the geometric universal-function route for the intended normalized Vafa–Witten theory; a normalization issue in a cited definition must be resolved separately.
+Date: 2026-11-15. Status: archived exploratory byproduct from the supplied references, without independent review. Owner has selected the literal statement, disproved by the [K3 counterexample](k3-flux.md), as this unit's scope; that result awaits independent review. This note concerns the corrected normalized Vafa–Witten theory and is retained for a possible future unit, with no active continuation here.
 
 ## Result
 
@@ -181,8 +181,8 @@ For odd $r=2m+1$, the reversal symmetry leaves $m(m+1)$ independent $C_{ij}$, in
 
 K3 surfaces have $K=0$ and only the zero basic class, so their vertical formula sees $A$ alone. Blow-up identities determine the appropriate finite sums of $C_I^{-1}$ introduced by exceptional divisors; they do not separate the rank-three $u$ and $v$. Consequently, adding the known K3 result and repeated use of the already-proven blow-up relation cannot by itself determine the missing rank-three series on a minimal general-type surface.
 
-## Remaining route
+## Archived future-unit route
 
 The most specific additional input in rank three would be a closed evaluation, or a new independent functional equation, for $u=B^{-1}$ (equivalently $uv$). The toric/framed-sheaf formula gives a geometric definition and an algorithm for its coefficients, but the relations extracted so far leave it free. A useful new identity must see information beyond the existing stable/co-stable symmetry and blow-up sum.
 
-Even determining every vertical function does not complete the target. The horizontal virtual-Euler formula, its extension through semistability, the treatment of twisted sectors beyond the coprime deformation-comparison theorem, and the analytic S-transformation still require proof. These are distinct gaps and should not be hidden by a successful rank-two vertical calculation or by formal substitution of $-1/\tau$ into a series.
+Even determining every vertical function would not prove the corrected proposition in a future unit. The horizontal virtual-Euler formula, its extension through semistability, the treatment of twisted sectors beyond the coprime deformation-comparison theorem, and the analytic S-transformation would still require proof. These are distinct gaps and should not be hidden by a successful rank-two vertical calculation or by formal substitution of $-1/\tau$ into a series.
