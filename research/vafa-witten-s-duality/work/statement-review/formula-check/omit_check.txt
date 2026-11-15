@@ -1,0 +1,16 @@
+omit none : max |LHS/RHS - 1| over c in {0,H}, 3 tau = 1.37496e-28
+omit D    : max |LHS/RHS - 1| over c in {0,H}, 3 tau = 31.4223
+omit C    : max |LHS/RHS - 1| over c in {0,H}, 3 tau = 270.403
+omit CD   : max |LHS/RHS - 1| over c in {0,H}, 3 tau = 58.3867
+omit B    : max |LHS/RHS - 1| over c in {0,H}, 3 tau = 1.00458
+omit BD   : max |LHS/RHS - 1| over c in {0,H}, 3 tau = 2.67263
+omit BC   : max |LHS/RHS - 1| over c in {0,H}, 3 tau = 23.2155
+omit BCD  : max |LHS/RHS - 1| over c in {0,H}, 3 tau = 4.2987
+omit A    : max |LHS/RHS - 1| over c in {0,H}, 3 tau = 1.0
+omit AD   : max |LHS/RHS - 1| over c in {0,H}, 3 tau = 63.3222
+omit AC   : max |LHS/RHS - 1| over c in {0,H}, 3 tau = 541.805
+omit ACD  : max |LHS/RHS - 1| over c in {0,H}, 3 tau = 117.773
+omit AB   : max |LHS/RHS - 1| over c in {0,H}, 3 tau = 1.01234
+omit ABD  : max |LHS/RHS - 1| over c in {0,H}, 3 tau = 4.85111
+omit ABC  : max |LHS/RHS - 1| over c in {0,H}, 3 tau = 47.4311
+omit ABCD : max |LHS/RHS - 1| over c in {0,H}, 3 tau = 9.59739

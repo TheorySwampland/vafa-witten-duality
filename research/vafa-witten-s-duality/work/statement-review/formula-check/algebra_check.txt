@@ -1,0 +1,1 @@
+identity a + vd/2r = n - (r-1)c^2/2r - r e/24 and exponent-coset claim: True

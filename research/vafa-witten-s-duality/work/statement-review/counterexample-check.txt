@@ -1,0 +1,28 @@
+even/odd classes: 2098176 2096128
+D2(i)/D0(i) = 4096.0 (2^12 = 4096 )
+normalized: tau = (0.0 + 1.0j)  rel.err = 5.1285e-50
+normalized: tau = (0.3 + 0.8j)  rel.err = 5.1777e-50
+normalized: tau = (-0.41 + 1.7j)  rel.err = 1.1037e-49
+U0(i)                 = 35862.22973742443386737194
+2^-12 P0(i)           = 35862.22973742443386737194
+2^-12 P0^literal(i)   = 1566.508761449073451978429
+difference            = 34295.72097597536041539351
+2^-12 (1-e^-pi) N(i)  = 34295.72097597536041539351
+readings (keep 1/r in SU, keep q^a in SU, keep q^a in algebraic sectors): max rel. defect over three tau
+  True True True 0.956319
+  True True False 0.998133
+  True False True 1.28113
+  True False False 1.28123
+  False True True 0.978159
+  False True False 0.999066
+  False False True 1.61051
+  False False False 1.61081
+with q^a restored in the non-algebraic sectors:
+  True True True 1.05652e-49
+  True True False 0.944204
+  True False True 0.991648
+  True False False 0.991646
+  False True True 0.5
+  False True False 0.972102
+  False False True 0.984265
+  False False False 0.98426

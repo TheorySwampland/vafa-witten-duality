@@ -1,0 +1,78 @@
+[r=2, c=0, c^2=0, c=0 mod r: True]
+  sum_w e^{2pi i c.w/r} / r^22 = (1+0j)
+  j=1: flux sum / (r^11 e^(-pi i n_j c^2/r)) = (1-0j)
+  tau=1.3j: |LHS/RHSsum / (r tau/i)^-12 - 1| = 2.2959e-41;  LHS/RHSsum / (r^-11 tau^-12) = (0.5 - 4.53380742715e-44j)
+  tau=(0.31+1.1j): |LHS/RHSsum / (r tau/i)^-12 - 1| = 7.2709e-41;  LHS/RHSsum / (r^-11 tau^-12) = (0.5 + 1.16477589509e-41j)
+  tau=(-0.47+0.83j): |LHS/RHSsum / (r tau/i)^-12 - 1| = 1.1694e-40;  LHS/RHSsum / (r^-11 tau^-12) = (0.5 - 1.11397815956e-41j)
+[r=2, c=e+f, c^2=2, c=0 mod r: False]
+  sum_w e^{2pi i c.w/r} / r^22 = 0j
+  j=1: flux sum / (r^11 e^(-pi i n_j c^2/r)) = (1-0j)
+  tau=1.3j: |LHS/RHSsum / (r tau/i)^-12 - 1| = 1.7263e-40;  LHS/RHSsum / (r^-11 tau^-12) = (0.5 - 6.17651043482e-42j)
+  tau=(0.31+1.1j): |LHS/RHSsum / (r tau/i)^-12 - 1| = 2.6125e-39;  LHS/RHSsum / (r^-11 tau^-12) = (0.5 + 2.87573348271e-40j)
+  tau=(-0.47+0.83j): |LHS/RHSsum / (r tau/i)^-12 - 1| = 2.5442e-38;  LHS/RHSsum / (r^-11 tau^-12) = (0.5 - 8.76686972764e-39j)
+[r=2, c=e, c^2=0, c=0 mod r: False]
+  sum_w e^{2pi i c.w/r} / r^22 = 0j
+  j=1: flux sum / (r^11 e^(-pi i n_j c^2/r)) = (1+0j)
+  tau=1.3j: |LHS/RHSsum / (r tau/i)^-12 - 1| = 2.6239e-41;  LHS/RHSsum / (r^-11 tau^-12) = (0.5 - 6.35121220297e-42j)
+  tau=(0.31+1.1j): |LHS/RHSsum / (r tau/i)^-12 - 1| = 3.2576e-39;  LHS/RHSsum / (r^-11 tau^-12) = (0.5 - 8.11943578205e-40j)
+  tau=(-0.47+0.83j): |LHS/RHSsum / (r tau/i)^-12 - 1| = 6.9234e-39;  LHS/RHSsum / (r^-11 tau^-12) = (0.5 - 6.81258276734e-41j)
+[r=2, c=alpha1 + (e2+2f2), c^2=2, c=0 mod r: False]
+  sum_w e^{2pi i c.w/r} / r^22 = 0j
+  j=1: flux sum / (r^11 e^(-pi i n_j c^2/r)) = (1-0j)
+  tau=1.3j: |LHS/RHSsum / (r tau/i)^-12 - 1| = 2.9872e-40;  LHS/RHSsum / (r^-11 tau^-12) = (0.5 - 6.17651043482e-42j)
+  tau=(0.31+1.1j): |LHS/RHSsum / (r tau/i)^-12 - 1| = 2.3504e-39;  LHS/RHSsum / (r^-11 tau^-12) = (0.5 + 6.00477397642e-40j)
+  tau=(-0.47+0.83j): |LHS/RHSsum / (r tau/i)^-12 - 1| = 4.4303e-38;  LHS/RHSsum / (r^-11 tau^-12) = (0.5 - 1.532885864e-38j)
+[r=2, c=alpha1 (c^2=-2), c^2=-2, c=0 mod r: False]
+  sum_w e^{2pi i c.w/r} / r^22 = 0j
+  j=1: flux sum / (r^11 e^(-pi i n_j c^2/r)) = (1+0j)
+  tau=1.3j: |LHS/RHSsum / (r tau/i)^-12 - 1| = 2.9872e-40;  LHS/RHSsum / (r^-11 tau^-12) = (0.5 - 6.18189109212e-42j)
+  tau=(0.31+1.1j): |LHS/RHSsum / (r tau/i)^-12 - 1| = 2.3504e-39;  LHS/RHSsum / (r^-11 tau^-12) = (0.5 + 6.00477397642e-40j)
+  tau=(-0.47+0.83j): |LHS/RHSsum / (r tau/i)^-12 - 1| = 4.4303e-38;  LHS/RHSsum / (r^-11 tau^-12) = (0.5 - 1.532885864e-38j)
+[r=3, c=0, c^2=0, c=0 mod r: True]
+  sum_w e^{2pi i c.w/r} / r^22 = (1+0j)
+  j=1: flux sum / (r^11 e^(-pi i n_j c^2/r)) = (1-0j)
+  j=2: flux sum / (r^11 e^(-pi i n_j c^2/r)) = (1-0j)
+  tau=1.3j: |LHS/RHSsum / (r tau/i)^-12 - 1| = 6.8878e-41;  LHS/RHSsum / (r^-11 tau^-12) = (0.333333333333 - 1.53331534275e-43j)
+  tau=(0.31+1.1j): |LHS/RHSsum / (r tau/i)^-12 - 1| = 1.2656e-40;  LHS/RHSsum / (r^-11 tau^-12) = (0.333333333333 + 2.40182248075e-41j)
+  tau=(-0.47+0.83j): |LHS/RHSsum / (r tau/i)^-12 - 1| = 2.7781e-40;  LHS/RHSsum / (r^-11 tau^-12) = (0.333333333333 + 3.8659067607e-41j)
+[r=3, c=e+f, c^2=2, c=0 mod r: False]
+  sum_w e^{2pi i c.w/r} / r^22 = (-0+0j)
+  j=1: flux sum / (r^11 e^(-pi i n_j c^2/r)) = (1-0j)
+  j=2: flux sum / (r^11 e^(-pi i n_j c^2/r)) = (1-0j)
+  tau=1.3j: |LHS/RHSsum / (r tau/i)^-12 - 1| = 2.4284e-39;  LHS/RHSsum / (r^-11 tau^-12) = (0.333333333333 + 6.47358359428e-40j)
+  tau=(0.31+1.1j): |LHS/RHSsum / (r tau/i)^-12 - 1| = 7.2701e-38;  LHS/RHSsum / (r^-11 tau^-12) = (0.333333333333 + 5.69075643515e-39j)
+  tau=(-0.47+0.83j): |LHS/RHSsum / (r tau/i)^-12 - 1| = 1.3756e-35;  LHS/RHSsum / (r^-11 tau^-12) = (0.333333333333 - 3.39728204829e-36j)
+[r=3, c=e, c^2=0, c=0 mod r: False]
+  sum_w e^{2pi i c.w/r} / r^22 = (-0+0j)
+  j=1: flux sum / (r^11 e^(-pi i n_j c^2/r)) = (1+0j)
+  j=2: flux sum / (r^11 e^(-pi i n_j c^2/r)) = (1+0j)
+  tau=1.3j: |LHS/RHSsum / (r tau/i)^-12 - 1| = 2.0669e-39;  LHS/RHSsum / (r^-11 tau^-12) = (0.333333333333 + 5.3943282948e-40j)
+  tau=(0.31+1.1j): |LHS/RHSsum / (r tau/i)^-12 - 1| = 4.2161e-38;  LHS/RHSsum / (r^-11 tau^-12) = (0.333333333333 + 8.82160897715e-39j)
+  tau=(-0.47+0.83j): |LHS/RHSsum / (r tau/i)^-12 - 1| = 2.8058e-36;  LHS/RHSsum / (r^-11 tau^-12) = (0.333333333333 + 9.27839516332e-37j)
+[r=3, c=alpha1 + (e2+2f2), c^2=2, c=0 mod r: False]
+  sum_w e^{2pi i c.w/r} / r^22 = (-0+0j)
+  j=1: flux sum / (r^11 e^(-pi i n_j c^2/r)) = (1-0j)
+  j=2: flux sum / (r^11 e^(-pi i n_j c^2/r)) = (1-0j)
+  tau=1.3j: |LHS/RHSsum / (r tau/i)^-12 - 1| = 1.4948e-39;  LHS/RHSsum / (r^-11 tau^-12) = (0.333333333333 + 3.23679179714e-40j)
+  tau=(0.31+1.1j): |LHS/RHSsum / (r tau/i)^-12 - 1| = 7.0324e-38;  LHS/RHSsum / (r^-11 tau^-12) = (0.333333333333 + 4.38932075968e-40j)
+  tau=(-0.47+0.83j): |LHS/RHSsum / (r tau/i)^-12 - 1| = 1.518e-35;  LHS/RHSsum / (r^-11 tau^-12) = (0.333333333333 - 3.65166341795e-36j)
+[r=3, c=alpha1 (c^2=-2), c^2=-2, c=0 mod r: False]
+  sum_w e^{2pi i c.w/r} / r^22 = (-0+0j)
+  j=1: flux sum / (r^11 e^(-pi i n_j c^2/r)) = (1-0j)
+  j=2: flux sum / (r^11 e^(-pi i n_j c^2/r)) = (1-0j)
+  tau=1.3j: |LHS/RHSsum / (r tau/i)^-12 - 1| = 2.1216e-39;  LHS/RHSsum / (r^-11 tau^-12) = (0.333333333333 + 2.15834607457e-40j)
+  tau=(0.31+1.1j): |LHS/RHSsum / (r tau/i)^-12 - 1| = 5.5003e-38;  LHS/RHSsum / (r^-11 tau^-12) = (0.333333333333 - 3.65978113957e-39j)
+  tau=(-0.47+0.83j): |LHS/RHSsum / (r tau/i)^-12 - 1| = 2.0456e-36;  LHS/RHSsum / (r^-11 tau^-12) = (0.333333333333 + 4.8611129327e-37j)
+Series normalization check (non-algebraic sector, a=-1/r):
+  r=2, xi^2=0: |q^a*series/closed - 1| = 3.7899e-41; |series(no q^a)/closed - 1| = 0.99031
+  r=2, xi^2=2: |q^a*series/closed - 1| = 1.8572e-41; |series(no q^a)/closed - 1| = 0.99031
+  r=2, xi^2=4: |q^a*series/closed - 1| = 3.7899e-41; |series(no q^a)/closed - 1| = 0.99031
+  r=2, xi^2=-2: |q^a*series/closed - 1| = 1.8572e-41; |series(no q^a)/closed - 1| = 0.99031
+  r=3, xi^2=0: |q^a*series/closed - 1| = 3.0086e-41; |series(no q^a)/closed - 1| = 0.95206
+  r=3, xi^2=2: |q^a*series/closed - 1| = 6.8985e-41; |series(no q^a)/closed - 1| = 0.95206
+  r=3, xi^2=4: |q^a*series/closed - 1| = 3.079e-41; |series(no q^a)/closed - 1| = 0.95206
+  r=3, xi^2=-2: |q^a*series/closed - 1| = 3.3978e-41; |series(no q^a)/closed - 1| = 0.95206
+  r=5, xi^2=0: |q^a*series/closed - 1| = 4.0971e-41; |series(no q^a)/closed - 1| = 0.835
+  r=5, xi^2=2: |q^a*series/closed - 1| = 1.1606e-40; |series(no q^a)/closed - 1| = 0.835
+  r=5, xi^2=4: |q^a*series/closed - 1| = 3.5385e-41; |series(no q^a)/closed - 1| = 0.835
+  r=5, xi^2=-2: |q^a*series/closed - 1| = 5.1178e-41; |series(no q^a)/closed - 1| = 0.835
