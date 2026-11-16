@@ -8,18 +8,21 @@ Start with [the progress report](../output/report.md). New deductions in this un
 
 | Record | Completed result | Scope still outside the result |
 | --- | --- | --- |
-| [Rank-two elliptic theorem](elliptic-rank-two.md) | Full corrected proposition on every sectioned nodal $E(n)$, $n\ge3$, every algebraic electric class, polarization and representative | Other minimal surfaces and higher prime ranks |
+| [Rank-two elliptic theorem](elliptic-rank-two.md) | Full corrected proposition on every sectioned nodal $E(n)$, $n\ge3$, and all point blowups, every algebraic electric class, polarization and representative | Other minimal surfaces and higher prime ranks |
 | [Rank-three identity](rank-three-identity.md), [classical period](classical-period.md), [actual exceptional ratio](exceptional-cycle.md) | $J^2-SJ+qW^3/(4S)=0$ for the geometric universal function; all rank-three vertical sectors have branch-independent meromorphic continuation | Full horizontal and twisted-sector comparison |
-| [Full flag/master construction](full-flag-master.md), [coarse frame line](coarse-frame-line.md), [wall word](adjacent-wall-word.md) | Proper auxiliary moduli and exact generalized exceptional operator; assembled rank-two elliptic blowup identity | General all-rank endpoints and the twisted category are being assembled separately |
+| [General blowup theorem](general-blowup.md), [all-rank endpoint](general-blowup-higgs-endpoint.md), [twisted wall](twisted-blowup-wall.md) | Total generalized blowup at every rank; all-flux blowup at prime rank, with no coprimality | Unknown minimal-surface series remain |
 | [All-rank nef boundedness](nef-higgs-boundedness.md) | Bounded canonical-Higgs families and finite equal-slope factor classes at a blowup's big-nef polarization | Does not alone prove the full blowup theorem |
-| [Blowup and S-duality](blowup-s-duality.md) | Exact equivalence of all three clauses across a blowup, conditional on the all-flux geometric multiplier; twisted fixed-locus identification | Actual all-flux geometric blowup construction |
-| [K3 and invariance](stability.md) | Full corrected K3 proposition at all prime ranks and polarizations; algebraic representative invariance | General-surface enumerative evaluation |
+| [Blowup and S-duality](blowup-s-duality.md) | Exact equivalence of all three clauses across arbitrary point blowups; reduces the universal task to minimal surfaces | Remaining minimal elliptic and general-type surfaces |
+| [K3 and invariance](stability.md) | Full corrected K3 proposition, including every point blowup, at all prime ranks and polarizations; algebraic representative invariance | General-surface enumerative evaluation |
 | [Coprime elliptic sector](elliptic-coprime-degree.md) | All nonzero fiber-degree fluxes and nonzero electric projections at every prime rank | Higher-rank zero-fiber horizontal and twisted counts |
+| [All-rank convergence](all-rank-convergence.md), [cross-edge response](all-rank-cross-edge.md) | Cusp convergence of $R_r$, $\overline B_r$ and its inverse at every fixed rank | Global continuation and evaluation of remaining higher-rank factors |
+| [Odd-rank period](prime-rank-period.md), [staircase ratio](staircase-period.md) | One actual higher-rank color-flux ratio evaluated through torsion critical values | Other exceptional color configurations |
+| [Horizontal regularity](horizontal-regularity.md), [matter target](horizontal-matter-target.md) | Generic adjoint-plus-fundamental regularity, four-function reduction and exact content-deformed trace | Closed response evaluation and geometric residue identity |
+| [Higher-prime cover](higher-prime-cover.md), [torsor argument](torsor-prime-cover.md) | Complete ordinary Euler vanishing at prime rank; rank-three $E(3)$ obstruction dimension at most one | Virtual correction on the elliptic obstruction locus |
 
 ## Earlier derivation
 
 The following map records intermediate results and the obstruction each originally left. Its last column is historical: the current results above supersede the former rank-two $I_0$, charge-four, flag/master and rank-three quadratic gaps. The detailed notes preserve their useful geometry and failed approaches.
-
 
 | Record | Intermediate result | Original limit |
 | --- | --- | --- |
@@ -79,7 +82,7 @@ The rank-two elliptic target is complete in the stated nodal sectioned family. I
 
 The rank-three vertical quadratic is also complete. The actual exceptional color-flux ratio is a finite difference of the local free energy. Geometric regularity removes all higher odd polar terms, leaving the already evaluated classical first response. Its theta heat equation, two-sheet neck identity and ordinary-hook pole residue give the marked critical value exactly. The geometric blowup sum then fixes the common normalization. The direct genus-one determinant route remains a diagnostic with an unresolved cycle allocation; it was bypassed, not proved. The earlier all-size cusp convergence theorem remains independently useful.
 
-Current exploration extends the operational blowup theorem to arbitrary surfaces and ranks, including Brauer-twisted categories, and extends the classical first-response calculation to higher prime rank. The exact theta Fourier calculation shows why a complete all-flux blowup identity would reduce the full task to minimal surfaces. A separate route studies the rank-two horizontal Nekrasov model with one adjoint and one fundamental matter insertion; the adjoint-only vertical identity does not evaluate it. Higher-prime elliptic endomorphism covers are another active geometric direction.
+The generalized blowup theorem is now complete at every rank in the ordinary category and every prime rank for all fluxes. Its Fourier transformation reduces the full task to minimal surfaces. The classical first response and actual staircase-flux ratio are also evaluated at every odd rank, and cusp convergence of the finite part holds at every fixed rank. Current analytic exploration studies the content-deformed NO trace for the horizontal adjoint-plus-fundamental model and its two-jets. Current geometric exploration studies the virtual correction on the rank-three elliptic obstruction locus, extends the minimal elliptic family and removes coprimality from applicable PGL–SL deformation comparisons. None of these routes assumes the missing general horizontal or twisted equality.
 
 No new independent review has been commissioned. New conclusions remain provisional pending review, as directed by the entry. Continue the universal problem; neither completed special case resolves its quantifiers.
 

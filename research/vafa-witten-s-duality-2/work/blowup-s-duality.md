@@ -1,6 +1,6 @@
 # Blowup and the full Fourier transformation
 
-Date: 2026-11-15. Status: exact analytic and lattice deduction, awaiting independent review. Its application to arbitrary surfaces is conditional on the all-flux geometric blowup identity stated below; that identity is a separate categorical task.
+Date: 2026-11-15. Status: exact analytic and lattice theorem, awaiting independent review. The all-flux geometric hypothesis is now supplied by [the generalized blowup theorem](general-blowup.md), including its twisted-category construction. Thus the full specified proposition is invariant under point blowups.
 
 ## Geometric input
 
@@ -17,7 +17,7 @@ z_{Y,p^*w+kE}=B_kz_{X,w}
 \tag{1}
 $$
 
-for every flux, including nontrivial Brauer classes and divisible algebraic classes. For algebraic fluxes this says $U_{Y,p^*c+kE}=B_kU_{X,c}$. The [actual wall word](adjacent-wall-word.md) determines this multiplier in the generalized untwisted category once its endpoint and properness hypotheses hold. The twisted identity must be justified in its own category; an untwisted formula alone does not establish (1).
+for every flux, including nontrivial Brauer classes and divisible algebraic classes. For algebraic fluxes this says $U_{Y,p^*c+kE}=B_kU_{X,c}$. The [actual wall word](adjacent-wall-word.md) determines this multiplier in the generalized untwisted category once its endpoint and properness hypotheses hold. The twisted identity is supplied by [the Azumaya/gerbe construction](twisted-blowup-wall.md) and [the exact flux identification](twisted-flux-lift.md); an untwisted formula alone would not establish it.
 
 The analytic conclusion below requires no prior convergence of the factors $z_{X,w}$. It first uses formal series identities, then transfers convergence of the two series in the stated proposition.
 
@@ -106,8 +106,15 @@ $$
 
 Only the codimension-$d$ term survives the integration. The fixed complex need not be a vector bundle, and $M$ need not be smooth. Consequently the signed normalized twisted Higgs series is exactly the nonalgebraic flux series in the proposition. A categorical twisted blowup identity in that theory would therefore give (1) for the stated invariant, without an additional Higgs-vanishing assumption.
 
-## Application boundary
+## Completed application
 
-The deduction iterates through arbitrary point blowups, including infinitely near centers, wherever (1) has been established. In particular, an all-flux generalized blowup theorem would extend the all-prime K3 result and the [rank-two elliptic result](elliptic-rank-two.md) to all their iterated blowups. It would also reduce the remaining universal task to minimal surfaces. These geometric extensions are not inferred from the theta calculation alone.
+The [generalized blowup theorem](general-blowup.md) now establishes (1) for every flux at prime rank on every surface in the task. Its untwisted construction works at every positive rank; its nonalgebraic extension uses prime period equal to index. The global Azumaya perverse category, projective gerbe pair base, mixed trace reduction and exact flux normalization are documented separately. Equation (5) identifies its endpoint invariant with the specified twisted-sheaf virtual Euler series.
 
-The possible twisted extension is concrete: use the pulled-back Azumaya algebra in the same finite-algebra and perverse construction, and trivialize it near the exceptional fiber. The local exceptional Euler pairing should remain $r$, while prime nonzero Brauer index excludes positive factors of smaller rank. Actual descent and the reduced obstruction theory still have to be supplied. Equation (5) identifies the resulting normalized invariant with the task's twisted virtual Euler series once that categorical construction is established.
+Consequently the full corrected proposition is equivalent on a surface and any finite sequence of point blowups, including infinitely near centers. In particular:
+
+* Every point blowup of a projective K3 surface satisfies the full proposition at every prime rank.
+* Every point blowup of a sectioned nodal $E(n)$, $n\ge3$, satisfies the full proposition at rank two, for every algebraic electric class, polarization and representative.
+
+These statements include absolute cusp convergence and meromorphic continuation, not merely a formal modular relation. They follow from the completed base theorems in [the K3 note](stability.md) and [the rank-two elliptic note](elliptic-rank-two.md), together with (1)–(4). The blowup centers are arbitrary. The special smooth-fiber center used in the proof of base elliptic vanishing imposes no restriction on this later propagation.
+
+Conversely, any example violating one of the three clauses would yield a violation on its minimal model, because a smooth projective surface is obtained from its minimal model by point blowups, and the hypotheses $H_1=0$, $p_g>0$ are preserved. Thus the universal task reduces to minimal surfaces. The theorem does not determine their unknown partition functions, and the remaining elliptic and general-type cases are still open within this exploration.

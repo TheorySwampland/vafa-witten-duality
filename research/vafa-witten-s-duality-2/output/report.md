@@ -2,7 +2,7 @@
 
 Research date: 2026-11-15. **Status: unresolved; exploration remains active. All new deductions await independent review.**
 
-The corrected proposition is now proved within this exploration for all projective K3 surfaces at every prime rank, and for every sectioned nodal elliptic surface $E(n)$, $n\ge3$, at rank two. These conclusions include every polarization, algebraic electric class and representative, strictly semistable charges, cusp convergence, continuation and the exact S-law. Separately, the missing rank-three vertical universal function is now evaluated: its quadratic identity gives branch-independent meromorphic formulas for the full vertical contribution on every surface in the task. General horizontal invariants and the full twisted comparison remain unresolved, so these results do not decide the universal proposition.
+The corrected proposition is now proved within this exploration for all projective K3 surfaces at every prime rank, and for every sectioned nodal elliptic surface $E(n)$, $n\ge3$, at rank two, together with every iterated point blowup of these surfaces. These conclusions include every polarization, algebraic electric class and representative, strictly semistable charges, cusp convergence, continuation and the exact S-law. Separately, the missing rank-three vertical universal function is now evaluated: its quadratic identity gives branch-independent meromorphic formulas for the full vertical contribution on every surface in the task. General horizontal invariants and the full twisted comparison remain unresolved, so these results do not decide the universal proposition.
 
 The research uses [the authoritative corrected input](../input/23-vafa-witten-s-duality.md). The old quartic-K3 normalization counterexample does not apply.
 
@@ -76,7 +76,29 @@ $$
 \mathcal F_{m+1}(x,q)=(1+xq^m)^r\mathcal F_m(x,q).
 $$
 
-Tensoring determines the initial chamber from its base coefficient. The resulting two-sided product gives precisely $\Theta_{A_{r-1},k}/\eta^r$, with the correct vacuum shift. [The endpoint theorem](../work/blowup-higgs-endpoint.md), using actual Higgs boundedness at a big-nef polarization, supplies the rank-two elliptic application above. The rank-independent word alone is not yet an assertion of the general all-flux blowup theorem.
+Tensoring determines the initial chamber from its base coefficient. The resulting two-sided product gives precisely $\Theta_{A_{r-1},k}/\eta^r$, with the correct vacuum shift. [The endpoint theorem](../work/blowup-higgs-endpoint.md), using actual Higgs boundedness at a big-nef polarization, supplies the rank-two elliptic application above. The general endpoint and twisted-category extension have now also been assembled, as described next.
+
+## General blowup theorem
+
+The [generalized total theorem](../work/general-blowup.md) proves, in every positive rank and for every algebraic determinant,
+
+$$
+Z_{Y,r,p^*c+kE}=\frac{\Theta_{A_{r-1},k}}{\eta^r}Z_{X,r,c}.
+$$
+
+The surface can be any smooth projective surface with $H_1(X,\mathbb Z)=0$ and $p_g(X)>0$; the charge need not be coprime or stable. [The all-rank endpoint](../work/general-blowup-higgs-endpoint.md) chooses a generator whose normalized first Chern class is half the ample blowup polarization. Its modified Hilbert polynomial is the ordinary one after translating the variable, plus a common rank term. This removes the auxiliary twist even at strictly semistable charges. [The general master construction](../work/general-master-scope.md) handles both generator conventions, source sums and the finite equal-phase decomposition set.
+
+At prime rank, [the twisted extension](../work/twisted-blowup-wall.md) and [flux normalization](../work/twisted-flux-lift.md) prove the same multiplier for every nonalgebraic flux. The perverse algebra is globally tensored with the Azumaya algebra, and the noncommutative corner obtains its projective pair base from the equivalent gerbe category. Morita-compatible trace, determinant and deformation complexes retain the physical rank in the exceptional operator. Prime index forces every scaling-fixed trace-free Higgs field to vanish; its signed localized invariant is exactly the twisted virtual Euler series in the task.
+
+Thus the identity holds for every flux. [Poisson summation and the exact finite Fourier calculation](../work/blowup-s-duality.md) give
+
+$$
+B_k(-1/\tau)=(r\tau/i)^{-1/2}
+\sum_\ell e^{-2\pi ik\ell/r}B_\ell(\tau),\qquad
+B_k=\Theta_{A_{r-1},k}/\eta^r.
+$$
+
+The extra weight is precisely the change $e(Y)=e(X)+1$, while the sign involving $\chi(\mathcal O_X)$ stays fixed. Multiplication and division by these nonzero holomorphic factors transfer cusp convergence and meromorphic continuation in both directions. Therefore **all three clauses of the proposition are equivalent on a surface and its point blowup**. This proves the stated K3 and rank-two elliptic extensions at arbitrary centers, and reduces the universal problem to minimal surfaces. It does not evaluate an unknown minimal-surface series.
 
 ## Rank-three vertical identity
 
@@ -112,7 +134,16 @@ The heat equation, two-sheet neck identity and ordinary-hook theta-pole residue 
 
 This determines the full cohomological rank-three vertical theory. Put $u=q^{-1/8}J$, $v=s-u$, $s=\Theta_{A_2,0}/\eta^3$ and $w=\Theta_{A_2,1}/\eta^3$. Then $uv=w^3/(4s)$. Complementary Seiberg–Witten basic-class pairing makes every full vertical sector a symmetric Laurent polynomial in $u,v$, with coefficients Laurent in $w$. It is consequently rational in $s,w,uv$, so it converges at the cusp and continues meromorphically on the upper half-plane. Individual algebraic roots need not be globally single-valued; the complete vertical sector is branch-independent. This consequence does not identify the horizontal or twisted sector with its predicted S-image.
 
-Independently, [the all-size convergence theorem](../work/rank-three-convergence.md) proves exponential coefficient bounds for the entire connected finite part $R_3$, where $\overline B_3=P(q^3)e^{R_3}$. Neguţ's Heisenberg shuffle action and the ordered Cauchy-chain summation include every external size, background and contact. The general-rank version remains a separate analytic problem.
+Independently, [the all-size convergence theorem](../work/rank-three-convergence.md) proves exponential coefficient bounds for the entire connected finite part $R_3$, where $\overline B_3=P(q^3)e^{R_3}$. Neguţ's Heisenberg shuffle action and the ordered Cauchy-chain summation include every external size, background and contact. The [general-rank continuation](../work/all-rank-convergence.md) now proves the same cusp convergence for $R_r$, $\overline B_r=P(q^r)e^{R_r}$ and its inverse at every fixed integer rank $r\ge2$. Its constants may depend on rank; no global continuation of the unknown higher-rank factors is inferred.
+
+The [odd-rank period theorem](../work/prime-rank-period.md) also evaluates the full first response through marked critical values $Y_b$ at complementary torsion classes $1\le b\le(r-1)/2$. The [actual staircase-flux computation](../work/staircase-period.md) gives
+
+$$
+\frac{J_r^{\mathrm{stair}}}{J_r}
+=\frac{q^{r(r^2-1)/24}}{\prod_{b=1}^{(r-1)/2}Y_b}.
+$$
+
+The finite edge constant is computed directly from the source character. For $r>3$, other color configurations remain; this one ratio does not determine all higher-rank vertical universal functions.
 
 ## Other established result
 
@@ -141,6 +172,10 @@ Together with the completed borderline rank-two calculation, it proves minimal-p
 
 The universal proposition still requires full horizontal and twisted-sector evaluation on general minimal surfaces and at every prime rank. No counterexample to its corrected normalization has been found.
 
-Three concrete extensions are active. The first assembles the generalized all-rank blowup theorem and its Azumaya version. [The exact theta Fourier calculation](../work/blowup-s-duality.md) already proves that an all-flux multiplier would make all three clauses equivalent between a surface and its blowup. It also identifies the nonalgebraic twisted sheaf series with the signed twisted-Higgs fixed-locus invariant; the geometric wall theorem is still separate. The second extends the actual exceptional-ratio and classical-period method beyond rank three. The third studies the horizontal rank-two Nekrasov model with one adjoint and one fundamental matter insertion; the adjoint-only vertical calculation does not evaluate that different model. Higher-prime elliptic endomorphism covers provide a parallel geometric route.
+The next analytic target is the horizontal rank-two model with one adjoint and one fundamental matter insertion. [Compact-geometric regularity](../work/horizontal-regularity.md) now proves the required coefficientwise regularity of $xz\log Z$, making its four-function reduction unconditional. Exceptional line-bundle shifts eliminate higher polar terms. At the required self-dual specialization, the remaining background is an explicit content-deformed NO fermion trace, and two-jets require only first-color partitions of Durfee length at most two. Closed evaluation, its analytic estimates and the final Mochizuki residue remain. [The exact matter target](../work/horizontal-matter-target.md) records the normalization and the additional mass insertions; the adjoint-only vertical calculation does not evaluate them.
+
+The [rank-three vertical synthesis](../work/rank-three-vertical.md) supplies an explicit branch-independent all-surface formula, its exact S-image and a horizontal candidate with the required blowup multiplier. Its equality to the geometric horizontal invariant is still a theorem to prove. The generalized blowup identity now transfers such a theorem from slope-coprime determinants on one-point blowups to all generalized algebraic charges; it does not supply the stable coefficient identity itself.
+
+On the geometric side, [the higher-prime cover theorem](../work/higher-prime-cover.md) proves ordinary Euler vanishing on the complete nontrivial Brauer zero-fiber moduli of very general $E(n)$ at every prime rank. A non-Galois splitting-cover argument and full torsion monodromy exclude rational normalization. At rank three on $E(3)$ the trace-free obstruction dimension is at most one, and nonzero obstruction forces a smooth elliptic cubic cover. The remaining virtual correction on that locus is being studied through its actual obstruction theory; ordinary Euler vanishing alone does not establish virtual Euler vanishing. Broader minimal elliptic families and removal of the coprimality condition from applicable PGL–SL deformation comparisons are also active.
 
 The [research-state map](../work/README.md) links the complete derivations and retains failed approaches. No independent review was commissioned, in accordance with the entry. The task remains active until the universal proposition is decided or an explicit resource limit is reached.
