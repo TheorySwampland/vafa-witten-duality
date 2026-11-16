@@ -1,6 +1,6 @@
 # Self-dual defect reduction
 
-Date: 2026-11-15. Status: exact combinatorial reduction, awaiting independent review. The reduced weighted sum has not been evaluated or bounded exponentially after finite-part extraction.
+Date: 2026-11-15. Status: exact combinatorial reduction, awaiting independent review. The [rank-three continuation](rank-three-convergence.md) now evaluates and bounds this complete connected finite part at $r=3$. The reduction below remains valid in all ranks; the analogous general-rank evaluation is not asserted.
 
 ## Result
 

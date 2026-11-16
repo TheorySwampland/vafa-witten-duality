@@ -188,6 +188,8 @@ On the geometric side, [both adjacent completion functors](../work/finite-algebr
 
 ## Analytic progress
 
+The [rank-three convergence theorem](../work/rank-three-convergence.md) now proves that the complete connected finite part $R_3(q)$, the universal series $\overline B_3(q)=P(q^3)e^{R_3(q)}$, and its inverse $J$ are holomorphic near $q=0$. Their coefficients have exponential bounds. This improves the earlier factorial estimate for this specific missing rank-three datum; it does not assert convergence of every general equivariant product or global modular continuation.
+
 The [new analytic estimate](../work/convergence.md) improves the earlier failure of a fixed-contour limit argument. Shrinking the contour with the coefficient number gives
 
 $$
@@ -220,7 +222,7 @@ R_r(q)=-\frac12\operatorname{CT}_{s=0}
 \log\overline B_r=R_r+\log\prod_{k\ge1}(1-q^{rk}).
 $$
 
-The [self-dual defect calculation](../work/self-dual-defect.md) restricts that derivative to nested partition chains with at most two Maya particle-hole transfers. The uninserted partition sum is known exactly. Evaluating or bounding the remaining connected inserted sum is the most concrete new analytic target; it has not yet been done.
+The [self-dual defect calculation](../work/self-dual-defect.md) restricts that derivative to nested partition chains with at most two Maya particle-hole transfers. The uninserted partition sum is known exactly. The connected inserted sum has now been evaluated by convergent contours at rank three; the analogous general-rank analytic problem remains.
 
 The [ribbon trace](../work/ribbon-trace.md) gives exact all-size insertion kernels, and the [ribbon moment identity](../work/ribbon-bound.md) cancels their high polynomial growth. The new [classical-profile calculation](../work/classical-profile.md) evaluates the full bulk one-point trace by theta functions, derives a classical profile factorization, and computes its first connected correction. It then sums the complete one-transfer first response over every background partition and every ribbon length. Both needed Laurent coefficients, $u$ and $u^{-1}$, are explicit contour expressions involving logarithms and a dilogarithm, with positive cusp-convergence radius.
 
@@ -228,7 +230,15 @@ This includes the proper rational contribution previously missing from the bare-
 
 The [linear-current calculation](../work/linear-current-response.md) evaluates every linear Heisenberg term of the physical Ext-ratio variation, with all background, ribbon and contact sums included and a positive convergence radius. Its diagonal terms exhaust the first-response normalization. The remaining quartic trace has a new [exact contact assembly](../work/quartic-assembly.md): the complete one-transfer outer contact cancels the mass-independent internal term before finite-part extraction, including the required Dirac-sea correction.
 
-The [one-box Lax theorem](../work/one-box-lax-response.md) then proves positive convergence radius for the complete external-size-one response over every common background. It uses an exact generic-shape Jack transition contour and an evaluated first dispersive profile response. The external sizes $S\ge2$ still require their Fourier/contact evaluation or bound. A simple outer-contour proposal matched vacuum coefficients but fails on the first nonempty background; its counterexample and the corrected contact identities are retained. No full $R_3$ convergence or quadratic identity is claimed.
+The [one-box Lax theorem](../work/one-box-lax-response.md) and [two-box continuation](../work/two-box-lax-response.md) establish the intrinsic generic-shape profile calculus. The final [shuffle-current identity](../work/shuffle-transition.md) then handles every external size at once, using the sourced Heisenberg action and its full creation-vertex normalization. Generic skew configurations and their basis-variation contacts are retained. The [uniform chain theorem](../work/chain-response.md) sums the ordered Cauchy integrations to a logarithm and a double-log Cauchy integral before taking bounds. It gives a common bidisk in the independent background and external variables, with coefficients bounded by $CA^SB^N$.
+
+Combining that regular response with the already evaluated double-creation, equal-partition and distinct-edge sectors exhausts the original connected derivative. Hence
+
+$$
+|[q^m]R_3(q)|\le CA^m
+$$
+
+for suitable constants. Exponentiation gives the stated convergence of $\overline B_3$ and $J$. The simple outer-contour proposal remains false; the completed formula includes the background term it omitted. The rank-three quadratic identity and global continuation/S-transformation remain unproved.
 
 ## Modular reduction
 
@@ -236,6 +246,6 @@ The [modular constraint note](../work/modular-constraint.md) combines the exact 
 
 ## Remaining target
 
-The full proposition still requires each individual electric sector on every specified surface and prime rank, actual cusp convergence, global meromorphic continuation, and its exact S-identity. On rank-two very general sectioned $E(n)$, the only unevaluated sector is the generalized even-charge zero-flux horizontal one. At $n=3$ its next coefficient is $c_2=4$; the generalized blowup wall identity offers an all-charge route. The parallel analytic target is the quartic Jack-connection trace for external sizes $S\ge2$ in $R_3$. No general resolution or counterexample is claimed.
+The full proposition still requires each individual electric sector on every specified surface and prime rank, actual cusp convergence, global meromorphic continuation, and its exact S-identity. On rank-two very general sectioned $E(n)$, the only unevaluated sector is the generalized even-charge zero-flux horizontal one. At $n=3$ its next coefficient is $c_2=4$; the generalized blowup wall identity offers an all-charge route. Rank-three cusp convergence of the missing local datum is complete; the next analytic target is its quadratic identity and global continuation. No general resolution or counterexample is claimed.
 
 The [research-state record](../work/README.md) lists the durable derivations and continuation targets. The unit remains active, with no claimed general resolution.

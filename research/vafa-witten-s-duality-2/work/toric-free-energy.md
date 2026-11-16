@@ -1,6 +1,6 @@
 # Toric finite part and self-dual evaluation
 
-Date: 2026-11-15. Status: new formal derivation, awaiting independent review. The refined series isolated below has not been evaluated or proved convergent.
+Date: 2026-11-15. Status: new formal derivation, awaiting independent review. The general-rank series isolated below remains open. The [rank-three continuation](rank-three-convergence.md) now evaluates its connected contour expression at $r=3$ and proves positive cusp-convergence radius for $R_3$, $\overline B_3$ and $J$; the quadratic identity and global continuation remain unproved.
 
 ## Result
 

@@ -1,13 +1,13 @@
 # Quartic contact assembly
 
-Date: 2026-11-15. Status: exact contact assembly and completed one-box continuation, awaiting independent review. The full connected quartic finite part is not yet evaluated.
+Date: 2026-11-15. Status: exact contact assembly with the all-size analytic continuation completed in the linked chain and rank-three notes, awaiting independent review.
 
 ## Current state
 
 * **Completed identity:** the outer commutator has a positive-transfer representation with all legal, blocked and Dirac-sea contacts specified. Its one-transfer contact cancels the internal mass-independent part exactly, giving (5). The [regular ribbon formula](ribbon-connection.md) removes all intermediate Jack-partition sums.
-* **Completed analytic sector:** [the one-box Lax response](one-box-lax-response.md) evaluates and bounds the complete external-size-one response for every background, including its quartic part after subtracting the known linear terms. The [Toeplitz response](lax-profile-response.md) is its analytic ingredient. The diagonal [Fredholm formula](oriented-hook-trace.md) separately remains a fixed-mass result.
+* **Completed analytic sector:** the [all-size shuffle contour](shuffle-transition.md) and [ordered-chain resummation](chain-response.md) now evaluate the complete regular variation and prove a uniform coefficient bound \(C A^S B^N\). The creation-vertex comparison in the shuffle note fixes the physical current normalization for every \(S\). [The rank-three assembly](rank-three-convergence.md) combines this result with the completed sectors and proves cusp convergence of \(R_3\), \(\overline B_3\), and \(J\). The earlier [one-box](one-box-lax-response.md) and [two-box](two-box-lax-response.md) formulas remain complete special cases.
 * **Rejected shortcut:** the pure unrestricted positive double contour misses a nonzero background response; (9) gives an exact counterexample. The vacuum coefficient matches do not establish the proposed identity.
-* **Remaining analytic step:** evaluate or bound the combined normalized Laurent constant (5) for external sizes \(S\ge2\), retaining its created-contact and oriented relative-hook terms. Extending the intrinsic Jack transition-contour method beyond one box is the current route. Full quartic and full \(R_3\) convergence remain unproved.
+* **Remaining boundary:** no term of the rank-three connected finite-part convergence problem is left outside the linked assembly. The rank-three quadratic identity, continuation beyond the cusp disk, the S-law, and higher-prime-rank convergence remain unproved. The next task is an identity for the evaluated contour, rather than additional finite-coefficient evidence.
 
 ## Result
 
@@ -271,4 +271,4 @@ The complete series of this external one-box background response is subsequently
 
 ## Scope
 
-The general identity (2) and cancellation (4) are exact operator consequences. Formula (7) evaluates their internal regular remainder for every vacuum hook. The complete external one-box sector is now evaluated by the linked Lax response, while larger external sizes in (5), including the relevant created-contact discrepancy and correlated background terms, remain the analytic target. No full quartic, same-edge, or \(R_3\) convergence claim is made.
+The general identity (2) and cancellation (4) are exact operator consequences. Formula (7) evaluates their internal regular remainder for every vacuum hook. The subsequent [shuffle and chain argument](rank-three-convergence.md) evaluates the full regular trace in (5) together with its previously separated linear part and proves a uniform bound over every external size. Combining the completed sectors now proves cusp convergence for \(R_3\), \(\overline B_3\), and \(J\), pending independent review. It does not prove the quadratic identity or the universal modular statement.
