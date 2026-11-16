@@ -27,6 +27,8 @@ Start with [the progress report](../output/report.md). New deductions in this un
 * [Exact horizontal residue target](horizontal-residue-target.md), [finite determinant](horizontal-fermion-determinant.md), and [spectral operator](horizontal-spectral-operator.md) reduce the new local calculation to explicit responses and a two-term general-type residue.
 * [Local factorial growth](horizontal-divergence.md) gives regular parameters with zero ordinary radius and exact Borel radius. It is a local analytic limitation, not a counterexample to the geometric target.
 
+* [Multiple-fiber elliptic formula](elliptic-multiple-fiber.md) and [SW polynomial](elliptic-log-sw.md) evaluate all-prime vertical sectors and rank-two coprime-fiber algebraic sectors; the full logarithmic-transform target remains open.
+
 ## Earlier derivation
 
 The following map records intermediate results and the obstruction each originally left. Its last column is historical: the current results above supersede the former rank-two $I_0$, charge-four, flag/master and rank-three quadratic gaps. The detailed notes preserve their useful geometry and failed approaches.
