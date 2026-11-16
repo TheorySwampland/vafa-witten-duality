@@ -8,7 +8,7 @@ Start with [the progress report](../output/report.md). New deductions in this un
 
 | Record | Completed result | Scope still outside the result |
 | --- | --- | --- |
-| [Rank-two elliptic theorem](elliptic-rank-two.md) | Full corrected proposition on every sectioned nodal $E(n)$, $n\ge3$, and all point blowups, every algebraic electric class, polarization and representative | Other minimal surfaces and higher prime ranks |
+| [Rank-two elliptic theorem](elliptic-rank-two.md), [integral-fiber extension](sectioned-singular-fiber.md) | Full corrected proposition on every sectioned $E(n)$, $n\ge3$, with integral fibers and all point blowups, every algebraic electric class, polarization and representative | Reducible fibers, other minimal surfaces and higher prime ranks |
 | [Rank-three identity](rank-three-identity.md), [classical period](classical-period.md), [actual exceptional ratio](exceptional-cycle.md) | $J^2-SJ+qW^3/(4S)=0$ for the geometric universal function; all rank-three vertical sectors have branch-independent meromorphic continuation | Full horizontal and twisted-sector comparison |
 | [General blowup theorem](general-blowup.md), [all-rank endpoint](general-blowup-higgs-endpoint.md), [twisted wall](twisted-blowup-wall.md) | Total generalized blowup at every rank; all-flux blowup at prime rank, with no coprimality | Unknown minimal-surface series remain |
 | [All-rank nef boundedness](nef-higgs-boundedness.md) | Bounded canonical-Higgs families and finite equal-slope factor classes at a blowup's big-nef polarization | Does not alone prove the full blowup theorem |
@@ -19,6 +19,13 @@ Start with [the progress report](../output/report.md). New deductions in this un
 | [Odd-rank period](prime-rank-period.md), [staircase ratio](staircase-period.md) | One actual higher-rank color-flux ratio evaluated through torsion critical values | Other exceptional color configurations |
 | [Horizontal regularity](horizontal-regularity.md), [matter target](horizontal-matter-target.md) | Generic adjoint-plus-fundamental regularity, four-function reduction and exact content-deformed trace | Closed response evaluation and geometric residue identity |
 | [Higher-prime cover](higher-prime-cover.md), [torsor argument](torsor-prime-cover.md) | Complete ordinary Euler vanishing at prime rank; rank-three $E(3)$ obstruction dimension at most one | Virtual correction on the elliptic obstruction locus |
+
+## New reduction
+
+* [Twisted comparison without coprimality](twisted-comparison-without-coprimality.md), [prescribed-congruence density](congruence-noether-lefschetz.md), and [blowup period obstruction](blowup-period.md) remove the arithmetic pairing restriction where Hodge accessibility holds, give broader explicit accessible families, and isolate the remaining period obstruction.
+* [Nonnodal sectioned elliptic formula](sectioned-singular-fiber.md) evaluates every algebraic rank-two sector and proves full rank-two S-duality for integral fibers, including cuspidal fibers. The twisted transport for reducible fibers remains separate.
+* [Exact horizontal residue target](horizontal-residue-target.md), [finite determinant](horizontal-fermion-determinant.md), and [spectral operator](horizontal-spectral-operator.md) reduce the new local calculation to explicit responses and a two-term general-type residue.
+* [Local factorial growth](horizontal-divergence.md) gives regular parameters with zero ordinary radius and exact Borel radius. It is a local analytic limitation, not a counterexample to the geometric target.
 
 ## Earlier derivation
 
