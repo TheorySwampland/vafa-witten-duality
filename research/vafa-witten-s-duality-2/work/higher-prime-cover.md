@@ -1,6 +1,6 @@
 # Prime-rank endomorphism cover and the cubic obstruction
 
-Date: 2026-11-15. Status: new all-prime generic-field and ordinary-Euler deductions, with a sharp rank-three obstruction reduction; awaiting independent review. The rank-three virtual Euler invariant is not evaluated by this note.
+Date: 2026-11-15. Status: new all-prime generic-field and ordinary-Euler deductions, with a sharp rank-three obstruction reduction; awaiting independent review. The [cubic Milnor continuation](cubic-milnor.md) now evaluates the rank-three $E(3)$ virtual correction and proves its vanishing.
 
 ## Result
 
@@ -200,8 +200,8 @@ where $\kappa$ may be zero and may have higher-order terms. This is not a quadra
 
 ## Remaining virtual step
 
-The ordinary Euler cancellation (1) is valid even at these obstructed points. It does not imply $e^{\mathrm{vir}}(M)=0$: the latter includes the virtual tangent class and virtual cycle of the whole moduli space.
+The ordinary Euler cancellation (1) is valid even at these obstructed points. On its own it does not imply $e^{\mathrm{vir}}(M)=0$: the latter includes the virtual tangent class and virtual cycle of the whole moduli space.
 
-The rank-three $E(3)$ task has consequently narrowed to one specific issue: control the virtual correction on the locus with smooth elliptic canonical endomorphism cover and one-dimensional obstruction. The Picard action is algebraic on its marked spectral fibers, but an extension compatible with the full sheaf obstruction theory, including normal deformations that lose the canonical endomorphism, has not been established. Ordinary Euler additivity cannot substitute for that compatibility.
+The [cubic Milnor continuation](cubic-milnor.md) resolves this issue for rank three on $E(3)$. Formal extension of a Picard line bundle preserves the complete nonzero Higgs deformation germ and hence its intrinsic Behrend function. A localized normal-bundle Milnor identity expresses the virtual correction through that function and the obstruction line, whose cube is pulled back from the cubic determinant parameter space. Weighted Picard orbit cancellation then proves $e^{\mathrm{vir}}(M)=0$. This uses a global characteristic-class identity rather than ordinary Euler additivity.
 
-No theorem excluding all genus-one trisections has been used. Ulmer's published theorem excludes rational multisections; its dimension heuristic for higher genus is not an established substitute. Thus the genus-one case in (10) remains an actual boundary of the present proof.
+No theorem excluding all genus-one trisections is needed. Ulmer's published theorem excludes rational multisections; its dimension heuristic for higher genus is not an established substitute. The cubic genus-one case is handled virtually in the continuation. At larger prime rank, or larger $n$, the arithmetic-genus bound (7) permits more complicated covers and higher-dimensional obstruction spaces; their virtual correction remains outside these results.

@@ -1,6 +1,6 @@
 # Research state
 
-Updated 2026-11-15. Status: active exploration; the revised proposition is unresolved. The full `ENTRY.md`, authoritative revised proposition, and input authority guide have been read. The old unit was accessed read-only as a source of prior results; its normalization counterexample does not apply here.
+Updated 2026-11-15. Status: quota pause checkpoint requested by Owner; the revised proposition is unresolved. The full `ENTRY.md`, authoritative revised proposition, and input authority guide have been read. The old unit was accessed read-only as a source of prior results; its normalization counterexample does not apply here.
 
 Start with [the progress report](../output/report.md). New deductions in this unit await independent review. Exploration takes priority over repeated checking, as directed by the entry.
 
@@ -8,7 +8,8 @@ Start with [the progress report](../output/report.md). New deductions in this un
 
 | Record | Completed result | Scope still outside the result |
 | --- | --- | --- |
-| [Rank-two elliptic theorem](elliptic-rank-two.md), [integral-fiber extension](sectioned-singular-fiber.md) | Full corrected proposition on every sectioned $E(n)$, $n\ge3$, with integral fibers and all point blowups, every algebraic electric class, polarization and representative | Reducible fibers, other minimal surfaces and higher prime ranks |
+| [Rank-two elliptic theorem](elliptic-rank-two-extension.md) | Full corrected proposition on every relatively minimal sectioned $E(n)$, $n\ge3$, with arbitrary singular fibers and all point blowups, every algebraic electric class, polarization and representative | Initially sectionless torsors, multiple fibers, other minimal surfaces and higher prime ranks |
+| [Rank-three elliptic theorem](rank-three-fiber-vanishing.md) | Full corrected proposition on very general sectioned nodal $E(3)$ and every point blowup | Other minimal surfaces and higher-rank extensions |
 | [Rank-three identity](rank-three-identity.md), [classical period](classical-period.md), [actual exceptional ratio](exceptional-cycle.md) | $J^2-SJ+qW^3/(4S)=0$ for the geometric universal function; all rank-three vertical sectors have branch-independent meromorphic continuation | Full horizontal and twisted-sector comparison |
 | [General blowup theorem](general-blowup.md), [all-rank endpoint](general-blowup-higgs-endpoint.md), [twisted wall](twisted-blowup-wall.md) | Total generalized blowup at every rank; all-flux blowup at prime rank, with no coprimality | Unknown minimal-surface series remain |
 | [All-rank nef boundedness](nef-higgs-boundedness.md) | Bounded canonical-Higgs families and finite equal-slope factor classes at a blowup's big-nef polarization | Does not alone prove the full blowup theorem |
@@ -18,16 +19,23 @@ Start with [the progress report](../output/report.md). New deductions in this un
 | [All-rank convergence](all-rank-convergence.md), [cross-edge response](all-rank-cross-edge.md) | Cusp convergence of $R_r$, $\overline B_r$ and its inverse at every fixed rank | Global continuation and evaluation of remaining higher-rank factors |
 | [Odd-rank period](prime-rank-period.md), [staircase ratio](staircase-period.md) | One actual higher-rank color-flux ratio evaluated through torsion critical values | Other exceptional color configurations |
 | [Horizontal regularity](horizontal-regularity.md), [matter target](horizontal-matter-target.md) | Generic adjoint-plus-fundamental regularity, four-function reduction and exact content-deformed trace | Closed response evaluation and geometric residue identity |
-| [Higher-prime cover](higher-prime-cover.md), [torsor argument](torsor-prime-cover.md) | Complete ordinary Euler vanishing at prime rank; rank-three $E(3)$ obstruction dimension at most one | Virtual correction on the elliptic obstruction locus |
+| [Higher-prime cover](higher-prime-cover.md), [corank-one theorem](corank-one-virtual-euler.md), [cubic Milnor argument](cubic-milnor.md) | Complete ordinary Euler vanishing at prime rank; complete virtual Euler vanishing for twisted zero-fiber rank-three $E(3)$ moduli | Higher-prime intrinsic Cayley identity; ordinary rank-three fiber-line vanishing is now proved separately |
 
 ## New reduction
 
 * [Twisted comparison without coprimality](twisted-comparison-without-coprimality.md), [prescribed-congruence density](congruence-noether-lefschetz.md), and [blowup period obstruction](blowup-period.md) remove the arithmetic pairing restriction where Hodge accessibility holds, give broader explicit accessible families, and isolate the remaining period obstruction.
-* [Nonnodal sectioned elliptic formula](sectioned-singular-fiber.md) evaluates every algebraic rank-two sector and proves full rank-two S-duality for integral fibers, including cuspidal fibers. The twisted transport for reducible fibers remains separate.
+* [Nonnodal sectioned elliptic formula](sectioned-singular-fiber.md) evaluates every algebraic rank-two sector and proves full rank-two S-duality for integral fibers, including cuspidal fibers. The later polarized-torsor construction and extension assembly now supply the full twisted transport for reducible-fiber sectioned targets.
 * [Exact horizontal residue target](horizontal-residue-target.md), [finite determinant](horizontal-fermion-determinant.md), and [spectral operator](horizontal-spectral-operator.md) reduce the new local calculation to explicit responses and a two-term general-type residue.
 * [Local factorial growth](horizontal-divergence.md) gives regular parameters with zero ordinary radius and exact Borel radius. It is a local analytic limitation, not a counterexample to the geometric target.
 
 * [Multiple-fiber elliptic formula](elliptic-multiple-fiber.md) and [SW polynomial](elliptic-log-sw.md) evaluate all-prime vertical sectors and rank-two coprime-fiber algebraic sectors; the full logarithmic-transform target remains open.
+
+* [Section-free genus-one formula](genus-one-horizontal.md) evaluates every algebraic rank-two sector without multiple fibers; [the period isometry](genus-one-period.md) supplies the separate VHS bridge.
+* [Horizontal response state](horizontal-response.md) and [local contact identity](horizontal-lax-system.md) record the exact marked-response reduction and remaining profile/residue task.
+* [Higher-prime Cayley route](prime-cayley-route.md) states the one remaining general intrinsic identity separately from the completed cubic theorem.
+
+* [Polarized torsor family](elliptic-twisted-transport.md) and [rank-two extension assembly](elliptic-rank-two-extension.md) address arbitrary sectioned singular fibers without preserving the original section.
+* [Horizontal matter Ward equation](horizontal-matter-ward.md) and [profile convergence](horizontal-profile-convergence.md) give the classical background germ; remaining shape/covariance and paired-residue steps are separate.
 
 ## Earlier derivation
 
@@ -91,7 +99,7 @@ The rank-two elliptic target is complete in the stated nodal sectioned family. I
 
 The rank-three vertical quadratic is also complete. The actual exceptional color-flux ratio is a finite difference of the local free energy. Geometric regularity removes all higher odd polar terms, leaving the already evaluated classical first response. Its theta heat equation, two-sheet neck identity and ordinary-hook pole residue give the marked critical value exactly. The geometric blowup sum then fixes the common normalization. The direct genus-one determinant route remains a diagnostic with an unresolved cycle allocation; it was bypassed, not proved. The earlier all-size cusp convergence theorem remains independently useful.
 
-The generalized blowup theorem is now complete at every rank in the ordinary category and every prime rank for all fluxes. Its Fourier transformation reduces the full task to minimal surfaces. The classical first response and actual staircase-flux ratio are also evaluated at every odd rank, and cusp convergence of the finite part holds at every fixed rank. Current analytic exploration studies the content-deformed NO trace for the horizontal adjoint-plus-fundamental model and its two-jets. Current geometric exploration studies the virtual correction on the rank-three elliptic obstruction locus, extends the minimal elliptic family and removes coprimality from applicable PGL–SL deformation comparisons. None of these routes assumes the missing general horizontal or twisted equality.
+The generalized blowup theorem is now complete at every rank in the ordinary category and every prime rank for all fluxes. Its Fourier transformation reduces the full task to minimal surfaces. The classical first response and actual staircase-flux ratio are also evaluated at every odd rank, and cusp convergence of the finite part holds at every fixed rank. Current analytic exploration studies the content-deformed NO trace for the horizontal adjoint-plus-fundamental model and its two-jets. The rank-three elliptic virtual correction is now zero by the intrinsic corank-one Milnor identity and formal Picard invariance. The ordinary rank-three comparison now proves full S-duality on very general $E(3)$ and its point blowups. The polarized torsor family extends the minimal rank-two elliptic scope; coprimality has already been removed from Hodge-accessible PGL–SL comparisons. None of these routes assumes the missing general horizontal or twisted equality.
 
 No new independent review has been commissioned. New conclusions remain provisional pending review, as directed by the entry. Continue the universal problem; neither completed special case resolves its quantifiers.
 

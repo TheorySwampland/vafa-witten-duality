@@ -258,10 +258,31 @@ when the base determinant is \(kF\bmod3\), and zero when its base residue is out
 
 These theta/eta products are holomorphic on \(\mathbb H\), without any radical choice. Their weight is \(-6n-m/2=-e(\widehat X)/2\). They were available independently of the new quadratic.
 
-The horizontal blowup comparison currently applies under coprimality of the base determinant. Divisible base determinants and nonalgebraic twisted blowup sectors require additional geometric comparison. Consequently the vertical product (12) does not transfer the full SU/PSU S-identity to every elliptic blowup.
+The later [all-flux generalized blowup theorem](general-blowup.md) now covers divisible algebraic and nonalgebraic sectors. [The exact Fourier transfer](blowup-s-duality.md) consequently makes the full target equivalent on the minimal surface and every point blowup. The vertical product (12) was available independently of that new theorem.
 
 ## Precise conclusion
 
 The rank-three vertical universal gap is now closed, with branch-independent meromorphic continuation on the general surface class covered by that formula. On minimal \(E(n)\) and its blowups, the vertical theta/eta expressions were already explicit. The rank-three elliptic S-duality problem still contains the ordinary comparison \(I_0=I_F=I_{2F}\), the zero-degree twisted aggregate and its common horizontal transformation, and the missing horizontal/twisted blowup comparisons.
 
 No conclusion here asserts S-duality for every elliptic electric sector, every allowed surface, or every prime rank.
+
+## Completed cubic twisted continuation
+
+The later [intrinsic corank-one theorem](corank-one-virtual-euler.md) and [cubic Picard/Milnor proof](cubic-milnor.md) now establish $\mathcal T_0=0$ on very general $E(3)$. This is virtual Euler vanishing on the complete proper twisted moduli, not merely ordinary Euler vanishing. On this surface the full rank-three target is therefore equivalent to
+
+$$
+\boxed{I_0=I_1=I_2=0.}
+\tag{13}
+$$
+
+For necessity, the nonzero-degree electric identities give equality of the three series by (6). Write their common meromorphic continuation as $I$. Equation (11), with the now-vanishing twisted term, becomes $I(-1/\tau)=9\mathcal K(\tau)I(\tau)$. At $n=3$,
+
+$$
+\mathcal K(-1/\tau)\mathcal K(\tau)=3^{-36}.
+$$
+
+Applying S twice gives $I=3^{-32}I$, hence $I=0$. This argument allows meromorphic poles and makes no negative-weight holomorphy assumption. Conversely, (13) and the twisted vanishing evaluate every flux in (2)–(3); (5), (7) and the known eta transformations then prove the full S-law and both analytic clauses. The new blowup theorem transfers that equivalence to every point blowup of this surface.
+
+Thus the remaining cubic geometric task after twisted vanishing is ordinary fiber-line horizontal vanishing. The older scope statements above record the stage before the corank-one and general blowup theorems; equations (13) and the cited later notes supersede those two gaps.
+
+The subsequent [fiber-line vanishing theorem](rank-three-fiber-vanishing.md) now proves (13) by actual higher-rank Mochizuki comparison and generalized blowup. Hence the full rank-three target on very general $E(3)$ and every point blowup is complete, awaiting independent review.

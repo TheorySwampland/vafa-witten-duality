@@ -197,6 +197,8 @@ Consequently its classical profile \(\mathcal Y(v)\), defined by the leading log
 
 for finitely many integer exponents \(e_j\). This supplies the factorization needed in a classical Ward calculation without pretending that the content-deformed measure is the original oscillator Gaussian state. It does not evaluate \(\mathcal Y\).
 
+The cross-Ext convention in [the hook-response calculation](horizontal-hook-response.md) uses the opposite content. Its profile is therefore \(Y_{\rm cross}(v)=-Y_\lambda(-v)\). Equations (13)–(14) apply to that profile after the same reflection of every spectral variable. The content-deformed mean is not generally odd, so this reflection must not be replaced by an undeformed-NO symmetry.
+
 ## Remaining spectral problem
 
 The unresolved task is to combine the canonical coefficient extraction in (2), the rational shift (8), and the connected classical limit (13) into an evaluated profile or period. Equations (4)–(9) give actual finite operator constraints; (13) removes a separate factorization assumption. They do not yet identify a finite-genus algebraic curve.
