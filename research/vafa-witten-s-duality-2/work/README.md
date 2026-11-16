@@ -4,9 +4,24 @@ Updated 2026-11-15. Status: active exploration; the revised proposition is unres
 
 Start with [the progress report](../output/report.md). New deductions in this unit await independent review. Exploration takes priority over repeated checking, as directed by the entry.
 
-## Result map
+## Current result
 
-| Record | New result | Remaining limit |
+| Record | Completed result | Scope still outside the result |
+| --- | --- | --- |
+| [Rank-two elliptic theorem](elliptic-rank-two.md) | Full corrected proposition on every sectioned nodal $E(n)$, $n\ge3$, every algebraic electric class, polarization and representative | Other minimal surfaces and higher prime ranks |
+| [Rank-three identity](rank-three-identity.md), [classical period](classical-period.md), [actual exceptional ratio](exceptional-cycle.md) | $J^2-SJ+qW^3/(4S)=0$ for the geometric universal function; all rank-three vertical sectors have branch-independent meromorphic continuation | Full horizontal and twisted-sector comparison |
+| [Full flag/master construction](full-flag-master.md), [coarse frame line](coarse-frame-line.md), [wall word](adjacent-wall-word.md) | Proper auxiliary moduli and exact generalized exceptional operator; assembled rank-two elliptic blowup identity | General all-rank endpoints and the twisted category are being assembled separately |
+| [All-rank nef boundedness](nef-higgs-boundedness.md) | Bounded canonical-Higgs families and finite equal-slope factor classes at a blowup's big-nef polarization | Does not alone prove the full blowup theorem |
+| [Blowup and S-duality](blowup-s-duality.md) | Exact equivalence of all three clauses across a blowup, conditional on the all-flux geometric multiplier; twisted fixed-locus identification | Actual all-flux geometric blowup construction |
+| [K3 and invariance](stability.md) | Full corrected K3 proposition at all prime ranks and polarizations; algebraic representative invariance | General-surface enumerative evaluation |
+| [Coprime elliptic sector](elliptic-coprime-degree.md) | All nonzero fiber-degree fluxes and nonzero electric projections at every prime rank | Higher-rank zero-fiber horizontal and twisted counts |
+
+## Earlier derivation
+
+The following map records intermediate results and the obstruction each originally left. Its last column is historical: the current results above supersede the former rank-two $I_0$, charge-four, flag/master and rank-three quadratic gaps. The detailed notes preserve their useful geometry and failed approaches.
+
+
+| Record | Intermediate result | Original limit |
 | --- | --- | --- |
 | [Low-genus bisection](low-genus-bisection.md), [published source](low-genus-source.md) | Every bisection on very general $E(n)$ has genus at least $n-2$; all nontrivial rank-two Brauer sectors are unobstructed and every even-fiber twisted invariant vanishes, for all $n\ge3$ | The ordinary divisible zero-flux series is outside this theorem |
 | [All-height horizontal comparison](all-height-horizontal.md), [section family](section-comparison-family.md) | $I_F=0$ at every charge and every odd-charge $I_0$ coefficient vanishes on all sectioned nodal $E(n)$, $n\ge3$ | Even zero-flux charges remain |
@@ -60,15 +75,13 @@ Start with [the progress report](../output/report.md). New deductions in this un
 
 ## Next direction
 
-Every nonzero fiber-degree flux and all nonzero electric projections on the specified elliptic family have been evaluated at every prime rank. At rank two on $E(3)$, the completed $c_2=2$ vanishing leaves $c_2=4$ as the first even-charge target. Its full double-dual stratification, proper Quot/GIT models, and generic and same-fiber attachment cones are available. Coincident points, nodal support and the global virtual integral remain. Do not repeat the completed charge-two calculation. The refined polynomial argument now proves every prime-rank minimal positive charge is zero on $E(n)$, $n\ge3$; the former rank-three minimal-charge integral is no longer a missing numerical target.
+The rank-two elliptic target is complete in the stated nodal sectioned family. Its final step is the actual generalized total blowup identity, followed by subtraction of the independently known vertical identity and all-height odd-exceptional horizontal vanishing. Extra Picard classes are already included. The former even-charge zero-flux series, including charge four, is now zero; do not restart its numerical evaluation. The local charge-four cones remain useful independent geometry.
 
-Two all-charge routes now isolate the residual ordinary problem. The obstruction theorem places it on slope-strictly-semistable rank-one extensions and the punctual type. Odd-exceptional vanishing would imply $I_0=0$ through a generalized blowup identity. The common-heart construction now supplies coarse stability, nilpotent support, both projective completion functors, and a projective single-pair wall model. Mixed trace reduction and operational rigidity determine each exceptional numerical action. The missing step is the full flag/master Hilbert–Mumford identification and complete wall assembly. The direct flag-forgetting and naive coinduction shortcuts have explicit counterexamples and should not be repeated. The finite charge-four cones remain available as concrete geometry.
+The rank-three vertical quadratic is also complete. The actual exceptional color-flux ratio is a finite difference of the local free energy. Geometric regularity removes all higher odd polar terms, leaving the already evaluated classical first response. Its theta heat equation, two-sheet neck identity and ordinary-hook pole residue give the marked critical value exactly. The geometric blowup sum then fixes the common normalization. The direct genus-one determinant route remains a diagnostic with an unresolved cycle allocation; it was bypassed, not proved. The earlier all-size cusp convergence theorem remains independently useful.
 
-The twisted vanishing theorem now holds at every height $n\ge3$. The new genus bound extends Ulmer's explicit differential-form argument; it is not a claim that his published theorem already states this stronger bound. It excludes the quadratic splitting cover of a nonzero twisted Higgs field. The complete proper twisted moduli are therefore smooth, and the intrinsic endomorphism-cover Picard action gives zero Euler number in even fiber degree, including all torsion-free boundary points. An explicit nodal Weierstrass family with a nonzero mod-two class of square $-8k$, $k$ odd, then proves $I_F=0$ and odd-charge $I_0$ vanishing on every sectioned nodal $E(n)$. The exact four-class table now makes the full rank-two target equivalent to $I_0=0$ on every very general $E(n)$; already the electric-$F$ identity forces this conclusion. For $n=3$, $I_0=qA(q^2)$ and its first possible coefficient remains $c_2=4$. No unevaluated twisted shell or meromorphic ambiguity remains.
+Current exploration extends the operational blowup theorem to arbitrary surfaces and ranks, including Brauer-twisted categories, and extends the classical first-response calculation to higher prime rank. The exact theta Fourier calculation shows why a complete all-flux blowup identity would reduce the full task to minimal surfaces. A separate route studies the rank-two horizontal Nekrasov model with one adjoint and one fundamental matter insertion; the adjoint-only vertical identity does not evaluate it. Higher-prime elliptic endomorphism covers are another active geometric direction.
 
-The rank-three cusp-convergence target is now complete. Neguţ's Heisenberg shuffle action gives the exact physical current at every external size, including generic Jack skew configurations and all contacts. The ordered Cauchy chain is summed before estimating, giving a uniform bidisk and exponential coefficients. Combined with the other connected sectors, it proves convergence of $R_3$, $\overline B_3$ and $J$. The current task is to identify the complete contour expression with the old rank-three quadratic formula, and then establish the required continuation and modular behavior. The failed pure outer-contour candidate remains false: the completed formula includes its missing profile/measure response. Do not repeat the solved size-by-size convergence problem or the already disproved contact shortcuts.
-
-The old rank-three universal-function gap also remains available, with its exact missing quadratic identity documented in [the previous unit](../../vafa-witten-s-duality/work/rank-three-route.md). Do not repeat its already completed free-function analysis. A new descendant identity, residue recursion, or geometric evaluation would be needed.
+No new independent review has been commissioned. New conclusions remain provisional pending review, as directed by the entry. Continue the universal problem; neither completed special case resolves its quantifiers.
 
 ## Boundary
 
