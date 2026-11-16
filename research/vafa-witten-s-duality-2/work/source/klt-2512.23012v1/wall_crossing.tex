@@ -1,0 +1,2383 @@
+\section{Wall-crossing}
+\label{sec:wall-crossing}
+
+\subsection{Setup and proof strategy}
+\label{wc:sec:wc-formula}
+
+\subsubsection{}
+\label{wc:sec:dominant-wcf-proof-strategy}
+
+The goal of this section is to prove the dominant wall-crossing
+formula (Theorem~\ref{thm:wcf}). We first outline the strategy, following
+ideas of \cite[\S 10]{Joyce2021}.
+
+A priori, there are two main issues. First, the semistable invariants
+$\sz_\alpha(\tau)$ constructed by Theorem~\ref{thm:sst-invariants} are
+obtained from the (geometric) auxiliary invariants
+$I_*\tilde\sZ^{\Fr}_{\alpha,1}(\tau^Q)$ in
+\eqref{eq:sstable-def-intro} via a complicated inversion process,
+making it difficult to directly compare $\sz_\alpha(\tau)$ and
+$\sz_\alpha(\mathring\tau)$. Second, moving from $\tau$-semistable to
+$\mathring\tau$-semistable objects, classes which destabilize can do
+so in uncontrollably complicated ways.
+
+To fix these problems, we pass to an auxiliary framed stack like in
+\S\ref{sec:semistable-invariants}, but with a more complicated quiver,
+and, on it, construct a family of stability conditions and auxiliary
+enumerative invariants $\tilde\sz_{\beta,\vec e}^{s,x}$ depending on
+parameters $(s,x) \in [0,1] \times [-1,0]$. The rough strategy is
+shown in Figure~\ref{fig:dominant-wc-strategy-1}.
+
+\begin{figure}[!ht]
+  \centering
+  \begin{tikzpicture}
+    \draw[->,thick] (-0.5,0)--(9.5,0) node[right]{$s$};
+    \draw (1.5,0)--(1.5,.15);
+    \draw (3,0)--(3,.15);
+    \draw (7.5,0)--(7.5,.15);
+    
+    \node[above] at (1.5,0) {$s_1$};
+    \node[above] at (3,0) {$s_2$};
+    \node[above] at (5.25,0) {$\cdots$};
+    \node[above] at (7.5,0) {$s_p$};
+    
+    \draw[->,thick] (0,0.5)--(0,-4.5) node[below]{$x$};
+    
+    \node[vertex] at (0,0) {};
+    \node[below] at (0.5,0) {$(0,0)$};
+    \node[vertex] at (9,0) {};
+    \node[below] at (8.5,0) {$(1,0)$};
+    \node[vertex] at (0,-4) {};
+    \node[below] at (0.65,-3.4) {$(0,-1)$};
+    \node[vertex] at (0,-3) {};
+    \node[below] at (0.5,-2.4) {$(0,x_0)$};
+    \node[vertex] at (9,-4) {};
+    \node[below] at (8.35,-3.4) {$(1,-1)$};
+    \node[vertex] at (9,-3) {};
+    \node[below] at (8.5,-2.4) {$(1,x_0)$};
+    
+    \draw[thin, draw=gray, fill=gray, opacity=0.15]
+    (0,0) -- (0,-4) -- (9,-4) -- (9,0) -- cycle;
+    
+    \node[above] at (-1,0) {$\tilde\sz_{\beta,\mathbf{e}}^{0,0}$};
+    \node[] at (-1,-3) {$\tilde\sz_{\beta,\mathbf{1}}^{0,x_0}$};
+    \node[above] at (10,0) {$\tilde\sz^{1,0}_{\beta,\mathbf{e}}$};
+    \node[] at (10,-3) {$\tilde\sz_{\beta,\vec 1}^{1,x_0}$};
+    \node[] at (-1,-5.5) {$\sz_{\beta}(\tau)$};
+    \node[] at (10,-5.5) {$\sz_{\beta}(\mathring \tau)$};
+    
+    \draw[<->, thick, decorate, decoration=snake] (-1,-3.3)--node[left]{\S\ref{wc:sec:sst-inv-and-pair-inv}}(-1,-5.2);
+    \draw[<->, thick, decorate, decoration=snake] (10,-3.3)--node[right]{\S\ref{wc:sec:sst-inv-and-pair-inv}}(10,-5.2);
+    \draw[<->, thick, red, text=darkgray] (-0.4,-5.5)--node[above]{desired {\it dominant wall-crossing}} node[below]{Theorem~\ref{thm:wcf}}(9.4,-5.5);
+    
+    \draw[<->, thick, orange, text=darkgray] (-1,-2.7)--node[left,align=center]{vertical\\``wall''-crossing}(-1,0.1);
+    \draw[<->, thick, orange, text=darkgray] (10,-2.7)--node[right, align=center]{vertical\\``wall''-crossing}(10,0.1);
+    
+    \node at (1.1,0.1) (sm1) {};
+    \node at (1.9,0.1) (sp1) {};
+    \draw[<->, thick, orange, text=darkgray, bend left=90, distance=22] (sm1) to (sp1);
+    \node at (2.6,0.1) (sm2) {};
+    \node at (3.4,0.1) (sp2) {};
+    \draw[<->, thick, orange, text=darkgray, bend left=90, distance=22] (sm2) to (sp2);
+    \node at (7.1,0.1) (sm3) {};
+    \node at (7.9,0.1) (sp3) {};
+    \draw[<->, thick, orange, text=darkgray, bend left=90, distance=22] (sm3) to (sp3);
+    
+    \node[above, text=darkgray] at (4.5,0.8) {horizontal wall-crossing};
+    
+    \draw[<->, thick, blue] (9.5,-5) to (9.5,-.5) --node[below]{our path} (-.5,-.5) -- (-.5,-5);
+    
+  \end{tikzpicture}
+  \caption{Proof strategy for dominant wall-crossing formula.}
+  \label{fig:dominant-wc-strategy-1}
+\end{figure}
+
+Specifically, in \S\ref{wc:sec:sst-inv-and-pair-inv}, we reformulate
+the relation \eqref{eq:sstable-def-intro} which characterizes the
+semistable invariants in terms of our new auxiliary invariants with
+dimension vector $\vec 1 \coloneqq (1,\dots,1)$. Then, in
+\S\ref{wc:sec:pair-inv-and-flag-inv}, we perform a series of
+``wall-crossings'' as $x$ increases, to increase the increase the
+framing dimensions until the framing is a full flag. Consequently, the
+``horizontal'' wall-crossing in $s$ has only simple walls, and then
+master space techniques become applicable; this takes place in
+\S\ref{wc:sec:horizontal-wc}. Finally, these steps are put together in
+\S\ref{wc:sec:putting-things-together} to conclude the proof.
+
+\subsubsection{}
+
+We now proceed with the setup necessary to explain the content of
+\S\ref{wc:sec:aux-wc-strategy}. Throughout this section, we fix the
+following data:
+\begin{itemize}
+\item stability conditions $\tau$ and $\mathring\tau$ on $\cat A$
+  satisfying Assumption~\ref{assump:wall-crossing};
+\item the class $\alpha \in C(\cat A)$ for which we want to prove the
+  dominant wall-crossing formula (Theorem~\ref{thm:wcf});
+\item a framing functor $\Fr \in \Frs$ such that
+  $\fM_\beta^{\sst}(\tau) \subset \fM_\beta^{\Fr,\pl}$ for all $\beta
+  \in R_\alpha$ (this is possible by
+  Assumption~\ref{assump:semistable-invariants}\ref{assump:it:framing-functor}
+  and finiteness of $R_\alpha$).
+\end{itemize}
+Let
+\[ N \coloneqq \fr(\alpha). \]
+We fix two extra pieces of data, to be used later in the stability
+condition in Definition~\ref{def:flag-invariant}:
+\begin{itemize}
+\item let $\lambda$ be the function from
+  Assumption~\ref{assump:wall-crossing}\ref{assump:it:lambda} scaled
+  by a large positive constant so that, without loss of generality,
+  $|\lambda(\beta)| > \binom{N+1}{2} r(\alpha)$ for all $\beta \in
+  R_\alpha$ with $\lambda(\beta) \neq 0$;
+\item choose $\vec \mu = (\mu_1,\dots,\mu_N) \in \bR^N$ with
+  $1>\mu_1\gg \mu_2\gg\cdots \gg\mu_N>0$, generic in the sense that
+  $\vec f \cdot \vec\mu = 0$ only has the solution $\vec f =\vec 0$ for
+  finitely many equations. More concretely, by finiteness of $S_\alpha$ below, there are only finitely many possible equations \eqref{wc:eq:gen-artifical-generalities}, \eqref{wc:eq:uniqueness-genericity}, \eqref{wc:eq:ab-uniqueness-genericity}, and RHSs of \eqref{wc:eq:s-eq-genericity-nonzero}, which are the ones we assume admit only the trivial solution for our chosen $\vec \mu$\footnote{In fact, if the $\gg$-inequalities for $\vec \mu$ are sufficiently widened so that in each of these finitely many equalities any sum of the following $\vec \mu$ terms with any of the finite coefficients can never cancel the previous terms, this is the case without assuming genericity in the above form.}. (For the $\gg$-inequalities, it concretely suffices to take
+  $\mu_{i+1}<\frac{\mu_i}{3RN^3}$ for all $i$, where
+  $R=\prod_{\beta\in R_\alpha} r(\beta)$.)
+\end{itemize}
+
+\subsubsection{}
+\label{wc:sec:S-and-R-sets}
+
+We are mostly only interested in classes of strictly-semistabilizing
+subobjects of objects of class $\alpha$. Recall the sets $R_\alpha$
+and $\mathring R_\alpha$ of such classes for $\tau$ and $\mathring
+\tau$, from Definition~\ref{def:dominates-at}, and furthermore define
+$\hat R_\alpha$:
+\begin{align*}
+  R_{\alpha} &= \{\alpha\} \cup \{\beta \in C(\cat{A}) : \alpha-\beta\in C(\cat{A}), \, \tau(\beta) = \tau(\alpha-\beta), \, \fM_{\beta}^{\sst}(\tau), \fM_{\alpha-\beta}^{\sst}(\tau)\neq \emptyset\}, \\
+  \hat{R}_{\alpha} &\coloneqq \{\alpha\} \cup \{\beta \in C(\cat{A}) : \alpha-\beta\in C(\cat{A}), \, \mathring\tau(\beta) = \mathring\tau(\alpha-\beta), \, \fM_{\beta}^{\sst}(\tau), \fM_{\alpha-\beta}^{\sst}(\tau)\neq \emptyset\}, \\
+  \mathring R_{\alpha} &= \{\alpha\} \cup \{\beta \in C(\cat{A}) : \alpha-\beta\in C(\cat{A}), \, \mathring\tau(\beta) = \mathring\tau(\alpha-\beta), \, \fM_{\beta}^{\sst}(\mathring\tau), \fM_{\alpha-\beta}^{\sst}(\mathring\tau)\neq \emptyset\}.
+\end{align*}
+Throughout this section, we work only with sub- and quotient objects
+of $\tau$-semistable objects in classes in $R_\alpha \sqcup \{0\}$.
+For certain steps involving ``artificial'' invariants (see
+Definition~\ref{wc:def:artificial-invs}), we restrict to
+$\hat{R}_\alpha$. For certain steps involving $\mathring
+\tau$-semistable invariants, we restrict to $\mathring R_\alpha$.
+
+Passing to auxiliary stacks, we similarly consider sets of classes of
+objects which appear in effective decompositions of semistable objects
+of class $(\alpha,(1,2,\ldots,N))$:
+\begin{align*}
+  S_{\alpha} &\coloneqq \{(\beta,\vec{e}) : (\beta,\vec{e})\neq 0, \, \beta\in R_{\alpha} \sqcup \{0\},\, 0 \le e_i\le i \mbox{ for } 1\leq i\leq N\} \\
+  \hat S_{\alpha} &\coloneqq \{(\beta,\vec{e}) : (\beta,\vec{e})\neq 0, \, \beta\in \hat R_{\alpha}\sqcup \{0\},\, 0 \le e_i \le i \mbox{ for } 1\leq i\leq N\} \\
+  \mathring S_{\alpha} &\coloneqq \{(\beta,\vec{e}) : (\beta,\vec{e})\neq 0, \, \beta\in \mathring R_{\alpha} \sqcup \{0\},\, 0 \le e_i \le i \mbox{ for } 1\leq i\leq N\}
+\end{align*}
+
+Since
+Assumptions~\ref{es:assump:semistable-invariants}\ref{es:assump:it:semistable-loci},
+\ref{es:assump:it:rank-function}, and
+\ref{es:assump:it:Bpe-sst-summands} are satisfied by hypothesis,
+$R_\alpha$ is a finite set \cite[Lemma 9.1]{Joyce2021}. By
+Lemma~\ref{wc:lem:R-sets}\ref{it:R-sets-i} below, therefore so are
+$\hat R_\alpha$, $\mathring R_\alpha$, $S_\alpha$, $\hat S_\alpha$,
+and $\mathring S_\alpha$.
+
+\subsubsection{}
+
+\begin{lemma} \label{wc:lem:R-sets}
+  \begin{enumerate}[label = (\roman*)]
+  \item \label{it:R-sets-i} $\mathring R_\alpha \subseteq
+    \hat R_\alpha = \left\{\beta\in R_\alpha :
+    \lambda(\beta)=0\right\} \subseteq R_\alpha$.
+  \item \label{it:R-sets-ii} Suppose $E$ is $\tau$-semistable of class
+    $\beta \in R_\alpha$. If $\beta'$ is the class of a sub-object $0
+    \neq E' \subsetneq E$, then
+    \[ \tau(\beta') < \tau(\beta - \beta') \iff \tau(\beta') < \tau(\alpha - \beta'), \]
+    and the same for $=$ and $>$. If additionally $\beta \in \hat
+    R_\alpha$, the same holds for $\mathring\tau$.
+  \end{enumerate}
+\end{lemma}
+
+To emphasize,
+Assumption~\ref{assump:semistable-invariants}\ref{assump:it:semi-weak-stability}
+enters only in the proof of \ref{it:R-sets-ii}, which is later used to
+prove that $\tau_x^s$ (Definition~\ref{def:flag-invariant}) is indeed
+a weak stability condition on the relevant auxiliary stacks.
+
+\begin{proof}
+  For \ref{it:R-sets-i}, we follow ideas of \cite[Prop.
+    10.2]{Joyce2021}. The proof there shows that
+  $\fM_\alpha^{\sst}(\mathring \tau) \subset \fM_\alpha^{\sst}(\tau)$,
+  so $\mathring R_\alpha \subset \hat R_\alpha$ is obvious. To show
+  $\hat R_\alpha \subset R_\alpha$, take $\beta \in \hat R_\alpha$
+  with $\beta \neq \alpha$. Pick elements $[E] \in
+  \fM_\beta^{\sst}(\tau)$ and $[F] \in
+  \fM_{\alpha-\beta}^{\sst}(\tau)$. Then $E \oplus F$ is $\mathring
+  \tau$-semistable because $\mathring \tau(E) = \mathring \tau(F)$ by
+  hypothesis. So $[E \oplus F] \in \fM_\alpha^{\sst}(\mathring \tau)
+  \subset \fM_\alpha^{\sst}(\tau)$. But for $E, F, E \oplus F$ to all
+  be $\tau$-semistable, it must be that $\tau(E) = \tau(E \oplus F) =
+  \tau(F)$. Hence $\beta \in R_\alpha$ and thus $\hat R_\alpha \subset
+  R_\alpha$. Finally, the claim that $\hat R_\alpha \subset R_\alpha$
+  is exactly where $\lambda$ vanishes is the content of
+  Assumption~\ref{assump:wall-crossing}\ref{assump:it:lambda}.
+
+  For \ref{it:R-sets-ii}, note that $\alpha - \beta' = (\alpha -
+  \beta) + (\beta - \beta')$. Suppose $\tau(\beta') <
+  \tau(\beta-\beta')$. By applying the weak see-saw property twice,
+  \begin{equation} \label{eq:semi-weak-stability-comparison}
+    \tau(\beta') \le \tau(\alpha-(\beta-\beta')) \le \tau(\alpha-\beta) \le \tau(\alpha-\beta') \le \tau(\beta-\beta'),
+  \end{equation}
+  and at least one $\le$ must be strict. By
+  Assumption~\ref{assump:semistable-invariants}\ref{assump:it:semi-weak-stability},
+  it cannot be that only the first inequality is strict, and it also
+  cannot be that only the last inequality is strict. Hence
+  $\tau(\beta') < \tau(\alpha-\beta')$. Similarly one proves that
+  $\tau(\beta') > \tau(\beta-\beta')$ implies $\tau(\beta') >
+  \tau(\alpha-\beta')$ and similarly for $=$. Then these implications
+  automatically become equivalences.
+\end{proof}
+
+\subsubsection{}
+
+\begin{definition} \label{def:flag-invariant}
+  Let $\vec Q$ denote the quiver
+  \[ \begin{tikzcd}
+    \overset{V_1}{\blacksquare} \ar{r}{\rho_1} & \overset{V_2}{\blacksquare} \ar{r}{\rho_2} & \cdots \ar{r}{\rho_{N-1}} & \overset{V_N}{\blacksquare} \ar{r}{\rho_N} & \overset{V_{N+1}\coloneqq \Fr(E)}{\blackbullet},
+  \end{tikzcd} \]
+  and consider the auxiliary exact category $\tilde{\cat A}^{\vec
+    Q(\Fr)}$ parameterizing triples $(E, \vec V, \vec \rho)$ as
+  labeled above. We put a two-parameter family of stability conditions
+  on it. For $s \in [0,1]$ and $x \in [-1, 0]$, define
+  \begin{equation}\label{wc:eq:joyce-framed-stack-stability}
+    \tau_x^s\colon (\beta,\vec e) \mapsto \begin{cases}
+      \left(\tau(\beta), \frac{s\lambda(\beta)+(\vec\mu+x\vec 1)\cdot \vec e}{r(\beta)}\right), & \beta \neq 0, \, \tau(\beta) = \tau(\alpha-\beta) \text{ or } \beta = \alpha, \\
+      \left(\tau(\beta), \infty\right), & \beta \neq 0, \, \tau(\beta)> \tau(\alpha - \beta),\\
+      \left(\tau(\beta), -\infty\right), & \beta \neq 0, \, \tau(\beta)< \tau(\alpha - \beta), \\
+      \left(\infty, \frac{(\vec\mu+x\vec 1)\cdot \vec e}{\vec 1\cdot \vec e}\right), & \beta=0,\, (\vec\mu+x\vec 1)\cdot \vec e>0,\\
+      \left(-\infty, \frac{(\vec\mu+x\vec 1)\cdot \vec e}{\vec 1\cdot \vec e}\right), &\beta=0,\, (\vec\mu+x\vec 1)\cdot \vec e\leq 0,
+    \end{cases}
+  \end{equation}
+  where pairs $(a,b)$ are ordered lexicographically, i.e. $(a, b) <
+  (a', b')$ means either $a < a'$, or $a = a'$ and $b < b'$. By
+  Lemma~\ref{lem:joyce-framed-stack-stability}, this is effectively a
+  stability condition on $\tilde{\cat{A}}^{\vec
+    Q(\Fr)}$. \footnote{The extra
+    Assumption~\ref{assump:semistable-invariants}\ref{assump:it:semi-weak-stability},
+    not present in \cite[Assumption 5.2]{Joyce2021}, and our
+    complicated definition of $\tau_x^s$, together fix an issue with
+    \cite[Eq. (5.21)]{Joyce2021}, which is not a weak stability
+    condition, i.e. does not satisfy \eqref{eq:stability-condition},
+    if $\tau$ is a weak stability condition instead of a stability
+    condition. See also Remark~\ref{rem:joyce-framed-stack-stability}. \label{footnote:joyce-framed-stack-stability}}
+
+  Whenever there are no strictly $\tau_{x}^s$-semistable objects of
+  class $(\beta, \vec{e})$, by
+  Assumption~\ref{assump:wall-crossing}\ref{assump:it:properness-wcf},
+  the $\sT$-fixed part of the open locus
+  \[ \tilde\fM^{\vec Q(\Fr),\sst}_{\beta,\vec e}(\tau_x^s) \subset \tilde\fM^{\vec Q(\Fr),\pl}_{\beta,\vec e} \]
+  is therefore an algebraic space and may be equipped with the
+  $\kappa$-symmetric APOT obtained by symmetrized pullback
+  (Theorem~\ref{thm:APOTs}) along the smooth forgetful
+  map $\pi_{\fM_\alpha^\pl}$. Thus the universal enumerative invariant
+  \[ \tilde\sZ_{\beta,\vec e}^{s,x} \coloneqq \chi\left(\tilde\fM_{\beta,\vec e}^{\vec Q(\Fr), \sst}(\tau_x^s), \hat{\cO}^{\vir} \otimes - \right) \in K_\circ^{\tilde\sT}(\tilde\fM_{\beta,\vec e}^{\vec Q(\Fr),\pl})_{\loc} \]
+  is well-defined (Definition~\ref{bg:def:univ-enum-inv}).
+\end{definition}
+
+\subsubsection{}
+
+\begin{lemma} \label{lem:joyce-framed-stack-stability}
+  Let $(E, \vec V, \vec\rho) \in \cat{A}^{\vec Q(\Fr)}$ have class
+  $(\beta, \vec e)$ such that $\beta \in R_\alpha \sqcup \{0\}$. Then
+  for any non-zero sub-object $(E', \vec V', \vec\rho') \subsetneq (E,
+  \vec V, \vec\rho)$, of class $(\beta', \vec e')$, either
+  \begin{equation} \label{eq:joyce-framed-stack-is-a-stability-condition}
+    \begin{aligned}
+      &\tau_x^s(\beta', \vec e') \le \tau_x^s(\beta, \vec e) \le \tau_x^s(\beta-\beta', \vec e-\vec e') \text{ or }  \\
+      &\tau_x^s(\beta', \vec e') \ge \tau_x^s(\beta, \vec e) \ge \tau_x^s(\beta-\beta', \vec e-\vec e').
+    \end{aligned}
+  \end{equation}
+\end{lemma}
+
+We say $\tau_x^s$ is {\it effectively a weak stability condition} on
+$\tilde{\cat{A}}^{\vec Q(\Fr)}$ because, throughout this section (and
+also in \S\ref{sec:semistable-invariants} with
+$\tilde{\cat{A}}^{Q(\Fr)}$), we will only need to determine the
+$\tau_x^s$-(semi)stability of objects $(E, \vec V, \vec \rho)$ with
+$\beta \in R_\alpha \sqcup \{0\}$. Hence we may treat $\tau_x^s$ as a
+genuine weak stability condition.
+
+\begin{proof}
+  We proceed by casework. Let $\tau_x^s(\beta, \vec e) = (\tau(\beta),
+  \psi)$. Note that $\psi \in \bR$ because $\tau(\beta) = \tau(\alpha
+  - \beta)$ by hypothesis.
+
+  Suppose $\beta' = 0$. Then we must compare
+  \[ (\pm \infty, *) \text{ and } (\tau(\beta), \psi) \text{ and } (\tau(\beta), \psi - (\vec\mu + x\vec 1)\cdot \vec e'). \]
+  If $(\vec\mu + x\vec 1)\cdot \vec e' > 0$, then the sign is $+$ and
+  the ordering is $>$ and $>$; otherwise the sign is $-$ and the
+  ordering is $<$ and $\le$. In both cases,
+  \eqref{eq:joyce-framed-stack-is-a-stability-condition} holds. By
+  symmetry, this also holds if $\beta - \beta' = 0$.
+
+  Suppose $\beta', \beta-\beta' \neq 0$ and $\tau(\beta') <
+  \tau(\beta-\beta')$. By Lemma~\ref{wc:lem:R-sets}\ref{it:R-sets-ii},
+  $\tau(\beta') < \tau(\alpha-\beta')$ and $\tau(\beta-\beta') <
+  \tau(\alpha-(\beta-\beta'))$ (this genuinely requires
+  Assumption~\ref{assump:semistable-invariants}\ref{assump:it:semi-weak-stability}),
+  and thus we must compare
+  \[ (\tau(\beta'), -\infty) \text{ and } (\tau(\beta), \psi) \text{ and } (\tau(\beta-\beta'), \infty). \]
+  Regardless of whether $\tau(\beta') = \tau(\beta) <
+  \tau(\beta-\beta')$ or $\tau(\beta') < \tau(\beta) =
+  \tau(\beta-\beta')$, the ordering is therefore $<$ and $<$. So
+  \eqref{eq:joyce-framed-stack-is-a-stability-condition} holds. By
+  symmetry, this also holds if $\tau(\beta') > \tau(\beta-\beta')$.
+
+  Suppose $\beta', \beta-\beta' \neq 0$ and $\tau(\beta') =
+  \tau(\beta-\beta')$. Again by
+  Lemma~\ref{wc:lem:R-sets}\ref{it:R-sets-ii}, $\tau(\beta') =
+  \tau(\alpha-\beta')$ and $\tau(\beta-\beta') =
+  \tau(\alpha-(\beta-\beta'))$ (this does not genuinely require
+  Assumption~\ref{assump:semistable-invariants}\ref{assump:it:semi-weak-stability}),
+  and thus we must compare the second entries in the first case of
+  \eqref{wc:eq:joyce-framed-stack-stability}. By
+  Assumption~\ref{assump:semistable-invariants}\ref{assump:it:rank-function},
+  the denominator is positive and additive, i.e. $r(\beta'),
+  r(\beta-\beta') > 0$ and $r(\beta) = r(\beta') + r(\beta-\beta')$.
+  By Assumption~\ref{assump:wall-crossing}\ref{assump:it:lambda}, the
+  numerator is also additive. Since $(a+b)/(c+d)$ always sits between
+  $a/c$ and $b/d$ if $c, d > 0$, we conclude that
+  \eqref{eq:joyce-framed-stack-is-a-stability-condition} holds.
+
+  This exhausts all possible cases.
+\end{proof}
+
+\subsubsection{}
+
+\begin{remark} \label{rem:joyce-framed-stack-stability}
+  We will actually only use the following properties of $\tau^s_x$:
+  \[ \tau^s_x\colon (\beta, \vec e) \mapsto \begin{cases}
+      \left(\tau(\beta), \frac{s\lambda(\beta)+(\vec\mu+x\vec 1)\cdot \vec e}{r(\beta)}\right), & \beta \neq 0, \, \tau(\beta) = \tau(\alpha-\beta) \text{ or } \beta = \alpha, \\
+      \left(\infty, \frac{(\vec\mu+x\vec 1)\cdot \vec e}{\vec 1\cdot \vec e}\right), & \beta=0,\, (\vec\mu+x\vec 1)\cdot \vec e>0,\\
+      \left(-\infty, \frac{(\vec\mu+x\vec 1)\cdot \vec e}{\vec 1\cdot \vec e}\right), &\beta=0,\, (\vec\mu+x\vec 1)\cdot \vec e\leq 0,
+    \end{cases} \]
+  and that $\tau^s_x$ is effectively a weak stability condition. The
+  second and third lines in the definition
+  \eqref{wc:eq:joyce-framed-stack-stability}, along with
+  Assumption~\ref{assump:semistable-invariants}\ref{assump:it:semi-weak-stability},
+  are our {\it choice} of a construction of such a weak stability
+  condition. Other constructions may be useful and/or necessary for
+  applications outside the scope of this paper.
+\end{remark}
+
+\subsubsection{}
+
+\begin{definition} \label{def:full-flags}
+  A class $(\beta,\vec{e}) \in S_\alpha$ is a {\it flag} if $\beta
+  \neq 0$ and
+  \[ e_1 \le 1, \quad e_i \le e_{i+1} \le e_i+1 \text{ for } 1 \le i < N, \quad e_N \le \fr(\beta) \]
+  and is a {\it full flag} if in addition $e_N = \fr(\beta)$. Note
+  that, for flags, if $e_N \ge 1$ then there exists $1 \le j \le N$
+  such that $e_j = 1$, and therefore there is a ``de-rigidification''
+  map $I_{\beta,\vec e}$ (Definition~\ref{def:de-rigidification})
+  which is inverse to the isomorphism $\Pi^\pl_{\beta,\vec e}$. This
+  condition is automatically satisfied for full flags because $\beta
+  \neq 0$ implies $\fr(\beta) > 0$.
+  
+  Let $\vec 0$ be the zero vector. For integers $a$ and $b$, let $\vec
+  1_{[a,b]} \coloneqq (0, \ldots, 0, 1, \ldots, 1, 0, \ldots, 0)$
+  where the $1$'s appear exactly in the positions in the interval
+  $[a,b]$. In particular, if $a > b$ then $\vec 1_{[a,b]} = \vec 0$ by
+  definition.
+\end{definition}
+
+\subsubsection{}
+\label{wc:sec:va-homomorphisms}
+
+To summarize, we will work with: the original moduli stack $\fM$ of
+the abelian category $\cat{A}$, the auxiliary moduli stack
+$\tilde\fM^{Q(\Fr)}$ (Definition~\ref{def:pair-invariant}) used to
+define semistable invariants, and the auxiliary moduli stack
+$\tilde\fM^{\vec Q(\Fr)}$ (Definition~\ref{def:flag-invariant}). Their
+K-homologies are equipped with vertex algebra structures by
+Theorems~\ref{thm:mVOA-monoidal-stack} and
+\ref{thm:auxiliary-stack-vertex-algebra}. There are natural
+isomorphisms of moduli stacks
+\begin{equation} \label{eq:auxiliary-stack-zero-framing-isomorphism}
+  \iota^{\vec Q}\colon \fM^{\Fr}_\beta \xrightarrow{\sim} \tilde\fM^{\vec Q(\Fr)}_{\beta,\vec 0},\quad [E] \mapsto [E, \vec 0, \vec 0]
+\end{equation}
+and, for any $1 \le a \le N$, natural morphisms of moduli stacks
+\[ \iota^{\vec Q}_{[a,N]}\colon \tilde\fM_{\beta,e}^{Q(\Fr)} \to \tilde\fM_{\beta, e \cdot \vec 1_{[a,N]}}^{\vec Q(\Fr)}, \quad [E, V, \rho] \mapsto [E, \vec V, \vec\rho] \]
+where $V_i = 0$ and $\rho_i = 0$ for $i<a$, $V_i=V$ for $a\leq i\leq
+N$, $\rho_i=\id_V$ for $a\leq i< N$, and $\rho_N=\rho$.
+
+It is easy to verify that both $\iota^{\vec Q}$ and $\iota^{\vec
+  Q}_{[a,N]}$ are morphisms of graded monoidal $\sT$-stacks: the only
+non-trivial part is to check that the contributions
+\eqref{eq:framed-stack-forgetful-map-cotangent}, to the bilinear
+elements of Theorem~\ref{thm:auxiliary-stack-vertex-algebra}, pull
+back correctly. Hence the morphisms $\iota_*^{\vec Q}$ and
+$\iota_{[a,N]*}^{\vec Q}$ are homomorphisms of vertex and Lie algebras.
+
+\subsubsection{}
+
+\begin{definition}[Auxiliary and artificial invariants] \label{wc:def:artificial-invs}
+  Let $(\beta, \vec e) \in S_\alpha$ and $(s, x) \in [0,1] \in [-1,
+    0]$. Define the {\it auxiliary invariants}
+  \[ \tilde\sz^{s,x}_{\beta,\vec e} \in K^{\tilde{\sT}}_\circ(\tilde\fM^{\vec Q(\Fr)}_{\beta,\vec e})_{\loc,\bQ}^\pl \]
+  in the following (disjoint) cases:
+  \begin{enumerate}[label = (\roman*)]
+  \item \label{wc:def:aux-inv-i} if there are no strictly
+    $\tau_{x}^s$-semistable objects of class $(\beta, \vec{e})$ and
+    $(\beta, \vec e)$ is a flag with $e_N \ge 1$, then
+    \[ \tilde\sz^{s,x}_{\beta,\vec{e}} \coloneqq I_* \tilde \sZ^{s,x}_{\beta,\vec e} \]
+    is the ``de-rigidified'' universal enumerative invariant
+    of Definition~\ref{def:flag-invariant};
+  \item \label{wc:def:aux-inv-ii} if $s=0$ and $\beta\in R_{\alpha}$,
+    then $\tilde\sz_{\beta,\vec{0}}^{0,x} \coloneqq \iota_*^{\vec
+      Q}(\sz_{\beta}(\tau))$ is a semistable invariant
+    (Theorem~\ref{thm:sst-invariants});
+  \item \label{wc:def:aux-inv-iii} if $s = 1$ and $\beta\in \mathring
+    R_{\alpha}$, then $\tilde\sz_{\beta,\vec{0}}^{1,x} \coloneqq
+    \iota_*^{\vec Q}(\sz_{\beta}(\mathring\tau))$ is a semistable
+    invariant (Theorem~\ref{thm:sst-invariants});
+  \item \label{wc:def:aux-inv-iv} if $\beta = 0$, then
+    \[ \tilde\sz_{0,\vec e}^{s,x} \coloneqq \begin{cases} I_*\partial_{[a,b]} & \vec e = \vec 1_{[a,b]} \\ 0 & \text{otherwise}, \end{cases} \]
+    where
+    \[ \partial_{[a,b]} \coloneqq \chi\left(\tilde\fM_{0,\vec 1_{[a,b]}}^{\vec Q(\Fr),\sst}(\tau^s_x), -\right) = \id \in K_\circ^{\tilde\sT}(\tilde\fM_{0,\vec 1_{[a,b]}}^{\vec Q(\Fr),\pl})_{\loc}. \]
+    By
+    Lemma~\ref{wc:lem:general-semistable-loci}\ref{wc:lem:general-semistable-loci-i}
+    below, $\tilde\fM_{0,\vec 1_{[a,b]}}^{\vec Q(\Fr),\sst}(\tau^s_x) =
+    \pt$ is independent of $(s,x)$, justifying the notation
+    $\partial_{[a,b]}$.
+  \end{enumerate}
+  In all the above cases, $\tilde\sz_{\beta,\vec e}^{s,x}$ is indeed
+  supported on the (un-rigidified) $\tau_x^s$-semistable locus. Hence
+  these cases are compatible with the following last case:
+  \begin{enumerate}[resume, label = (\roman*)]
+  \item \label{wc:def:aux-inv-v} if $\tilde\fM_{\beta,\vec e}^{\vec
+    Q(\Fr),\sst}(\tau^s_x) = \emptyset$, then $\tilde\sz_{\beta,\vec
+    e} \coloneqq 0$.
+  \end{enumerate}
+  Using these auxiliary invariants, define the \textit{artificial
+    invariants} \footnote{\label{footnote:artificial-invariants} In
+  contrast to \cite[\S 10.3]{Joyce2021}, these are defined using the
+  honest Lie bracket on the K-homology of the auxiliary stack
+  $\tilde\fM^{\vec Q(\Fr)}$. This complicates some aspects of the
+  proof, in particular Lemma~\ref{wc:lem:vanishing-basic}, but we
+  believe it is less ad-hoc.}
+  \begin{equation} \label{eq:artificial-invariant}
+    \hat\sz^{s,x}_{\beta,\vec e} \coloneqq \!\!\!\!\!\!\sum_{\substack{n\geq 1, \, (\beta_i,\vec{e}_i) \in S_{\alpha}\\ (\beta, \vec{e}) = (\beta_1, \vec{e}_1) + \cdots + (\beta_n, \vec{e}_n)}} \!\!\!\!\!\! \tilde{U}\left((\beta_1, \vec e_1),\ldots,(\beta_n, \vec e_n); \tau_{-1}^0, \tau_{x}^s\right) \cdot \left[\left[\cdots\left[\tilde\sz_{\beta_1, \vec{e}_1}^{0,-1}, \tilde\sz_{\beta_2, \vec{e}_2}^{0,-1} \right], \cdots\right],\tilde\sz_{\beta_n, \vec{e}_n}^{0,-1}\right].
+  \end{equation}
+  This expression is well-defined: by
+  Lemma~\ref{wc:lem:general-semistable-loci} below, if
+  $\tilde\fM_{\beta, \vec{e}}^{\vec Q(\Fr),\sst}(\tau_{-1}^0)\neq
+  \emptyset$, then either $\beta=0$ or $\vec e=\vec 0$, and so the
+  invariants $\tilde\sz_{\beta_i,\vec e_i}^{0,-1}$ are defined by
+  cases \ref{wc:def:aux-inv-iv} and \ref{wc:def:aux-inv-ii} above,
+  respectively.
+\end{definition}
+
+\subsubsection{}
+\label{wc:sec:def-x0a}
+
+\begin{definition}
+  For $1 \le a \le N$, define
+  \[ x_0(a) \coloneqq -\frac{1}{N-a+1}\sum_{i=a}^N \mu_i, \]
+  and set $x_0(N+1) \coloneqq 0$. This is the solution to
+  \begin{equation} \label{wc:eq:x0a}
+    \left(\vec \mu + x_0(a)\vec 1\right)\cdot \vec 1_{[a,N]}=0,
+  \end{equation}
+  i.e. a quotient object of class $(0, \vec 1_{[a,N]})$ is
+  $\tau_x^s$-destabilizing for an object of class $(\beta, \vec e)$ if
+  and only if $x \le x_0(a)$. The condition $1 > \mu_1 \gg \cdots \gg
+  \mu_N > 0$ ensures that
+  \begin{equation} \label{wc:eq:x0a-monotonicity}
+    -1 < x_0(1) < x_0(2) < \cdots < x_0(N) < 0.
+  \end{equation}
+\end{definition}
+
+\subsubsection{}
+
+\begin{lemma}[{\cite[Prop. 10.3]{Joyce2021}}]\label{wc:lem:general-semistable-loci}
+  Suppose $s \in [0,1]$ and $x \in [-1, 0]$ and $(\beta,\vec{e})\in
+  S_{\alpha}$, such that $\tilde\fM_{\beta, \vec{e}}^{\vec
+    Q(\Fr),\sst}(\tau_x^s)\neq \emptyset$. Then
+  \begin{enumerate}[label=(\roman*)]
+  \item \label{wc:lem:general-semistable-loci-i} If $\beta = 0$, then
+    $\vec{e} = k\vec{1}_{[a,b]}$ for some integers $1\leq a\leq b\leq
+    N$ and $k > 0$, and $\tilde\fM_{0,\vec{1}_{[a,b]}}^{\vec
+      Q(\Fr),\sst}(\tau_x^s)$ is the locus where $\rho_i$ are
+    isomorphisms for $a\leq i<b$.
+  \item \label{wc:lem:general-semistable-loci-ii} If $\beta\neq 0$,
+    then $e_1\leq e_2\leq \cdots \leq e_N\leq \fr(\beta)$ and
+    $\tilde\fM_{\beta,\vec e}^{\vec Q(\Fr),\sst}(\tau_x^s)$ is
+    contained in the locus where all $\rho_i$ are injective and $E$ is
+    $\tau$-semistable. Furthermore, if $s = 1$ and $(\beta, \vec e)
+    \in \mathring S_\alpha$, then $E$ is also
+    $\mathring\tau$-semistable.
+  \item \label{wc:lem:general-semistable-loci-iii} If $\beta\neq 0$
+    and $x\leq x_0(a)$ for $2\leq a \leq N$, then $e_{a-1} = e_a =
+    \cdots = e_N$.
+  \item \label{wc:lem:general-semistable-loci-iv} If $\beta \neq 0$
+    and $x\leq x_0(1)$, then $\vec{e}=0$.
+  \end{enumerate}
+\end{lemma}
+
+\begin{proof}
+  The same proof as for \cite[Prop. 10.3]{Joyce2021} holds, despite
+  our more complicated definition
+  \eqref{wc:eq:joyce-framed-stack-stability} of $\tau_x^s$.
+\end{proof}
+
+\subsubsection{}
+\label{wc:sec:aux-wc-strategy}
+
+The goal of this section is to prove the following formula relating
+auxiliary and artificial invariants, for various $(\beta,\vec e) \in
+S_\alpha$ and $(s,x) \in [0,1] \times [-1, 0]$:
+\begin{equation}\label{wc:eq:aux-wc-formula}
+  \tilde\sz^{s,x}_{\beta,\vec e} \labeleq{?} \hat\sz^{s,x}_{\beta,\vec e}.
+\end{equation}
+Specifically, by Lemma~\ref{wc:lemma:reduction-wc-to-aux-wc} below,
+the final goal is to prove \eqref{wc:eq:aux-wc-formula} for
+$(\beta,\vec e)=(\alpha,\vec 0)$ and $(s,x)=(1,-1)$. To do so, we
+follow the path in Figure~\ref{fig:dominant-wc-strategy-2} for {\it
+  both} the auxiliary and the artificial invariants.
+
+\begin{figure}[!ht]
+  \centering
+  \begin{tikzpicture}
+    \node[above] at (-1,-.5) {$\tilde\sz_{\beta,\vec{e}}^{0,0}$};
+    \node[] at (.1,-1.1) {$\hat\sz_{\beta,\vec{e}}^{0,0}$};
+
+    \node[above] at (10,-.5) {$\tilde\sz^{1,0}_{\beta,\vec{e}}$};
+    \node[] at (8.9,-1.1) {$\hat\sz_{\beta,\vec e}^{1,0}$};
+
+    \node[] at (-.5,-4.5) {$\tilde\sz_{\beta,\vec f}^{0,-1}\ {\color{red}=}\ \hat\sz_{\beta,\vec f}^{0,-1}$};
+    \node[] at (9.5,-4.5) {$\tilde\sz_{\beta,\vec 0}^{1,-1}\ {\color{red}\labeleq{?}}\ \hat\sz_{\beta,\vec 0}^{1,-1}$};
+
+    \node[text=red] at (-.5,-5) {by definition};
+    \node[text=red] at (9.5,-5) {desired wall-crossing};
+
+    \draw[->, thick, orange, text=darkgray] (-1,-4)--node[left,align=center]{vertical\\``wall''-crossing\\ \ref{wc:lem:pair-flag}}(-1,-.5);
+    \draw[->, thick, text=darkgray] (0,-4)--node[right,align=center]{vertical\\vanishing\\ \ref{wc:lem:pair-flag-vanishing}}(0,-1.5);
+
+    \draw[->, thick, orange, text=darkgray] (10,-.5)--node[right,align=center]{vertical\\``wall''-crossing\\ \ref{wc:lem:pair-flag}}(10,-4);
+    \draw[->, thick, text=darkgray] (9,-1.5)--node[left,align=center]{vertical\\vanishing\\ \ref{wc:lem:pair-flag-vanishing}}(9,-4);
+
+    \draw[->, thick, orange, text=darkgray] (-.5,0)--node[above,align=center]{horizontal wall-crossing \ref{wc:prop:horizontal-wc}}(9.5,0);
+    \draw[->, thick, text=darkgray] (0.6,-1.1)--node[below,align=center]{horizontal vanishing \ref{wc:prop:horizontal-vanishing}}(8.4,-1.1);
+    
+    \draw[<-, thick, blue] (9.5,-4) to (9.5,-.5) --node[below]{our path} (-.5,-.5) -- (-.5,-4);
+    
+  \end{tikzpicture}
+  \caption{Proof strategy for \eqref{wc:eq:aux-wc-formula} for $(\beta,\vec e)=(\alpha,\vec 0)$ and $(s,x)=(1,-1)$.}
+  \label{fig:dominant-wc-strategy-2}
+\end{figure}
+
+When crossing consecutive walls, wall-crossing terms from one wall
+will themselves exhibit wall-crossing behavior at further walls. The
+artificial invariants $\hat\sz$ simplify the bookkeeping of such
+iterated wall-crossings. While the behavior of the auxiliary
+invariants $\tilde\sz$ may be studied by geometric means, to prove
+analogous results for the artificial invariants $\hat\sz$ requires a
+careful analysis of the universal coefficients $\tilde U$ and the Lie
+bracket. For this, we first prove several technical vanishing results
+in \S\ref{wc:sec:gen-sst-inv}.
+
+\subsubsection{}
+
+\begin{lemma}\label{wc:lemma:reduction-wc-to-aux-wc}
+  The dominant wall-crossing formula (Theorem~\ref{thm:wcf}) holds if
+  and only if \eqref{wc:eq:aux-wc-formula} holds for $(\beta, \vec e)
+  = (\alpha, \vec 0)$ and $(s,x) = (1,-1)$.
+\end{lemma}
+
+\begin{proof}
+  Consider \eqref{wc:eq:aux-wc-formula} for $(\beta, \vec e) =
+  (\alpha, \vec 0)$ and $(s,x) = (1,-1)$. We implicitly use the
+  isomorphism $\iota^{\vec Q}_*$ of Lie algebras, induced from
+  \eqref{eq:auxiliary-stack-zero-framing-isomorphism}, throughout.
+  
+  On the left hand side, the invariant $\tilde\sz^{1,-1}_{\alpha,\vec
+    0}$ equals $\sz_{\alpha}(\mathring\tau)$ by definition.
+
+  On the right hand side, all terms in the sum
+  \eqref{eq:artificial-invariant} must be of the form
+  $\tilde\sz_{\beta, \vec 0}^{0,-1}$, which equals $\sz_\beta(\tau)$
+  by definition. Note that $(\beta,\vec 0)$ is in $S_\alpha$ if and
+  only if $\beta$ is in $R_\alpha$. Finally, we claim
+  \[ \tilde U\left((\beta_1,\vec 0),\ldots,(\beta_1,\vec 0); \tau_{-1}^0, \tau_{-1}^1\right) = \tilde U\left(\beta_1,\ldots,\beta_1; \tau, \mathring\tau\right). \]
+  This follows from \cite[Prop. 10.5(b)]{Joyce2021}, whose proof only
+  uses the combinatorics of the $\tilde{U}$-coefficients, which is
+  unchanged for us, and also \cite[Eq. (10.15)]{Joyce2021}, which we
+  prove below in \S\ref{wc:sec:tilde-tau-tau1-equivalence} with our
+  weakened assumptions on $\lambda$ (see
+  footnote~\ref{footnote:lambda}). Putting all this together, we get
+  \[ \sum_{\substack{n\geq 1, \beta_i \in R_{\alpha}\\ \alpha = \beta_1 + \cdots + \beta_n}} \tilde{U}\left(\beta_1,\ldots,\beta_n; \tau, \mathring\tau\right) \cdot \left[\left[\cdots\left[\sz_{\beta_1}(\tau), \sz_{\beta_2}(\tau) \right], \cdots\right],\sz_{\beta_n}(\tau)\right]. \]
+
+  These are exactly the left and right hand sides of the desired
+  dominant wall-crossing formula.
+
+\subsubsection{}
+\label{wc:sec:tilde-tau-tau1-equivalence}
+
+  We prove \cite[Eq. (10.15)]{Joyce2021}, which is the claim that,
+  given $\gamma, \delta \in R_\alpha$ with $\beta\coloneqq
+  \gamma+\delta\in \mathring R_\alpha$,
+  \[ \mathring\tau(\gamma) \le \mathring\tau(\delta) \iff \tau_{-1}^1(\gamma,\vec 0)\leq \tau_{-1}^1(\delta,\vec 0). \]
+  First, by Lemma~\ref{wc:lem:R-sets}\ref{it:R-sets-ii},
+  \[ \mathring\tau(\gamma) \le \mathring\tau(\delta) \iff \mathring\tau(\gamma) \le \mathring\tau(\alpha-\gamma). \]
+  This allows us to use
+  Assumption~\ref{assump:wall-crossing}\ref{assump:it:lambda} for
+  $\lambda$ (which is weaker than Joyce's version) to conclude that
+  \[ \mathring\tau(\gamma) \le \mathring\tau(\delta) \iff \lambda(\gamma) \le 0 \le \lambda(\delta). \]
+  The remainder of the argument is identical to Joyce's. Namely,
+  \[ \lambda(\gamma) \le 0 \le \lambda(\delta) \iff \frac{\lambda(\gamma)}{r(\gamma)} \le \frac{\lambda(\delta)}{r(\delta)} \iff \tau_{-1}^1(\gamma,\vec 0) \le \tau_{-1}^1(\delta,\vec 0) \]
+  where the first equivalence holds because $r(-) > 0$ and
+  $\lambda(\gamma) + \lambda(\delta) = \lambda(\beta) = 0$, and the
+  second holds by the definition of $\tau_x^s$ as $\tau(\gamma) =
+  \tau(\alpha) = \tau(\delta)$.
+\end{proof}
+
+\subsection{Generalities on universal coefficients and artificial invariants}
+\label{wc:sec:gen-sst-inv}
+
+\subsubsection{}
+\label{wc:sec:artificial-wcf}
+
+In this subsection, we provide some general wall-crossing and
+vanishing results for artificial invariants. In contrast to the
+auxiliary invariants, whose wall-crossing behavior is studied using
+geometric techniques, results about artificial invariants are obtained
+purely using the combinatorics of the universal coefficients
+$\tilde{U}$. We list the main results.
+\begin{itemize}
+\item (Lemma~\ref{wc:lem:U-properties}) The universal coefficients $U$
+  satisfy certain combinatorial identities. These are used repeatedly
+  throughout this section.
+\item (Lemma~\ref{wc:lem:artificial-base-wcf}) $\hat\sz^{s,x}$ may be
+  expressed in terms of $\hat\sz^{s',x'}$ instead of
+  $\tilde\sz^{0,-1}$, yielding an ``artificial wall-crossing
+  formula''.
+\item (Lemma~\ref{wc:lem:vanishing-basic}) $\hat\sz$ satisfies an
+  analogue of Lemma~\ref{wc:lem:general-semistable-loci}. We will use
+  this later to simplify the artificial wall-crossing formula along
+  various parts of our path in
+  Figure~\ref{fig:dominant-wc-strategy-2}.
+\end{itemize}
+
+\subsubsection{}
+
+\begin{lemma} \label{wc:lem:U-properties}
+  Let $\cat{A}$ be an abelian category and $\alpha_1, \ldots, \alpha_n
+  \in C(\cat A)$. Let $\tau$, $\tau'$, $\tau''$ be stability
+  conditions.
+  \begin{enumerate}[label = (\roman*)]
+  \item \label{it:U-identity} (\cite[Thm. 3.11, (3.4)]{Joyce2021})
+    \[ U(\alpha_1, \ldots, \alpha_n; \tau, \tau) = \begin{cases} 1 & n = 1 \\ 0 & \text{otherwise}.\end{cases} \]
+  \item \label{it:U-composition} (\cite[Thm. 3.11, (3.5)]{Joyce2021})
+    \begin{align*}
+      U(\alpha_1, \ldots, \alpha_n; \tau, \tau'') = \!\!\!\!\sum_{\substack{m\ge 1\\0<a_1<\cdots<a_m=n\\\beta_i\coloneqq \alpha_{a_{j-1}+1}+\cdots+\alpha_{a_j}}} &\!\!\!\!U(\beta_1, \ldots, \beta_m; \tau', \tau'') \\[-2.5em]
+      &\qquad \cdot \prod_{j=1}^m U(\alpha_{a_{j-1}+1}, \alpha_{a_{j-1}+2}, \ldots, \alpha_{a_j}; \tau, \tau').
+    \end{align*}
+  \item \label{it:U-vanishing} (\cite[Prop. 3.14]{Joyce2021}) Suppose
+    $n \ge 2$ and for some $\emptyset \neq I \subsetneq \{1, \ldots,
+    n\}$ we have $\tau(\alpha_i) < \tau(\alpha_j)$ for all $i \in I$
+    and $j \notin I$, and $\tau'(\alpha_i) < \tau'(\alpha_1 + \cdots +
+    \alpha_n)$ for all $i \in I$. Then
+    \[ S(\alpha_1, \ldots, \alpha_n); \tau, \tau') = U(\alpha_1, \ldots, \alpha_n; \tau, \tau') = \tilde U(\alpha_1, \ldots, \alpha_n; \tau, \tau') = 0. \]
+    The same holds if instead $\tau(\alpha_i) > \tau(\alpha_j)$ and
+    $\tau'(\alpha_i) > \tau'(\alpha_1 + \cdots + \alpha_n)$ above.
+  \end{enumerate}
+\end{lemma}
+
+\subsubsection{}
+
+\begin{lemma}[Artificial wall-crossing formula] \label{wc:lem:artificial-base-wcf}
+  \leavevmode
+  \begin{enumerate}[label = (\roman*)]
+  \item \label{it:artificial-wcf-i} For any $(\beta,\vec e)\in
+    S_\alpha$ and any $(s_1,x_1),(s_2,x_2) \in [0,1] \times [-1,0]$,
+    \begin{equation} \label{wc:eq:artificial-base-wcf}
+      \hat\sz_{\beta,\vec{e}}^{s_1,x_1} = \sum_{\substack{n\geq 1, (\beta_i,\vec{e}_i)\in S_{\alpha}\\(\beta, \vec{e}) = (\beta_1, \vec{e}_1) + \cdots + (\beta_n, \vec{e}_n)}}\tilde{U}\left((\beta_1,\vec e_1),\ldots,(\beta_n,\vec e_n); \tau_{x_2}^{s_2}, \tau_{x_1}^{s_1}\right) \left[\left[\cdots\left[\hat\sz_{\beta_1,\vec e_1}^{s_2,x_2}, \hat\sz_{\beta_2, \vec e_2}^{s_2,x_2} \right], \cdots\right],\hat\sz_{\beta_n,\vec e_n}^{s_2,x_2}\right].
+    \end{equation} 
+  \item \label{it:artificial-wcf-ii} For any $(\beta,\vec e)\in
+    \hat{S}_\alpha$ and $-1 \le x_2\le x_1 \le 0$,
+    \begin{equation}\label{wc:eq:artificial-base-wcf-s1}
+      \hat\sz_{\beta,\vec{e}}^{1,x_1} = \sum_{\substack{n\geq 1, (\beta_i,\vec{e}_i)\in \hat{S}_{\alpha}\\(\beta, \vec{e}) = (\beta_1, \vec{e}_1) + \cdots + (\beta_n, \vec{e}_n)}}\tilde{U}\left((\beta_1,\vec e_1),\ldots,(\beta_n,\vec e_n); \tau_{x_2}^{1}, \tau_{x_1}^{1}\right) \left[\left[\cdots\left[\hat\sz_{\beta_1,\vec e_1}^{1,x_2}, \hat\sz_{\beta_2,\vec e_2}^{1,x_2} \right], \cdots\right],\hat\sz_{\beta_n,\vec e_n}^{1,x_2}\right].
+    \end{equation}
+  \end{enumerate}
+\end{lemma}
+
+\begin{proof}
+  For \ref{it:artificial-wcf-i}, insert
+  Definition~\ref{wc:def:artificial-invs} for the $\hat\sz^{s_2,x_2}$
+  on the right hand side, and use the identity
+  Lemma~\ref{wc:lem:U-properties}\ref{it:U-composition}
+  \begin{align*}
+    U(\alpha_1, \ldots, \alpha_n; \tau_{-1}^0, \tau_{x_1}^{s_1}) = \!\!\!\!\sum_{\substack{m\ge 1\\0<a_1<\cdots<a_m=n\\\beta_i\coloneqq \alpha_{a_{j-1}+1}+\cdots+\alpha_{a_j}}} &\!\!\!\!U(\beta_1, \ldots, \beta_m; \tau_{x_2}^{s_2}, \tau_{x_1}^{s_1}) \\[-2.5em]
+    &\qquad \cdot \prod_{j=1}^m U(\alpha_{a_{j-1}+1}, \alpha_{a_{j-1}+2}, \ldots, \alpha_{a_j}; \tau_{-1}^0, \tau_{x_2}^{s_2})
+  \end{align*}
+  along with Lemma~\ref{lem:Utilde-definition} defining $\tilde U$.
+  This immediately produces the definition of
+  $\hat\sz_{\beta,\vec{e}}^{s_1,x_1}$.
+
+  For \ref{it:artificial-wcf-ii}, we want to check that the formula in
+  \ref{it:artificial-wcf-i} reduces to a sum over decompositions with
+  pieces in $\hat{S}_\alpha \subset S_\alpha$. If $\beta=0$, there is
+  nothing to show, so assume $\beta\neq 0$.
+
+  We first claim that every class $(\beta_i,\vec{e}_i)$ appearing in a
+  nonzero term of the sum in \eqref{wc:eq:artificial-base-wcf} for
+  which $\beta_i=0$ satisfies $\tau_{x_2}^1(\beta_i,\vec{e}_i) =
+  (-\infty, *)$ where $*$ denotes an arbitrary quantity. Otherwise,
+  let $I$ be the collection of $i\in \{1,\ldots,n\}$ satisfying
+  $\tau_{x_2}^1(\beta_i,\vec{e}_i) = (\infty,*)$. We know $I \neq
+  \emptyset$ by hypothesis, and $I \subsetneq \{1, \ldots, n\}$
+  because $\tau_{x_2}^1(\beta,\vec e) < (\infty, *)$. By construction,
+  $\tau_{x_2}^1(\beta_i,\vec{e}_i)> \tau_{x_2}^1(\beta_j, \vec{e}_j)$
+  for any $i\in I$ and $j\notin I$, and
+  $\tau_{x_1}^1(\beta_i,\vec{e}_i) = (\infty, *) >
+  \tau_{x_1}^1(\beta,\vec{e}) = (\tau(\beta), *)$ for all $i \in I$.
+  Applying Lemma~\ref{wc:lem:U-properties}\ref{it:U-vanishing}, the
+  coefficient $\tilde{U}$ in the term vanishes, which contradicts our
+  assumption.
+	
+  Now suppose there is a non-zero term in the right hand side of
+  \eqref{wc:eq:artificial-base-wcf} involving some $(\beta_i,
+  \vec{e}_i)\in S_{\alpha}\setminus\hat{S}_{\alpha}$. By the choice of
+  $\lambda$, we have $\lambda(\beta_i)\neq 0$. Since $\lambda(\beta) =
+  0$, there must in fact be $i_1,i_2$ with $\lambda(\beta_{i_1})<0
+  <\lambda(\beta_{i_2})$. Hence $I \coloneqq \{i\in \{1,\ldots,n\} :
+  \lambda(\beta_i)>0\}$ is neither empty nor $\{1,\ldots,n\}$. Since
+  $\lambda$ dominates\footnote{This is where we use that
+  $\abs{\lambda(\beta)}>\frac{1}{2}N(N+1)r(\alpha)$ for $\beta\in
+  R_\alpha\setminus \hat{R}_\alpha$.} the other terms in the stability
+  condition for non-zero $\beta_i$, we have $\tau_{x_1}^1(\beta_i,
+  \vec{e}_i) > \tau_{x_1}^1(\beta, \vec{e}) $ for $i\in I$. Similarly,
+  $\tau_{x_2}^1(\beta_i, \vec{e}_i) > \tau_{x_2}^1(\beta_j,
+  \vec{e}_j)$ for $i\in I$ and $j\not\in I$, since if $\beta_j\neq 0$,
+  then the term involving $\lambda$ dominates, and if $\beta_j = 0$,
+  then the right-hand side is $(-\infty, *)$. So, again, by
+  Lemma~\ref{wc:lem:U-properties}\ref{it:U-vanishing} the
+  corresponding $\tilde{U}$ vanishes, contradicting our assumption.
+\end{proof}
+
+\subsubsection{}
+\label{wc:sec:general-vanishing-result}
+%analogue of general semistable above for hat invariants
+
+\begin{lemma}[Artificial vanishings] \label{wc:lem:vanishing-basic}
+  Let $(\beta, \vec e) \in S_\alpha$ and $(s,x)\in [0,1]\times
+  [-1,0]$. Suppose $\hat\sz_{\beta,\vec{e}}^{s,x} \neq 0$.
+  \begin{enumerate}[label = (\roman*)]
+  \item \label{it:vanishing-basic-i} If $\beta = 0$, then $\vec{e} =
+    \vec{1}_{[a,b]}$ for some integers $1\leq a\leq b\leq N$, and the
+    invariant $\hat\sz_{0,\vec{e}}^{s,x}$ is supported on the locus
+    where $\rho_i$ are isomorphisms for $a\leq i<b$.
+  \item \label{it:vanishing-basic-ii} If $\beta \neq 0$, then $e_1\leq
+    e_2\leq \cdots \leq e_N$ and the invariant
+    $\hat\sz_{\beta,\vec{e}}^{s,x}$ is supported on the locus where
+    $\rho_i$ is injective for $i<N$. Moreover, if $e_{i+1}\leq e_{i} +
+    1$ for all $i=1,\ldots,N-1$, then $e_N\leq \fr(\beta)$ and the
+    invariant $\hat\sz_{(\beta,\vec{e})}^{s,x}$ is supported on the
+    locus where all $\rho_i$ are injective.
+  \item \label{it:vanishing-basic-iii} If $\beta\neq 0$ and $x\leq
+    x_0(a)$ for $2\leq a \leq r$, then $e_{a-1} = e_a = \cdots = e_N$.
+  \item \label{it:vanishing-basic-iv} If $\beta \neq 0$ and $x\leq
+    x_0(1)$, then $\vec{e}=0$.
+  \end{enumerate}
+\end{lemma}
+
+The proof will occupy the remainder of this subsection, and roughly
+follows the proof of \cite[Prop. 10.11]{Joyce2021}. The claims in
+\ref{it:vanishing-basic-ii} about the support locus are genuinely new.
+They are required by the proof itself, for the vanishings in
+\S\ref{wc:sec:gen-van-res-proof-ii-iv-set-up-cases}, due to our
+definition of artificial invariants; see
+footnote~\ref{footnote:artificial-invariants}.
+
+\subsubsection{}
+\label{wc:sec:gen-van-res-proof-i}
+
+\begin{proof}[Proof of Lemma~\ref{wc:lem:vanishing-basic}.]
+  We prove case~\ref{it:vanishing-basic-i} by explicit computation.
+  First, note that $\tau^s_x(0,\vec e)\leq \tau^s_x(0,\vec e')$ if and
+  only if $\tau^0_{-1}(0,\vec e)\leq \tau^0_{-1}(0,\vec e')$, since
+  the definition \eqref{wc:eq:joyce-framed-stack-stability} of
+  $\tau^s_x$ on such classes has entries which are independent of $s$
+  and only depend on a linear equation in $x$. Hence, in
+  Definition~\ref{def:universal-coefficients} for $S(\cdots;
+  \tau_{-1}^0, \tau_x^s)$ and $U(\cdots; \tau_{-1}^0, \tau_x^s)$, we
+  may replace all occurrences of $\tau_x^s$ with $\tau_{-1}^0$. Then
+  \[ U\left((0,\vec e_1),\ldots,(0,\vec e_n); \tau_{-1}^{0}, \tau_{x}^{s}\right) = U\left((0,\vec e_1),\ldots,(0,\vec e_n); \tau_{-1}^{0}, \tau_{-1}^{0}\right) = \begin{cases} 1 & n=1,\\ 0 & n>1, \end{cases} \]
+  where the second equality is
+  Lemma~\ref{wc:lem:U-properties}\ref{it:U-identity}. Thus the
+  definition \eqref{eq:artificial-invariant} of $\hat\sz^{s,x}_{0,\vec
+    e}$ becomes
+  \begin{equation} \label{eq:artificial-invariant-pure-framing}
+    \hat\sz^{s,x}_{0,\vec e} = \tilde \sz^{0,-1}_{0,\vec e}
+  \end{equation}
+  by relating $U$ and $\tilde U$ via
+  Lemma~\ref{lem:Utilde-definition}, and the desired result follows
+  from Definition~\ref{wc:def:artificial-invs}\ref{wc:def:aux-inv-iv}
+  and Lemma~\ref{wc:lem:general-semistable-loci}.
+
+\subsubsection{}
+\label{wc:sec:gen-van-res-proof-ii-iv-set-up-induction}
+
+  We treat the remaining cases~\ref{it:vanishing-basic-ii},
+  \ref{it:vanishing-basic-iii}, and \ref{it:vanishing-basic-iv}
+  together. Note that if $\beta = 0$ or $\vec e = 0$ then there is
+  nothing to show, so from now on we only consider $(\beta, \vec e)$
+  with $\beta \neq 0$ and $\vec e \neq 0$.
+
+  We proceed by contradiction. The strategy goes as follows. Assume
+  that the set
+  \[ P_{\text{bad}} \coloneqq \left\{\begin{array}{c} (s,x) \in [0,1] \times [-1,0] \\ (\beta, \vec e) \in S_\alpha \end{array} : \begin{array}{c} \hat\sz^{s,x}_{\beta,\vec e} \neq 0 \\ \text{not all of \ref{it:vanishing-basic-ii}--\ref{it:vanishing-basic-iv} hold at } x \end{array}\right\} \]
+  is non-empty. Observe that at $(s,x)=(0,-1)$,
+  Definition~\ref{wc:def:artificial-invs} for
+  $\hat\sz^{s,x}_{\beta,\vec e}$ becomes $\hat\sz^{s,x}_{\beta,\vec e}
+  = \tilde \sz^{0,-1}_{\beta,\vec e}$ by
+  Lemma~\ref{wc:lem:U-properties}\ref{it:U-identity}, and we inherit
+  all desired results from Lemma~\ref{wc:lem:general-semistable-loci}
+  about $\tilde \sz^{0,-1}_{\beta,\vec e}$. Hence
+  \begin{equation} \label{eq:vanishing-basic-bad-set-minimal-case}
+    ((0,-1),(\beta,\vec e)) \notin P_{\text{bad}}.
+  \end{equation}
+  So we will take a certain kind of minimal choice of
+  $((s,x),(\beta,\vec e)) \in P_{\text{bad}}$, and then use the
+  wall-crossing formula \eqref{wc:eq:artificial-base-wcf} for
+  artifical invariants to express $\hat\sz_{\beta,\vec e}^{s,x}$ in
+  terms of artificial invariants of ``smaller'' classes and $(s,x)$ to
+  obtain a contradiction to minimality.
+
+  Throughout this proof, given a K-homology class $\phi$ of class
+  $(\gamma, \vec f)$, we say that ``$\phi$ satisfies
+  \ref{it:vanishing-basic-ii}--\ref{it:vanishing-basic-iv} at $x'$''
+  to mean that
+  \ref{it:vanishing-basic-ii}--\ref{it:vanishing-basic-iv} are true
+  with $(\gamma, \vec f)$, $x'$, and $\phi$ in place of $(\beta, \vec
+  e)$, $x$, and $\hat\sz_{\beta,\vec e}^{s,x}$ respectively. Note that
+  if $\phi$ satisfies
+  \ref{it:vanishing-basic-ii}--\ref{it:vanishing-basic-iv} at $x'$, it
+  automatically satisfies
+  \ref{it:vanishing-basic-ii}--\ref{it:vanishing-basic-iv} for any
+  $x'' \ge x'$.
+
+\subsubsection{}
+
+  We make the strategy in
+  \S\ref{wc:sec:gen-van-res-proof-ii-iv-set-up-induction} precise.
+  Since $S_\alpha$ is a finite set, choose any $((s,x), (\beta, \vec
+  e)) \in P_{\text{bad}}$ with lexicographically minimal $(\abs{\vec
+    e}, r(\beta))$, where $\abs{\vec e} \coloneqq e_1 + \cdots + e_N$.
+  Consider the line $\{(us, u(x+1)-1)\}_{u \in [0,1]}$ connecting
+  $(-1,0)$ with $(s,x)$ and let $u_0$ be the infimum of all $u$ such
+  that $((us, u(x+1)-1), (\beta, \vec e)) \in P_{\text{bad}}$. Pick
+  $u_+ \ge u_0 \ge u_-$, letting $(s_\star, x_\star) \coloneqq
+  (u_\star s, u_\star(x+1)-1)$ for $\star \in \{0, +, -\}$, such that
+  \begin{align}
+    ((s_-, x_-), (\beta, \vec e)) &\notin P_{\text{bad}}, \label{eq:vanishing-basic-minus-point} \\
+    ((s_+, x_+), (\beta, \vec e)) &\in P_{\text{bad}}, \label{eq:vanishing-basic-plus-point}
+  \end{align}
+  and such that $u_\pm$ are very close to $u_0$. This is possible
+  because there can be only finitely many points along $u \in [0,1]$
+  where the value of $\hat\sz^{us,u(x+1)-1}_{\beta,\vec e}$ changes
+  --- including genuine walls as well as discontinuities in the family
+  of stability conditions $(\tau^{us}_{u(x+1)-1})_{u \in [0,1]}$ ---
+  and moreover \eqref{eq:vanishing-basic-bad-set-minimal-case}
+  guarantees that $u_-$ exists.
+  
+  Consider the non-vanishing terms on the right hand side of the
+  artificial wall-crossing formula \eqref{wc:eq:artificial-base-wcf}
+  from $(s_-,x_-)$ to $(s_+,x_+)$:
+  \begin{equation}\label{wc:eq:contradiction-small-wc-formula}
+    \hat\sz_{\beta,\vec{e}}^{s_+,x_+} = \sum_{\substack{n\geq 1, (\beta_i,\vec{e}_i)\in S_{\alpha}\\(\beta, \vec{e}) = (\beta_1, \vec{e}_1) + \cdots + (\beta_n, \vec{e}_n)}}\tilde{U}\left((\beta_1,\vec e_1),\ldots,(\beta_n,\vec e_n); \tau_{x_-}^{s_-}, \tau_{x_+}^{s_+}\right) \left[\left[\cdots\left[\hat\sz_{\beta_1,\vec e_1}^{s_-,x_-}, \hat\sz_{\beta_2, \vec e_2}^{s_-,x_-} \right], \cdots\right],\hat\sz_{\beta_n,\vec e_n}^{s_-,x_-}\right].
+  \end{equation}
+  If the $n=1$ term is non-vanishing, it automatically satisfies the
+  claims \ref{it:vanishing-basic-ii}--\ref{it:vanishing-basic-iv} at
+  $x_-$, and therefore at $x_+$, due to
+  \eqref{eq:vanishing-basic-minus-point}. So there must exist a
+  non-vanishing term with $n>1$, otherwise $\hat\sz_{\beta,\vec
+    e}^{s_+,x_+} = \hat\sz_{\beta,\vec e}^{s_-,x_-}$ contradicts
+  \eqref{eq:vanishing-basic-plus-point}. Every non-zero artificial
+  invariant in such non-vanishing term with $n>1$ satisfies the claims
+  \ref{it:vanishing-basic-ii}--\ref{it:vanishing-basic-iv} at $x_-$ by
+  minimality of $(\abs{\vec e}, r(\beta))$. We will show that this
+  implies every non-vanishing term with $n>1$ satisfies the claims
+  \ref{it:vanishing-basic-ii}--\ref{it:vanishing-basic-iv} at $x_+$,
+  and therefore so does the left hand side, again contradicting
+  \eqref{eq:vanishing-basic-plus-point}.
+
+\subsubsection{}
+\label{wc:sec:gen-van-res-proof-ii-iv-possible-classes}
+
+  Pick, for the sake of contradiction, a term
+  \begin{equation} \label{eq:vanishing-basic-bad-term}
+    0 \neq \tilde{U}\left((\beta_1,\vec e_1),\ldots,(\beta_n,\vec e_n); \tau_{x_-}^{s_-}, \tau_{x_+}^{s_+}\right) \left[\left[\cdots\left[\hat\sz_{\beta_1,\vec e_1}^{s_-,x_-}, \hat\sz_{\beta_2, \vec e_2}^{s_-,x_-} \right], \cdots\right],\hat\sz_{\beta_n,\vec e_n}^{s_-,x_-}\right],
+  \end{equation}
+  with $n > 1$, which does not satisfy one or more of the claims
+  \ref{it:vanishing-basic-ii}--\ref{it:vanishing-basic-iv} at $x_+$.
+  We first find some restrictions on what the classes $\{(\beta_i,
+  \vec e_i)\}_{i=1}^n$ and the values $x_+ \ge x_0 \ge x_-$ can be.
+
+  First, if $\beta_i \neq 0$ for all $i$, then the properties
+  \ref{it:vanishing-basic-ii}--\ref{it:vanishing-basic-iv} for the
+  classes $(\beta_i,\vec e_i)$ are preserved under addition of those
+  classes, and, additionally, the Lie bracket
+  (Theorem~\ref{thm:auxiliary-stack-vertex-algebra}) preserves the
+  support properties in \ref{it:vanishing-basic-ii}. So $\beta_i = 0$
+  for some $1 \le i \le n$.
+
+  Second, assume there exists an $i$ with $\beta_i=0$ and $(\vec \mu +
+  x_0 \vec 1) \cdot \vec e_i < 0$, so that the set
+  \[ I \coloneqq \left\{i\in \{1,\ldots,n\} : \beta_i=0 \text{ and } \left(\vec \mu + x_0 \vec 1\right)\cdot \vec e_i \text{ minimal among }i\text{ with }\beta_i=0\right\} \]
+  is non-empty. Since $\beta \neq 0$, we also know $I \neq \{1,
+  \ldots, n\}$. By continuity, since $x_+$ and $x_-$ are very close to
+  $x_0$, we have also $(\vec \mu + x_\pm \vec 1) \cdot \vec e_i<0$ and
+  that these values for any $i\in I$ are strictly smaller than those
+  for any $i \notin I$.
+  Lemma~\ref{wc:lem:U-properties}\ref{it:U-vanishing} and the
+  definition of $\tau_{x_\pm}^{s_\pm}$ then imply that the coefficient
+  $\tilde U$ in \eqref{eq:vanishing-basic-bad-term} is zero,
+  contradicting the non-vanishing of this term. Hence, any $i$ with
+  $\beta_i=0$ must have $(\vec \mu + x_0 \vec 1)\cdot \vec e_i\geq 0$.
+  Analogously, any $i$ with $\beta_i=0$ must also have $(\vec \mu +
+  x_0 \vec 1)\cdot \vec e_i\leq 0$. So,
+  \[ \beta_i=0 \implies \left(\vec \mu + x_0 \vec 1\right) \cdot \vec e_i= 0. \]
+
+  Third, if $\beta_i = 0$, then case~\ref{it:vanishing-basic-i},
+  already proved in \S\ref{wc:sec:gen-van-res-proof-i}, implies $\vec
+  e_i = \vec 1_{[a,b]}$ for some $1\leq a\leq b\leq N$. By the
+  genericity of $\vec \mu$, at most one such pair $a,b$ satisfies
+  \begin{equation} \label{wc:eq:vertical-wall-ei}
+    \left(\vec \mu + x_0 \vec 1\right)\cdot \vec 1_{[a,b]} = 0,
+  \end{equation}
+  so $a$ and $b$ are really independent of $i$. More precisely, if another such pair $(a',b')$ exists, then we get the equation
+  \begin{equation}\label{wc:eq:gen-artifical-generalities}
+    \vec \mu \cdot \left(\frac{\vec 1_{[a,b]}}{-x_0(b-a+1)}-\frac{\vec 1_{[a',b']}}{-x_0(b'-a'+1)}\right)=0,
+  \end{equation}
+  which yields $\frac{\vec 1_{[a,b]}}{-x_0(b-a+1)}=\frac{\vec 1_{[a',b']}}{-x_0(b'-a'+1)}$ by genericity of $\vec \mu$. This in turn implies $a=a'$ and $b=b'$. Fix this $a$ and $b$
+  for the remainder of this proof. Then \eqref{wc:eq:vertical-wall-ei}
+  becomes a constraint on $x_0$; in particular, $x_0 \le x_0(a)$, and
+  hence $x_- \le x_0(a)$ as well. Thus, depending on $a$,
+  \ref{it:vanishing-basic-iii} or \ref{it:vanishing-basic-iv} apply
+  for $x_-$ to any $(\beta_i,\vec e_i)$ with $\beta_i\neq 0$ by our
+  minimality assumption on $(\beta,\vec e)$. In particular, for any $1
+  \le i \le n$ with $\beta_i\neq 0$,
+  \begin{equation} \label{wc:eq:gen-van-res-nonzero-beta}
+    \begin{aligned}
+      a > 1 &\implies e_{i,a-1}=\cdots = e_{i,N}, \\
+      a = 1 &\implies \vec e_i= \vec 0.
+    \end{aligned}
+  \end{equation}
+
+  Finally, note that \eqref{wc:eq:vertical-wall-ei} implies
+  $-1<x_0<0$, and we know $x_+ \ge x_0$ by construction. Suppose $x_+
+  = x_0$. Take
+  \[ I \coloneqq \left\{i : \beta_i=0\right\}. \]
+  Then $I \neq \{1, \ldots, n\}$ since $\beta \neq 0$, and we showed
+  $I \neq \emptyset$ earlier. Also $\vec e_i = \vec 1_{[a,b]}$ for $i
+  \in I$. So \eqref{wc:eq:vertical-wall-ei} implies that
+  $\tau^{s_\pm}_{x_\pm}(\beta_i,\vec e_i) = (-\infty, *)$ for any
+  $i\in I$. Again, Lemma~\ref{wc:lem:U-properties}\ref{it:U-vanishing}
+  applies, a contradiction. So $x_+>x_0$.
+
+\subsubsection{}
+\label{wc:sec:gen-van-res-proof-ii-iv-set-up-cases}
+
+  With these restrictions in mind, consider the following different
+  cases:
+  \begin{enumerate}[label = (\alph*)]
+  \item \label{wc:it:gen-van-res-proof-1} $\beta_1=\beta_2=0$;
+  \item \label{wc:it:gen-van-res-proof-2} $\beta_1=0$, $\beta_2\neq
+    0$, and $b<N$;
+  \item \label{wc:it:gen-van-res-proof-3} $\beta_i\neq 0$ for $i\leq
+    m$, but $\beta_{m+1}=0$, for some $m<n$, and $b<N$;
+  \item \label{wc:it:gen-van-res-proof-4} $b=N$.
+  \end{enumerate}
+  Recall from \S\ref{wc:sec:gen-van-res-proof-ii-iv-possible-classes}
+  that there exists $1 \le i \le n$ with $\beta_i = 0$, so this list
+  is exhaustive. We will derive a contradiction in each case. The
+  first three cases are relatively straightforward: we will show that
+  some Lie bracket in \eqref{eq:vanishing-basic-bad-term} vanishes, a
+  contradiction.
+
+  In case~\ref{wc:it:gen-van-res-proof-1}, we have shown that $\vec
+  e_1=\vec e_2=\vec 1_{[a,b]}$, and in particular $(\beta_1,\vec e_1)
+  = (\beta_2,\vec e_2)$, so the Lie bracket $[\hat\sz_{\beta_1,\vec
+      e_1}^{s_-,x_-}, \hat\sz_{\beta_2,\vec e_2}^{s_-,x_-}]$ vanishes,
+  a contradiction.
+
+  In case~\ref{wc:it:gen-van-res-proof-2}, by our minimality
+  assumption and \ref{it:vanishing-basic-ii}, $\vec e_1 = \vec
+  1_{[a,b]}$ and $\hat\sz_{\beta_1,\vec 1_{[a,b]}}^{s_-,x_-}$ is
+  supported on the locus where $\rho_j$ are isomorphisms for $a \le j
+  < b$, and $\hat\sz_{\beta_2,\vec e_2}^{s_-,x_-}$ is supported on the
+  locus where $\rho_j$ is injective for all $j < N$. Moreover,
+  $e_{2,a-1} = \cdots = e_{2,N}$ by
+  \eqref{wc:eq:gen-van-res-nonzero-beta}. The Lie bracket of two such
+  classes vanishes by direct computation, because the K-theory class
+  \eqref{eq:framed-stack-forgetful-map-cotangent} vanishes on the
+  product of these two support loci. This is a contradiction.
+
+  In case~\ref{wc:it:gen-van-res-proof-3}, we apply the argument of
+  case~\ref{wc:it:gen-van-res-proof-2} to the Lie bracket of the first
+  $m$ terms and the $(m+1)$-th term. All the necessary properties are
+  preserved by taking Lie brackets of the first $m$ terms
+  $\hat\sz_{\beta_i,\vec e_i}^{s_-,x_-}$ with $\beta_i \neq 0$, so the
+  Lie bracket vanishes, a contradiction.
+
+\subsubsection{}
+
+  In case~\ref{wc:it:gen-van-res-proof-4}, we will show that the term
+  \eqref{eq:vanishing-basic-bad-term} in question actually satisfies
+  \ref{it:vanishing-basic-ii}--\ref{it:vanishing-basic-iv} at $x_+$, a
+  contradiction.
+
+  To start, recall from
+  \S\ref{wc:sec:gen-van-res-proof-ii-iv-possible-classes} that $x_+ >
+  x_0$, and then observe that $x_0 = x_0(a)$ by comparing
+  \eqref{wc:eq:vertical-wall-ei} with \eqref{wc:eq:x0a} when $b = N$.
+  Hence if $\beta_i = 0$ then $\vec e_i = \vec 1_{[a,N]}$, otherwise
+  if $\beta_i \neq 0$ then \eqref{wc:eq:gen-van-res-nonzero-beta}
+  holds. Both cases satisfy \ref{it:vanishing-basic-iii} and
+  \ref{it:vanishing-basic-iv} at $x_+$, therefore $(\beta, \vec e)$
+  satisfies \ref{it:vanishing-basic-iii} and
+  \ref{it:vanishing-basic-iv} at $x_+$ as well. Similarly, both cases
+  satisfy the first part of \ref{it:vanishing-basic-ii}, either by
+  case~\ref{it:vanishing-basic-i} (because $b = N$) or
+  case~\ref{it:vanishing-basic-ii}, hence so does the entire term
+  \eqref{eq:vanishing-basic-bad-term}.
+
+  It remains to prove the second part of \ref{it:vanishing-basic-ii}.
+  So, assume additionally that $e_{j+1} \le e_j+1$ for all $j<N$. We
+  want to show that $e_N \le \fr(\beta)$ and that the term
+  \eqref{eq:vanishing-basic-bad-term} is supported on the locus where
+  all $\rho_j$ are injective. By the analysis of
+  \S\ref{wc:sec:gen-van-res-proof-ii-iv-possible-classes}, there can
+  be at most one index $l$ with $\beta_l = 0$, since otherwise $\vec
+  e$ would increase by at least two at the $a$-th step, violating this
+  assumption. By \ref{it:vanishing-basic-i} and $b=N$, we know $\vec
+  e_l = \vec 1_{[a,N]}$. From
+  \eqref{eq:artificial-invariant-pure-framing} and
+  Definition~\ref{wc:def:artificial-invs}, $\hat\sz_{0,\vec
+    1_{[a,N]}}^{s_-,x_-} = I_*\partial_{[a,N]}$ and is therefore
+  supported on the locus where the $\rho_j$ are isomorphisms for $a
+  \le j < N$. The Lie bracket preserves the property of being
+  supported on the locus where all $\rho_j$ are injective, and when
+  $\beta_i \neq 0$ it also preserves the property $e_N \le
+  \fr(\beta)$, so the only interesting Lie bracket in
+  \eqref{eq:vanishing-basic-bad-term} is $[\phi, I_*\partial_{[a,N]}]$
+  where
+  \[ \phi \coloneqq \left[\left[\cdots\left[\hat\sz_{\beta_1,\vec e_1}^{s_-,x_-}, \hat\sz_{\beta_2,\vec e_2}^{s_-,x_-} \right], \cdots\right],\hat\sz_{\beta_{l-1}, \vec e_{l-1}}^{s_-,x_-}\right] \in K_\circ^{\tilde\sT}(\tilde\fM^{\vec Q(\Fr)}_{\beta_{[l-1]},\vec e_{[l-1]}})^\pl_{\loc,\bQ} \]
+  is the output of the first $l-1$ Lie brackets and $(\beta_{[l-1]},
+  \vec e_{[l-1]}) \coloneqq \sum_{i=1}^{l-1} (\beta_i, \vec e_i)$. By
+  Lemma~\ref{lem:flag-forget-projective}\ref{lem:flag-forgetii} below,
+  $[\phi, I_*\partial_{[a,N]}]$ is supported on the locus where all
+  $\rho_j$ are injective. In particular, if $e_{[l-1],N} =
+  \fr(\beta_{[l-1]})$ then this Lie bracket vanishes, a contradiction.
+  So $e_{[l-1],N} < \fr(\beta_{[l-1]})$ and therefore $e_{[l],N} \le
+  \fr(\beta_{[l]})$. Hence the term
+  \eqref{eq:vanishing-basic-bad-term} satisfies the second part of
+  \ref{it:vanishing-basic-ii} as well, a contradiction.
+
+  We have ruled out all cases
+  \ref{wc:it:gen-van-res-proof-1}--\ref{wc:it:gen-van-res-proof-4}. So
+  the term \eqref{eq:vanishing-basic-bad-term} cannot exist. This
+  concludes the proof of Lemma~\ref{wc:lem:vanishing-basic}.
+\end{proof}
+
+\subsection{Semistable and pair invariants}
+\label{wc:sec:sst-inv-and-pair-inv}
+
+\subsubsection{}
+\label{wc:sec:sst-pair}
+
+In this subsection, we begin the proof of Theorem~\ref{thm:wcf} with
+the wiggly arrows in Figure~\ref{fig:dominant-wc-strategy-1}. We list
+the main results.
+\begin{itemize}
+\item (Lemma~\ref{lem:sst-pair}) We rewrite the characterization
+  (Theorem~\ref{thm:sst-invariants}\ref{item:vss-pairs-relation}) of
+  the semistable invariants $\sz_\beta(\tau)$ and
+  $\sz_\beta(\mathring\tau)$ using our auxiliary invariants
+  $\tilde\sz^{s,x}$.
+\item (Lemma~\ref{wc:lem:vanishing-sst-pair}) The artificial
+  invariants $\hat\sz^{s,x}$ satisfy the {\it same} formula.
+\end{itemize}
+
+\subsubsection{}
+
+\begin{lemma} \label{lem:sst-pair}
+  \begin{enumerate}[label = (\roman*)]
+  \item \label{it:sst-pair-a} Let $\beta \in R_\alpha$ and $\vec e =
+    \vec{1}_{[a,N]}$ for some $1 \le a \le N$. Then there are
+    isomorphisms
+    \[ \tilde\fM^{\vec Q(\Fr),\sst}_{\beta,\vec{1}_{[a,N]}}\left(\tau^0_x\right) \cong \begin{cases} \emptyset & x \le x_0(a), \\ \tilde\fM^{Q(\Fr),\sst}_{\beta,1}(\tau^Q) & x > x_0(a), \end{cases} \]
+    preserving symmetrized virtual structure sheaves. In particular,
+    \begin{equation}\label{wc:eq:sst-pair-s0-inv-identity}
+      \tilde\sz_{\beta,\vec{1}_{[a,N]}}^{0,x} = \begin{cases} 0 & x \le x_0(a), \\ \iota^{\vec Q}_{[a,N]*}I_*\tilde\sZ_{\beta,1}^{\Fr}(\tau^Q) & x > x_0(a) \end{cases}
+    \end{equation}
+    for the invariant \eqref{eq:pairs-stack-enumerative-invariant} of
+    $\tilde\fM^{Q(\Fr),\sst}_{\beta,1}(\tau^Q)$. Moreover, for
+    $x_0(a)<x<0$,
+    \begin{equation}\label{wc:eq:sst-pair-s0-wc}
+      \tilde\sz_{\beta,\vec{1}_{[a,N]}}^{0,x} = \sum_{\substack{n\geq 1, \beta_i\in R_{\alpha}\\\beta = \beta_1 + \cdots + \beta_n}} \frac{1}{n!} \left[\tilde\sz^{0,-1}_{\beta_n,\vec 0},\left[\cdots,\left[\tilde\sz_{\beta_2,\vec 0}^{0,-1}, \left[\tilde\sz_{\beta_1,\vec 0}^{0,-1},\tilde\sz^{0,-1}_{0,\vec{1}_{[a,N]}}\right]\right]\cdots\right]\right].
+    \end{equation}
+
+  \item \label{it:sst-pair-b} The results of \ref{it:sst-pair-a} also
+    hold with $\mathring R_\alpha$, $\mathring\tau$, and $s=1$ in
+    place of $R_\alpha$, $\tau$, and $s=0$ respectively. Namely,
+    \eqref{wc:eq:sst-pair-s0-inv-identity} becomes
+    \begin{equation}\label{wc:eq:sst-pair-s1-inv-identity}
+      \tilde\sz_{\beta,\vec{1}_{[a,N]}}^{1,x} = \begin{cases} 0 & x \le x_0(a), \\ \iota^{\vec Q}_{[a,N]*}I_*\tilde\sZ_{\beta,1}^{\Fr}(\mathring\tau^Q) & x > x_0(a) \end{cases}
+    \end{equation}
+    and, for $x_0(a) < x < 0$, \eqref{wc:eq:sst-pair-s0-wc} becomes
+    \begin{equation}\label{wc:eq:sst-pair-s1-wc}
+      \begin{aligned}
+        \tilde\sz_{\beta,\vec{1}_{[a,N]}}^{1,x} &= \sum_{\substack{n\geq 1, \beta_i\in \mathring R_{\alpha}\\\beta = \beta_1 + \cdots + \beta_n}} \frac{1}{n!} \left[\tilde\sz^{1,-1}_{\beta_n,\vec 0},\left[\cdots,\left[\tilde\sz_{\beta_2,\vec 0}^{1,-1}, \left[\tilde\sz_{\beta_1,\vec 0}^{1,-1},\tilde\sz^{1,-1}_{0,\vec{1}_{[a,N]}}\right]\right]\cdots\right]\right]\\
+        &= \sum_{\substack{n\geq 1, \beta_i\in \hat{R}_{\alpha}\\\beta = \beta_1 + \cdots + \beta_n}} \frac{1}{n!} \left[\tilde\sz^{1,-1}_{\beta_n,\vec 0},\left[\cdots,\left[\tilde\sz_{\beta_2,\vec 0}^{1,-1}, \left[\tilde\sz_{\beta_1,\vec 0}^{1,-1},\tilde\sz^{1,-1}_{0,\vec{1}_{[a,N]}}\right]\right]\cdots\right]\right].
+      \end{aligned}
+    \end{equation}
+  \end{enumerate}
+\end{lemma}
+
+\begin{proof}
+  First, \eqref{wc:eq:sst-pair-s0-wc} and the first equality in
+  \eqref{wc:eq:sst-pair-s1-wc} follow from
+  \eqref{wc:eq:sst-pair-s0-inv-identity} and
+  \eqref{wc:eq:sst-pair-s1-inv-identity} respectively, directly by
+  applying the characterization
+  Theorem~\ref{thm:sst-invariants}\ref{item:vss-pairs-relation} of
+  semistable invariants and using that $\iota_{[a,N]*}^{\vec Q}$ is a
+  Lie algebra homomorphism.
+
+  For the second line of \eqref{wc:eq:sst-pair-s1-wc}, consider a term
+  in the sum corresponding to $\beta = \beta_1 + \cdots + \beta_n$
+  such that $\beta_i\in \hat{R}_\alpha\setminus \mathring R_\alpha$
+  for some $1 \le i \le n$. Since $\beta \in \mathring R_\alpha$, we
+  know $\fM_{\alpha-\beta}^{\sst}(\mathring\tau) \neq \emptyset$.
+  Suppose for the sake of contradiction that
+  $\fM_{\beta_j}^\sst(\mathring\tau) \neq \emptyset$ for all $1 \le j
+  \le n$ as well. Since $\beta_j \in \hat R_\alpha$, we know
+  $\mathring\tau(\beta_j) = \mathring\tau(\alpha) =
+  \mathring\tau(\alpha - \beta)$ for all $j$. So, picking
+  $\mathring\tau$-semistable objects $E_j$ and $E'$ of classes
+  $\beta_j$ and $\beta$ respectively, $E' \oplus \bigoplus_{j \neq i}
+  E_i$ is $\mathring\tau$-semistable of class $\alpha - \beta_i$, i.e.
+  $\fM_{\alpha-\beta_i}^{\sst}(\mathring\tau) \neq \emptyset$. Then
+  $\beta_i \notin \mathring R_\alpha$ implies
+  $\fM_{\beta_i}^{\sst}(\mathring\tau) = \emptyset$, a contradiction.
+  Hence $\fM_{\beta_j}^{\sst}(\mathring\tau) = \emptyset$ for some
+  $j$, making the entire term vanish. This shows that the two lines of
+  \eqref{wc:eq:sst-pair-s1-wc} are in fact equal.
+
+  So it remains to prove \eqref{wc:eq:sst-pair-s0-inv-identity} and
+  \eqref{wc:eq:sst-pair-s1-inv-identity}. Note that any object of
+  class $(\beta,\vec{1}_{[a,N]})$ has a unique quotient object of
+  class $(0,\vec{1}_{[a,N]})$. For $x\leq x_0(a)$ this quotient has
+  slope $(-\infty, *)$, and is therefore destabilizing, which shows
+  the first claims of both \ref{it:sst-pair-a} and
+  \ref{it:sst-pair-b}. We now prove the second claims.
+
+\subsubsection{}\label{wc:sec:s0-sst-pair-proof}
+
+  We prove \eqref{wc:eq:sst-pair-s0-inv-identity} in
+  \ref{it:sst-pair-a} for $x>x_0(a)$. Let $(E,\vec V,\vec \rho)$ be an
+  object of class $(\beta,\vec 1_{[a,N]})$.
+
+  Suppose it is $\tau^0_x$-semistable. By
+  Lemma~\ref{wc:lem:general-semistable-loci}\ref{wc:lem:general-semistable-loci-ii},
+  all framing maps $\rho_j$ are injective and $E$ is
+  $\tau$-semistable. For our choice of dimension vector $\vec
+  1_{[a,N]}$, this implies that $(E,\vec V,\vec \rho)$ is the image of
+  a pair $(E,V,\rho)$ under $\iota_{[a,N]}^{\vec Q}$. We check that a
+  $\tau^Q$-destabilizing sub-object $(E',V',\rho')$ of $(E,V,\rho)$
+  induces a $\tau^0_x$-destabilizing sub-object $\iota_{[a,N]}^{\vec
+    Q}(E', V', \rho')$ of $(E,\vec V, \vec\rho)$. Let $\beta'$ be the
+  class of $E'$. Since $E$ is $\tau$-semistable, $\tau(\beta') =
+  \tau(\beta - \beta')$ and $V' = V$ and $\rho'= \rho$. Then $r(\beta)
+  = r(\beta-\beta') + r(\beta') > r(\beta')$. Hence
+  \[ \tau^0_x(\beta, \vec{1}_{[a,N]})  = \left(\tau(\beta), \frac{(\vec{\mu}+ x\vec{1})\cdot \vec{1}_{[a,N]}}{r(\beta)}\right) < \left(\tau(\beta), \frac{(\vec{\mu}+ x\vec{1})\cdot \vec{1}_{[a,N]}}{r(\beta')}\right) = \tau^0_x(\beta',\vec{1}_{[a,N]}), \]
+  which shows that $(E', \vec V, \vec\rho)$ is a
+  $\tau^0_x$-destabilizing sub-object, as desired.
+
+  Conversely, suppose $(E, \vec V, \vec \rho) = \iota_{[a,N]}(E, V,
+  \rho)$ for some $\tau^Q$-semistable pair $(E, V, \rho)$. Then $V =
+  V_N$ and $\rho = \rho_N$. Assume, for the sake of contradiction,
+  that $(E,\vec V,\vec \rho)$ has a $\tau^0_x$-destabilizing
+  sub-object $(E',\vec V',\vec \rho')$. If this sub-object has class
+  $(\beta', \vec 0)$ for some $\beta' < \beta$, then, since $x >
+  x_0(a)$, and hence $(\vec\mu + x\vec 1)\cdot \vec 1_{[a,N]} > 0$,
+  the underlying object $E'$ must $\tau$-destabilize $E$,
+  contradicting $\tau^Q$-semistability of $(E, V, \rho)$ and
+  Lemma~\ref{lem:pairs-stack-sst=st}. So the sub-object must have
+  class $(\beta', \vec 1_{[b,N]})$ for some $\beta' \le \beta$ and $a
+  \le b \le N$. If $\beta' = \beta$, then
+  \[ \vec \mu\cdot \vec{1}_{[a,N]} + x(N-a+1) \leq \vec \mu \cdot \vec{1}_{[b,N]} +x(N-b+1),\]
+  from the second entry of the stability condition \eqref{wc:eq:joyce-framed-stack-stability}, which implies
+  \[x \leq - \frac{1}{b-a} \sum_{i = a}^{b-1} \mu_i< x_0(a),\]
+  contradicting our assumption $x>x_0(a)$. Hence $\beta' < \beta$. But
+  then $(E', \vec V', \vec\rho')$ is a $\tau^Q$-destabilizing
+  sub-object of $(E, V, \rho)$, a contradiction. We have ruled out all
+  cases, so $(E, \vec V, \vec \rho)$ must be $\tau^0_x$-semistable.
+
+\subsubsection{}\label{wc:sec:s1-sst-pair-proof}
+
+  We prove \eqref{wc:eq:sst-pair-s1-inv-identity} in
+  \ref{it:sst-pair-b} for $x>x_0(a)$ in a similar fashion.
+
+  Suppose $(E,\vec V,\vec \rho)$ is $\tau_x^1$-semistable. By the same
+  reasoning as in \S\ref{wc:sec:s0-sst-pair-proof}, it is the image of
+  a pair $(E,V,\rho)$ under $\iota_{[a,N]}^{\vec Q}$, and $E$ is
+  $\mathring\tau$-semistable. Again, we check that a
+  $\tau^Q$-destabilizing sub-object $(E',V,\rho)$ of $(E,V,\rho)$
+  induces a $\tau^1_x$-destabilizing sub-object $(E', \vec V, \vec
+  \rho)$ of $(E,\vec V, \vec\rho)$. The same reasoning as in
+  \S\ref{wc:sec:s0-sst-pair-proof} shows that $\mathring\tau(\beta') =
+  \mathring\tau(\beta - \beta')$ and therefore $\mathring\tau(\beta')
+  = \mathring\tau(\alpha-\beta')$. Thus $\beta' \in \hat R_\alpha$ and
+  so $\lambda(\beta') = 0$. We also have $\lambda(\beta) = 0$ by
+  assumption. Since $\hat R_\alpha \subset R_\alpha$, we have
+  $\tau(\beta') = \tau(\beta-\beta')$ as well, thus $r(\beta) >
+  r(\beta')$. Putting all this together, we get that $(E',\vec V, \vec
+  \rho)$ is a $\tau^1_x$-destabilizing sub-object.
+
+  Conversely, suppose $(E, \vec V, \vec \rho) = \iota_{[a,N]}(E, V,
+  \rho)$ for some $\mathring \tau^Q$-semistable pair $(E, V, \rho)$.
+  Since $E$ is $\mathring\tau$-semistable, any $\tau^1_x$-destabilizing
+  sub-object $(E', \vec V', \vec \rho')$ must have $\mathring\tau(\beta') =
+  \mathring\tau(\beta-\beta')$ where $\beta'$ is the class of $E'$. As before,
+  this implies $\lambda(\beta') = 0$, and $\lambda(\beta) = 0$ by
+  assumption. The rest of the argument is the same as in
+  \S\ref{wc:sec:s0-sst-pair-proof}; we conclude that $(E, \vec V, \vec
+  \rho)$ is $\tau^1_x$-semistable.
+\end{proof}
+
+\subsubsection{}
+
+\begin{lemma} \label{wc:lem:vanishing-sst-pair}
+  Let $\beta \neq 0$, and $1 \le a \le N$ and $x$ be such that $x_0(a)
+  < x \le x_0(a+1)$.
+  \begin{enumerate}[label = (\roman*)]
+  \item \label{it:vanishing-sst-pair-a} If $(\beta,\vec 1_{[a,N]}) \in
+    S_\alpha$, then
+    \begin{equation}\label{wc:eq:van-sst-pair-s0-wc}
+      \hat\sz_{\beta,\vec{1}_{[a,N]}}^{0,x} = \sum_{\substack{n\geq 1, \beta_i\in R_{\alpha}\\\beta = \beta_1 + \cdots + \beta_n}} \frac{1}{n!} \left[\hat\sz^{0,-1}_{\beta_n,\vec 0},\left[\cdots,\left[\hat\sz_{\beta_2,\vec 0}^{0,-1}, \left[\hat\sz_{\beta_1,\vec 0}^{0,-1},\hat\sz^{0,-1}_{0,\vec{1}_{[a,N]}}\right]\right]\cdots\right]\right].
+    \end{equation}
+    
+  \item \label{it:vanishing-sst-pair-b} If $(\beta,\vec 1_{[a,N]})\in
+    \hat S_\alpha$, then
+    \begin{equation}\label{wc:eq:van-sst-pair-s1-wc}
+      \hat\sz_{\beta,\vec{1}_{[a,N]}}^{1,x} = \sum_{\substack{n\geq 1, \beta_i\in \hat{R}_{\alpha}\\\beta = \beta_1 + \cdots + \beta_n}} \frac{1}{n!} \left[\hat\sz^{1,-1}_{\beta_n,\vec 0},\left[\cdots,\left[\hat\sz_{\beta_2,\vec 0}^{1,-1}, \left[\hat\sz_{\beta_1,\vec 0}^{1,-1},\hat\sz^{1,-1}_{0,\vec{1}_{[a,N]}}\right]\right]\cdots\right]\right].
+    \end{equation}
+  \end{enumerate}
+\end{lemma}
+
+\begin{proof}
+  We follow the proof of \cite[Prop. 10.13]{Joyce2021} directly. The
+  strategy is to reduce the artificial wall-crossing formulas
+  (Lemma~\ref{wc:lem:artificial-base-wcf}) to the claimed formula
+  using the vanishings in Lemma~\ref{wc:lem:vanishing-basic}.
+
+  We prove \ref{it:vanishing-sst-pair-a}. Consider the artificial
+  wall-crossing formula \eqref{wc:eq:artificial-base-wcf} for
+  parameters $(s_1,x_1)=(0,x)$, $(s_2,x_2) = (0,-1)$ and with class
+  $(\beta,\vec 1_{[a,N]})$. Take a non-zero term on the right hand
+  side corresponding to the decomposition
+  $(\beta,\vec{1}_{[a,N]})=(\gamma_1,\vec f_1)+\cdots +(\gamma_m,\vec
+  f_m)$. A fortiori, all $\hat\sz^{0,-1}_{\gamma_i,\vec f_i}$ are
+  non-zero. Then, by Lemma~\ref{wc:lem:vanishing-basic}, each $i$ must
+  satisfy either $\gamma_i=0$ or $\vec f_i=0$. In particular, we must
+  have $m \ge 2$.
+  
+  Now assume for contradiction that none of the $(\gamma_i,\vec f_i)$
+  are equal to $(0,\vec 1_{[a,N]})$. By
+  Lemma~\ref{wc:lem:vanishing-basic}\ref{it:vanishing-basic-i}, all
+  $i$ with $\gamma_i=0$ must have $\vec f_i=\vec 1_{[a_i,b_i]}$ for
+  some $a\leq a_i\leq b_i\leq N$. By our assumption, at least two such
+  indices exist. In particular, this implies $a<N$ and that there must
+  be a unique index $i_0$ for which $\vec f_{i_0} = \vec 1_{[b,N]}$
+  for some $b>a$. Take $I \coloneqq \{i_0\}$. We have that
+  $\tau_{-1}^0(\gamma_{i_0}, \vec f_{i_0}) < \tau_{-1}^0(\gamma_j,\vec
+  f_j)$ for any $j\neq i_0$, and, using that $x \leq x_0(a+1)$, also
+  that $\tau_x^0(\gamma_{i_0}, \vec f_{i_0}) = (-\infty, *) <
+  \tau_x^0(\beta,\vec e)$. By
+  Lemma~\ref{wc:lem:U-properties}\ref{it:U-vanishing}, the
+  corresponding coefficient $\tilde{U}$ vanishes, contradicting our
+  initial assumption that we chose a non-zero term in the sum.
+
+  Now we have the correct decompositions in the wall-crossing formula
+  and it only remains to compute that
+  \[ \tilde U((\gamma_1,0), \ldots, (\gamma_k,0), (0, \vec 1_{[a,N]}), (\gamma_{k+1},0), \ldots, (\gamma_n, 0); \tau^0_{-1}, \tau^0_x) = \begin{cases} (-1)^n/n! & k=0, \\ 0 & k > 0. \end{cases} \]
+  This follows from either \cite[(10.33)]{Joyce2021} or
+  Proposition~\ref{prop:Utilde}, using the facts that
+  $\tau^0_x(\gamma_i, 0) = \tau^0_x(\gamma_j, 0)$ for all $i, j$ and
+  $x \in [-1,0]$ and
+  \[ \tau^0_{-1}(\gamma_i,0) > \tau^0_{-1}(0, \vec 1_{[a,N]}), \quad \tau^0_x(\gamma_i, 0) < \tau^0_x(0, \vec 1_{[a,N]}). \]
+  Note that the last inequality requires $x > x_0(a)$. We absorb the
+  $(-1)^n$ by re-ordering the Lie brackets, by skew symmetry.
+
+  Part~\ref{it:vanishing-sst-pair-b} follows analogously using
+  \eqref{wc:eq:artificial-base-wcf-s1} instead of
+  \eqref{wc:eq:artificial-base-wcf}.
+\end{proof}
+
+\subsection{Pair and flag invariants}
+\label{wc:sec:pair-inv-and-flag-inv}
+
+\subsubsection{}
+
+In this subsection, we follow the vertical arrows in
+Figure~\ref{fig:dominant-wc-strategy-2}. We find ``vertical''
+wall-crossing formulas for the invariants
+$\tilde\sz_{\beta,\vec{e}}^{s,x}$ and $\hat\sz_{\beta,\vec{e}}^{s,x}$
+where $s\in \{0,1\}$ and $x$ decreases from $0$ down to $-1$.
+Typically, in these vertical wall-crossing steps, the framing
+dimension vectors $\vec e$ get decomposed into smaller parts and the
+class $\beta$ remains unchanged. Iterating this will yield classes of
+the form $(\beta,\vec 1_{[a,N]})$ for various $1 \le a \le N$, which
+we studied previously in \S\ref{wc:sec:sst-inv-and-pair-inv}.
+
+Throughout, we assume $(s,x)\in [0,1]\times [-1,0]$, and, for the
+class $(\beta, \vec e)$ of interest, we let $1 \le a \le N$ denote the
+minimal index such that $e_a = e_N$. We list the main results.
+\begin{itemize}
+\item (Lemma~\ref{wc:lemma:pair-to-flag-moduli-setup}) For $s = 0, 1$
+  and varying $x \in [-1,0]$, the only wall for the semistable loci
+  $\tilde\fM^{\vec Q(\Fr),\sst}_{\beta,\vec e}(\tau_x^s)$ is at
+  $x=x_0(a)$. There is a projective bundle relating classes $(\beta,
+  \vec e)$ and $(\beta, \vec e - \vec 1_{[a,N]})$.
+\item (Lemma~\ref{wc:lem:pair-flag}) For $s = 0,1$, there is a
+  ``vertical'' wall-crossing formula for the auxiliary invariants
+  $\tilde\sz^{s,x}$ relating $x > x_0(a)$ to $x = x_0(a)$ and the
+  class $(\beta, \vec e)$ to the class $(\beta, \vec e-\vec
+  1_{[a,N]})$. This uses the aforementioned projective bundle.
+\item (Lemma~\ref{wc:lem:pair-flag-vanishing}) For $s = 0,1$, the
+  artificial invariants $\hat\sz^{s,x}$ satisfy the {\it same}
+  ``vertical'' wall-crossing formula. 
+\end{itemize}
+
+\subsubsection{}
+
+\begin{definition} \label{wc:def:flag-stripping}
+  Let $(\beta, \vec e) \in S_\alpha$ be a flag and assume that $e_N
+  \ge 1$ so that $\vec e - \vec 1_{[a,N]} \ge \vec 0$. Define the
+  morphism of moduli stacks
+  \begin{align*}
+    \pi\colon \tilde\fM^{\vec Q(\Fr)}_{\beta,\vec e} &\to \tilde\fM^{\vec Q(\Fr)}_{\beta,\vec e - \vec 1_{[a,N]}} \\
+    (E, \vec V, \vec \rho) &\mapsto (E, \vec V', \vec \rho')
+  \end{align*}
+  where $\vec V'$ and $\vec\rho'$ are defined by
+  \[ V_i' \coloneqq \begin{cases} V_i & 1\leq i\leq a-1, \\ V_{a-1} & a \le i \le N, \end{cases} \qquad \rho_i' \coloneqq \begin{cases} \rho_i & 1 \le i < a-1, \\ \id_{V_{a-1}} & a-1 \le i < N, \\ \rho_{N}\circ\cdots\circ \rho_{a-1} & i = N. \end{cases} \]
+  Let $\pi^\pl$ denote the induced morphism of rigidified stacks.
+  Moreover, for any class $(\gamma,\vec f)\in S_{\alpha}$, define the
+  open locus
+  \[ \tilde\fM^{\vec Q(\Fr),\inj}_{\gamma, \vec f} \coloneqq \{\rho_i \text{ injective } \forall 1 \le i \le N\} \subset \tilde\fM^{\vec Q(\Fr)}_{\gamma,\vec f} \]
+  For $1 \le a \le N$, define also the open locus
+  \[ \tilde\fM^{\vec Q(\Fr),\inj(<a)}_{\gamma,\vec{f}} \coloneqq \left\{\begin{array}{c} \rho_i \text{ injective } \forall 1 \le i < N\\ \rho_{N}\circ \cdots \circ \rho_{a-1} \text{ is injective}\end{array}\right\} \subset \tilde\fM^{\vec Q(\Fr)}_{\gamma,\vec f}. \]
+  Clearly $j_a\colon \tilde\fM^{\vec Q(\Fr),\inj}_{\gamma, \vec f}
+  \hookrightarrow \tilde\fM^{\vec Q(\Fr),\inj(<a)}_{\gamma, \vec f}$ is
+  an open immersion for any $a$.
+\end{definition}
+
+\subsubsection{}
+
+\begin{lemma} \label{lem:flag-forget-projective}
+  Let $(\beta, \vec e) \in S_\alpha$ be a flag and assume that $e_N
+  \ge 1$.
+  \begin{enumerate}[label = (\roman*)]
+  \item \label{lem:flag-forgeti} The restriction of $\pi$ to
+    $\tilde\fM^{\vec Q(\Fr),\inj}_{\beta,\vec e}$ is a morphism
+    \begin{equation} \label{eq:flag-stripping-projective-bundle}
+      \pi\colon \tilde\fM^{\vec Q(\Fr),\inj}_{\beta,\vec e} \to \tilde\fM^{\vec Q(\Fr),\inj}_{\beta,\vec e - \vec 1_{[a,N]}}
+    \end{equation}
+    which is naturally a projective bundle for the vector bundle
+    $\cFr(\cE)/\cV_{a-1}$ on
+    $\tilde\fM_{\beta,\vec{e}-\vec{1}_{[a,N]}}^{\vec Q(\Fr),\inj}$.
+
+  \item \label{lem:flag-forgetii} For any $\phi \in
+    K_\circ^{\tilde\sT}(\tilde\fM_{\beta,\vec e-\vec 1_{[a,N]}}^{\vec
+      Q(\Fr),\inj})^\pl_{\loc}$,
+    \[ \left[\phi, I_*\partial_{[a,N]}\right] = j_{a*} \hat\pi^*\phi \in K_\circ^{\tilde\sT}\left(\tilde\fM_{\beta,\vec e}^{\vec Q(\Fr),\inj(<a)}\right)^\pl_{\loc} \]
+    where $\hat\pi^*$ denotes symmetrized pullback in K-homology
+    (Definition~\ref{def:symm-pullback-homology}) along
+    \eqref{eq:flag-stripping-projective-bundle}.
+  \end{enumerate}
+\end{lemma}
+
+To be clear, whenever the composition $\rho_N \circ \cdots \circ
+\rho_{a-1}$ is injective, it identifies $V_{a-1}$ as a subspace of
+$\Fr(E)$.
+
+\begin{proof}
+  To show \ref{lem:flag-forgeti}, let $\cL$ denote the universal line
+  bundle on $[\pt/\bC^\times]$, let $\fX \coloneqq
+  \tilde\fM_{\beta,\vec{e}-\vec{1}_{[a,N]}}^{\vec Q(\Fr),\inj}$ for
+  short, and consider the map
+  \begin{equation} \label{eq:flag-stripping-projective-bundle-base}
+    \tilde\fM_{\beta,\vec{e}}^{\vec Q(\Fr),\inj(<a)} \to \fX \times [\pt/\bC^\times]
+  \end{equation}
+  whose first coordinate is the restriction of $\pi$ and whose second
+  coordinate is given by $(E, \vec V, \vec \rho) \mapsto
+  (V_a/V_{a-1})^\vee$. Then
+  \eqref{eq:flag-stripping-projective-bundle-base} lifts to an
+  isomorphism
+  \begin{equation} \label{eq:flag-stripping-as-projective-bundle-ambient}
+    \tilde\fM_{\beta,\vec{e}}^{\vec Q(\Fr),\inj(<a)} \xrightarrow{\sim} \tot_{\fX \times [\pt/\bC^\times]}(\cV \boxtimes \cL)
+  \end{equation}
+  sending $(E, \vec V, \vec\rho)$ to the induced map $\zeta\colon
+  \cL^\vee \cong V_a/V_{a-1} \to \Fr(E)/V_{a-1}$. This is an
+  isomorphism, since the map $\zeta$ recovers $V_a$ upon pullback
+  along $\Fr(E) \to \Fr(E)/V_{a-1}$. The open inclusion $j_a$ is the
+  locus where $\zeta \neq 0$. Thus this isomorphism restricts to an
+  isomorphism
+  \begin{equation} \label{eq:flag-stripping-as-projective-bundle}
+    \tilde\fM_{\beta,\vec{e}}^{\vec Q(\Fr),\inj} \xrightarrow{\sim} \bP_{\fX}(\cV)
+  \end{equation}
+  as claimed. (Note that the $[\pt/\bC^\times]$ action on $\fX \times
+  [\pt/\bC^*]$ is by weight $-1$ on the second factor.)
+
+\subsubsection{}
+
+  To show \ref{lem:flag-forgetii}, we apply the homology projective
+  bundle formula (Lemma \ref{lem:homology-projective-bundle-formula}),
+  using the notation there, as follows. This will essentially be the
+  same argument as in \S\ref{sec:pairs-master-term-1}. Explicitly,
+  take
+  \[ X = \fM_{\beta, \vec{e}-\vec{1}_{[a,N]}}^{\vec Q(\Fr),\inj,\pl}, \quad \fX = \fM_{\beta, \vec{e}-\vec{1}_{[a,N]}}^{\vec Q(\Fr),\inj}, \quad \cV = \cFr(\cE) / \cV_{a-1}, \]
+  and $\pi_{\fX}$ and $\pi_X$ are our $\pi$ and $\pi^\pl$, and
+  \eqref{eq:flag-stripping-as-projective-bundle} identifies $j$ as our
+  $j_a^\pl$. We identify the $[\pt/\bC^\times]$ in
+  \eqref{eq:flag-stripping-projective-bundle-base} with
+  $\tilde\fM_{0,\vec 1_{[a,N]}}^{\vec Q(\Fr),\inj}$. Combined with the
+  isomorphism \eqref{eq:flag-stripping-as-projective-bundle-ambient},
+  the zero section of $\tot_{\fX \times [\pt/\bC^\times]}(\cV
+  \boxtimes \cL)$ is the map that adds a trivial summand $\bC$ to each
+  of $V_a, \ldots, V_N$ and extends $\rho_N$ to be zero on this
+  summand, i.e. it is identified with the direct sum map
+  \[ \Phi \coloneqq \Phi_{(\beta,\vec e-\vec 1_{[a,N]}),(0,\vec 1_{[a,N]})}\colon \tilde\fM_{\beta,\vec{e}-\vec 1_{[a,N]}}^{\vec Q(\Fr),\inj} \times \tilde\fM_{0,\vec 1_{[a,N]}}^{\vec Q(\Fr),\inj} \to \tilde\fM_{\beta,\vec{e}}^{\vec Q(\Fr),\inj(<a)}. \]
+  The zero section of its rigidification $\tot_{\fX}(\cV)$ is
+  therefore the composition $\Pi_{\beta,\vec e}^\pl \circ \Phi$. Hence
+  \begin{equation} \label{eq:flag-stripping-homology-projective-bundle-formula}
+    \begin{aligned}
+      &(\kappa^{-\frac{1}{2}} - \kappa^{\frac{1}{2}}) \cdot (j_a^\pl)_*\hat{\pi^\pl}^*(\Pi^\pl_{\beta,\vec e-\vec 1_{[a,N]}})_*\phi \\
+      &= \rho_{K,z} (\Pi_{\beta,\vec e}^\pl \circ \Phi)_* (D(z) \times \id) \left((\phi \boxtimes I_*\partial_{[a,N]}) \cap \frac{\hat\se_{z^{-1}}(\kappa^{-1} \cV^\vee \boxtimes \cL)}{\hat\se_z(\cV \boxtimes \cL^\vee)}\right)
+    \end{aligned}
+  \end{equation}
+  where we used that $(I_*\partial_{[a,N]})(\cL^k) = 1$ for any $k \in
+  \bZ$ in order to insert $\boxtimes \cL^\vee$ and $\boxtimes \cL$
+  into the fraction on the right hand side. We do this because, upon
+  restriction to the support of $\phi$, the bilinear elements
+  $\tilde\scE^{\vec Q(\Fr)}$
+  (Theorem~\ref{thm:auxiliary-stack-vertex-algebra}) become
+  \[ \tilde\scE^{\vec Q(\Fr)}_{(\beta,\vec e-\vec 1_{[a,N]}),(0,\vec 1_{[a,N]})} = -\cV_{a-1}^\vee \boxtimes \cL + \kappa^{-1} \cdot \cFr(\cE)^\vee \boxtimes \cL \]
+  due to the injectivity conditions on the $\rho_i$, and therefore
+  \[ \frac{\hat\se_{z^{-1}}(\kappa^{-1} \cV^\vee \boxtimes \cL)}{\hat\se_z(\cV \boxtimes \cL^\vee)} = \hat\Theta(z) \coloneqq \hat\Theta_{(\beta,\vec e-\vec 1_{[a,N]}),(0,\vec 1_{[a,N]})}(z) \]
+  Finally, applying base change as in
+  \eqref{eq:P-to-projective-bundle}, the left hand side of
+  \eqref{eq:flag-stripping-homology-projective-bundle-formula} becomes
+  $(\kappa^{-\frac{1}{2}} - \kappa^{\frac{1}{2}}) \cdot
+  (\Pi_{\beta,\vec e}^\pl)_* j_{a*}\hat\pi^*\phi$. Plugging all this
+  back into
+  \eqref{eq:flag-stripping-homology-projective-bundle-formula}, we get
+  \begin{align*}
+    (\kappa^{-\frac{1}{2}} - \kappa^{\frac{1}{2}}) \cdot (\Pi_{\beta,\vec e}^\pl)_* j_{a*}\hat\pi^*\phi
+    &= \rho_{K,z} (\Pi_{\beta,\vec e}^\pl)_*\Phi_* (D(z) \times \id) \left((\phi \boxtimes I_*\partial_{[a,N]}) \cap \hat\Theta(z)\right) \\
+    &= (\kappa^{-\frac{1}{2}} - \kappa^{\frac{1}{2}}) \cdot (\Pi_{\beta,\vec e}^\pl)_*\left[\phi, I_*\partial_{[a,N]}\right]
+  \end{align*}
+  by the definition (Theorem~\ref{thm:auxiliary-stack-vertex-algebra})
+  of the Lie bracket. We conclude by applying the de-rigidification
+  map $(I_{\beta,\vec e})_*$ to both sides.
+\end{proof}
+
+\subsubsection{}
+
+\begin{lemma}\label{wc:lemma:pair-to-flag-moduli-setup}
+  Let $(\beta,\vec{e}) \in S_\alpha$ be a flag and assume that $e_N
+  \ge 2$.
+  \begin{enumerate}[label = (\roman*)]
+  \item \label{wc:lemma:pair-to-flag-moduli-setupi} If $x \le x_0(a)$,
+    then $\tilde\fM_{\beta,\vec{e}}^{\vec Q(\Fr),\sst}(\tau_x^s) =
+    \emptyset$;
+  \item \label{wc:lemma:pair-to-flag-moduli-setupii} If $x > x_0(a)$
+    and $s=0$, then $\tilde\fM_{\beta, \vec{e}}^{\vec
+      Q(\Fr),\sst}(\tau_x^s)$ is independent of $x$ and contains no
+    strictly $\tau_x^s$-semistable objects. An object $(E,\vec V,\vec
+    \rho)$ belongs to $\tilde\fM_{\beta, \vec{e}}^{\vec
+      Q(\Fr),\sst}(\tau_x^s)$ if and only if
+    \begin{itemize}
+    \item $\rho_i$ is an isomorphism for $a\leq i \leq N$, and
+    \item $(E,\vec V',\vec \rho')$, from
+      Definition~\ref{wc:def:flag-stripping}, is
+      $\tau_x^s$-semistable.
+    \end{itemize}
+  \item \label{wc:lemma:pair-to-flag-moduli-setupiii} If $x>x_0(a)$
+    and $s=0$, then the virtual structure sheaf for the APOT on
+    $\tilde\fM_{\beta,\vec{e}}^{\vec Q(\Fr),\sst}(\tau_x^s)$ obtained
+    by symmetrized pullback from $\fM_{\beta}^{\pl}$ coincides with
+    the one for the APOT obtained by symmetrized pullback along
+    \[ \pi^\pl\colon \tilde\fM_{\beta,\vec{e}}^{\vec Q(\Fr),\sst}(\tau_x^s) \to \tilde\fM_{\beta,\vec{e}-\vec{1}_{[a,N]}}^{\vec Q(\Fr),\sst}(\tau_x^s), \]
+    the restriction of the projective bundle
+    \eqref{eq:flag-stripping-projective-bundle}.
+  \end{enumerate}
+  If additionally $(\beta,\vec{e})\in \mathring S_{\alpha}$, then
+  \ref{wc:lemma:pair-to-flag-moduli-setupii} and
+  \ref{wc:lemma:pair-to-flag-moduli-setupiii} also hold for $s=1$.
+\end{lemma}
+
+\begin{proof}
+  The claim \ref{wc:lemma:pair-to-flag-moduli-setupi} follows
+  immediately from
+  Lemma~\ref{wc:lem:general-semistable-loci}\ref{wc:lem:general-semistable-loci-iii}--\ref{wc:lem:general-semistable-loci-iv},
+  since their conclusions cannot hold under our assumptions here.
+
+  For \ref{wc:lemma:pair-to-flag-moduli-setupii}, we follow the proof
+  of \cite[Prop. 10.14]{Joyce2021}. The statement that
+  $\tilde\fM_{\beta, \vec{e}}^{\vec Q(\Fr),\sst}(\tau_x^s)$ is
+  independent of $x$ and contains no strictly $\tau_x^s$-semistable
+  objects, for both the $s=0$ and $s=1$ cases, holds by the same proof
+  as in \cite[Proof of Prop. 10.14, (iii)]{Joyce2021}. So it remains
+  to prove the equivalent characterization of semistable objects,
+  which we do in \S\ref{wc:lemma:pair-to-flag-moduli-setup-proof-ii-1}
+  and \S\ref{wc:lemma:pair-to-flag-moduli-setup-proof-ii-2} below.
+
+  For \ref{wc:lemma:pair-to-flag-moduli-setupiii}, by
+  Lemma~\ref{wc:lem:general-semistable-loci}\ref{wc:lem:general-semistable-loci-ii}
+  and the results of \ref{wc:lemma:pair-to-flag-moduli-setupii},
+  indeed \eqref{eq:flag-stripping-projective-bundle} restricts to
+  $\pi^\pl$ as claimed, yielding a commutative triangle
+  \[ \begin{tikzcd}
+    \tilde\fM_{\beta, \vec{e}}^{\vec Q(\Fr),\sst}(\tau_x^s) \ar{dr}[swap]{\pi_{\fM_\beta^{\Fr}}} \ar{rr}{\pi^\pl} && \tilde\fM_{\beta,\vec{e}-\vec{1}_{[a,N]}}^{\vec Q(\Fr),\sst}(\tau_x^s) \ar{dl}{\pi_{\fM_\beta^{\Fr}}} \\
+    & \fM_\beta^{\Fr} & 
+  \end{tikzcd} \]
+  where the vertical maps are the natural forgetful morphisms used to
+  define APOTs on the auxiliary framed stacks. Both semistable loci in
+  the upper row are algebraic spaces, so we conclude by the
+  functoriality of APOTS
+  (Theorem~\ref{thm:APOTs}\ref{it:APOT-functoriality}).
+
+\subsubsection{}
+\label{wc:lemma:pair-to-flag-moduli-setup-proof-ii-1}
+
+  Suppose the element $(E, \vec V, \vec \rho)$ in $\tilde\fM_{\beta,
+    \vec{e}}^{\vec Q(\Fr)}$ is $\tau^s_x$-semistable. Then by
+  Lemma~\ref{wc:lem:general-semistable-loci}\ref{wc:lem:general-semistable-loci-ii}
+  all $\rho_i$ must be injective and hence $\rho_i$ must be
+  isomorphisms for $a \le i < N$. Furthermore, by the injectivity,
+  $(E, \vec V', \vec\rho')$ becomes a subobject of $(E, \vec V,
+  \vec\rho)$. We claim that any $\tau^s_x$-destabilizing sub-object
+  $(E'', \vec V'', \vec\rho'')$ of $(E, \vec V', \vec\rho')$ is also a
+  $\tau^s_x$-destabilizing sub-object of $(E, \vec V, \vec \rho)$. It
+  suffices to show this for $x > x_0(a)$ very close to $x_0(a)$
+  because $\tilde\fM_{\beta,\vec e}^{\vec Q(\Fr),\sst}(\tau^s_x)$ is
+  independent of $x > x_0(a)$, and $\tilde\fM_{\beta,\vec e'}^{\vec
+    Q(\Fr),\sst}(\tau^s_x)$ is also independent of $x > x_0(a')$,
+  where $\vec e' \coloneqq \vec e - \vec 1_{[a,N]}$ and $a' < a$ is
+  the minimal index with $e'_{a'} = e'_N$. Note that $a' < a$ implies
+  $x_0(a') < x_0(a)$.
+
+  Let $(\beta'', \vec e'')$ be the class of a destabilizing sub-object
+  $(E'', \vec V'', \vec\rho'')$ of $(E, \vec V', \vec \rho')$. If
+  $\beta'' = 0$ or $\tau(\beta'') > \tau(\beta - \beta'')$, then
+  clearly $(E'', \vec V'', \vec\rho'')$ also destabilizes $(E, \vec V,
+  \vec\rho)$. Otherwise, $\beta'' \neq 0$ and $\tau(\beta'') =
+  \tau(\beta - \beta'')$, and we have to compare the quantities
+  \begin{equation} \label{eq:flag-stripping-slopes}
+    \begin{aligned}
+      \tau^s_x(E/E'',\vec V'/\vec V'', \vec\rho'/\vec\rho'') &= \left(\tau(\beta-\beta''), \frac{s\lambda(\beta-\beta'') + (\vec \mu + x\vec 1) \cdot (\vec e - \vec 1_{[a,N]}-\vec e'')}{r(\beta-\beta'')}\right),\\
+      \tau^s_x(E/E'', \vec V/\vec V'', \vec\rho/\vec \rho'') &= \left(\tau(\beta-\beta''), \frac{s\lambda(\beta-\beta'') + (\vec \mu + x\vec 1) \cdot (\vec e - \vec e'')}{r(\beta-\beta'')}\right).
+    \end{aligned}
+  \end{equation}
+  These are equal at $x = x_0(a)$ because $(\vec\mu + x_0(a) \vec 1)
+  \cdot \vec 1_{[a,N]} = 0$ by the definition of $x_0(a)$. By
+  continuity in $x$, it follows that
+  \[ \tau^s_x(E'', \vec V'', \vec \rho'') > \tau^s_x(E/E'',\vec V'/\vec V'', \vec\rho'/\vec\rho'') \implies \tau^s_x(E'', \vec V'', \vec \rho'') > \tau^s_x(E/E'',\vec V/\vec V'', \vec\rho/\vec\rho'') \]
+  for $x > x_0(a)$ very close to $x_0(a)$. This is the desired claim.
+  Hence $(E, \vec V', \vec \rho')$ is $\tau^s_x$-semistable, and the
+  morphism $\pi$ is well-defined.
+
+  If $s=1$ and $(\beta, \vec e) \in \mathring S_\alpha$, we modify the
+  argument using properties of $\lambda$. Since $\beta \in \mathring
+  R_\alpha$, we have $\lambda(\beta) = 0$. Given a
+  $\tau^s_x$-destabilizing sub-object $(E'',\vec V'', \vec\rho'')$ of
+  $(E, \vec V', \vec\rho')$, from $\tau(\beta'') = \tau(\beta-\beta'')$
+  we conclude that also $\beta'',\beta-\beta'' \in \mathring
+  R_{\alpha}$, so $\lambda(\beta'') = 0 = \lambda(\beta-\beta'')$.
+  With this, the rest of the argument proceeds exactly as in the $s=0$
+  case.
+
+\subsubsection{}
+\label{wc:lemma:pair-to-flag-moduli-setup-proof-ii-2}
+
+  Conversely, suppose that $\rho_i$ is injective for $a\leq i \leq N$
+  and that $(E, \vec V', \vec\rho')$ is $\tau^s_x$-semistable. We
+  claim that any $\tau^s_x$-destabilizing sub-object $(E'', \vec V'',
+  \vec\rho'')$ of $(E, \vec V, \vec \rho)$, with class denoted
+  $(\beta'', \vec e'')$, induces a $\tau^s_x$-destabilizing sub-object
+  of $(E, \vec V', \vec \rho')$. Namely, since all $\rho_i$ are
+  injective, so are all $\rho''_i$ and thus $E'' \neq 0$ and we obtain
+  a non-zero sub-object $(E'', \vec V''', \vec \rho''') \subset (E,
+  \vec V', \vec \rho')$ from $(E'', \vec V'', \vec \rho'')$ by
+  intersecting the two inside $(E, \vec V, \vec \rho)$. This
+  sub-object has class $(\beta'', \vec e'' - \vec 1_{[b,N]})$ for some
+  $b \ge a$. Moreover $(E'', \vec V''', \vec \rho''') \neq (E, \vec
+  V', \vec \rho')$ because $(E, \vec V', \vec \rho')$ cannot
+  $\tau^s_x$-destabilize $(E, \vec V, \vec\rho)$ for $x > x_0(a)$ by
+  inspecting \eqref{eq:flag-stripping-slopes}. If $\tau(\beta'') >
+  \tau(\beta - \beta'')$ then clearly $(E'', \vec V''', \vec \rho''')$
+  also destabilizes $(E, \vec V', \vec \rho')$. Otherwise
+  $\tau(\beta'') = \tau(\beta-\beta'')$ and we claim that
+  \begin{equation} \label{eq:flag-stripping-slopes-2}
+    \begin{aligned}
+      \frac{s\lambda(\beta'') + (\vec\mu + x\vec 1) \cdot \vec e''}{r(\beta'')} &> \frac{s\lambda(\beta-\beta'') + (\vec\mu + x\vec 1) \cdot (\vec e - \vec e'')}{r(\beta - \beta'')} \\
+      \implies \frac{s\lambda(\beta'') + (\vec\mu + x\vec 1) \cdot (\vec e'' - \vec 1_{[b,N]})}{r(\beta'')} &> \frac{s\lambda(\beta-\beta'') + (\vec\mu + x\vec 1) \cdot (\vec e - \vec e'' - \vec 1_{[a,b-1]})}{r(\beta - \beta'')},
+    \end{aligned}
+  \end{equation}
+  i.e. $(E'', \vec V''', \vec\rho''')$ destabilizes $(E, \vec V', \vec
+  \rho')$ anyways. To show this claim, like in
+  \S\ref{wc:lemma:pair-to-flag-moduli-setup-proof-ii-1} we may assume
+  $x > x_0(a)$ is very close to $x_0(a)$, in which case $(\mu + x\vec
+  1) \cdot 1_{[a,N]} > 0$. If $b > a$ then $(\mu + x\vec 1) \cdot
+  1_{[b,N]} < 0$ and we are done. Else if $b = a$, then the right hand
+  sides of \eqref{eq:flag-stripping-slopes-2} are equal and the left
+  hand sides of \eqref{eq:flag-stripping-slopes-2} are equal at $x =
+  x_0(a)$, and therefore the desired implication holds by continuity
+  in $x$.
+
+  If $s=1$ and $(\beta, \vec e) \in \mathring R_\alpha$, again we
+  conclude from $\tau(\beta'') = \tau(\beta-\beta'')$ that $\beta'',
+  \beta - \beta'' \in \mathring R_{\alpha}$, so $\lambda(\beta) =
+  \lambda(\beta'') = 0 = \lambda(\beta - \beta'')$. With this, the
+  rest of the argument proceeds exactly as in the $s = 0$ case.
+\end{proof}
+
+\subsubsection{}
+
+\begin{lemma} \label{wc:lem:pair-flag}
+  Let $(\beta,\vec{e})\in S_{\alpha}$ be a flag and assume that $e_N
+  \ge 2$. Then, for $s=0$,
+  \begin{equation} \label{wc:eq:pair-flag-wc}
+    \tilde\sz_{\beta,\vec{e}}^{s,x} = \begin{cases} 0 & x \leq x_0(a), \\ \left[\tilde\sz_{\beta, \vec{e}-\vec{1}_{[a,N]}}^{s,x'}, \tilde\sz_{0,\vec{1}_{[a,N]}}^{s,x'} \right] & x > x' \coloneqq x_0(a). \end{cases}
+  \end{equation}
+  If additionally $(\beta,\vec{e})\in \mathring S_{\alpha}$, then this
+  also holds for $s=1$.
+\end{lemma}
+
+\begin{proof}
+  The claim for $x\leq x_0(a)$ follows from
+  Lemma~\ref{wc:lemma:pair-to-flag-moduli-setup}\ref{wc:lemma:pair-to-flag-moduli-setupi}.
+  Hence, assume $x_0(a)<x \leq 1$ and continue with the notation of
+  Lemma~\ref{wc:lemma:pair-to-flag-moduli-setup}. We may assume that
+  $\tilde\fM_{\beta,\vec e}^{\vec Q(\Fr),\sst}(\tau^s_x)\neq
+  \emptyset$, otherwise there is nothing to prove. There are no
+  strictly $\tau_{x'}^s$-semistable objects of class $(\beta, \vec e)$
+  or $(\beta, \vec e-\vec 1_{[a,N]})$ by
+  Lemma~\ref{wc:lemma:pair-to-flag-moduli-setup}\ref{wc:lemma:pair-to-flag-moduli-setupii}.
+  We claim that the hypotheses of
+  \S\ref{bg:rem:symm-pb-formula-alg-sp} hold and therefore
+  \begin{equation} \label{wc:eq:pair-flag-wc-1}
+    \tilde\sz_{\beta,\vec{e}}^{s,x} = \hat\pi^* \tilde\sz_{\beta,\vec{e}-\vec{1}_{[a,N]}}^{s,x}
+  \end{equation}
+  where $\hat\pi^*$ is symmetrized pullback on K-homology. (Here we
+  have implicitly used the base change formula $I_*\hat{\pi^\pl}^* =
+  \hat\pi^* I_*$.) Namely, by
+  Assumption~\ref{assump:wall-crossing}\ref{assump:it:properness-wcf},
+  the source and target of $\pi$ are both algebraic spaces with proper
+  $\sT$-fixed loci with the resolution property, and, by
+  Lemma~\ref{wc:lemma:pair-to-flag-moduli-setup}\ref{wc:lemma:pair-to-flag-moduli-setupiii},
+  they carry APOTs related by symmetrized pullback. Moreover, by
+  Lemma~\ref{wc:lem:general-semistable-loci}\ref{wc:lem:general-semistable-loci-ii},
+  the $\tau_x^s$-semistable locus is contained in the locus where all
+  $\rho_j$ are injective, so
+  Lemma~\ref{lem:flag-forget-projective}\ref{lem:flag-forgetii} yields
+  \begin{equation} \label{wc:eq:pair-flag-wc-2}
+    \hat\pi^* \tilde\sz_{\beta,\vec{e}-\vec{1}_{[a,N]}}^{s,x} = \left[\tilde\sz_{\beta,\vec{e}-\vec{1}_{[a,N]}}^{s,x}, I_*\partial_{[a,N]}\right].
+  \end{equation}
+  We conclude by combining \eqref{wc:eq:pair-flag-wc-1} and
+  \eqref{wc:eq:pair-flag-wc-2} with the
+  Definition~\ref{wc:def:artificial-invs}\ref{wc:def:aux-inv-iv} that
+  $\tilde\sz^{s,x'}_{0,\vec 1_{[a,N]}} = I_*\partial_{[a,N]}$. Note
+  that
+  Lemma~\ref{wc:lemma:pair-to-flag-moduli-setup}\ref{wc:lemma:pair-to-flag-moduli-setupii}
+  implies $\tilde\sz_{\beta, \vec{e}-\vec{1}_{[a,N]}}^{s,x} =
+  \tilde\sz_{\beta, \vec{e}-\vec{1}_{[a,N]}}^{s,x'}$.
+\end{proof}
+
+\subsubsection{}
+
+\begin{lemma} \label{wc:lem:pair-flag-vanishing}
+  Let $(\beta, \vec e) \in S_\alpha$ be a flag and assume that $e_N
+  \ge 1$. Then, for $s = 0$,
+  \begin{enumerate}[label = (\roman*)]
+  \item \label{it:pair-flag-vanishing-i} if $x \ge x' > x_0(a)$, then
+    $\hat\sz^{s,x}_{\beta, \vec e} = \hat\sz^{s,x'}_{\beta, \vec e}$;
+  \item \label{it:pair-flag-vanishing-ii} if $x > x' = x_0(a)$ and
+    $e_N \ge 2$, then
+    \begin{equation} \label{wc:eq:pair-flag-wc-artificial}
+      \hat\sz^{s,x}_{\beta, \vec e} = \left[\hat\sz^{s,x'}_{\beta, \vec e-\vec 1_{[a,N]}}, \hat\sz^{s,x'}_{0,\vec 1_{[a,N]}}\right].
+    \end{equation}
+  \end{enumerate}
+  If additionally $(\beta,\vec e)\in \mathring S_\alpha$, then these
+  also hold for $s = 1$.
+\end{lemma}
+
+\begin{proof}
+  First, for either \ref{it:pair-flag-vanishing-i} or
+  \ref{it:pair-flag-vanishing-ii}, use the artificial wall-crossing
+  formula \eqref{wc:eq:artificial-base-wcf} with $(s_1, x_1) = (0, x)$
+  and $(s_2, x_2) = (0, x')$ to express
+  $\hat\sz_{\beta,\vec{e}}^{0,x}$ in terms of invariants
+  $\hat\sz^{0,x'}_{\beta_i,\vec{e}_i}$. Consider a non-vanishing term
+  in the sum, corresponding to a decomposition $(\beta,\vec{e}) =
+  (\beta_1,\vec{e}_1) + \cdots + (\beta_n,\vec{e}_n)$. By
+  Lemma~\ref{wc:lem:vanishing-basic}\ref{it:vanishing-basic-i}, the
+  only classes of the form $(0, \vec e_i)$ which appear must have
+  $\vec e_i = \vec 1_{[a_i,b_i]}$ for some $1 \le a_i \le b_i \le N$.
+
+  Suppose for the sake of contradiction that $\tau^0_{x'}(0, \vec e_i)
+  = (\infty, *)$ for some $i$. This cannot happen if $n=1$ as $\beta
+  \neq 0$, so we may assume $n \ge 2$. Since $x' \le x$, by the
+  definition of $\tau^s_x$ we also have $\tau_x^0(0,\vec{e}_i) =
+  (\infty,*)$. Let $I \coloneqq \{i :
+  \tau_{x'}^0(\beta_i,\vec{e}_i)=(\infty, *)\}$. This can not be all
+  of $\{1, \ldots, n\}$ as $\beta\neq 0$, and is non-empty by
+  assumption. Applying
+  Lemma~\ref{wc:lem:U-properties}\ref{it:U-vanishing}, the coefficient
+  $\tilde U$ in the term vanishes, which contradicts our assumption.
+  Hence if $(\beta_i,\vec{e}_i) = (0,\vec{1}_{[a',b]})$ for some $i$,
+  then necessarily $(\vec{\mu} + x'\vec{1})\cdot \vec{1}_{[a',b]} \le
+  0$, or, equivalently,
+  \begin{equation}\label{wc:eq:xprime-ineq}
+    x' \le -\frac{\mu_{a'} + \cdots + \mu_b}{b-a'+1} \le x_0(a').
+  \end{equation}
+
+\subsubsection{}
+\label{wc:sec:pair-flag-vanishing-i-proof}
+
+  We prove \ref{it:pair-flag-vanishing-i}. In this case, $x_0(a) < x'$
+  implies that, for \eqref{wc:eq:xprime-ineq} to hold, any term of the
+  form $(0,\vec{1}_{[a',b]})$ must have $a'>a$. If such a term occurs,
+  then there must also be a term of the form $(\beta_i,\vec{e}_i)$
+  with $\beta_i\neq 0$ and with $e_{i,\ell} > e_{i,\ell+1}$ for some
+  $a \le \ell < N$, which would contradict
+  Lemma~\ref{wc:lem:vanishing-basic}\ref{it:vanishing-basic-ii}.
+  Therefore $\beta_i\neq 0$ for all $i$. Applying
+  Lemma~\ref{wc:lem:vanishing-basic}\ref{it:vanishing-basic-ii}, it
+  follows that each $\vec{e}_i$ is monotonically increasing, i.e.
+  $e_{i,\ell} \le e_{i,\ell+1}$ for all $1 \le i \le n$ and $1 \le
+  \ell < N$. In fact, each $\vec e_i$ is monotonically increasing in
+  steps of at most one, i.e. $e_{i,\ell+1} \le e_{i,\ell} + 1$ as
+  well, otherwise the condition $e_{\ell+1} \le e_\ell+1$ cannot be
+  satisfied.
+
+  Now assume $n>1$. Since $(\beta, \vec e)$ is a flag and $e_N \ge 1$,
+  there is a minimal index $i_1(\vec{e})$ such that
+  $e_{i_1(\vec{e})}=1$. This implies that, within the decomposition
+  $\vec e = \vec e_1 + \cdots + \vec e_n$, there is a unique index $i$
+  with $e_{i,i_1(\vec{e})} = 1$. Let $I \coloneqq \{i\}$. For $j \neq
+  i$,
+  \[ \tau_{x'}^0(\beta_i,\vec{e}_i) = \left(\tau(\beta), \frac{(\vec{\mu}+{x'}\vec{1})\cdot\vec{e}_i}{r(\beta_i)}\right) > \left(\tau(\beta), \frac{(\vec{\mu} + x'\vec{1})\cdot \vec{e}_j}{r(\beta_j)}\right) =  \tau_{x'}^0(\beta_j,\vec{e}_j) \]
+  by using that $\mu_{i_1(\vec{e})}\gg \mu_{i'}$ for $i'>i_1(\vec{e})$
+  and that
+  \[ \abs{x'}\leq - x_0(a)= \frac{\mu_{a} + \cdots +\mu_N}{N-a+1} \ll \mu_{i_1(\vec{e})}. \]
+  Similarly, $\tau_x^0(\beta_i,\vec e_i) > \tau_x^0(\beta,\vec e)$
+  since the $\mu_{i_1(\vec{e})}$ contribution dominates and
+  $r(\beta_i)< r(\beta)$. Applying
+  Lemma~\ref{wc:lem:U-properties}\ref{it:U-vanishing}, the coefficient
+  $\tilde{U}$ in the term vanishes, which contradicts our assumption.
+  Hence, no terms with $n>1$ can contribute to the artificial
+  wall-crossing formula, proving \ref{it:pair-flag-vanishing-i}.
+
+  If $s=1$ and $(\beta, \vec e) \in \mathring S_\alpha$, we use the
+  artificial wall-crossing formula
+  \eqref{wc:eq:artificial-base-wcf-s1} instead of
+  \eqref{wc:eq:artificial-base-wcf}, and use that $\lambda(\beta_i) =
+  0$ for classes $\beta_i \in \mathring R_\alpha$. With this, the rest
+  of the argument proceeds exactly as in the $s=0$ case.
+
+\subsubsection{}\label{wc:lem:pair-flag-vanishing-ii}
+
+  We prove \ref{it:pair-flag-vanishing-ii}, where $x' = x_0(a)$. In
+  this case, by \eqref{wc:eq:xprime-ineq}, any class of the form
+  $(0,\vec{1}_{[a',b]})$ must have $a'\geq a$. The argument in
+  \S\ref{wc:sec:pair-flag-vanishing-i-proof} rules out the case $a' >
+  a$, so $a' = a$. Then the inequalities in \eqref{wc:eq:xprime-ineq}
+  are all equalities, which implies $b=N$. Hence any class in the
+  decomposition with $\beta_i = 0$ must have $\vec e_i = \vec
+  1_{[a,N]}$. Since $(\beta, \vec e)$ is a flag, at most one such
+  class may exist. If no such classes exist in the decomposition, the
+  argument in \S\ref{wc:sec:pair-flag-vanishing-i-proof} applies to
+  prove that $n=1$, but then our assumptions on $\vec e$ violate
+  Lemma~\ref{wc:lem:vanishing-basic}\ref{wc:lem:general-semistable-loci-iii}
+  and therefore $\hat\sz_{\beta,\vec{e}}^{0,x'}$ vanishes, a
+  contradiction. So, every non-vanishing term has $n \ge 2$ and there
+  is exactly one $i$ such that $\beta_i = 0$.
+
+  Assume for the sake of contradiction that some non-vanishing term in
+  \eqref{wc:eq:artificial-base-wcf} has $n \ge 3$. Then, as in
+  \S\ref{wc:sec:pair-flag-vanishing-i-proof}, take $I \coloneqq \{i\}$
+  where $\vec{e}_{i, i_1(\vec{e})} = 1$. Since $a$ is the minimal
+  index with $e_a = e_N$ and $e_N \ge 2$ by hypothesis, $i$ cannot be
+  the index of the class $(0,\vec 1_{[a,N]})$ in the decomposition.
+  Then the argument of \S\ref{wc:sec:pair-flag-vanishing-i-proof}
+  shows that the coefficient $\tilde U$ in the term vanishes, a
+  contradiction. Here we use that $(\vec \mu+x'\vec 1)\cdot \vec
+  1_{[a,N]}=0$ so that $\tau_{x'}^0(\beta_i, \vec e_i) >
+  \tau_{x'}^0(0, \vec 1_{[a,N]})$, and the assumption $n \ge 3$ is
+  necessary so that there is at least one other term with $\beta_j
+  \neq 0$ for $j \neq i$, in order to conclude that $r(\beta_i) <
+  r(\beta)$.
+
+  Thus, the only non-vanishing terms have $n=2$ and correspond to the
+  decomposition of $(\beta, \vec e)$ into
+  $(\beta,\vec{e}-\vec{1}_{[a,N]})$ and $(0,\vec{1}_{[a,N]})$ in some
+  order. In this case, one can compute the coefficient $\tilde U$
+  directly from Definition~\ref{def:universal-coefficients}: 
+  \begin{align*}
+    U((0,\vec{1}_{[a,N]}),(\beta,\vec{e}-\vec{1}_{[a,N]});\tau_{x_0(a)}^s,\tau_x^s) &=  S((0,\vec{1}_{[a,N]}),(\beta,\vec{e}-\vec{1}_{[a,N]});\tau_{x_0(a)}^s,\tau_x^s) = -1 \\
+    U((\beta,\vec{e}-\vec{1}_{[a,N]}), (0,\vec{1}_{[a,N]});\tau_{x_0(a)}^s,\tau_x^s) &=  S((\beta,\vec{e}-\vec{1}_{[a,N]}, (0,\vec{1}_{[a,N]}));\tau_{x_0(a)}^s,\tau_x^s) = 1.
+  \end{align*}
+  By Lemma~\ref{lem:Utilde-definition}, this shows that the only
+  non-vanishing term is $[\hat\sz^{s,x'}_{\beta, \vec e-\vec
+      1_{[a,N]}}, \hat\sz^{s,x'}_{0,\vec 1_{[a,N]}}]$.
+
+  If $s=1$ and $(\beta, \vec e) \in \mathring S_\alpha$, again, we use
+  the artificial wall-crossing formula
+  \eqref{wc:eq:artificial-base-wcf-s1} instead of
+  \eqref{wc:eq:artificial-base-wcf}, and follow the same argument as
+  in the $s=0$ case.
+\end{proof}
+
+\subsection{The ``horizontal'' wall-crossing}
+\label{wc:sec:horizontal-wc}
+
+\subsubsection{}
+
+In this subsection, we follow the horizontal direction in
+Figure~\ref{fig:dominant-wc-strategy-2}. Namely, we consider how the
+invariants $\tilde\sz_{\beta,\vec{e}}^{s,0}$ and
+$\hat\sz_{\beta,\vec{e}}^{s,0}$ change as $s$ ranges from $0$ to $1$.
+By Lemma~\ref{wc:lem:wall-crossing-horizontal-setup}, there are a
+finite number of walls in $s$, whose locations depend on the class
+$(\beta, \vec e)$, and each wall is {\it simple} in the sense that
+each decomposition of a polystable object (i.e. a semi-stable object
+whose destabilizing sub-objects are direct summands) has at most two
+parts. Thus, unlike at $x=-1$, master space techniques are applicable.
+We list the main reuslts.
+\begin{itemize}
+\item (Proposition~\ref{wc:prop:horizontal-wc}) There is a
+  ``horizontal'' wall-crossing formula for the invariants
+  $\tilde\sz_{\beta,\vec e}^{s,0}$ at each simple wall in $s$.
+\item (Proposition~\ref{wc:prop:horizontal-vanishing}) The artificial
+  invariants $\hat\sz_{\beta,\vec e}^{s,0}$ satisfy the {\it same}
+  ``horizontal'' wall-crossing formula.
+\end{itemize}
+
+\subsubsection{}
+
+\begin{lemma}\label{wc:lem:wall-crossing-horizontal-setup}
+  Let $(\beta, \vec e) \in S_\alpha$ be a full flag. Suppose that
+  there is a decomposition $(\beta, \vec e) = (\beta_1, \vec e_1) +
+  \cdots + (\beta_n, \vec e_n)$ with $n \ge 2$, such that for some $s
+  \in [0,1]$,
+  \begin{equation} \label{eq:wall-crossing-horizontal-walls}
+    \tau_0^s(\beta_1, \vec e_1) = \cdots = \tau_0^s(\beta_n, \vec e_n),
+  \end{equation}
+  and $\tilde\fM^{\vec Q(\Fr),\sst}_{\beta_i,\vec e_i}(\tau_0^s) \neq
+  \emptyset$ for all $1 \le i \le n$. Then $n = 2$ and $s \in (0,1)$,
+  each $(\beta_i, \vec e_i)$ is a full flag, and there are no strictly
+  $\tau_0^s$-semistable objects of class $(\beta_i, \vec e_i)$. For a
+  given $(\beta, \vec e)$, there are only finitely many possibilities
+  for $s$, which we denote
+  \[ 0 \eqqcolon s_0 < s_1 < \cdots < s_K < s_{K+1} \coloneqq 1. \]
+\end{lemma}
+
+\begin{proof}
+  This is the same proof as for \cite[Lemma 6.2.3(i)]{klt_dtpt}, which
+  we summarize here. By the definition
+  \eqref{wc:eq:joyce-framed-stack-stability} of $\tau_x^s$, evidently
+  $\beta_i \neq 0$ for all $i$. If $\vec e_i = \vec 0$ for some $i$,
+  then $e_{j,N} > \fr(\beta_j)$ for some $j$, contradicting
+  Lemma~\ref{wc:lem:general-semistable-loci} in class $(\beta_j, \vec
+  e_j)$. Similarly Lemma~\ref{wc:lem:general-semistable-loci} implies
+  each $(\beta_i, \vec e_i)$ must be a full flag. Since $\tau(\beta_i)
+  = \tau(\beta)$ for all $i$, we have $\tau(\beta_i) = \tau(\alpha -
+  \beta_i)$ for all $i$ and therefore only the first case of
+  \eqref{wc:eq:joyce-framed-stack-stability} is relevant. No two $\vec
+  e_i$ can be proportional, otherwise $\vec e$ cannot satisfy the
+  condition that $e_{j+1} \le e_j+1$ for all $j$. 
+  
+  The condition \eqref{eq:wall-crossing-horizontal-walls} yields a collection of
+  $n-1$ linear equations
+  \begin{equation}\label{wc:eq:s-eq-genericity-nonzero}
+    s\left(\frac{\lambda(\beta_i)}{r(\beta_i)}-\frac{\lambda(\beta_{i+1})}{r(\beta_{i+1})}\right) = \vec \mu \cdot \left(\frac{\vec e_{i+1}}{r(\beta_{i+1})}-\frac{\vec e_{i}}{r(\beta_{i})}\right)
+  \end{equation}
+  for the variable $s$. Now by genericity of $\vec \mu$ and since no two $\vec e_i$ can be proportional, neither side of the equation can be zero, so that there is a unique $s$ solving each equation. Assume by contradiction that $n>2$ for such a given $s$. Then we can solve for $s$ and insert into another equation to get
+  \begin{equation}\label{wc:eq:uniqueness-genericity}
+    \vec \mu \cdot \left(\frac{\vec e_{i+1}}{r(\beta_{i+1})}-\frac{\vec e_{i}}{r(\beta_{i})}\right) = \eta \vec \mu \cdot \left(\frac{\vec e_{i+2}}{r(\beta_{i+2})}-\frac{\vec e_{i+1}}{r(\beta_{i+1})}\right),
+  \end{equation}
+  for some non-zero constant $\eta$. By genericity of $\vec \mu$, this equation can only be satisfied if
+  \begin{equation*}
+    \eta \frac{\vec e_{i+2}}{r(\beta_{i+2})} - (1+\eta) \frac{\vec e_{i+1}}{r(\beta_{i+1})} + \frac{\vec e_{i}}{r(\beta_{i})} = \vec 0,
+  \end{equation*}
+  which contradicts the assumption that all $\vec e_i$ sum up to the full flag $\vec e$, since there is at least one negative and one positive coefficient in the equation.
+  
+  Finally, if there were
+  a $\tau_0^s$-semistable object, in class $(\beta_1, \vec e_1)$
+  without loss of generality, then there would be a further splitting
+  $(\beta_1, \vec e_1) = (\beta_1', \vec e_1') + (\beta_1'', \vec
+  e_1'')$ such that the splitting $(\beta, \vec e) = (\beta_1', \vec
+  e_1') + (\beta_1'', \vec e_1'') + (\beta_2, \vec e_2)$ also
+  satisfies the conditions of this lemma, contradicting $n \le 2$.
+\end{proof}
+
+\subsubsection{}
+\label{sec:horizontal-wc}
+
+\begin{proposition}\label{wc:prop:horizontal-wc}
+  Let $(\beta, \vec e) \in S_\alpha$ be a full flag. Let $0 = s_0 <
+  s_1 < \cdots < s_K < s_{K+1} = 1$ be as in
+  Lemma~\ref{wc:lem:wall-crossing-horizontal-setup}.
+  \begin{enumerate}[label = (\roman*)]
+  \item \label{prop:hor-wc-arti} The semistable locus $\tilde\fM^{\vec
+    Q(\Fr),\sst}_{\beta,\vec{e}}(\tau_0^s)$ depends only on the
+    connected component of $s$ in $[0,1] \setminus \{s_1,\ldots,
+    s_K\}$. Thus the same is true for the invariant
+    $\tilde\sz^{s,0}_{\beta,\vec{e}}$.
+  \item \label{prop:hor-wc-artii} Fix some $s=s_k\in\{s_1,\ldots,
+    s_K\}$ and let $s_+\in (s_k,s_k+1)$ and $s_- \in (s_{k-1}, s_k)$.
+    Then
+    \begin{equation}\label{wc:eq:simple-hor-wc-formula}
+      \tilde\sz^{s_+,0}_{\beta,\vec{e}} = \tilde\sz^{s_-,0}_{\beta,\vec{e}} + \sum_i \left[\tilde\sz^{s_-,0}_{\gamma_i,\vec{f}_i}, \tilde\sz^{s_-,0}_{\delta_i,\vec{g}_i}\right]
+    \end{equation}
+    where the sum ranges over all splittings $(\beta,\vec{e}) =
+    (\gamma_i,\vec{f}_i) + (\delta, \vec{g}_i)$ appearing in
+    Lemma~\ref{wc:lem:wall-crossing-horizontal-setup} for $s=s_k$ such
+    that $\vec f_i > \vec g_i$. In fact $\vec f_i \eqqcolon \vec f$
+    and $\vec g_i \eqqcolon \vec g$ are independent of $i$.
+  \end{enumerate}
+\end{proposition}
+
+\begin{proof}
+  The claim \ref{prop:hor-wc-arti} follows from
+  Lemma~\ref{wc:lem:wall-crossing-horizontal-setup} and the continuity
+  of the function $\tau_0^s$ for $s \in [0,1]$.
+
+  For \ref{prop:hor-wc-artii}, the proof in \cite[\S 6.2]{klt_dtpt}
+  applies with minor adjustments which we summarize here. First, we claim that, once
+  $s$ is fixed, genericity of $\vec\mu$ implies that the integer
+  vectors $(\vec f, \vec g)$ solving
+  \eqref{eq:wall-crossing-horizontal-walls} are unique, and so $\vec f_i=\vec f$ and $\vec g_i=\vec g$ are indeed independent of $i$. 
+  
+  Assume that there are two pairs $((\gamma_i,\vec f_i), (\delta_i,\vec g_i))_{i=1,2}$ that decompose the $(\beta,\vec e)$ and satisfy \eqref{eq:wall-crossing-horizontal-walls} for a fixed $s$. Assume they're ordered such that $\vec f_>\vec g_i$. We can set up equation \eqref{wc:eq:s-eq-genericity-nonzero} for each pair, and as above genericity of $\vec \mu$ and the full flag conditions imply that neither side vanishes. Since $s$ is fixed, we can solve for it to obtain
+  \begin{equation}\label{wc:eq:ab-uniqueness-genericity}
+    \vec \mu \cdot \left(\frac{\vec g_{1}}{r(\delta_{1})}-\frac{\vec f_{1}}{r(\gamma_{1})}\right) = \eta \vec \mu \cdot \left(\frac{\vec g_{2}}{r(\delta_{2})}-\frac{\vec f_{2}}{r(\gamma_{2})}\right),
+  \end{equation}
+  for some non-zero constant $\eta$. By genericity of $\vec \mu$, this equation can only be satisfied if
+  \begin{equation*}
+    \frac{\vec g_{1}}{r(\delta_{1})}-\frac{\vec f_{1}}{r(\gamma_{1})} = \eta \left(\frac{\vec g_{2}}{r(\delta_{2})}-\frac{\vec f_{2}}{r(\gamma_{2})}\right).
+  \end{equation*}
+  Take $a$ to be the smallest index where $e_a>0$. At this index $a$, we must have $f_{1,a}=f_{2,a}=1$ and $g_{1,a}=g_{2,a}=0$, since $\vec f_i>\vec g_i$. Evaluating the above equation at index $a$, we get $\eta=\frac{r(\gamma_2)}{r(\gamma_1)}$. After inserting this coefficient, multiplying the equation by $r(\gamma_1)>0$, and adding $\vec e$, we get
+  \begin{equation*}
+    \left(1+\frac{r(\gamma_1)}{r(\delta_1)}\right)\vec g_1 = \left(1+\frac{r(\gamma_2)}{r(\delta_2)}\right)\vec g_2,  
+  \end{equation*}
+  where we used $\vec e -\vec f_i=\vec g_i$. But this means the two $\vec g_i$ are proportional with a positive constant, which implies $\vec g_1=\vec g_2$ as they're both full flags. This also implies $\vec f_1=\vec f_2$.
+  
+  Since $\vec f > \vec g$ by hypothesis, let $a < b$ be the smallest
+  indices such that $f_a > 0$ and $g_b > 0$, and consider the quiver
+  \[ \begin{tikzcd}[column sep=1em]
+    \overset{\hat V_1}{\blacksquare} \ar{r} & \blacksquare \ar{r} & \cdots \ar{r} & \blacksquare \ar{r} & \overset{\hat V_a}{\blacksquare} \ar{r} \ar{drr}[swap]{\hat\rho_{-1}} & \blacksquare \ar{r} & \cdots \ar{r} & \blacksquare \ar{r} & \blacksquare \ar{r}{\hat\rho_{b-1}} \ar[dotted]{dll}[swap]{0} & \overset{\hat V_b}{\blacksquare} \ar{r} \ar{dlll}{\hat\rho_0} & \blacksquare \ar{r} & \cdots \ar{r} & \overset{\hat V_r}{\blacksquare} \ar{r} & \overset{\Fr(E)}{\bigbullet} \\
+            {} & & & & & & \overset{\hat V_0}{\blacksquare}
+  \end{tikzcd} \]
+  where the dotted arrow is not an edge but rather the relation
+  $\hat\rho_0 \circ \hat\rho_{b-1} = 0$. On the $(\beta,(1,\vec e))$
+  component of the resulting auxiliary moduli stack, consider the
+  stability condition defined using
+  \eqref{wc:eq:joyce-framed-stack-stability} but with the parameter
+  $(-\epsilon, \vec\mu)$ in place of $\vec\mu$, for very small
+  $\epsilon > 0$. Let $\bM_{\beta,\vec e}$ denote the semistable
+  locus; this is the {\it master space}. From it, we obtain the
+  desired wall-crossing formula \eqref{wc:eq:simple-hor-wc-formula}
+  following the same strategy as in
+  \S\ref{sec:semistable-invariants-master-space}, as follows. Let $\sS
+  \coloneqq \bC^\times$, with coordinate denoted $z$, act on
+  $\bM_{\beta, \vec e}$ by scaling the map $\hat\rho_{-1}$ with weight
+  $z$. The components of the $\sS$-fixed locus may be identified with
+  $\tilde\fM_{\beta,\vec e}^{\vec Q(\Fr),\sst}(\tau_0^{s_-})$ (the
+  divisor where $\hat\rho_{-1}=0$), $\tilde\fM_{\beta,\vec e}^{\vec
+    Q(\Fr),\sst}(\tau_0^{s_+})$ (the divisor where $\hat\rho_0=0$),
+  and products
+  \begin{equation} \label{wc:eq:master-space-complicated-locus}
+    Z_{(\gamma,\vec f), (\delta, \vec g)} \cong \tilde\fM^{\vec Q(\Fr),\sst}_{\gamma,\vec f}(\tau_0^s) \times \tilde\fM^{\vec Q(\Fr),\sst}_{\delta,\vec g}(\tau_0^s)
+  \end{equation}
+  for every splitting $(\beta, \vec e) = (\gamma, \vec f) + (\delta,
+  \vec g)$ appearing in
+  Lemma~\ref{wc:lem:wall-crossing-horizontal-setup} (embedded in
+  $\bM_{\beta, \vec e}$ via the direct sum map). Under these
+  identifications, the natural symmetrized virtual structure sheaves
+  on these algebraic spaces match the induced symmetrized virtual
+  structure sheaf on $\bM_{\beta,\vec e}^{\sS}$ by applying
+  Theorem~\ref{thm:APOT-comparison}. We conclude using the same
+  arguments as in the proof of
+  Theorem~\ref{thm:pairs-master-relation}, using
+  Assumption~\ref{assump:wall-crossing}\ref{assump:it:properness-wcf}.
+\end{proof}
+
+\subsubsection{}
+
+\begin{remark} \label{rem:joyce-lie-bracket-vs-ours-2}
+  In \eqref{wc:eq:simple-hor-wc-formula}, for the exact same reason as
+  in Remark~\ref{rem:joyce-lie-bracket-vs-ours-1}, the Lie bracket
+  must be the one on the auxiliary stacks $\tilde\fM^{\vec Q(\Fr)}$;
+  there is no clever choice of integrand in the master space argument
+  which produces a useful formula involving only the Lie bracket on
+  $\fM$.
+\end{remark}
+
+\subsubsection{}
+
+\begin{proposition} \label{wc:prop:horizontal-vanishing}
+  Let $(\beta, \vec e) \in S_\alpha$ be a full flag. Let $0 = s_0 <
+  s_1 < \cdots < s_K < s_{K+1} = 1$ be as in Lemma
+  \ref{wc:lem:wall-crossing-horizontal-setup}.
+  \begin{enumerate}[label = (\roman*)]
+  \item \label{prop:hor-van-arti} Suppose there is a decomposition
+    $(\beta, \vec e) = (\beta_1, \vec e_1) + \cdots + (\beta_n, \vec
+    e_n)$ with $n \ge 2$, such that for some $s \in [0,1]$,
+    \[ \tau_0^s(\beta_1, \vec e_1) = \cdots = \tau_0^s(\beta_n, \vec e_n), \]
+    and $\hat\sz^{s,0}_{\beta_i,\vec{e}_i}\neq 0$ for all $1 \le i \le
+    n$. Then $n = 2$ and $s \in \{s_1,\ldots,s_K\}$ and each
+    $(\beta_i, \vec e_i)$ is a full flag.
+
+  \item \label{prop:hor-van-artii} The invariant $\hat\sz_{\beta,\vec
+    e}^{s,0}$ depends only on the connected component of $s$ in $[0,1]
+    \setminus \{s_1, \ldots, s_K\}$.
+
+  \item \label{prop:hor-van-artiii} Fix some $s=s_k\in\{s_1,\ldots,
+    s_K\}$ and let $s_+\in (s_k,s_k+1)$ and $s_- \in (s_{k-1}, s_k)$.
+    Then
+    \begin{equation} \label{wc:eq:simple-hor-wc-formula-art}
+      \hat\sz^{s_+,0}_{\beta,\vec{e}} = \hat\sz^{s_-,0}_{\beta,\vec{e}} + \sum_i \left[\hat\sz^{s_-,0}_{\gamma_i,\vec{f}_i}, \hat\sz^{s_-,0}_{\delta_i,\vec{g}_i}\right]
+    \end{equation}
+    where the sum ranges over all splittings $(\beta,\vec{e}) =
+    (\gamma_i,\vec{f}_i) + (\delta, \vec{g}_i)$ appearing in
+    \ref{prop:hor-van-arti} for $s=s_k$ such that $\vec f_i > \vec g_i$.
+  \end{enumerate}
+\end{proposition}
+
+\begin{proof}
+  The proof of \ref{prop:hor-van-arti} is exactly the proof of
+  Lemma~\ref{wc:lem:wall-crossing-horizontal-setup}, but using
+  Lemma~\ref{wc:lem:vanishing-basic} in place of
+  Lemma~\ref{wc:lem:general-semistable-loci}.
+  
+  The remainder of the proof closely follows part of the proof of
+  \cite[Prop. 10.17]{Joyce2021}.
+
+  For \ref{prop:hor-van-artii}, let $s_-, s_+ \in [0, 1] \setminus
+  \{s_1, \ldots, s_K\}$ lie in the same connected component, i.e. the
+  interval $[s_-, s_+]$ does not contain any of the $s_k$. We will
+  show $\hat\sz_{\beta,\vec e}^{s_+,0} = \hat\sz_{\beta,\vec
+    e}^{s_-,0}$. Suppose there exists a non-vanishing term in the
+  artificial wall-crossing formula \eqref{wc:eq:artificial-base-wcf}
+  corresponding to a splitting $(\beta,\vec{e}) = (\beta_1,\vec{e}_1)
+  + \cdots + (\beta_n,\vec{e}_n)$ with $n \ge 2$. By \cite[Prop.
+    3.16]{Joyce2021} applied to the continuous family of stability
+  conditions $\{\tau_0^s\}_{s\in[s_-,s_+]}$, there exists $s' \in
+  (s_-,s_+)$ such that $\tau_0^{s'}(\beta_1,\vec e_1) = \cdots =
+  \tau_0^{s'}(\beta_n, \vec e_n)$. By \ref{prop:hor-van-arti}, $s' \in
+  \{s_1, \ldots, s_K\}$, a contradiction. Hence only the $n=1$ term is
+  non-vanishing.
+
+  We argue similarly for \ref{prop:hor-van-artiii}. For $s_\pm$
+  sufficiently close to $s_k$, combining \cite[Prop. 3.16]{Joyce2021}
+  with \ref{prop:hor-van-arti} implies all terms in the artificial
+  wall-crossing formula \eqref{wc:eq:artificial-base-wcf} with $n \ge
+  2$ vanish except those corresponding to the splittings $(\beta,\vec
+  e) = (\gamma_i, \vec f_i) + (\delta_i, \vec g_i)$ appearing in
+  \ref{prop:hor-van-arti} for $s=s_k$. For these non-vanishing terms, we
+  may compute the coefficient $\tilde U$ directly from
+  Definition~\ref{def:universal-coefficients}: ordering the pairs such
+  that $\vec f_i > \vec g_i$, using Lemma~\ref{wc:lem:hor-wc-ordering}
+  below, we get
+  \[ \tau^{s_+}_0(\gamma,\vec f) < \tau^{s_+}_0(\delta,\vec g), \quad \tau^{s_-}_0(\gamma,\vec f) > \tau^{s_-}_0(\delta,\vec g), \]
+  and therefore
+  \begin{align*}
+    U\left((\gamma_i,\vec f_i), (\delta_i, \vec g_i); \tau^{s_-}_0,\tau^{s_+}_0\right) = S\left((\gamma_i,\vec f_i), (\delta_i, \vec g_i); \tau^{s_-}_0,\tau^{s_+}_0\right) = 1, \\
+    U\left((\delta_i, \vec g_i), (\gamma_i, \vec f_i); \tau^{s_-}_0,\tau^{s_+}_0\right) = S\left((\delta_i, \vec g_i), (\gamma_i, \vec f_i); \tau^{s_-}_0,\tau^{s_+}_0\right) = -1.
+  \end{align*}
+  By Lemma~\ref{lem:Utilde-definition}, this shows that the only
+  non-vanishing term with $n \ge 2$ is
+  $[\hat\sz^{s_-,0}_{\gamma_i,\vec{f}_i},
+    \hat\sz^{s_-,0}_{\delta_i,\vec{g}_i}]$.
+\end{proof}
+
+\subsubsection{}
+
+\begin{lemma} \label{wc:lem:hor-wc-ordering}
+  Let $(\gamma, \vec{f}), (\delta,\vec{g}) \in S_\alpha$ be full flags
+  such that their sum is a flag. Suppose that $\tau_0^s(\gamma, \vec
+  f) = \tau_0^s(\delta, \vec g)$ for some $s > 0$. Then $\vec f > \vec
+  g$ in the lexicographical ordering if and only if
+  \[ \frac{\lambda(\gamma)}{r(\gamma)} < \frac{\lambda(\delta)}{r(\delta)}. \]
+\end{lemma}
+
+\begin{proof}
+  Writing out $\tau_0^s(\gamma,\vec f)=\tau_0^s(\delta,\vec g)$
+  explicitly and simplifying, we get
+  \begin{equation}\label{eq:explicit-joyce-full-flag-splitting-condition}
+    s\left(\frac{\lambda(\gamma)}{r(\gamma)}-\frac{\lambda(\delta)}{r(\delta)}\right)= \vec \mu\cdot \left(\frac{\vec g}{r(\delta)}-\frac{\vec f}{r(\gamma)}\right).
+  \end{equation}
+  Since $s>0$, we have $\frac{\lambda(\gamma)}{r(\gamma)}<
+  \frac{\lambda(\delta)}{r(\delta)}$ if and only if $\vec \mu\cdot
+  \left(\frac{\vec g}{r(\delta)}-\frac{\vec f}{r(\gamma)}\right)$ is
+  negative. Let $a$ be the largest index such that $f_j = g_j = 0$ for
+  all $j < a$; as $(\gamma, \vec f)$ and $(\delta, \vec g)$ are full
+  flags, $a \le N$. Since $(\gamma, \vec f) + (\delta, \vec g)$ is a
+  flag, either $f_a = 1$ and $g_a = 0$ or $f_a = 0$ and $g_a = 1$.
+  Then, since $\mu_1\gg \mu_2\gg\cdots \gg \mu_N$ and $r(-) >0$, the
+  right hand side of
+  \eqref{eq:explicit-joyce-full-flag-splitting-condition} is negative
+  if and only if $\vec f > \vec g$.
+\end{proof}
+
+\subsection{Putting everything together}
+\label{wc:sec:putting-things-together}
+
+\subsubsection{}
+
+In this subsection, we finally prove Theorem~\ref{thm:wcf} by putting
+together the individual wall-crossing steps in
+Figure~\ref{fig:dominant-wc-strategy-2}. Recall that, by
+Lemma~\ref{wc:lemma:reduction-wc-to-aux-wc}, the goal is to prove
+\[ \tilde\sz^{s,x}_{\beta,\vec e} \labeleq{?} \hat\sz^{s,x}_{\beta,\vec e} \]
+for $(\beta, \vec e) = (\alpha, \vec 0)$ at $(s, x) = (1, -1)$. This
+is done by Proposition~\ref{wc:prop:finally}.
+
+\subsubsection{}
+
+\begin{lemma} \label{lem:pure-framing-ident}
+  Let $(s, x) \in [0, 1] \times [-1, 0]$ and $1 \le a \le N$. Then
+  \[ \hat\sz^{s,x}_{0,\vec 1_{[a,N]}} = \tilde\sz^{0,-1}_{0,\vec 1_{[a,N]}} = I_*\partial_{[a,N]} = \tilde\sz^{s,x}_{0,\vec 1_{[a,N]}}. \]
+\end{lemma}
+
+\begin{proof}
+  The first equality is \eqref{eq:artificial-invariant-pure-framing}
+  in \S\ref{wc:sec:gen-van-res-proof-i}, and the second and third
+  equalities follow from the Definition~\ref{wc:def:artificial-invs}
+  of auxiliary invariants.
+\end{proof}
+
+\subsubsection{}
+
+\begin{lemma} \label{lem:pair-equation}
+  Let $\beta \in R_\alpha$. Then, for $1 \le a \le N$ and $x_0(a) < x
+  \le 0$,
+  \[ \tilde\sz_{\beta,\vec{1}_{[a,N]}}^{0,x} = \hat\sz_{\beta,\vec{1}_{[a,N]}}^{0,x}. \]
+\end{lemma}
+
+\begin{proof}
+  At $(s,x)=(0,-1)$, Definition~\ref{wc:def:artificial-invs} for
+  artificial invariants becomes $\hat\sz^{0,-1}_{\gamma,\vec f} =
+  \tilde\sz^{0,-1}_{\gamma,\vec f}$, for any $(\gamma, \vec f) \in
+  S_\alpha$, by Lemma~\ref{wc:lem:U-properties}\ref{it:U-identity}.
+  Combining this with Lemma~\ref{lem:pure-framing-ident}, the desired
+  statement when $x_0(a) < x \le x_0(a+1)$ then follows directly
+  because the right hand sides of \eqref{wc:eq:sst-pair-s0-wc} in
+  Lemma~\ref{wc:sec:sst-pair}\ref{it:sst-pair-a} and
+  \eqref{wc:eq:van-sst-pair-s0-wc} in
+  Lemma~\ref{wc:lem:vanishing-sst-pair}\ref{it:vanishing-sst-pair-a}
+  are equal. By
+  Lemma~\ref{wc:lemma:pair-to-flag-moduli-setup}\ref{wc:lemma:pair-to-flag-moduli-setupii}
+  and
+  Lemma~\ref{wc:lem:pair-flag-vanishing}\ref{it:pair-flag-vanishing-i},
+  this extends to any $x_0(a) < x \le 0$.
+\end{proof}
+
+\subsubsection{}
+
+\begin{lemma} \label{lem:left-wall-ident}
+  Let $(\beta, \vec e) \in S_{\alpha}$ be a flag. Assume that $e_N \ge
+  1$ and let $1 \le a \le N$ be the minimal index such that $e_a =
+  e_N$. Then, for any $x_0(a) < x \le 0$, 
+  \[ \tilde\sz_{\beta,\vec{e}}^{0,x} = \hat\sz_{\beta,\vec{e}}^{0,x}.\]
+\end{lemma}
+
+\begin{proof}
+  Induct on $e_N \ge 1$. If $e_N = 1$, then the desired result is
+  exactly Lemma~\ref{lem:pair-equation}. For $e_N > 1$, combining the
+  induction hypothesis with Lemma~\ref{lem:pure-framing-ident}, the
+  right hand sides of \eqref{wc:eq:pair-flag-wc} in
+  Lemma~\ref{wc:lem:pair-flag} and
+  \eqref{wc:eq:pair-flag-wc-artificial} in
+  Lemma~\ref{wc:lem:pair-flag-vanishing}\ref{it:pair-flag-vanishing-ii}
+  are equal. We are done by induction.
+\end{proof}
+
+\subsubsection{}
+
+\begin{proposition} \label{wc:prop:ptt-horizontal-wc}
+  Let $(\beta, \vec e) \in S_\alpha$ be a full flag. Let $s \in [0,1]
+  \setminus \{s_1, \ldots, s_K\}$ where $0 < s_1 < \cdots < s_K < 1$
+  are the walls in Lemma~\ref{wc:lem:wall-crossing-horizontal-setup}).
+  Then
+  \[ \tilde\sz^{s,0}_{\beta,\vec{e}} = \hat\sz^{s,0}_{\beta,\vec{e}}. \]
+  In particular, $\tilde\sz^{1,0}_{\beta,\vec{e}} =
+  \hat\sz^{1,0}_{\beta,\vec{e}}$.
+\end{proposition}
+
+\begin{proof}
+  Induct on $r(\beta)$. Namely, we may assume that the claim holds for
+  all classes $(\beta_i,\vec{e}_i) \in S_\alpha$ with $r(\beta_i) <
+  r(\beta)$. This is vacuously true if $r(\beta) = 1$, which is the
+  base case.
+
+  Consider the claim for the given $(\beta, \vec e)$.
+  Lemma~\ref{lem:left-wall-ident} implies it holds at $s=0$. Suppose
+  it does not hold for some $s > 0$, and let $s'$ be the infimum over
+  all $s\in [0,1] \setminus \{s_1,\ldots,s_K\}$ for which it does not
+  hold. Then we may pick $s_- < s_+$, both arbitrarily close to $s'$,
+  such that $\tilde\sz^{s_-,0}_{\beta,\vec{e}} =
+  \hat\sz^{s_-,0}_{\beta,\vec{e}}$ but
+  $\tilde\sz^{s_+,0}_{\beta,\vec{e}} \neq
+  \hat\sz^{s_+,0}_{\beta,\vec{e}}$. If $s' \notin \{s_1, \ldots,
+  s_K\}$, then we may choose $s_\pm$ such that $[s_-, s_+] \cap \{s_1,
+  \ldots, s_K\} = \emptyset$, and then
+  \[ \tilde\sz^{s_+, 0}_{\beta,\vec{e}} = \tilde\sz^{s_-, 0}_{\beta,\vec{e}} = \hat\sz^{s_-, 0}_{\beta,\vec{e}} = \hat\sz^{s_+, 0}_{\beta,\vec{e}} \]
+  by Proposition~\ref{wc:prop:horizontal-wc}\ref{prop:hor-wc-arti},
+  the assumption, and
+  Proposition~\ref{wc:prop:horizontal-vanishing}\ref{prop:hor-van-artii}
+  respectively. This is a contradiction. On the other hand, if $s' =
+  s_k$ for some $1 \le k \le K$, choose $s_-$ and $s_+$ sufficiently
+  close to $s'$ so that both
+  Proposition~\ref{wc:prop:horizontal-wc}\ref{prop:hor-wc-artii} and
+  Proposition~\ref{wc:prop:horizontal-vanishing}\ref{prop:hor-van-artiii}
+  hold. Consider the right hand sides of
+  \eqref{wc:eq:simple-hor-wc-formula} and
+  \eqref{wc:eq:simple-hor-wc-formula-art}. By
+  Lemma~\ref{wc:lem:wall-crossing-horizontal-setup} and
+  Proposition~\ref{wc:prop:horizontal-vanishing}\ref{prop:hor-van-arti},
+  $s'$ is not a wall for any of the classes $(\gamma_i, \vec f_i)$ and
+  $(\delta_i, \vec g_i)$, therefore the induction hypothesis yields
+  $\tilde\sz_{\gamma_i,\vec f_i}^{s,0} = \hat\sz_{\gamma_i,\vec
+    f_i}^{s',0}$ and $\tilde\sz_{\delta_i,\vec g_i}^{s,0} =
+  \hat\sz_{\delta_i,\vec g_i}^{s',0}$ and thus the sums in
+  \eqref{wc:eq:simple-hor-wc-formula} and
+  \eqref{wc:eq:simple-hor-wc-formula-art} range over the same
+  splittings. Similarly, by choosing $s_-$ sufficiently close to $s'$,
+  we may assume it is not a wall for any of the classes $(\gamma_i,
+  \vec f_i)$ and $(\delta_i, \vec g_i)$, so, again by the induction
+  hypothesis, the terms in the sums in
+  \eqref{wc:eq:simple-hor-wc-formula} and
+  \eqref{wc:eq:simple-hor-wc-formula-art} are equal. Hence the two
+  right hand sides are equal. But then the left hand sides say
+  $\tilde\sz^{s_+, 0}_{\beta,\vec{e}} = \hat\sz^{s_+,
+    0}_{\beta,\vec{e}}$, a contradiction.
+
+  Thus the desired claim holds for the given $(\beta, \vec e)$,
+  completing the induction step.
+\end{proof}
+
+\subsubsection{}
+
+\begin{proposition} \label{wc:prop:finally}
+  For any $\beta \in \mathring R_\alpha$,
+  \[ \tilde\sz_{\beta,\vec{0}}^{1,-1} = \hat\sz_{\beta,\vec{0}}^{1,-1}.\]
+  In particular, $\tilde\sz_{\alpha,\vec{0}}^{1,-1} =
+  \hat\sz_{\alpha,\vec{0}}^{1,-1}$.
+\end{proposition}
+
+\begin{proof}
+  Induct on $r(\beta)$. Namely, we may assume that the claim holds for
+  all classes $\beta_i \in \mathring R_\alpha$ with $r(\beta_i) <
+  r(\beta)$. This is vacuously true if $r(\beta) = 1$, which is the
+  base case.
+
+  Choose $\vec e$ such that $(\beta, \vec e)$ is a full flag.
+  Concretely, we choose $e_i \coloneqq \min\{i, \fr(\beta)\}$ for $1
+  \le i \le N$. In particular, $(\beta, \vec e) \in \mathring
+  S_\alpha$. Then
+  \begin{equation} \label{wc:eq:ptt-right-vertical-top}
+    \tilde\sz^{1,0}_{\beta,\vec e} = \hat\sz^{1,0}_{\beta, \vec e}
+  \end{equation}
+  by Proposition~\ref{wc:prop:ptt-horizontal-wc}. This implies the
+  following.
+
+\subsubsection{}
+
+  \begin{lemma}
+    \begin{equation} \label{wc:eq:ptt-right-vertical-pairs}
+      \tilde\sz^{1,x_0(2)}_{\beta,\vec{1}_{[1,N]}} = \hat\sz^{1,x_0(2)}_{\beta,\vec{1}_{[1,N]}}.
+    \end{equation}
+  \end{lemma}
+
+  \begin{proof}
+    If $\fr(\beta) = 1$ then $\vec e = \vec 1_{[1,N]}$ and
+    \eqref{wc:eq:ptt-right-vertical-top} becomes the desired claim
+    upon using
+    Lemmas~\ref{wc:lemma:pair-to-flag-moduli-setup}\ref{wc:lemma:pair-to-flag-moduli-setupii}
+    and \ref{wc:lem:pair-flag-vanishing}\ref{it:pair-flag-vanishing-i}
+    to move from $x=1$ to $x=x_0(2) > x_0(1)$.
+
+    Else, $e_N = \fr(\beta) \ge 2$, and we use the following procedure
+    to iteratively reduce to the case that $e_N = 1$. Applying
+    Lemma~\ref{wc:lem:pair-flag} and
+    Lemma~\ref{wc:lem:pair-flag-vanishing} for $s=1$ to the left and
+    right hand sides of \eqref{wc:eq:ptt-right-vertical-top}
+    respectively, along with Lemma~\ref{lem:pure-framing-ident},
+    yields
+    \[ \left[\tilde\sz^{1,x_0(a)}_{\beta,\vec{e}-\vec{1}_{[a,N]}}, I_*\partial_{[a,N]}\right] = \left[\widehat{\sZ}^{1,x_0(a)}_{\beta,\vec{e}-\vec{1}_{[a,N]}}, I_*\partial_{[a,N]}\right]. \]
+    Note that, here, $a = \fr(\beta)$ by our specific choice of $\vec
+    e$. Now use Lemma~\ref{wc:lemma:pushforward-vertical-wall} below
+    to push the classes on both sides down to $\tilde\fM^{\vec
+      Q(\Fr),\pl}_{\beta,\vec{e}-\vec{1}_{[a,N]}}$, to get
+    \[ \tilde\sz^{1,x_0(a)}_{\beta,\vec{e}-\vec{1}_{[a,N]}} \cdot [1]_{\kappa} = \hat\sz^{1,x_0(a)}_{\beta,\vec{e}-\vec{1}_{[a,N]}} \cdot [1]_{\kappa}. \]
+    Iterate this procedure $\fr(\beta) - 1$ times, where the $i$-th
+    iteration subtracts $\vec 1_{[\fr(\beta)-i, N]}$ from the framing
+    dimension, the result is
+    \[ \tilde\sz^{1,x_0(2)}_{\beta,\vec{1}_{[1,N]}} \cdot [\fr(\beta)-1]_\kappa! = \hat\sz^{1,x_0(2)}_{\beta,\vec{1}_{[1,N]}} \cdot [\fr(\beta)-1]_\kappa! \]
+    and we may cancel $[\fr(\beta)-1]_\kappa! \coloneqq
+    \prod_{k=1}^{\fr(\beta)-1} [k]_\kappa$ from both sides.
+  \end{proof}
+
+\subsubsection{}
+
+  Since $x_0(2) > x_0(1)$, we may substitute
+  \eqref{wc:eq:sst-pair-s1-wc} from
+  Lemma~\ref{lem:sst-pair}\ref{it:sst-pair-b} and
+  \eqref{wc:eq:van-sst-pair-s1-wc} from
+  Lemma~\ref{wc:lem:vanishing-sst-pair}\ref{it:vanishing-sst-pair-b}
+  into the left and right hand sides of
+  \eqref{wc:eq:ptt-right-vertical-pairs}. The terms of the sums which
+  involve a non-trivial decomposition of $\beta$ cancel by the
+  induction hypothesis. Applying Lemma~\ref{lem:pure-framing-ident},
+  we are left with the equality
+  \[ \left[\tilde\sz^{1,-1}_{\beta,\vec{0}}, I_*\partial_{[1,N]}\right] = \left[\hat\sz^{1,-1}_{(\beta,\vec{0})}, I_*\partial_{[1,N]}\right]. \]
+  Use Lemma~\ref{wc:lemma:pushforward-vertical-wall} below to push the
+  classes on both sides down to $\tilde\fM^{\vec
+    Q(\Fr),\pl}_{\beta,\vec 0}$, to get
+  \[ \tilde\sz^{1,-1}_{\beta,\vec{0}} \cdot [\fr(\beta)]_\kappa = \hat\sz^{1,-1}_{\beta,\vec{0}} \cdot [\fr(\beta)]_\kappa, \]
+  which finishes the proof.
+\end{proof}
+
+\subsubsection{}
+
+\begin{lemma}\label{wc:lemma:pushforward-vertical-wall}
+  Let $(\beta, \vec e) \in S_\alpha$ be a flag. Assume that $e_N \ge
+  1$ and let $1 \le a \le N$ be the minimal index such that $e_a =
+  e_N$. Let
+  \[ \pi\colon \tilde\fM^{\vec Q(\Fr)}_{\beta,\vec e} \to \tilde\fM^{\vec Q(\Fr)}_{\beta,\vec e-\vec 1_{[a,N]}} \]
+  be the morphism of Definition~\ref{wc:def:flag-stripping}. Then
+  \[ \pi_*\left[\phi, I_*\partial_{[a,N]}\right] = [\fr(\beta) - e_{a-1}]_\kappa \cdot \phi. \]
+\end{lemma}
+
+\begin{proof}
+  The proof is completely analogous to that of
+  Lemma~\ref{lem:pushforward-of-bracket-partial}, but using the
+  commutative diagram
+  \[ \begin{tikzcd}
+    \tilde\fM^{\vec Q(\Fr)}_{\beta,\vec e-\vec 1_{[a,N]}} \times \tilde\fM^{\vec Q(\Fr)}_{0,\vec 1_{[a,N]}} \ar{r}{\Phi} \ar{dr}[swap]{\pr_1} & \tilde\fM^{\vec Q(\Fr)}_{\beta,\vec e} \ar{d}{\pi} \\
+    {} & \tilde\fM^{\vec Q(\Fr)}_{\beta,\vec e-\vec 1_{[a,N]}}
+  \end{tikzcd} \]
+  and that $\rank \tilde \scE^{\vec Q(\Fr)}_{(\beta, \vec e-\vec
+    1_{[a,N]}),(0,\vec 1_{[a,N]})} = \fr(\beta) - e_{a-1}$.
+\end{proof}

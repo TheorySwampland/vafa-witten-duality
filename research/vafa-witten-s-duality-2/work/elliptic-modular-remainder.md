@@ -22,6 +22,8 @@ The nonzero-degree electric identity requires $I_0=I_F=0$. Conversely, $I_0=0$ l
 
 The scalar and trace arguments below record the stronger modular restriction discovered before the two shell series were evaluated. Their conclusions remain correct; their analytic countermodels are excluded by the proved geometry.
 
+The [all-height sector table](all-height-remainder.md) now extends the reduction to every very general $E(n)$, $n\ge3$, and gives a simpler necessity proof: the electric-$F$ S-identity alone forces $I_0=0$, because its SU function is already evaluated. The trace calculation below is retained as the earlier structural argument.
+
 ## Remaining geometric data
 
 Work at rank two on a very general $E(3)$ with Picard lattice $\langle B,F\rangle$. The [coprime-sector evaluation](elliptic-coprime-degree.md), [fiber translation](elliptic-monodromy.md), and [zero-fiber monodromy reduction](fiber-zero-twisted.md) leave

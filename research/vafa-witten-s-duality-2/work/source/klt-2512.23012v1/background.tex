@@ -1,0 +1,1957 @@
+\section{Background and setup}
+\label{sec:background}
+
+\subsection{Equivariant K-theory}
+\label{sec:k-theory}
+
+\subsubsection{}
+
+\begin{definition} \label{def:equivariant-k-theory}
+  Given an Artin stack $\fX \in \cat{Art}_\sT$, let
+  \begin{align*}
+    K_\sT(\fX) &\coloneqq K_0(D_{\cat{Coh},\sT}(\fX)), \\
+    K_\sT^\circ(\fX) &\coloneqq K_0(D_{\cat{Perf},\sT}(\fX)),
+  \end{align*}
+  be the Grothendieck groups of $\sT$-equivariant quasi-coherent
+  complexes on $\fX$ which are coherent and perfect, respectively.
+  Both are modules for the representation ring
+  \[ \bk_\sT \coloneqq K_\sT(\pt) \cong \bZ[t^\mu : \mu \in \Char\sT]. \]
+  Let $\bk_{\sT,\loc} \coloneqq \Frac \bk_\sT$. Given a
+  $\bk_\sT$-module $M$, let $M_\loc \coloneqq M \otimes_{\bk_\sT}
+  \bk_{\sT,\loc}$. We refer to $K_\sT(\fX)_{\loc}$ and
+  $K^\circ_\sT(\fX)_{\loc}$ as {\it localized} K-groups.
+\end{definition}
+
+\subsubsection{}
+\label{sec:thomason-trobaugh-vs-quillen}
+
+In the literature, our $K(-)$ is often called {\it G-theory} and our
+$K^\circ(-)$ is often called {\it Thomason--Trobaugh K-theory}. We
+will not use this terminology past this subsection. One may also
+consider the {\it Quillen K-theory}
+\[ K_0(\cat{Vect}_\sT(\fX)) \]
+where $\cat{Vect}_\sT(\fX)$ is the exact category of $\sT$-equivariant
+locally free $\cO_{\fX}$-modules. A locally free $\cO_{\fX}$-module is
+in particular a perfect complex, so there is a natural map
+\[ K_0(\cat{Vect}_\sT(\fX)) \to K_\sT^\circ(\fX). \]
+If $\fX$ has the {\it $\sT$-equivariant resolution property}, i.e.
+every $\sT$-equivariant coherent $\cO_{\fX}$-module is a quotient of a
+$\sT$-equivariant locally free $\cO_{\fX}$-module, then this map is an
+isomorphism \cite{Totaro2004}.
+
+While Quillen K-theory has the advantage that it naturally admits
+characteristic classes (e.g. see \S\ref{def:k-theoretic-wedge}),
+Thomason--Trobaugh K-theory is better-behaved for stacks.
+
+\subsubsection{}
+\label{sec:k-theory-basic-properties}
+
+We review some basic properties of $K_\sT(-)$ and $K_\sT^\circ(-)$.
+Unless indicated otherwise, we will only consider $K_\sT(-)$ only for
+finite-type algebraic spaces.
+\begin{itemize}
+\item The (derived) tensor product $\cE \otimes -$, for $\cE \in
+  K_\sT^\circ(\fX)$, is a well-defined $\bk_\sT$-linear operator on
+  both $K^\circ_\sT(\fX)$ and $K_\sT(\fX)$. In particular,
+  $K^\circ_\sT(\fX)$ is a $\bk_\sT$-algebra and $K_\sT(\fX)$ is a
+  $K^\circ_\sT(\fX)$-module.
+
+\item The canonical inclusion $D_{\cat{Perf},\sT}(\fX) \subset
+  D_{\cat{Coh},\sT}(\fX)$ induces a $\bk_\sT$-linear map
+  $K_\sT^\circ(\fX) \to K_\sT(\fX)$ which is neither injective nor
+  surjective in general.
+
+\item A $\sT$-equivariant morphism $f\colon \fX \to \fY$ induces a
+  functorial pullback $f^*\colon K^\circ_\sT(\fY) \to
+  K^\circ_\sT(\fX)$. If $f$ is proper and representable, there is a
+  functorial pushforward $f_*\colon K_\sT(\fX) \to K_\sT(\fY)$
+  satisfying the {\it projection formula}
+  \[ f_*(\cF) \otimes \cE = f_*(\cF \otimes f^*\cE), \qquad \cF \in K_\sT(\fX) \text{ or } K_\sT^\circ(\fX), \; \cE \in K_\sT^\circ(\fY). \]
+  If in addition $f$ is of finite Tor-amplitude, there is a functorial
+  pushforward $f_*\colon K^\circ_\sT(\fX) \to K^\circ_\sT(\fY)$
+  satisfying the {\it projection formula}
+  \[ \cF \otimes f_*\cE = f_*(f^*\cF \otimes \cE), \qquad \cF \in K_\sT(\fY) \text{ or } K_\sT^\circ(\fY), \; \cE \in K_\sT^\circ(\fX). \]
+  In particular, both $f^*$ and $f_*$ are $\bk_\sT$-linear.
+\end{itemize}
+
+\subsubsection{}
+
+\begin{definition} \label{def:k-theoretic-wedge}
+  Given $\cE \in \cat{Vect}_\sT(\fX)$ and a formal variable $z$, let
+  \[ \wedge_{-z}^\bullet(\cE) \coloneqq \sum_i (-z)^i \wedge^i(\cE) = \prod_\cL (1 - z\cL) \in K_0(\cat{Vect}_\sT(\fX))[z] \]
+  be its exterior algebra in K-theory; the product ranges over
+  (K-theoretic) Chern roots $\cL$ of $\cE$, by the splitting
+  principle. Whenever a square root of $\det(\cE)$ is given, define
+  also the {\it symmetrized} version
+  \begin{align}
+    \hat\wedge_{-z}^\bullet(\cE)
+    &\coloneqq z^{-\frac{1}{2} \rank \cE} \det(\cE)^{-\frac{1}{2}} \wedge_{-z}^\bullet(\cE) \label{eq:k-theoretic-wedge-symmetrized} \\
+    &= \prod_\cL (z^{-1/2}\cL^{-1/2} - z^{1/2}\cL^{1/2}) \in K_0(\cat{Vect}_\sT(\fX))[z^{\pm \frac{1}{2}}], \nonumber
+  \end{align}
+  Extend both $\wedge_{-z}^\bullet(-)$ and
+  $\hat\wedge_{-z}^\bullet(-)$ to $K_0(\cat{Vect}_\sT(\fX))$ by
+  defining
+  \begin{equation} \label{eq:k-theoretic-wedge}
+    \wedge_{-z}^\bullet(\cE_1 - \cE_2) \coloneqq \frac{\wedge_{-z}^\bullet(\cE_1)}{\wedge_{-z}^\bullet(\cE_2)} \in K_0(\cat{Vect}_\sT(\fX))[z]\pseries*{(1-z)^{-1}},
+  \end{equation}
+  using the splitting principle and the formula
+  \begin{equation} \label{eq:k-theoretic-inverse-chern-root}
+    \frac{1}{\wedge_{-z}^\bullet(\cL)} \coloneqq \frac{1}{\cL(1 - z) - (\cL - 1)} \coloneqq \cL^\vee \sum_{k \ge 0} \frac{(1 - \cL^\vee)^k}{(1 - z)^{k+1}},
+  \end{equation}
+  for Chern roots $\cL$ of $\cE_2$, to define the inverse of
+  $\wedge_{-z}^\bullet(\cE_2)$.
+\end{definition}
+
+For $\cE \in \cat{Vect}_\sT(\fX)$, note the crucial symmetry
+properties
+\begin{equation} \label{eq:wedge-symmetry}
+  \begin{aligned}
+    \wedge_{-z}^\bullet(\cE) &= (-z)^{\rank \cE} \det(\cE) \wedge_{-z^{-1}}^\bullet(\cE^\vee) \\
+    \hat\wedge_{-z}^\bullet(\cE) &= (-1)^{\rank \cE} \hat\wedge_{-z^{-1}}^\bullet(\cE^\vee).
+  \end{aligned}
+\end{equation}
+
+\subsubsection{}
+
+\begin{definition} \label{def:k-theoretic-euler-class}
+  Suppose $\sT$ acts trivially on $\fX$. Then every $\sT$-equivariant
+  locally free $\cO_{\fX}$-module decomposes as
+  \[ \cE \eqqcolon \sum_\mu t^\mu \cE_\mu \]
+  for a finite set of $\sT$-weights $\mu$. Its {\it K-theoretic Euler
+    class} is
+  \[ \se_z(\cE) \coloneqq \bigotimes_\mu \wedge_{-z^{-1} t^{-\mu}}^\bullet(\cE_\mu^\vee) \in K_0(\cat{Vect}_\sT(\fX))[z^{-1}] \]
+  Extend this multiplicatively, using \eqref{eq:k-theoretic-wedge}, to
+  $K_0(\cat{Vect}_\sT(\fX))$:
+  \begin{equation} \label{eq:k-theoretic-euler-class}
+    \se_z(\cE) \in K_0(\cat{Vect}_\sT(\fX))[z^{-1}]\pseries*{(1 - z^{-1} t^\mu)^{-1} : \mu \in \Char(\sT)}.
+  \end{equation}
+  For a given $\cE$, only the $\sT$-weights $t^\mu$ occuring in $\cE$
+  will appear in $\se_z(\cE)$, so in particular only finitely many $(1
+  - z^{-1} t^\mu)^{-1}$ need to be adjoined.
+
+  Define $\hat\se(\cE)$ in the same way, using $\hat\wedge$ instead of
+  $\wedge$.
+
+  When $\cE$ has no piece of trivial $\sT$-weight, $\se(\cE) \coloneqq
+  \se_1(\cE)$ and $\hat\se(\cE) \coloneqq \hat\se_1(\cE)$ are
+  well-defined. Note that this is very different from
+  $\wedge_{-z^{-1}}^\bullet(-)^\vee$ and
+  $\hat\wedge_{-z^{-1}}^\bullet(-)^\vee$, which may not be
+  well-defined at $z=1$.
+
+  Note that $\se_z(-\cE)$ is well-defined and therefore an inverse for
+  $\se_z(\cE)$ since $\se_z(-)$ is multiplicative by definition. By
+  convention, we write this inverse as $\frac{1}{\se_z(\cE)}$.
+\end{definition}
+
+\subsubsection{}
+
+\begin{lemma} \label{lem:k-theory-finiteness}
+  Let $X$ be a finite-type algebraic space with trivial $\sT$-action,
+  and
+  \[ I^\circ(X) \subset K_0(\cat{Vect}(X)) \]
+  denote the {\it augmentation ideal} of rank-$0$ elements. Then
+  \begin{equation} \label{eq:k-theory-augmentation-nilpotence}
+    I^\circ(X)^{\otimes N} K(X) = 0, \qquad \forall N \gg 0.
+  \end{equation}
+  Consequently, \eqref{eq:k-theoretic-euler-class} defines an operator
+  \[ \se_z(\cE) \otimes \in \End(K_\sT(X))[z^{-1}]\left[(1 - z^{-1} t^\mu)^{-1} : \mu \in \Char(\sT)\right] \]
+  which satisfies the symmetry property \eqref{eq:wedge-symmetry} as
+  rational functions of $z$. Its expansion as a formal power series
+  around $z^{-1} = 0$ is
+  \begin{equation} \label{eq:k-theoretic-euler-class-expansion}
+    \se_z(\cE_1 - \cE_2) \otimes \leadsto \sum_{i,j \ge 0} z^{-i-j} (-1)^i \wedge^i(\cE_1^\vee) \otimes \Sym^j(\cE_2^\vee) \otimes \in \End(K_\sT(X))\pseries*{z^{-1}},
+  \end{equation}
+  for $\cE_1, \cE_2 \in \cat{Vect}_\sT(X)$.
+\end{lemma}
+
+\begin{proof}
+  The nilpotence \eqref{eq:k-theory-augmentation-nilpotence} is
+  \cite[Lemma 2.4]{Edidin2000}. If $\cE$ is a vector bundle, then by
+  the splitting principle
+  \begin{align*}
+    \wedge_{-z}^\bullet(\cE)
+    &= \prod_\cL ((1 - \cL) + \cL(1 - z)) \\
+    &\in \det(\cE) (1 - z)^{\rank \cE} \cdot (1 + I^\circ(X)[(1-z)^{-1}])
+  \end{align*}
+  since the coefficient of $(1 - z)^{-k}$ is a degree-$k$ symmetric
+  polynomial in the variables $1 - \cL$. Hence both it and its inverse
+  $\wedge_{-z}^\bullet(-\cE)$ have the property that the $(1 -
+  z)^{-N}$ coefficient lies in $I^\circ(X)^{\otimes M(N)}$ for some
+  function $M(N)$ such that $\lim_{N \to \infty} M(N) = \infty$. By
+  \eqref{eq:k-theory-augmentation-nilpotence}, multiplication by the
+  Euler class therefore becomes a finite sum. Finiteness of the sum
+  means we may treat the Chern roots $\cL$ as generic non-zero complex
+  numbers without worrying about convergence issues. The symmetry
+  \eqref{eq:wedge-symmetry} and expansion
+  \eqref{eq:k-theoretic-euler-class-expansion} follow immediately.
+\end{proof}
+
+\subsubsection{}
+
+\begin{definition}[{\cite[Definition 3.1.6]{liu_eq_k_theoretic_va_and_wc}}] \label{def:k-theoretic-residue-map}
+  Given a rational function $f \in \bk_{\sT \times \bC^\times,\loc}$
+  with the coordinate on $\bC^\times$ denoted by $z$, let $f_+ \in
+  \bk_{\sT,\loc}\lseries{z}$ and $f_- \in
+  \bk_{\sT,\loc}\lseries{z^{-1}}$ be its formal series expansion
+  around $z=0$ and $z=\infty$ respectively. The {\it
+    ($\sT$-equivariant) K-theoretic residue map} is the
+  $\bk_{\sT,\loc}$-module homomorphism
+  \begin{align*}
+    \rho_K\colon \bk_{\sT \times \bC^\times,\loc} &\to \bk_{\sT,\loc} \\
+    f &\mapsto z^0 \text{ term in } (f_- - f_+).
+  \end{align*}
+  Treating $\sT$-weights as generic non-zero complex numbers, this is
+  equivalent to
+  \begin{align}
+    \rho_K f
+    &= -\left(\Res_{z=0} + \Res_{z=\infty}\right)\left(f \, \frac{dz}{z}\right) \label{eq:k-theoretic-residue-map-0-infty} \\
+    &= \sum_{p \in \bC^\times} \Res_{z=p} \left(f \, \frac{dz}{z}\right) \label{eq:k-theoretic-residue-map-finite-poles}
+  \end{align}
+  where the second equality is the residue theorem. When there is
+  ambiguity, we write $\rho_{K,z}$ to emphasize that the residue is
+  being taken in the variable $z$.
+\end{definition}
+
+\subsubsection{}
+
+\begin{lemma}[Projective bundle formula] \label{lem:projective-bundle-formula}
+  Let $X$ be a finite-type algebraic space acted on by $\sT$, and $\cV
+  \in \cat{Vect}_\sT(X)$. Let
+  \[ \pi\colon \bP_X(\cV) \to X. \]
+  be the natural projection, and $s = \cO_{\bP_X(\cV)}(1)$ be the dual of
+  the universal line bundle on $\bP_X(\cV)$.
+  \begin{enumerate}[label = (\roman*)]
+  \item There is an isomorphism of $K_\sT^\circ(X)$-modules
+    \[ K_\sT(\bP_X(\cV)) \cong \bigoplus_{k=0}^{\rank \cV-1} (s^k \otimes \pi^* K_\sT(X)). \]
+  \item If $\sT$ acts trivially on $X$, then for any $f(s) \in
+    K_\sT(X)[s^\pm]$ or $K_\sT^\circ(X)[s^\pm]$,
+    \begin{equation} \label{eq:projective-bundle-formula}
+      \pi_* f(s) = \rho_{K,z} \frac{f(z)}{\se_z(\cV)}.
+    \end{equation}
+  \end{enumerate}
+\end{lemma}
+
+When $\sT$ acts trivially, $K_\sT(X) = K(X) \otimes_{\bZ} \bk_\sT$ and
+$K_\sT^\circ(X) = K^\circ(X) \otimes_{\bZ} \bk_\sT$; this is required
+to define $1/\se_z(\cV)$ and to make sense of the operation $\rho_K$.
+When the base $X$ is unambiguous, we omit the subscript on
+$\bP_X(\cV)$ and write $\bP(\cV)$.
+
+\begin{proof}
+  The first claim follows from a standard argument using the Beilinson
+  resolution of the diagonal, see e.g. \cite[\S 5.7]{Chriss1997}. The
+  second claim is a special case of Jeffrey--Kirwan integration, see
+  e.g. \cite[\S 2]{Szenes2004} or \cite[Appendix A]{Aganagic2018}, but
+  we will verify it by direct calculation. By linearity, it is enough
+  to take $f(s) = s^k$ for $k \in \bZ$. Let $r \coloneqq \rank \cV$.
+  Then the left hand side is
+  \begin{equation} \label{eq:projective-bundle-tautological-pushforward}
+    \pi_* s^k = \begin{cases} \Sym^k \cV^\vee, & k \ge 0, \\ 0, & -r<k<0, \\ (-1)^{r+1}\det \cV \otimes \Sym^{-k-r} \cV, & k\le -r. \end{cases}
+  \end{equation}
+  To compute the right hand side, we use the expansion
+  \eqref{eq:k-theoretic-euler-class-expansion} and the symmetry
+  \eqref{eq:wedge-symmetry} to expand $1/\se_z(\cV)$ as a
+  formal power series in $z^{-1}$ and $z$. By the definition of
+  $\rho_K$, the right hand side is the difference of
+  \begin{equation} \label{eq:projective-bundle-residue}
+    \begin{aligned}
+      z^0 \text{ term in } z^k \cdot (-z)^r \det(\cV) \otimes \sum_{i \ge 0} z^i \Sym^i(\cV) &= \begin{cases} (-1)^r \det(\cV) \otimes \Sym^{-k-r}(\cV), & k \le -r, \\ 0, & \text{else}, \end{cases} \\
+      z^0 \text{ term in } z^k \cdot \sum_{i \ge 0} z^{-i} \Sym^i(\cV^\vee) &= \begin{cases} \Sym^k(\cV^\vee) & k \ge 0, \\ 0, & \text{else}. \end{cases}
+    \end{aligned}
+  \end{equation}
+  We see that these match up exactly.
+\end{proof}
+
+\subsection{Equivariant operational K-homology}
+\label{sec:equivariant-k-homology}
+
+\subsubsection{}
+
+\begin{definition}[{\cite[\S 2.2]{liu_eq_k_theoretic_va_and_wc}}] \label{def:operational-k-homology}
+  Let $\bK^\sT_\circ(\fX)$ be the $\bk_{\sT}$-module which consists of
+  all collections
+  \[ \phi\coloneqq \{K^\circ_\sT(\fX \times S) \xrightarrow{\phi_S} K^\circ_\sT(S)\}_S \]
+  of homomorphisms of $K^\circ_\sT(S)$-modules, for all $S \in
+  \cat{Art}_\sT$ which we call the {\it base}, which obey the
+  following axioms.
+  \begin{enumerate}[label = (\alph*)]
+  \item (Naturality) For any morphism $h\colon S \to S'$ in
+    $\cat{Art}_\sT$, there is a commutative square
+    \[ \begin{tikzcd}
+        K^\circ_{\sT}(\fX \times S') \ar{r}{(\id \times h)^*} \ar{d}{\phi_{S'}} & K^\circ_{\sT}(\fX \times S) \ar{d}{\phi_S} \\
+        K^\circ_{\sT}(S') \ar{r}{h^*} & K^\circ_{\sT}(S).
+      \end{tikzcd} \]
+  \item (Equivariant localization) There exists a proper algebraic
+    space $\fF_\phi$ with the resolution property (see
+    Remark~\ref{rem:localization-resolution-property}),
+    equipped with the trivial $\sT$-action, and a map $\fix_\phi\colon
+    \fF_\phi \to \fX$ in $\cat{Art}_\sT$, such that $\phi$ factors as
+    \[ \begin{tikzcd}
+        K_{\sT}^\circ(\fX \times S) \ar{rr}{\phi_S} \ar{dr}[swap]{(\fix_\phi \times \id)^*} && K_{\sT}^\circ(S) \\
+        & K_{\sT}^\circ(\fF_\phi \times S) \ar{ur}[swap]{\phi_S^{\sT}}
+      \end{tikzcd} \]
+    for homomorphisms $\{\phi_S^{\sT}\}_S$ of
+    $K_{\sT}^\circ(S)$-modules which themselves satisfy all other
+    axioms, i.e. forming an element $\phi^\sT \in \bK_\circ^\sT(\fF)$.
+  \item (Finiteness) for any proper algebraic space $S$ with the
+    resolution property,
+    \begin{equation} \label{eq:operational-k-homology-finiteness-condition}
+      \phi_S^\sT\left(I^\circ(\fF \times S)^{\otimes N}\right) = 0, \qquad \forall N \gg 0.
+    \end{equation}
+  \end{enumerate}
+  The sum $\phi + \psi$ of two elements $\phi, \psi \in
+  \bK_\circ^\sT(\fX)$ still satisfies the equivariant localization and
+  finiteness axioms by setting $\fF_{\phi + \psi} \coloneqq \fF_\phi
+  \sqcup \fF_\psi$.
+  
+  Similarly, define the {\it localized} groups
+  $\bK_\circ^\sT(\fX)_{\loc}$ by replacing all groups
+  $K_{\sT}^\circ(-)$ with the localized groups
+  $K_{\sT}^\circ(-)_{\loc}$.
+\end{definition}
+
+\subsubsection{}
+\label{sec:k-homology-shorthand}
+
+To prevent notational clutter, and for clarity, we generally write
+formulas involving elements $\phi$ in a K-homology group
+$\bK_\circ^\sT(\fX)$ in terms of just the functional $\phi_S$ for $S =
+\pt$. It will always be clear how to extend the formula to $\phi_S$ for
+general $S$. For instance, in \eqref{eq:k-homology-pushforward} below,
+the definition $(f_*\phi)(\cE) \coloneqq \phi(f^*\cE)$ means that
+\[ f_*\phi \coloneqq \{(f_*\phi)_S\colon K^\circ_\sT(\fY \times S) \to K^\circ_\sT(S)\} \in \bK^\sT_\circ(\fY) \]
+is defined by $(f_*\phi)_S(\cE) \coloneqq \phi_S((f \times \id)^*\cE)$
+for every base $S$.
+
+\subsubsection{}
+\label{sec:k-homology-properties}
+
+We list some properties of $\bK_\circ^\sT(-)$, mostly inherited from
+$K_\sT^\circ(-)$.
+\begin{itemize}
+\item Tensor product on $K^\circ_\sT(\fX)$ induces a cap product
+  \begin{equation} \label{eq:k-homology-cap}
+    \cap\colon \bK^\sT_\circ(\fX) \otimes K^\circ_\sT(\fX) \to \bK^\sT_\circ(\fX), \qquad (\phi \cap \cF)(\cE) \coloneqq \phi(\cE \otimes \cF).
+  \end{equation}
+  This is well-defined since $I^\circ(\fF_\phi)$ is an ideal.
+
+\item A $\sT$-equivariant morphism $f\colon \fX \to \fY$ induces a
+  functorial pushforward
+  \begin{equation} \label{eq:k-homology-pushforward}
+    f_*\colon \bK^\sT_\circ(\fX) \to \bK^\sT_\circ(\fY), \qquad (f_*\phi)(\cE) \coloneqq \phi(f^*\cE)
+  \end{equation}
+  which satisfies the {\it push-pull} formula
+  \[ f_*(\phi) \cap E = f_*(\phi \cap f^*E), \qquad \phi \in \bK_\circ^\sT(\fX), \; E \in K^\circ_\sT(\fY). \]
+
+\item A proper and representable $\sT$-equivariant morphism $f\colon
+  \fX \to \fY$ of finite Tor-amplitude induces a functorial pullback
+  \begin{equation} \label{eq:k-homology-pullback}
+    f^*\colon \bK^\sT_\circ(\fY) \to \bK^\sT_\circ(\fX), \qquad (f^*\phi)(\cE) \coloneqq \phi(f_*\cE),
+  \end{equation}
+  which respects cap product, i.e.
+  \[ f^*\phi \cap f^*E = f^*(\phi \cap E), \qquad \phi \in \bK_\circ^\sT(\fY), \; E \in K^\circ_\sT(\fY). \]
+
+\item There is an external tensor product
+  \begin{equation} \label{eq:k-homology-boxtimes}
+    \boxtimes\colon \bK_\circ^\sT(\fX) \otimes \bK_\circ^\sT(\fY) \to \bK_\circ^\sT(\fX \times \fY), \qquad (\phi \boxtimes \psi)_S \coloneqq \psi_S \circ \phi_{\fY \times S}.
+  \end{equation}
+\end{itemize}
+All these operations are homomorphisms of $\bk_\sT$-modules.
+
+\subsubsection{}
+
+\begin{definition} \label{def:k-homology-theory}
+  View $\bK_\circ^\sT(-)$
+  (Definition~\ref{def:operational-k-homology}) as a covariant functor
+  from $\cat{Art}_\sT$ into $\bk_\sT$-modules via
+  \eqref{eq:k-homology-pushforward}. A {\it $\sT$-equivariant
+    operational K-homology theory} $\bfK_\circ^\sT(-) =
+  \bfK_\circ^\sT(-)$ is a sub-functor
+  \[ \bfK_\circ^\sT(-) \subset \bK_\circ^\sT(-) \]
+  which is closed under the cap product \eqref{eq:k-homology-cap}, the
+  pullback \eqref{eq:k-homology-pullback}, and the external tensor
+  product \eqref{eq:k-homology-boxtimes}. Similarly, use
+  $\bK_\circ^\sT(-)_{\loc}$ to define the notion of {\it localized}
+  K-homology theory.
+
+  We say $\bfK_\circ^\sT(-)$ is a {\it commutative} K-homology theory
+  (see \cite[\S 2.2]{Fulton1981}) if for any $\fX, \fX' \in
+  \cat{Art}_\sT$ and $\phi \in \bfK_\circ^\sT(\fX)$ and $\psi \in
+  \bfK_\circ^\sT(\fX')$,
+  \[ \phi \boxtimes \psi = \psi \boxtimes \phi. \]
+\end{definition}
+
+\subsubsection{}
+
+\begin{definition} \label{def:supported-on}
+  Let $\bfK_\circ^\sT(-)$ be a K-homology theory. An element $\phi \in
+  \bfK_\circ^\sT(\fX)$ is {\it supported on} a $\sT$-invariant
+  substack $\iota\colon \fX' \hookrightarrow \fX$ if there exists
+  $\phi' \in \bfK_\circ^\sT(\fX')$ such that
+  \[ \iota_* \phi' = \phi. \]
+  As for usual homology class or for sheaves, we often omit $\iota_*$
+  and simply write $\phi' = \phi$.
+\end{definition}
+
+\subsubsection{}
+
+\begin{definition} \label{def:concrete-k-homology}
+  Here is the ``concrete'' K-homology theory we will use throughout
+  this paper. Define $K_\circ^\sT(\fX)_{\loc}$ to be the set of all
+  triples $\phi = (Z_\phi, \fix_\phi, \cF_\phi)$ where:
+  \begin{itemize}
+  \item $Z_\phi$ is a proper algebraic space with the resolution
+    property;
+  \item $\fix_\phi\colon Z_\phi \to \fX$ is a $\sT$-equivariant
+    morphism for the trivial $\sT$-action on $Z_\phi$;
+  \item $\cF_\phi \in K_\sT(Z_\phi)_{\loc}$ is a K-theory element.
+  \end{itemize}
+  Equip it with the group operation where $\fix_{\phi+\psi}$ is the
+  obvious map from $Z_{\phi+\psi} \coloneqq Z_\phi \sqcup Z_\psi$ and
+  $\cF_{\phi+\psi} \coloneqq \cF_\phi + \cF_\psi$. For the remainder
+  of this paper, $K_\circ^\sT(\fX)_{\loc}$ will denote its image
+  inside $\bK_\circ^\sT(\fX)_{\loc}$, defined by the following
+  Proposition~\ref{prop:actual-k-homology}. 
+\end{definition}
+
+\subsubsection{}
+
+\begin{proposition}[{\cite[Propositions 2.2.10, 2.3.5]{liu_eq_k_theoretic_va_and_wc}}] \label{prop:actual-k-homology}
+  $K_\circ^\sT(-)_{\loc}$ defines a localized commutative K-homology
+  theory. Furthermore, for the trivial $\sT$-action,
+  \begin{align}
+    K_\circ^\sT(\pt)_{\loc} &= \bK_\circ^\sT(\pt)_{\loc} = \bk_{\sT,\loc}, \nonumber \\
+    K_\circ^\sT([\pt/\bC^\times])_{\loc} &= \bK_\circ^\sT([\pt/\bC^\times])_{\loc} = \bk_{\sT,\loc}[\xi], \label{eq:k-homology-BGm}
+  \end{align}
+  where if $K([\pt/\bC^\times]) = \bZ[s^\pm]$ then $\xi^k(s^n) =
+  (-1)^k \binom{n}{k}$.
+\end{proposition}
+
+\begin{proof}[Proof sketch.]
+  Let $\phi = (Z_\phi, \fix_\phi, \cF_\phi) \in
+  K_\circ^\sT(\fX)_{\loc}$. Given a base $S \in \cat{Art}_\sT$, define
+  \begin{align}
+    \phi_S\colon K^\circ_\sT(\fX \times S)_{\loc} &\to K^\circ_\sT(S)_{\loc} \nonumber \\
+    \cE &\mapsto (\pi_S)_*(\pi_Z^*\cF_\phi \otimes (\fix_\phi \times \id)^*(\cE)) \label{eq:actual-k-homology-elements}
+  \end{align}
+  where $\pi_Z$ and $\pi_S$ are the projections from $Z_\phi \times S$
+  to the $Z_\phi$ and $S$ factors respectively. Since both
+  $\pi_Z^*\cF_\phi$ and $(\fix_\phi \times \id)^*\cE$ are flat with
+  respect to $\pi_S$, the output of $\phi_S$ indeed defines an element
+  of $K^\circ_\sT(S)_{\loc}$. Some straightforward base change
+  formulas show that $\{\phi_S\}_S$ defines an element of
+  $\bK_\circ^\sT(\fX)_{\loc}$; in particular, the finiteness axiom
+  follows from Lemma~\ref{lem:k-theory-finiteness}.
+
+  The verification that $K_\circ^\sT(-)_{\loc}$ is closed under cap
+  product, pushforward, pullback, and external tensor is
+  straightforward. Note that the product of two algebraic spaces with
+  the resolution property still has the resolution property
+  \cite{Totaro2004, Gross2017}.
+
+  To compute $\bK_\circ^\sT(\fX)$ for $\fX = \pt$ and
+  $[\pt/\bC^\times]$, it suffices by the naturality axiom to compute
+  the sub-module of $\Hom_{\bZ}(K^\circ(\fX), \bZ)$ consisting of
+  elements satisfying the finiteness axiom. This is easy since
+  $K^\circ([\pt/G]) = R(G)$ is the representation ring of $G$. To show
+  that $K_\circ^\sT(\fX) = \bK_\circ^\sT(\fX)$, it then suffices to
+  verify that all elements in $\bK_\circ^\sT(\fX)$ may be written in
+  the form \eqref{eq:actual-k-homology-elements}. Explicitly,
+  \[ (\xi^k_S)^\sT = (-1)^k (\pi_S)_*\left(\pi_Z^*\cO_{\bP^k}(-k) \otimes (\fix \times \id)^*(-)\right) \]
+  where $Z \coloneqq \bP^k$ and $\fix\colon Z = (\bC^{k+1} \setminus
+  \{0\})/\bC^\times \hookrightarrow [\bC^{k+1}/\bC^\times] \to
+  [\pt/\bC^\times]$ is the natural open embedding followed by
+  projection.
+\end{proof}
+
+Note that \eqref{eq:k-homology-BGm} agrees with the topological
+K-homology of the topological realization $B\bC^\times =
+\bC\bP^\infty$ \cite[\S II.4]{Adams1974}.
+
+\subsubsection{}
+\label{sec:universal-invariants-shorthand}
+
+It is clear from the proof of Proposition~\ref{prop:actual-k-homology}
+that we view an element $\phi = (Z_\phi, \fix_\phi, \cF_\phi) \in
+K_\circ^\sT(\fX)_{\loc}$ as an operator
+\[ \phi = \chi\left(Z_\phi, \cF_\phi \otimes \fix_\phi^*(-)\right)\colon K_\sT^\circ(\fX)_{\loc} \to \bk_{\sT,\loc} \]
+which behaves well with respect to base change. Hence we adopt this
+shorthand notation for elements in $K_\circ^\sT(-)$, cf.
+\S\ref{sec:k-homology-shorthand}. For instance, given $\psi = (Z_\psi,
+\fix_\psi, \cF_\psi) \in K_\circ^\sT(\fX)_{\loc}$,
+\begin{equation} \label{eq:universal-invariants-tensor-product}
+  \phi \boxtimes \psi = \chi\left(Z_\phi \times Z_\psi, \left(\cF_\phi \boxtimes \cF_\psi\right) \otimes \left(\fix_\phi \times \fix_\psi\right)^*(-)\right).
+\end{equation}
+
+\subsubsection{}
+
+\begin{remark} \label{rem:cohomology-theory}
+  More generally, our wall-crossing framework only requires a pair of
+  functors $F_*^\sT(-)$ (homology) and $F^*_\sT(-)$ (cohomology), and
+  a pairing $F_*^\sT(X) \otimes F^*_\sT(X) \to F^*_\sT(\pt)$ on
+  algebraic spaces $X \in \cat{Art}_\sT$. The cohomology functor
+  $F^*_\sT(-)$ must have analogues of all the properties of
+  $K_\sT^\circ(-)$ given in \S\ref{sec:k-theory}. In particular, it
+  must have Euler classes, a residue map, and a projective bundle
+  formula. The homology functor $F_*^\sT(-)$ must be commutative
+  (Definition~\ref{def:k-homology-theory}) and satisfy the analogue of
+  \eqref{eq:k-homology-BGm} along with all the properties given in
+  this subsection. A suitable $F_*^\sT(-)$ may always be constructed
+  from $F^*_\sT(-)$ in an ``operational'' manner, as in
+  Definition~\ref{def:concrete-k-homology} or
+  Definition~\ref{def:homology-theory-operational} below.
+
+  In \S\ref{sec:cohomological-version}, we explain how to take
+  $F^*_\sT(-)$ to be {\it operational Chow cohomology}, and
+  $F_*^\sT(-)$ to be its operational dual. See also
+  Remark~\ref{rem:khan-homology}.
+\end{remark}
+
+\subsection{Monoidal stacks and vertex algebras}
+\label{sec:vertex-algebra}
+
+\subsubsection{}
+\label{sec:series-rings}
+
+In this subsection, we review a symmetrized version of the
+constructions of \cite{liu_eq_k_theoretic_va_and_wc}. For formal
+variables $z_1, \ldots, z_m$ and a $\bk_\sT$-module $M$, define
+\begin{equation} \label{eq:equivariant-polynomial-ring}
+  M\left[(1 - z_1 \cdots z_m)^{-1}\right]_\sT \coloneqq M\left[(1 - t^\mu z_1^{i_1} \cdots z_m^{i_m})^{-1} : \begin{array}{c} \mu \in \Char(\sT) \\ i_1,\ldots,i_m \in \bZ \setminus \{0\}\end{array}\right]
+\end{equation}
+Similarly define $M[(1-z_1\cdots z_m)^\pm]_\sT$. In the case of
+multiple ``generators'', we use the usual convention for polynomial
+rings that, for instance,
+\[ M\left[(1 - z)^{-1}, (1 - w)^{-1}\right]_\sT \coloneqq M\left[(1 - z)^{-1}\right]_\sT\left[(1 - w)^{-1}\right]_\sT \]
+for variables $z, w$. In the case of a single variable $z$, let
+\[ M\lseries*{1 - z}_{\sT} \coloneqq M\pseries*{1-z}\left[(1 - z)^{-1}\right]_\sT. \]
+Finally, define $M[(1 - z_1 \cdots z_m)^{-1}]_\sT^{(1)}$ by replacing
+$\bZ \setminus \{0\}$ in \eqref{eq:equivariant-polynomial-ring} with
+$\{1, -1\}$. This also defines $M[(1 - z_1 \cdots z_m)^\pm]_\sT^{(1)}$
+and $M\lseries{1-z}_\sT^{(1)}$.
+
+If $M$ is a ring, then all these modules are also rings under the
+usual multiplication of polynomials and power series.
+
+\subsubsection{}
+
+\begin{definition} \label{def:expansion}
+  For two formal variables $z$ and $w$, the {\it (multiplicative)
+    expansion}
+  \[ \iota_{z,w}\colon \bZ\left[(1 - zw)^\pm\right] \hookrightarrow \bZ\left[(1-w)^\pm\right]\pseries*{1 - z} \]
+  is the injective ring homomorphism given by
+  \begin{align*}
+    \iota_{z,w}(1 - zw)^k
+    &\coloneqq \left((1-z) + (1-w) - (1-z)(1-w)\right)^k \\
+    &= (1-w)^k \left(1 - (1-z)(1 - (1-w)^{-1})\right)^k.
+  \end{align*}
+  Note that $1 - (1-z)(1 - (1-w)^{-1})$ is invertible, so this is
+  well-defined for all $k \in \bZ$. The {\it (multiplicative)
+    equivariant expansion}
+  \[ \iota_{z,w}^\sT\colon \bk_\sT\left[(1 - zw)^\pm\right]_\sT \to \bk_\sT\left[(1-w)^\pm\right]_\sT\pseries*{1-z}. \]
+  is the $\bk_\sT$-algebra homomorphism given by applying the
+  expansion
+  \[ \iota_{z^i,t^\mu w^j}\colon \bk_\sT\left[(1 - t^\mu z^i w^j)^\pm\right] \to \bk_\sT\left[(1 - t^\mu w^j)^\pm\right]\pseries*{1 - z^i} \]
+  to the monomial $(1 - t^\mu z^i w^j)^k$, and using the isomorphism
+  $\bZ\pseries{1-z^{-1}} \cong \bZ\pseries{1-z}$ as necessary.
+\end{definition}
+
+\subsubsection{}
+
+\begin{definition} \label{def:multiplicative-vertex-algebra}
+  A {\it $\sT$-equivariant multiplicative vertex algebra} is
+  the data of:
+  \begin{enumerate}[label = (\roman*)]
+  \item a $\bk_\sT$-module $V$ of {\it states} with a distinguished
+    vacuum vector $\vac \in V$;
+  \item a multiplicative {\it translation operator} $D(z)
+    \in \End(V)\pseries*{1 - z}$, i.e. $D(z)D(w) = D(zw)$;
+  \item a {\it vertex product} $Y(-, z)\colon V \otimes V \to
+    V\lseries{1-z}_\sT$.
+  \end{enumerate}
+  This data must satisfy the following axioms:
+  \begin{enumerate}[label = (\alph*)]
+  \item (vacuum) $Y(\vac, z) = \id$ and $Y(a, z)\vac \in V\pseries{1 -
+    z}$ with $Y(a,1)\vac = a$;
+  \item (skew symmetry) $Y(a, z)b = D(z) Y(b, z^{-1}) a$;
+  \item (weak associativity) $Y(Y(a,z) b, w) \equiv Y(a, zw) Y(b, w)$,
+    where $\equiv$ means that when applied to any $c \in V$, both
+    sides are equivariant expansions of the same element in
+    \begin{equation} \label{eq:mvoa-ope-ring}
+      V\pseries*{1 - z, 1 - w}\left[(1 - z)^{-1}, (1 - w)^{-1}, (1 - zw)^{-1}\right]_{\sT}.
+    \end{equation}
+  \end{enumerate}
+  A {\it morphism} $f\colon (V, \vac, D, Y) \to (V', \vac', D', Y')$
+  of two such vertex algebras is a homomorphism $f\colon V \to V'$ of
+  $\bk_\sT$-modules such that
+  \[ f(\vac) = \vac', \qquad f \circ D = D' \circ f, \qquad f \circ Y = Y' \circ (f \otimes f). \]
+\end{definition}
+
+\subsubsection{}
+
+\begin{definition} \label{def:graded-monoidal-stack}
+  A {\it graded monoidal $\sT$-stack with symmetric bilinear element} is the
+  data of:
+  \begin{enumerate}[label = (\roman*)]
+  \item an Artin stack $\fM = \bigsqcup_\alpha \fM_\alpha$, where
+    $\alpha$ ranges over an additive monoid and the torus $\sT$ acts
+    on each $\fM_\alpha$;
+  \item for every $\alpha$ and $\beta$, $\sT$-equivariant morphisms
+    \begin{align*}
+      &\Phi_{\alpha,\beta}\colon \fM_\alpha \times \fM_\beta \to \fM_{\alpha+\beta}, \\
+      &\Psi_\alpha \colon [\pt/\bC^\times] \times \fM_\alpha \to \fM_\alpha,
+    \end{align*}
+    and elements $\scE_{\alpha,\beta} \in K_\sT^\circ(\fM_\alpha \times
+    \fM_\beta)$.
+  \end{enumerate}
+  This data must satisfy the following axioms, for all $\alpha$ and
+  $\beta$.
+  \begin{enumerate}[label = (\alph*)]
+  \item (Identity) $\fM_0 = *$ consists of a single point.
+  \item ($\Phi$ is monoidal) $\Phi_{0,\alpha} = \id = \Phi_{\alpha,0}$
+    and $\Phi_{\alpha,\beta+\gamma} \circ (\id \times
+    \Phi_{\beta,\gamma} \times \id) = \Phi_{\alpha+\beta,\gamma} \circ
+    (\Phi_{\alpha,\beta} \times \id)$.
+  \item ($\Psi$ is $[\pt/\bC^\times]$-action) Define $\Omega\colon
+    [\pt/\bC^\times]^2 \to [\pt/\bC^\times]$ using multiplication on
+    on $\bC^\times$. Then
+    \begin{align*}
+      \Psi_{\alpha+\beta} \circ (\id \times \Phi_{\alpha,\beta}) &= \Phi_{\alpha,\beta} \circ (\Psi_\alpha^{(12)}, \Psi_\alpha^{(13)}) \\
+      \Psi_\alpha \circ (\id \times \Psi_\alpha) &= \Psi_\alpha \circ (\Omega \times \id)
+    \end{align*}
+    where superscripts $(ij)$ mean to act on the $i$-th and $j$-th
+    factors.
+  \item ($\scE_{\alpha,\beta}$ is bilinear) Let $\cL_{[\pt/\bC^\times]}
+    \in K_\sT([\pt/\bC^\times])$ be the weight-$1$ representation.
+    Then
+    \begin{equation} \label{eq:mVOA-bilinear-complex-conditions}
+      \begin{alignedat}{2}
+        (\Phi_{\alpha,\beta} \times \id)^*(\scE_{\alpha+\beta,\gamma}) &= \scE_{\alpha,\gamma} \oplus \scE_{\beta,\gamma}, \qquad & (\Psi_\alpha \times \id)^*(\scE_{\alpha,\beta}) &= \cL^\vee \boxtimes \scE_{\alpha,\beta}, \\
+        (\id \times \Phi_{\beta,\gamma})^*(\scE_{\alpha,\beta+\gamma}) &= \scE_{\alpha,\beta} \oplus \scE_{\alpha,\gamma}, \qquad & (\id \times \Psi_\beta)^*(\scE_{\alpha,\beta}) &= \cL \boxtimes \scE_{\alpha,\beta}.
+      \end{alignedat}
+    \end{equation}
+    Some obvious pullbacks along projections to various factors have
+    been omitted.
+  \end{enumerate}
+  We say that the bilinear element is {\it $\kappa$-symmetric} (cf.
+  Definition~\ref{def:obstruction-theory}) if:
+  \begin{enumerate}[resume, label = (\alph*)]
+  \item ($\scE_{\alpha,\beta}$ is $\kappa$-symmetric) If $(12)\colon
+    \fM_\beta \times \fM_\alpha \to \fM_\alpha \times \fM_\beta$ swaps
+    the two factors, then
+    \[ \scE_{\beta,\alpha} = -\kappa^{-1} \otimes (12)^*\scE_{\alpha,\beta}^\vee. \]
+  \end{enumerate}
+  A {\it morphism} $f\colon (\fM, \Phi, \Psi, \scE) \to (\fM', \Phi',
+  \Psi', \scE')$ of two graded monoidal stacks with (symmetric)
+  bilinear elements is a collection of morphisms $f_\alpha\colon
+  \fM_\alpha \to \fM'_\alpha$ in $\cat{Art}_\sT$, for every $\alpha$,
+  such that
+  \[ \Phi'_{\alpha,\beta} \circ (f_\alpha \times f_\beta) = f_{\alpha+\beta} \Phi_{\alpha,\beta}, \qquad \Psi'_\alpha \circ f_\alpha = f_\alpha \circ \Psi_\alpha, \qquad (f_\alpha \times f_\beta)^*\scE_{\alpha,\beta} = \scE'_{\alpha,\beta}. \]
+\end{definition}
+
+\subsubsection{}
+
+\begin{definition} \label{def:degree-map}
+  Let the rigidification $\Pi\colon \fX \to \fX^\pl$ be a $\sT$-equivariant
+  $\bC^\times$-gerbe. Then there is a natural $\sT$-equivariant map
+  \[ \Psi\colon [\pt/\bC^\times] \times \fX \to \fX \]
+  given by $(\pt, x) \mapsto x$ on $\bC$-points and $(\lambda, f)
+  \mapsto (\lambda \cdot \id_x) \circ f$ on the associated stabilizer
+  groups. It induces a {\it degree operator}
+  \[ z^{\deg}\colon K_\sT^\circ(\fX) \xrightarrow{\Psi^*} K_\sT^\circ([\pt/\bC^\times] \times \fX) \cong K_\sT^\circ(\fX)[z^\pm] \]
+  where we identify $K_\sT^\circ([\pt/\bC^\times]) =
+  K_\sT([\pt/\bC^\times]) = \bk_\sT[z^\pm]$. If $\fX = \prod_i \fX_i$
+  is a product of such $\bC^\times$-gerbes, we write $z^{\deg_i}$ for
+  the operator defined by acting on the $i$-th factor by $\Psi^*$.
+  Note that, by construction,
+  \begin{equation} \label{eq:degree-map-pl-stack}
+    z^{\deg} \Pi^*\cE = \Pi^*\cE, \qquad \cE \in K_\sT^\circ(\fX^\pl).
+  \end{equation}
+\end{definition}
+
+\subsubsection{}
+
+\begin{theorem}[{\cite[Theorem 3.3.5]{liu_eq_k_theoretic_va_and_wc}}] \label{thm:mVOA-monoidal-stack}
+  Let $\fM = \bigsqcup_\alpha \fM_\alpha$ be a graded monoidal
+  $\sT$-stack with $\kappa$-symmetric bilinear elements
+  $\scE_{\alpha,\beta}$. Let $\bfK_\circ^{\tilde\sT}(-)$ be a
+  commutative K-homology theory such that
+  $\bfK^{\tilde\sT}_\circ([*/G]) = \bK^{\tilde\sT}_\circ([*/G])$ for
+  $G = 1$ and $G = \bC^\times$. Then
+  \[ \bfK^{\tilde\sT}_\circ(\fM) \coloneqq \bigoplus_\alpha \bfK^{\tilde\sT}_\circ(\fM_\alpha) \]
+  has the structure of a $\tilde\sT$-equivariant multiplicative vertex
+  algebra.
+  \begin{itemize}
+  \item The vacuum $\vac \in \bfK_\circ^{\tilde\sT}(\fM_0)$ is given by
+    the identity map $\bk_{\tilde\sT} \to \bk_{\tilde\sT}$.
+
+  \item The translation operator is
+    \[ D(z)\phi \coloneqq \sum_{k \ge 0} (1-z)^k \Psi_*\left(\xi^k \boxtimes \phi\right) \in \bfK_\circ^{\tilde\sT}(\fM)\pseries{1-z}, \]
+    where $\bfK_\circ^{\tilde\sT}([\pt/\bC^\times]) =
+    \bk_{\tilde\sT}[\xi]$ as in Proposition~\ref{prop:actual-k-homology}.
+    Explicitly, $(D(z)\phi)(\cE) = \phi(z^{\deg} \cE)$ where
+    $z^{\deg}$ is the degree operator associated to $\Psi$
+    (Definition~\ref{def:degree-map}).
+
+  \item The vertex product is given on $\phi \in
+    \bfK^{\tilde\sT}_\circ(\fM_\alpha)$ and $\psi \in
+    \bfK^{\tilde\sT}_\circ(\fM_\beta)$ by
+    \begin{equation} \label{eq:monoidal-stack-vertex-product}
+      \begin{aligned}
+        Y(\phi, z) \psi
+        &\coloneqq (\Phi_{\alpha,\beta})_* (D(z) \times \id) \left((\phi \boxtimes \psi) \cap \hat\Theta_{\alpha,\beta}(z)\right) \\
+        K^\circ_\sT(\fM_{\alpha+\beta}) \ni \cE
+        &\mapsto (\phi \boxtimes \psi)\left(\hat\Theta_{\alpha,\beta}(z) \otimes z^{\deg_1} \Phi_{\alpha,\beta}^* \cE \right) \in \bk_{\tilde\sT}[(1-z)^\pm]_\sT^{(1)},
+      \end{aligned}
+    \end{equation}
+    where (see \S\ref{sec:monoidal-stack-vertex-product-well-defined}
+    for details)
+    \begin{equation} \label{eq:mVOA-theta}
+      \hat\Theta_{\alpha,\beta}(z) \coloneqq \hat\se_{z^{-1}}\left(\scE_{\alpha,\beta}\right) \otimes \hat\se_{z}\left((12)^*\scE_{\beta,\alpha}\right).
+    \end{equation}
+  \end{itemize}
+  Furthermore, this construction is functorial: if $f\colon \fM \to
+  \fM'$ is a morphism of graded monoidal $\sT$-stacks with symmetric
+  bilinear elements, then
+  \[ f_*\colon \bfK_\circ^{\tilde\sT}(\fM) \to \bfK_\circ^{\tilde\sT}(\fM') \]
+  is a morphism of $\tilde\sT$-equivariant multiplicative vertex
+  algebras.
+\end{theorem}
+
+This theorem, as well as the contents of the remainder of this
+subsection, continue to hold with localized K-homology theories. By
+Proposition~\ref{prop:actual-k-homology}, the ``concrete'' K-homology
+theory $K_\circ^{\tilde\sT}(-)_{\loc}$ satisfies the conditions of
+this theorem.
+
+\begin{proof}[Proof sketch.]
+  All vertex algebra axioms, as well as functoriality, follow
+  completely formally from this and the graded monoidal structure of
+  $\fM$, and the easy algebraic exercise that
+  \[ (w^{\deg} \times \id)\hat\Theta(z) = \iota_{w,z}^{\tilde\sT}\hat\Theta(wz). \]
+  Note that \cite[Theorem 3.3.5]{liu_eq_k_theoretic_va_and_wc} uses
+  $\se$ (and $\sT$) instead of $\hat\se$ (and $\tilde\sT$) in
+  \eqref{eq:mVOA-theta}, but this makes no difference in the
+  verification of the axioms.
+\end{proof}
+
+\subsubsection{}
+\label{sec:monoidal-stack-vertex-product-well-defined}
+
+The formula \eqref{eq:mVOA-theta} is not well-defined, as written.
+Instead, in \eqref{eq:monoidal-stack-vertex-product}, we {\it define}
+\[ (\phi \boxtimes \psi) \cap \hat\Theta_{\alpha,\beta}(z) \coloneqq \fix_*\left[(\phi^\sT \boxtimes \psi^\sT) \cap \fix^*\hat\Theta_{\alpha,\beta}(z)\right] \]
+where $\fix$ denotes $\fix_{\phi \boxtimes \psi}\colon \fF \to
+\fM_\alpha \times \fM_\beta$ from the equivariant localization axiom
+for the K-homology element $\phi \boxtimes \psi$. On the right hand
+side, since $\fF$ is an algebraic space with trivial
+$\tilde\sT$-action and the resolution property, the K-theoretic Euler
+classes in
+\begin{equation} \label{eq:Theta-on-fixed-locus}
+  \fix^*\hat\Theta_{\alpha,\beta}(z) \coloneqq \hat\se_{z^{-1}}\left(\fix^*\scE_{\alpha,\beta}\right) \otimes \hat\se_{z}\left(\fix^* (12)^*\scE_{\beta,\alpha}\right) \in K_0(\cat{Vect}_{\tilde\sT}(\fF))[z^\pm]\pseries*{(1 - z^\pm t^\mu)^{-1}}
+\end{equation}
+are well-defined. (No square root of $z$ is required in
+\eqref{eq:Theta-on-fixed-locus} because $\rank \scE_{\alpha,\beta} =
+-\rank \scE_{\beta,\alpha}$.) Finally, from
+\eqref{eq:k-theoretic-inverse-chern-root}, the degree-$N$ terms in
+this power series ring are elements in $K^\circ(\fF)^{\otimes (N-K)}$
+for some constant $K$ independent of $N$. Since
+\[ (\phi^\sT \boxtimes \psi^\sT)_S(I^\circ(\fF \times S)^{\otimes (N-K)}) = 0 \qquad \forall N \gg 0 \]
+by the finiteness axiom for $\phi \boxtimes \psi$, it follows that
+\[ (\phi^\sT \boxtimes \psi^\sT) \cap \fix^*\hat\Theta_{\alpha,\beta}(z) \in \bfK_\circ^{\tilde\sT}(\fF)[(1-z)^\pm]_\sT^{(1)}. \]
+
+\subsubsection{}
+
+\begin{definition} \label{def:pl-groups}
+  Given a $\sT$-equivariant multiplicative vertex algebra $(V, \vac,
+  D, Y)$, let $\im(1 - D(z)) \subset V$ denote the
+  $\bk_\sT$-submodule generated by the coefficients of
+  \[ (1 - D(z))a \in V\pseries*{1-z} \]
+  for all $a \in V$, and define
+  \[ V^\pl \coloneqq V / \im(1 - D(z)). \]
+\end{definition}
+
+\subsubsection{}
+
+\begin{lemma} \label{lem:k-homology-pl}
+  The morphism $\Pi_\alpha^\pl\colon \fM_\alpha \to \fM_\alpha^\pl$
+  induces
+  \[ (\Pi_\alpha^\pl)_*\colon \bfK_\circ^{\tilde\sT}(\fM_\alpha)^\pl \to \bfK_\circ^{\tilde\sT}(\fM_\alpha^\pl). \]
+  If $\Pi_\alpha^\pl$ admits a section $I_\alpha$, then this is an
+  isomorphism of $\bk_\sT$-modules with inverse $(I_\alpha)_*$.
+\end{lemma}
+
+Note that $\Pi_\alpha^\pl$ admits a section if and only if it is a
+trivial $[\pt/\bC^\times]$-bundle, i.e. $\fM_\alpha = \fM_\alpha^\pl
+\times [\pt/\bC^\times]$ \cite[Lemma 3.21]{Laumon2000}.
+
+This lemma will be how we relate abstract invariants in
+$K_\circ^{\tilde\sT}(\fM_\alpha)^\pl_{\loc}$ with enumerative
+invariants in $K_\circ^{\tilde\sT}(\fM_\alpha^\pl)_{\loc}$.
+
+\begin{proof}
+  It suffices to check that $(\Pi_\alpha^\pl)_* \im(1 - D(z)) = 0$.
+  This follows from \eqref{eq:degree-map-pl-stack}. See \cite[Lemma
+    3.3.17]{liu_eq_k_theoretic_va_and_wc} for details.
+\end{proof}
+
+\subsubsection{}
+
+\begin{lemma} \label{lem:pl-group-functoriality}
+  Let $f\colon \fM \to \fM'$ be a morphism of graded monoidal
+  $\sT$-stacks.
+  \begin{enumerate}[label = (\roman*)]
+  \item The degree operator $z^{\deg}$ commutes with $f^*\colon
+    K^\circ_\sT(\fM') \to K^\circ_\sT(\fM)$.
+  \item The translation operator $D(z)$ commutes with $f_*\colon
+    \bfK_\circ^\sT(\fM) \to \bfK_\circ^\sT(\fM')$.
+  \end{enumerate}
+  Consequently $f_*$ induces a map $f_*\colon \bfK_\circ^\sT(\fM)^\pl
+  \to \bfK_\circ^\sT(\fM')^\pl$ of $\bk_\sT$-modules.
+\end{lemma}
+
+\begin{proof}
+  Straightforward, since $z^{\deg}$ is defined by a pullback and
+  pullbacks are functorial.
+\end{proof}
+
+\subsubsection{}
+
+\begin{theorem}[{\cite[Theorem 3.2.13]{liu_eq_k_theoretic_va_and_wc}}] \label{thm:mVOA-monoidal-stack-lie-algebra}
+  The multiplicative vertex algebra structure on
+  $\bfK_\circ^{\tilde\sT}(\fM)$ induces a Lie algebra structure on
+  $\bfK_\circ^{\tilde\sT}(\fM)^\pl$, with Lie bracket given by
+  \begin{align} 
+    (\kappa^{-\frac{1}{2}} - \kappa^{\frac{1}{2}}) \cdot [\phi, \psi](\cE)
+    &\coloneqq \rho_{K,z} \left(Y(\tilde\phi, z)\tilde \psi\right)(\cE) \nonumber \\
+    &= \rho_{K,z} \left[ (\tilde\phi \boxtimes \tilde\psi)\left(\hat\Theta_{\alpha,\beta}(z) \otimes z^{\deg_1} \Phi_{\alpha,\beta}^*\cE\right)\right] \label{eq:monoidal-stack-lie-bracket}
+  \end{align}
+  for $\phi \in \bfK_\circ^{\tilde\sT}(\fM_\alpha)^\pl$ and $\psi \in
+  \bfK_\circ^{\tilde\sT}(\fM_\beta)^\pl$, and $\tilde\phi \in
+  \bfK_\circ^{\tilde\sT}(\fM_\alpha)$ and $\tilde\psi \in
+  \bfK_\circ^{\tilde\sT}(\fM_\beta)$ are any lifts of $\phi$ and
+  $\psi$ respectively.
+\end{theorem}
+
+\begin{proof}[Proof sketch.]
+  While $Y(\tilde\phi, z)\tilde\psi$ may involve power series in
+  $1-z$, it becomes a rational function of $z$ upon application to any
+  given K-theory class. Hence $\rho_{K,z}$ may be applied. Then
+  \eqref{eq:monoidal-stack-lie-bracket} produces a bilinear operation
+  \[ [-, -]\colon \bfK_\circ^{\tilde\sT}(\fM) \otimes \bfK_\circ^{\tilde\sT}(\fM) \to \bfK_\circ^{\tilde\sT}(\fM) \]
+  which one can check preserves the submodule $\im(1 - D(z))$. Hence
+  $[-, -]$ induces a bilinear operation on
+  $\bfK_\circ^{\tilde\sT}(\fM)^\pl$. Finally, the anti-symmetry and
+  Jacobi identities for $[-, -]$ follow from skew symmetry and weak
+  associativity for the vertex algebra.
+\end{proof}
+
+\subsubsection{}
+
+\begin{proposition}[Rigidity] \label{prop:rigidity}
+  For any $\phi \in \bfK_\circ^{\tilde\sT}(\fM_\alpha)^\pl$ and $\psi
+  \in \bfK_\circ^{\tilde\sT}(\fM_\beta)^\pl$
+  \[ [\phi, \psi](\cO) = (\phi \boxtimes \psi)\left(\left[\rank \scE_{\alpha,\beta}\right]_\kappa \cdot (\cO \boxtimes \cO)\right) \]
+  where $[n]_\kappa$ is the quantum integer from
+  \eqref{eq:quantum-integer}.
+\end{proposition}
+
+In general, $\rank \scE_{\alpha,\beta}$ may not be a constant function
+on $\fM_\alpha \times \fM_\beta$. In practice, it is, in which case we
+denote it by $\chi(\alpha, \beta)$ and we may write
+\[ (\phi \boxtimes \psi)\left(\left[\rank \scE_{\alpha,\beta}\right]_\kappa\right) = [\chi(\alpha,\beta)]_\kappa \phi(\cO) \psi(\cO). \]
+
+\begin{proof}
+  Plug $\cE = \cO$ into the formula
+  \eqref{eq:monoidal-stack-lie-bracket} for the Lie bracket. Since
+  $\Phi_{\alpha,\beta}^*\cO = \cO \boxtimes \cO$ and $z^{\deg}\cO =
+  \cO$, it suffices to show that
+  \[ \rho_K \fix^*\hat\Theta_{\alpha,\beta}(z) = (-1)^{-\rank \fix^*\scE_{\alpha,\beta}} \left(\kappa^{\frac{1}{2} \rank \fix^*\scE_{\alpha,\beta}} - \kappa^{-\frac{1}{2} \rank \fix^*\scE_{\alpha,\beta}}\right). \]
+  This is the exact same computation as in the proof of
+  Corollary~\ref{cor:symmetrized-projective-bundle-formula}.
+\end{proof}
+
+\subsection{Auxiliary framed stacks}
+\label{sec:auxiliary-stacks}
+
+\subsubsection{}
+
+\begin{definition}\label{bg:def:framing-functor}
+  A {\it framing functor} for the abelian category $\cat{A}$ is a
+  $\bC$-linear exact functor
+  \[ \Fr\colon \cat{A}^{\Fr} \to \cat{Vect} \]
+  on a full exact $\sT$-invariant subcategory $\cat{A}^{\Fr} \subset
+  \cat{A}$, closed under isomorphisms in $\cat{A}$ and direct summands
+  in $\cat{A}$ (i.e. if $E, F \in \cat{A}$ with $E \oplus F \in
+  \cat{A}^{\Fr}$, then $E, F \in \cat{A}^{\Fr}$), such that:
+  \begin{enumerate}[label=(\alph*)]
+  \item the moduli substack $\fM^{\Fr}_\alpha \subset \fM_\alpha$, of
+    objects in $\cat{A}^{\Fr}$ of class $\alpha$, is open, and $\Fr$
+    induces morphisms of moduli stacks
+    \begin{align*}
+      \fM^{\Fr}_\alpha &\to \bigsqcup_{d \ge 0} [\pt/\GL(d)] \\
+      \fM^{\Fr,\pl}_\alpha &\to \bigsqcup_{d \ge 0} [\pt/\PGL(d)];
+    \end{align*}
+  \item $\Hom(E, E) \to \Hom(\Fr(E), \Fr(E))$ is injective for all $E
+    \in \cat{A}^{\Fr}$, so $\Fr(E) \neq 0$ for $E \neq 0$;
+  \item $\fr(E) \coloneqq \dim \Fr(E)$ depends only on the class
+    $\alpha$ of $E \in \cat{A}^{\Fr}$.
+  \end{enumerate}
+  We usually write $\fr(\alpha)$ instead of $\fr(E)$.
+\end{definition}
+
+\subsubsection{}
+
+\begin{example} \label{ex:framing-functor}
+  Suppose $\cat{A} = \cat{Coh}(X)$ is the abelian category of
+  compactly-supported coherent sheaves on a smooth quasi-projective
+  Calabi--Yau $3$-fold $X$. Let $\cO_X(1)$ denote any very ample line
+  bundle on $X$ and consider the $\bC$-linear functor
+  \[ \Fr_k\colon \cF \mapsto H^0(\cF \otimes \cO_X(k)). \]
+  Let $\cat{A}^{\Fr_k} \subset \cat{A}$ be the full subcategory
+  consisting of objects $\cF$ which are {\it $k$-regular} \cite[\S
+    1.7]{huybrechts_lehn_geom}, i.e. such that $H^i(\cF(k-i)) = 0$ for
+  all $i > 0$. Here are some basic properties of $k$-regularity, for
+  any $k \in \bZ$:
+  \begin{itemize}
+  \item $\cat{A}^{\Fr_k} \subset \cat{A}$ is an exact subcategory;
+  \item the moduli substack $\fM^{\Fr_k} \subset \fM$ parameterizing
+    objects in $\cat{A}^{\Fr_k} \subset \cat{A}$ is an open substack;
+  \item if $\cF$ is $k$-regular then $\cF(k)$ is globally generated,
+    so in particular $\Hom(\cF, \cF) \cong \Hom(\cF(k), \cF(k)) \to
+    \Hom(H^0(\cF(k)), H^0(\cF(k)))$ is injective;
+  \item if $\cF$ is $k$-regular then $H^i(\cF(k)) = 0$ for $i > 0$, so
+    the dimension of $\Fr_k(\cF) = H^0(\cF(k)) = \chi(X, \cF(k))$
+    depends only on the class of $\cF$;
+  \item if $\fS \subset \fM$ is any finite type substack, then there
+    exists $k \gg 0$ such that $\fS \subset \fM^{\Fr_k}$.
+  \end{itemize}
+  Hence $\Fr_k$ is a framing functor that additionally satisfies the
+  condition in
+  Assumption~\ref{assump:semistable-invariants}\ref{assump:it:framing-functor}.
+  We will use (mild modifications of) $\Fr_k$ throughout
+  \S\ref{sec:DT-PT-BS} and \S\ref{sec:VW}.
+\end{example}
+
+\subsubsection{}
+
+\begin{definition} \label{def:auxiliary-stack}
+  Let $Q$ be an acyclic quiver with edges $Q_1$ and vertices $Q_0 =
+  Q_0^f \sqcup Q_0^o$ split into {\it ordinary} vertices
+  $\blackbullet\in Q_0^o$ and {\it framing} vertices $\blacksquare \in
+  Q_0^f$, such that ordinary vertices have no outgoing arrows. Given
+  an abelian category $\cat{A}$ and a tuple
+  \[ \vec\Fr \coloneqq (\Fr_v)_{v \in Q_0^o} \]
+  of framing functors for $\cat{A}$, let
+  $\tilde{\cat{A}}^{Q(\vec\Fr)}$ be the exact category of triples $(E,
+  \vec V, \vec\rho)$ where:
+  \begin{itemize}
+  \item $E \in \cat{A}^{\vec\Fr} \coloneqq \bigcap_{v \in Q_0^o}
+    \cat{A}^{\Fr_v}$;
+  \item $\vec V = (V_v)_{v\in Q_0^f}$ are finite-dimensional vector
+    spaces; set $V_v\coloneqq \Fr_v(E)$ for $v\in Q_0^o$;
+  \item $\vec \rho = (\rho_e)_{e\in Q_1}$ are morphisms $\rho_e\colon
+    V_{t(e)}\to V_{h(e)}$, where $t$ and $h$ denote tail and head.
+  \end{itemize}
+  A morphism $f\colon (E, \vec V, \vec\rho) \to (E', \vec V',
+  \vec\rho')$ in $\cat{A}^{Q(\vec\Fr)}$ is given by a morphism $E \to
+  E'$ in $\cat{A}$, which induces linear maps $f_v\colon \Fr_v(E) \to
+  \Fr_v(E')$ for $v \in Q_0^o$, along with linear maps $f_v\colon V_v
+  \to V'_v$ for $v \in Q_0^f$, such that $f_{t(e)} \circ \rho_e =
+  \rho'_e \circ f_{h(e)}$ for all $e \in Q_1$. The group $\bC^\times$
+  of scaling automorphisms acts diagonally on $(V_v)_{v \in Q_0}$.
+\end{definition}
+
+\subsubsection{}\label{bg:sec:aux-stacks}
+
+A triple $(E, \vec V, \vec\rho)$ has class $(\alpha, \vec d)$ where
+$\alpha$ is the class of $E$ and $\vec d \coloneqq (\dim V_v)_{v \in
+  Q_0^f}$. Let
+\[ \tilde\fM^{Q(\vec\Fr)} = \bigsqcup_{\alpha,\vec d} \tilde\fM^{Q(\vec\Fr)}_{\alpha,\vec d} \]
+be the moduli stack of objects in $\cat{A}^{Q(\vec\Fr)}$. Clearly the
+$\sT$-action lifts from $\fM$ to $\tilde\fM^{Q(\vec\Fr)}$. Let
+$(\cV_v)_{v \in Q_0}$ be the universal bundles for $(V_v)_{v \in
+  Q_0}$, and in particular let $(\cFr_v(\cE))_{v \in Q_0^o}$ denote
+the universal bundles for $(\Fr_v(E))_{v \in Q_0^o}$. Let
+\[ \pi_{\fM^{\vec\Fr}_\alpha}\colon \tilde\fM^{Q(\vec\Fr)}_{\alpha,\vec d} \to \fM^{\vec\Fr}_\alpha \]
+be the forgetful map to the moduli stack $\fM^{\vec\Fr}_\alpha$ of
+objects in $\cat{A}^{\vec\Fr}$ with class $\alpha$. Then
+\[ \tilde\fM^{Q(\vec\Fr)}_{\alpha,\vec d} = \tot\bigg(\bigoplus_{e \in Q_1} \cV_{t(e)}^\vee \otimes \cV_{h(e)}\bigg) \to \fM^{\vec\Fr}_{\alpha} \times \prod_{v \in Q_0^f} [\pt/\GL(d_v)]. \]
+So $\pi_{\fM^{\vec\Fr}_\alpha}$ is smooth. Define the bilinear element
+\begin{equation} \label{eq:framed-stack-forgetful-map-cotangent}
+  \bF^{Q(\vec\Fr)} \coloneqq \sum_{e \in Q_1} \cV^\vee_{t(e)} \boxtimes \cV_{h(e)} - \sum_{v \in Q_0^f} \cV^\vee_v \boxtimes \cV_v \in K_\sT^\circ\left(\tilde\fM^{Q(\vec\Fr)} \times \tilde\fM^{Q(\vec\Fr)}\right).
+\end{equation}
+The restriction of $\bF^{Q(\vec\Fr)}$ to the diagonal is the relative
+tangent complex of $\pi_{\fM^{\vec\Fr}_\alpha}$.
+
+\subsubsection{}
+
+\begin{definition}[``De-rigidification''] \label{def:de-rigidification}
+  Suppose $\vec d$ is a dimension vector with $d_i = 1$ for some $i$.
+  Then the rigidification map
+  \[ \Pi_{\alpha,\vec d}^\pl\colon \tilde\fM_{\alpha,\vec d}^{Q(\vec\Fr)} \to \tilde\fM_{\alpha,\vec d}^{Q(\vec\Fr),\pl} \]
+  is a {\it trivial} $\bC^\times$-gerbe because the group of scaling
+  automorphisms may be identified with $\Aut(V_i) = \bC^\times$. In
+  other words, rigidification has a non-canonical description as the
+  choice of an isomorphism $\bC \xrightarrow{\sim} V_i$, and it has a
+  section
+  \[ I_{\alpha,\vec d}\colon \tilde\fM^{Q(\vec\Fr),\pl}_{\alpha,\vec d} \to \tilde\fM^{Q(\vec\Fr)}_{\alpha,\vec d} \]
+  given by forgetting this isomorphism. We often write omit the
+  subscript on $I_{\alpha,\vec d}$ and just write $I$ when there is no
+  ambiguity.
+\end{definition}
+
+\subsubsection{}
+
+\begin{theorem} \label{thm:auxiliary-stack-vertex-algebra}
+  Let $\fM = \bigsqcup_\alpha \fM_\alpha$ be a graded monoidal
+  $\sT$-stack with $\kappa$-symmetric bilinear elements
+  $\scE_{\alpha,\beta}$, and suppose the graded monoidal structure is
+  given by direct sum and scaling automorphisms. Then
+  $\tilde\fM^{Q(\vec\Fr)}$ is also a graded monoidal $\sT$-stack, with
+  $\kappa$-symmetric bilinear elements
+  \[ \tilde\scE^{Q(\vec\Fr)}_{(\alpha,\vec d),(\beta,\vec e)} \coloneqq \scE_{\alpha,\beta} - \bF^{Q(\vec\Fr)}_{(\alpha,\vec d),(\beta,\vec e)} + \kappa^{-1} \cdot (12)^*(\bF^{Q(\vec\Fr)}_{(\beta,\vec e),(\alpha,\vec d)})^\vee. \]
+  Let $\bfK_\circ^{\tilde\sT}(-)$ be a commutative K-homology theory
+  such that $\bfK^{\tilde\sT}_\circ([*/G]) =
+  \bK^{\tilde\sT}_\circ([*/G])$ for $G = 1$ and $G = \bC^\times$. Then
+  $\bfK_\circ^{\tilde\sT}(\tilde\fM^{Q(\vec\Fr)})$ becomes a
+  $\tilde\sT$-equivariant multiplicative vertex algebra with vertex
+  product
+  \[ (Y(\tilde\phi, z)\tilde\psi)(\tilde\cE) \coloneqq (\tilde\phi \boxtimes \tilde\psi)\left(\hat\Theta^{Q(\vec\Fr)}_{(\alpha,\vec d),(\beta,\vec e)}(z) \otimes z^{\deg_1}\Phi_{(\alpha,\vec d),(\beta,\vec e)}^*\tilde\cE\right) \]
+  for $\tilde\phi \in K_\circ^{\tilde\sT}(\tilde\fM_{\alpha,\vec
+    d}^{Q(\vec\Fr)})$ and $\tilde\psi \in
+  K_\circ^{\tilde\sT}(\tilde\fM_{\beta,\vec e}^{Q(\vec\Fr)})$, where
+  \[ \hat\Theta^{Q(\vec\Fr)}_{(\alpha,\vec d),(\beta,\vec e)}(z) \coloneqq \hat\se_{z^{-1}}\left(\tilde\scE^{Q(\vec\Fr)}_{(\alpha,\vec d),(\beta,\vec e)}\right) \otimes \hat\se_{z}\left((12)^*(\tilde\scE^{Q(\vec\Fr)}_{(\beta,\vec e),(\alpha,\vec d)})\right) \]
+  is defined as in
+  \S\ref{sec:monoidal-stack-vertex-product-well-defined}. The induced
+  Lie algebra structure on
+  $\bfK_\circ^{\tilde\sT}(\tilde\fM^{Q(\vec\Fr)})^\pl$ has Lie bracket
+  \[ (\kappa^{-\frac{1}{2}} - \kappa^{\frac{1}{2}}) \cdot [\phi, \psi](\cE) \coloneqq \rho_{K,z} \left(Y(\tilde\phi, z)\tilde\psi\right)(\cE) \]
+  for $\phi \in \bfK_\circ^{\tilde\sT}(\tilde\fM_{\alpha,\vec
+    d}^{Q(\vec\Fr)})^\pl$ and $\psi \in
+  \bfK_\circ^{\tilde\sT}(\tilde\fM_{\beta,\vec e}^{Q(\vec\Fr)})^\pl$,
+  where $\tilde\phi \in \bfK_\circ^{\tilde\sT}(\tilde\fM_{\alpha,\vec
+    d}^{Q(\vec\Fr)})$ and $\tilde\psi \in
+  \bfK_\circ^{\tilde\sT}(\tilde\fM_{\beta,\vec e}^{Q(\vec\Fr)})$ are
+  arbitrary lifts of $\phi$ and $\psi$ respectively. It satisfies
+  \[ [\phi, \psi](\cO) = (\phi \boxtimes \psi)\left(\left[\rank \tilde\scE^{Q(\vec \Fr)}_{(\alpha,\vec d),(\beta,\vec e)}\right]_\kappa \cdot (\cO \boxtimes \cO)\right). \]
+\end{theorem}
+
+Note that the natural isomorphisms $\iota^Q_\alpha\colon \fM_\alpha
+\to \fM^{Q(\vec\Fr)}_{\alpha,\vec 0}$ given by $E \mapsto (E, \vec 0,
+\vec 0)$ are morphisms of graded monoidal $\sT$-stacks, so this
+theorem is compatible with and generalizes
+Theorem~\ref{thm:mVOA-monoidal-stack}.
+
+\begin{proof}
+  The graded monoidal structure on $\tilde\fM^{Q(\vec\Fr)}$ is also
+  given by direct sum and scaling automorphisms. This is well-defined
+  because framing functors are compatible with both. Also, from
+  \eqref{eq:framed-stack-forgetful-map-cotangent}, it is clear that
+  $\tilde\scE_{\alpha,\beta}^{Q(\vec \Fr)}$ is still bilinear with
+  weight $\pm 1$ in its two factors, and $\kappa$-symmetric. The
+  remaining claims summarize Theorem~\ref{thm:mVOA-monoidal-stack},
+  Theorem~\ref{thm:mVOA-monoidal-stack-lie-algebra}, and
+  Proposition~\ref{prop:rigidity}, when applied to
+  $\tilde\fM^{Q(\vec\Fr)}$.
+\end{proof}
+
+\subsection{Obstruction theories}
+
+\subsubsection{}
+
+Throughout this subsection, let $\fX$ be an Artin stack over a smooth
+equidimensional base $\fB$, all in $\cat{Art}_\sT$. Let
+$D^-_{\cat{QCoh},\sT}(\fX)$ be its derived category of bounded-above
+$\sT$-equivariant complexes with quasi-coherent cohomology
+\cite{Olsson2007}. Let $\bL_{\fX/\fB} \in D^-_{\cat{QCoh},\sT}(\fX)$
+denote the cotangent complex \cite{Illusie1971}.
+
+\subsubsection{}
+
+\begin{definition} \label{def:obstruction-theory}
+  A $\sT$-equivariant\footnote{Since all obstruction theories in this
+    paper are $\sT$-equivariant, we will omit writing
+    ``$\sT$-equivariant''.} {\it obstruction theory} on $\fX$ relative
+  to $\fB$ is an object $\bE_{\fX/\fB}$ with a morphism
+  \[ \varphi\colon \bE_{\fX/\fB} \to \bL_{\fX/\fB} \]
+  in $D^-_{\cat{QCoh},\sT}(\fX)$, such that $\cH^i(\varphi)$ for $i
+  \ge 0$ are isomorphisms and $\cH^{-1}(\varphi)$ is surjective. An
+  obstruction theory is:
+  \begin{itemize}
+  \item {\it perfect} if $\bE$ is a perfect complex of amplitude
+    contained in $[-1,1]$;
+  \item {\it $\kappa$-symmetric}, for a $\sT$-weight $\kappa$, if
+    $\bE$ is a perfect complex and there is an isomorphism
+    \[ \Xi\colon \bE\xrightarrow{\sim} \kappa \otimes \bE^\vee[1] \]
+    such that $\Xi^\vee[1]=\Xi$. (We often just write {\it symmetric}
+    when the precise weight $\kappa$ is irrelevant.)
+  \end{itemize}
+  The notions of perfect obstruction theory (POT) and symmetric POT
+  coincide with the ones in \cite{Behrend1997, Behrend2008} if $\fX$
+  is a Deligne--Mumford stack, because of the requirement that
+  $\cH^1(\varphi)$ is an isomorphism.
+
+  The {\it obstruction sheaf} of an obstruction theory is
+  $\cOb_\varphi \coloneqq \cH^1(\bE^\vee)$.
+\end{definition}
+
+\subsubsection{}
+
+\begin{lemma} \label{lem:perfect-symmetric-obstruction-theory}
+  Let $X \subset \fX$ be a $\sT$-invariant open locus which is an
+  algebraic space. Then the restriction to $X$ of a symmetric
+  obstruction theory on $\fX$ is automatically perfect.
+\end{lemma}
+
+\begin{proof}
+  Let $\varphi\colon \bE_\fX \to \bL_\fX$ be the $\kappa$-symmetric
+  obstruction theory. Open immersions are flat, so $\varphi|_X$ is
+  still a $\kappa$-symmetric obstruction theory. Since $X$ is an
+  algebraic space, for $i > 0$,
+  \[ \cH^{i}(\bE_{\fX})\Big|_X \cong \cH^{i}(\bL_\fX)\Big|_X = \cH^{i}(\bL_X) = 0. \]
+  But then by symmetry, for $i < -1$,
+  \[ \cH^i(\bE_\fX)\Big|_X \cong \kappa \otimes \cH^{-1-i}(\bE_\fX)^\vee\Big|_X = 0 \]
+  as well. This implies $\bE_\fX$ has amplitude in $[-1, 0]$.
+\end{proof}
+
+\subsubsection{}
+
+\begin{definition} \label{def:obstruction-theories-compatibility}
+  Let $f\colon \fX \to \fY$ be a smooth morphism over $\fB$ in
+  $\cat{Art}_\sT$. Suppose $\varphi_{\fX/\fB}\colon \bE_{\fX/\fB} \to
+  \bL_{\fX/\fB}$ and $\varphi_{\fY/\fB}\colon \bE_{\fY/\fB} \to
+  \bL_{\fY/\fB}$ are obstruction theories.
+  \begin{itemize}
+  \item They are {\it compatible under $f$} if they fit into a
+    morphism of exact triangles
+    \begin{equation} \label{eq:obstruction-theories-compatibility}
+      \begin{tikzcd}
+        \bL_f[-1] \ar{r} \ar[equal]{d} & f^*\bE_{\fY/\fB} \ar{r} \ar{d}{f^*\varphi_{\fY/\fB}} & \bE_{\fX/\fB} \ar{r}{+1} \ar{d}{\varphi_{\fX/\fB}} & {} \\
+        \bL_f[-1] \ar{r} & f^*\bL_{\fY/\fB} \ar{r} & \bL_{\fX/\fB} \ar{r}{+1} & {}
+      \end{tikzcd}
+    \end{equation}
+    where the bottom row is the exact triangle of cotangent complexes.
+
+  \item They are {\it $\kappa$-symmetrically compatible under $f$},
+    for a $\sT$-weight $\kappa$, if they fit into morphisms of exact
+    triangles
+    \begin{equation} \label{eq:obstruction-theories-symmetric-compatibility}
+      \begin{tikzcd}
+        \bL_f[-1] \ar[equals]{d} \ar{r} & \kappa \otimes \bF^\vee[1] \ar{d}{\eta^\vee[1]} \ar{r}{\zeta} & \bE_{\fX/\fB} \ar{d}{\zeta^\vee[1]} \ar{r}{+1} & {} \\
+        \bL_f[-1] \ar[equals]{d} \ar{r} & f^*\bE_{\fY/\fB} \ar{d}{f^*\varphi_{\fY/\fB}} \ar{r}{\eta} & \bF \ar{d} \ar{r}{+1} & {} \\
+        \bL_f[-1] \ar{r} & f^*\bL_{\fY/\fB} \ar{r} & \bL_{\fX/\fB} \ar{r}{+1} & {}
+      \end{tikzcd}
+    \end{equation}
+    such that the third column is $\varphi_{\fX/\fB}$.
+  \end{itemize}
+  A {\it smooth pullback} (resp. {\it symmetrized (smooth) pullback})
+  of $\varphi_{\fY/\fB}$ along $f$ is any obstruction theory
+  $\varphi_{\fX/\fB}$ which is compatible (resp. symmetrically
+  compatible) with $\varphi_{\fY/\fB}$ under $f$.
+\end{definition}
+
+\subsubsection{}
+
+\begin{lemma} \label{lem:obstruction-theory-pl}
+  Let $\Pi^\pl\colon \fX \to \fX^\pl$ be a $\sT$-equivariant
+  $\bC^\times$-gerbe over $\fB$, and suppose $\varphi\colon
+  \bE_{\fX/\fB} \to \bL_{\fX/\fB}$ is an obstruction theory such that
+  $\bE_{\fX/\fB}$ has trivial $\bC^\times$-weight.
+  \begin{enumerate}[label = (\roman*)]
+  \item There is an obstruction theory $\tilde\varphi^\pl\colon \tilde
+    \bE_{\fX^\pl/\fB} \to \bL_{\fX^\pl/\fB}$ compatible under
+    $\Pi^\pl$ with $\varphi$, unique up to isomorphism.
+  \item Suppose furthermore that $\varphi$ is $\kappa$-symmetric, and
+    that \eqref{eq:traceless-Ext3-condition} below is the zero map.
+    Then there is a $\kappa$-symmetric obstruction theory
+    $\varphi^\pl\colon \bE_{\fX^\pl/\fB} \to \bL_{\fX^\pl/\fB}$
+    symmetrically compatible under $\Pi^\pl$ with $\varphi$, unique up
+    to isomorphism.
+  \end{enumerate}
+\end{lemma}
+
+In practice, if $\fX$ is a moduli stack of perfect complexes with its
+natural obstruction theory, the condition that
+\eqref{eq:traceless-Ext3-condition} is the zero map is automatically
+satisfied, e.g. using the argument in \cite[Cor.
+  3.18]{Tanaka2020}.\footnote{The argument there is written for a
+stable locus in $\fX^\pl$, but works for the entirety of $\fX^\pl$ as
+well.}
+
+We implicitly use throughout the proof that objects (and morphisms
+between them) on $\fX$ of trivial $\bC^\times$-weight are exactly
+those pulled back from $\fX^\pl$ along $\Pi^\pl$.
+
+\begin{proof}
+  Consider the compatibility diagram
+  \eqref{eq:obstruction-theories-compatibility} for the morphism
+  $\Pi^\pl$. The desired $\tilde\varphi^\pl$ is given as
+  $\cocone(\nu)$ in the diagram
+  \[ \begin{tikzcd}
+    \tilde \bE_{\fX^\pl/\fB} \ar[dashed]{r} \ar[dashed]{d}{\tilde\varphi^\pl} & \bE_{\fX/\fB} \ar{r}{\nu} \ar{d}{\varphi} & \bL_{\Pi^\pl} \ar[equals]{d} \ar[dashed]{r}{+1} & {} \\
+    (\Pi^\pl)^*\bL_{\fX^\pl/\fB} \ar{r} & \bL_{\fX/\fB} \ar{r} & \bL_{\Pi^\pl} \ar{r}{+1} & {}
+  \end{tikzcd} \]
+  yielding a morphism of exact triangles. It is still an obstruction
+  theory by long exact sequence. Recall that $\tilde\varphi^\pl$ is
+  unique up to a homotopy in $\Hom(\tilde\bE_{\fX^\pl/\fB},
+  \bL_{\Pi^\pl}[-1])$, but this vanishes for degree reasons because
+  $\bL_{\Pi^\pl}$ is a locally free sheaf in cohomological degree $1$,
+  and thus $\tilde\varphi^\pl$ is genuinely unique (up to
+  isomorphism).
+
+  If further $\varphi$ is $\kappa$-symmetric, then the solid
+  commutative square below exists and may be completed into the
+  commutative $3 \times 3$ diagram
+  \[ \begin{tikzcd}
+    \kappa \otimes \bL_{\Pi^\pl}^\vee[1] \ar[dashed,equals]{r} \ar[dashed]{d}{\mu} & \kappa \otimes \bL_{\Pi^\pl}^\vee[1] \ar{r} \ar{d}{\kappa \otimes \nu^\vee[1]} & 0 \ar{d} \ar[dashed]{r}{+1} & {} \\
+    \tilde\bE_{\fX^\pl/\fB} \ar[dashed]{r} \ar[dashed]{d}{\zeta} & \bE_{\fX/\fB} \ar{r}{\nu} \ar[dashed]{d} & \bL_{\Pi^\pl} \ar[dashed]{r}{+1} \ar[dashed,equals]{d} & {} \\
+    \bE_{\fX^\pl/\fB} \ar[dashed]{d}{+1} \ar[dashed]{r}{\kappa \otimes \zeta^\vee[1]} & \kappa \otimes \tilde\bE_{\fX^\pl/\fB}^\vee[1] \ar[dashed]{r}{\kappa \otimes \mu^\vee[1]} \ar[dashed]{d}{+1} & \bL_{\Pi^\pl} \ar[dashed]{r}{+1} \ar[dashed]{d}{+1} & {} \\
+       {} & {} & {} & {}
+  \end{tikzcd} \]
+  whose rows and columns are exact triangles. Here, as before, we are
+  using cohomological degree arguments to conclude: the solid square
+  indeed commutes because $\nu \circ (\kappa \otimes \nu^\vee[1]) \in
+  \Hom(\bL_{\Pi^\pl}^\vee[1], \bL_{\Pi^\pl}) = 0$; the map $\mu$ is
+  unique up to homotopy in $\Hom(\bL_{\Pi^\pl}^\vee[1],
+  \bL_{\Pi^\pl}[-1]) = 0$ and therefore is genuinely unique; the map
+  $\zeta$ is unique up to homotopy in $\Hom(\tilde\bE_{\fX^\pl/\fB},
+  \bL_{\Pi^\pl}[-1]) = 0$ and therefore is also genuinely unique. The
+  latter two observations imply that the maps in the third row are
+  also uniquely determined to be $\kappa \otimes \mu^\vee[1]$ and
+  $\kappa \otimes \zeta^\vee[1]$, respectively, since otherwise their
+  duals would make $\mu$ and $\zeta$ non-unique. So the entire $3
+  \times 3$ diagram is self-dual under $\kappa \otimes (-)^\vee[1]$,
+  and thus the $\kappa$-symmetry of $\bE_{\fX/\fB}$ lifts to make
+  $\bE_{\fX^\pl/\fB}$ also $\kappa$-symmetric. Finally, we claim that
+  $\tilde\varphi^\pl$ factors through $\zeta$ to yield the desired map
+  $\varphi^\pl$. Since the left-most column is an exact triangle, this
+  is equivalent to the vanishing of the composition
+  \begin{equation} \label{eq:traceless-Ext3-condition}
+    \kappa \otimes \bL_{\Pi^\pl}^\vee[1] \xrightarrow{\mu} \tilde\bE_{\fX^\pl/\fB} \xrightarrow{\tilde\varphi^\pl} (\Pi^\pl)^*\bL_{\fX^\pl/\fB}.
+  \end{equation}
+  By hypothesis, this vanishes. The induced $\varphi^\pl$ is still an
+  obstruction theory by long exact sequence. It is unique up to
+  isomorphism because both $\bE_{\fX^\pl/\fB}$ and $\zeta$ are.
+\end{proof}
+
+\subsubsection{}
+
+Given a smooth morphism $f\colon \fX \to \fY$ over $\fB$, the proof of
+Lemma~\ref{lem:obstruction-theory-pl} suggests a procedure to induce
+($\kappa$-symmetrically) compatible obstruction theories on $\fY$
+starting from one on $\fX$ (relative to $\fB$), and one may hope that
+it works equally well ``in reverse'' to construct smooth or
+symmetrized pullbacks along $f$. However, attempting to run this
+procedure for general $f$ immediately runs into issues every time a
+cohomological degree argument was used in the proof of
+Lemma~\ref{lem:obstruction-theory-pl}. We forcibly remove such issues
+by using the following \'etale-local generalization of obstruction
+theories.
+
+\subsubsection{}
+
+\begin{definition} \label{bg:def:apot}
+  Suppose $\fX$ is Deligne--Mumford and of finite presentation.
+  Following \cite[Definition 5.1]{kiem_savvas_loc}, a
+  $\sT$-equivariant {\it almost-perfect obstruction theory (APOT)} on
+  $\fX$ relative to $\fB$ consists of:
+  \begin{enumerate}[label=(\roman*)]
+  \item a $\sT$-equivariant \'etale cover $\{U_i\to \fX\}_{i \in I}$
+    over $\fB$ where the $U_i$ are schemes;\footnote{By \cite[Theorem
+        4.3]{alper_hall_rydh_luna_stacks_20}, after possibly passing
+      to a multiple cover of $\sT$, such a $\sT$-equivariant \'etale
+      cover $\{U_i \to \fX\}_i$ always exists, and in fact the $U_i$
+      can be taken to be affine.}
+  \item for each $i$, a $\sT$-equivariant POT $\varphi_i\colon \bE_i
+    \to \bL_{U_i/\fB}$.
+  \end{enumerate}
+  We often write $\varphi = (U_i, \varphi_i)_{i \in I}$ to denote this
+  data and let $U_{ij} \coloneqq U_i \times_{\fX} U_j$. This data must
+  satisfy the following conditions:
+  \begin{enumerate}[label=(\alph*)]
+  \item \label{spb:def:apot:i} there exist $\sT$-equivariant
+    transition isomorphisms
+    \[ \psi_{ij}\colon \cH^1(\bE_i^\vee)\Big|_{U_{ij}} \xrightarrow{\sim} \cH^1(\bE_j^\vee)\Big|_{U_{ij}} \]
+    which give descent data for a sheaf $\cOb_\varphi$ on $\fX$ called
+    the {\it obstruction sheaf}; \footnote{Here, we follow the
+    presentation of Kiem--Savvas, although it is slightly inaccurate:
+    the obstruction sheaf is really part of the \emph{data} defining
+    the almost perfect obstruction theory.}
+  \item \label{spb:def:apot:ii} for each pair $i,j$, there exists a
+    $\sT$-equivariant \'etale covering $\{V_k\to U_{ij}\}_{k \in K}$,
+    such that the isomorphism $\psi_{ij}$ of the obstruction sheaves
+    lifts to a $\sT$-equivariant isomorphism of the POTs over each
+    $V_k$.
+  \end{enumerate}
+  In addition, if the following conditions are satisfied for some
+  $\sT$-weight $\kappa$, then the APOT is {\it $\kappa$-symmetric} if:
+  \begin{enumerate}[resume,label=(\alph*)]
+  \item \label{it:sym-apotiii} for each $i$, the POT $\varphi_i\colon
+    \bE_i \to \bL_{U_i/\fB}$ is $\kappa$-symmetric; and
+  \item \label{it:sym-apotiv} there exists a $\sT$-equivariant
+    isomorphism $\kappa \otimes \cOb_\varphi \cong
+    \cH^0(\bL_{\fX/\fB})$.
+  \end{enumerate}
+  We say an APOT $(U_i, \varphi_i)_{i \in I}$ {\it admits a global
+    virtual tangent bundle} $\bT_{\fX}^\vir \in K_\sT^\circ(\fX)$ if
+  $\bT_{\fX}^\vir$ restricts to $\bE_i^\vee$ on each $U_i$.
+
+  In the setting of
+  Definition~\ref{def:obstruction-theories-compatibility}, an APOT
+  $\varphi_{\fX} = (U_i, \varphi_{\fX,i})_{i \in I}$ on $\fX$ and an
+  obstruction theory $\varphi_{\fY}$ on $\fY$ are {\it (symmetrically)
+    compatible} under $f$ if the diagrams
+  \eqref{eq:obstruction-theories-compatibility} or
+  \eqref{eq:obstruction-theories-symmetric-compatibility} exist
+  locally, i.e. there exists a cover $\{V_{i,j} \to U_i\}_{i,j}$
+  refining $\{U_i\}_{i \in I}$ such that $\varphi_{\fX,i}|_{V_{i,j}}$
+  and $\varphi_\fY$ are (symmetrically) compatible for every $i, j$,
+  and moreover these local morphisms are compatible with the
+  isomorphisms in conditions~\ref{spb:def:apot:i} and
+  \ref{spb:def:apot:ii}. (This definition may be altered in the
+  obvious way if $\fY$ is an algebraic space with an APOT instead of
+  an obstruction theory.)
+\end{definition}
+
+\subsubsection{}
+\label{sec:APOTs}
+
+\begin{theorem} \label{thm:APOTs}
+  Let $X$ be an algebraic space, and $f\colon X \to \fY$ be a
+  smooth morphism over $\fB$ in $\cat{Art}_\sT$. Suppose that $\fY$
+  has a $\kappa$-symmetric obstruction theory $\varphi_{\fY/\fB}$
+  relative to $\fB$, or that $\fY$ is also an algebraic space and has
+  a $\kappa$-symmetric APOT $\varphi_{\fY/\fB}$ relative to $\fB$.
+  \begin{enumerate}[label=(\roman*)]
+  \item \label{it:APOT-sym-pullback} (Symmetrized pullback,
+    \cite[Theorem 2.3.4]{klt_dtpt}) There exists a $\kappa$-symmetric
+    APOT on $X$ relative to $\fB$ which is a symmetrized pullback of
+    $\varphi_{\fY/\fB}$ along $f$.
+
+  \item \label{it:APOT-functoriality} (Functoriality, \cite[Lemma
+    2.3.12]{klt_dtpt}) The symmetrized pullback operation in
+    \ref{it:APOT-sym-pullback} is functorial: if $g\colon X' \to X$ is
+    a smooth morphism of algebraic spaces over $\fB$ in
+    $\cat{Art}_\sT$, then the symmetrized pullback of
+    $\varphi_{\fY/\fB}$ along $g \circ f$ agrees with the symmetrized
+    pullback along $g$ of the symmetrized pullback along $f$ of
+    $\varphi_{\fY/\fB}$.
+
+  \item \label{it:APOT-virtual-cycle} (Virtual cycle, \cite[Def.
+    4.1]{kiem_savvas_apot}) A $\sT$-equivariant APOT on $X$ relative
+    to $\fB$ gives rise to an $\sT$-equivariant virtual structure
+    sheaf $\cO_X^\vir\in K_\sT(X)$.
+
+  \item \label{it:APOT-localization} (Localization, \cite[Theorem
+    2.4.3]{klt_dtpt}) The symmetrized pullback APOT from
+    \ref{it:APOT-sym-pullback} admits a global virtual tangent bundle
+    \begin{equation} \label{eq:symmetrized-pullback-Tvir}
+      \bT_{X/\fB}^\vir \coloneqq f^*\bT_{\fY/\fB}^\vir + \bT_f - \kappa^{-1} \bT_f^\vee
+    \end{equation}
+    where $\bT_f$ is the dual of the relative cotangent complex for
+    $f$. If $X^{\sT}$ has the resolution property, the virtual
+    structure sheaf $\cO_{X}^\vir$ from \ref{it:APOT-virtual-cycle}
+    satisfies the $\sT$-equivariant localization formula
+    \begin{equation} \label{eq:equivariant-localization}
+      \cO_{X}^\vir = \iota_*\frac{\cO_{X^\sT}^\vir}{\se(\cN_\iota^\vir)}
+    \end{equation}
+    where the $\sT$-fixed locus $\iota\colon X^\sT \hookrightarrow X$
+    inherits an APOT by restriction from $X$, and the virtual normal
+    bundle
+    \[ \cN_\iota^\vir \coloneqq \left(\iota^*\bT_{X/\fB}^\vir\right)^{\text{mov}} \]
+    is the non-$\sT$-fixed part of $\iota^*\bT_{X/\fB}^\vir$.
+  \end{enumerate}
+\end{theorem}
+
+It is convenient to write $\bT_f^\vir \coloneqq \bT_f - \kappa^{-1}
+\bT_f^\vee$.
+
+\begin{proof}[Proof sketch.]
+  We summarize the content of \cite[\S 2]{klt_dtpt} in the case that
+  $\fY$ has a $\kappa$-symmetric obstruction theory
+  $\varphi_{\fY}\colon \bE_{\fY/\fB} \to \bL_{\fY/\fB}$. Suppose that
+  the natural map $\bL_f[-1] \to f^*\bL_{\fY/\fB}$ lifts along
+  $\varphi_{\fY}$ to a map $\delta\colon \bL_f[-1] \to
+  f^*\bE_{\fY/\fB}$, and that $\delta^\vee[1]\circ \delta = 0$ (using
+  the $\kappa$-symmetry of $\bE_{\fY/\fB}$ to form this composition).
+  Then, the following solid square exists and can be completed into
+  the commutative diagram
+  \begin{equation} \label{eq:obstruction-theories-symmetric-pullback}
+    \begin{tikzcd}
+      \bL_f^\vee[-1] \ar[dashed]{d} \ar[dashed]{r} & \kappa \otimes \bF^\vee[1] \ar[dashed]{r}{\zeta} \ar[dashed]{d}{\eta^\vee[1]} & \bE_{X/\fB} \ar[dashed]{r}{+1} \ar[dashed]{d}{\zeta^\vee[1]} & {} \\
+      \bL_f^\vee[-1] \ar{r}{\delta} \ar{d} & f^*\bE_{\fY/\fB} \ar{d}{\delta^\vee[1]} \ar[dashed]{r}{\eta} & \bF \ar[dashed]{d} \ar[dashed]{r}{+1} & {} \\
+      0 \ar{r} \ar[dashed]{d}{+1} & \kappa \otimes \bL_f^\vee[2] \ar[dashed]{d}{+1} \ar[dashed]{r} & \kappa \otimes \bL_f^\vee[2] \ar[dashed]{d}{+1} \ar[dashed]{r}{+1} & {} \\
+      {} & {} & {}
+    \end{tikzcd}
+  \end{equation}
+  of exact triangles. If moreover this diagram is symmetric under
+  $\kappa \otimes (-)^\vee[1]$, then the composition $\bE_{X/\fB} \to
+  \bF \to \bL_{X/\fB}$ is easily checked to be the desired symmetrized
+  pullback. Note that $\bF \to \bL_{X/\fB}$ would become a smooth
+  pullback of $\varphi_{\fY/\fB}$ along $f$.
+
+  Of course, these hypotheses are not satisfied in general. However,
+  the obstructions to these hypotheses being satisfied all lie in
+  certain higher Ext groups that automatically vanish if $X$ were an
+  affine scheme. Hence symmetrized pullbacks exist {\it affine
+    \'etale-locally}, and some diagram chasing shows they glue
+  appropriately, forming the desired $\kappa$-symmetric APOT
+  $\varphi_{X/\fB}$ on $X$ relative to $\fB$. This strategy clearly
+  also works if $\fY$ is an algebraic space with a $\kappa$-symmetric
+  APOT instead of an obstruction theory. This proves
+  \ref{it:APOT-sym-pullback}, and the functoriality property
+  \ref{it:APOT-functoriality} is straightforward.
+
+  For the torus-localization formula \ref{it:APOT-localization},
+  recall that Kiem and Savvas prove a torus-localization formula
+  assuming that the $\cN^\vir$ of each affine \'etale-local POT glue
+  to form a global $\cN^\vir$ (compatibly with the gluing to form
+  $\cOb$) \cite[Theorem 5.13]{kiem_savvas_loc}. This assumption is not
+  satisfied by our APOT $\varphi_{X/\fB}$. However, it can be made to
+  hold by pulling back along a sufficiently large affine bundle
+  $a\colon A \to X$ such that the finite number of classes which
+  obstruct the existence of
+  \eqref{eq:obstruction-theories-symmetric-pullback} vanish
+  \cite[Lemma 2.4.6]{klt_dtpt}, yielding a $\kappa$-symmetric POT
+  $\bE_{X/\fB}^A$ for $X$ {\it on $A$}. Affine \'etale-locally, it is
+  easy to check that $\bE_{X/\fB}^A \oplus \Omega_a$ form an APOT on
+  $A$, which by functoriality is identified with the smooth pullback
+  of $\varphi_{X/\fB}$ along $a$. But the $\sT$-moving part of
+  $(\bE_{X/\fB}^A \oplus \Omega_a)^\vee|_{A^\sT}$ is obviously a
+  global $\cN^\vir$, so the torus-localization formula of Kiem--Savvas
+  is applicable. Since smooth pullback preserves virtual cycles, and
+  $a^*\colon K_\sT(X) \to K_\sT(A)$ is an isomorphism by the Thom
+  isomorphism theorem, the torus-localization formula on $A$ implies
+  the desired one on $X$.
+\end{proof}
+
+\subsubsection{}
+
+\begin{remark}
+  We think of an APOT as an \'etale-local collection of POTs where
+  only the local obstruction sheaves, not the POTs themselves, glue to
+  form a global object. On the other hand, the virtual structure sheaf
+  produced by Theorem~\ref{thm:APOTs}\ref{it:APOT-virtual-cycle} is
+  global. While Theorem~\ref{thm:APOTs}\ref{it:APOT-virtual-cycle}
+  holds for any $\sT$-equivariant APOT on $X$,
+  Theorem~\ref{thm:APOTs}\ref{it:APOT-localization} genuinely requires
+  the existence of the global virtual tangent bundle $\bT_{X}^\vir$,
+  which is a non-trivial condition satisfied by APOTs arising from
+  symmetrized pullback. Later, in
+  Definition~\ref{def:symmetrized-virtual-structure-sheaf},
+  $\bT_{X}^\vir$ will also be genuinely needed to construct {\it
+    twisted} virtual structure sheaves.
+
+  To be clear, even if we assume the resolution property for $X$
+  (Remark~\ref{rem:localization-resolution-property}), the existence
+  of a global virtual tangent bundle $\bT_X^\vir$ is still a
+  non-trivial condition for a general APOT on $X$.
+\end{remark}
+
+\subsubsection{}
+
+\begin{remark}[Resolution property] \label{rem:localization-resolution-property}
+  In Theorem~\ref{thm:APOTs}\ref{it:APOT-localization}, the resolution
+  property on $X^{\sT}$ is used in exactly one way: to resolve the
+  obstruction theory $\iota^*\bE_{\fY/\fB}$ as a complex of vector
+  bundles (necessarily two-term). This locally free resolution is then
+  used to
+  \begin{itemize}
+  \item apply \cite[Lemma 2.4.6]{klt_dtpt} to make certain extension
+    classes vanish, and
+  \item define the Euler class $\se(\cN_\iota^\vir)$ for use in
+    $\sT$-equivariant localization.
+  \end{itemize}
+  Note that the latter usage is superficial, because one may actually
+  define K-theoretic Euler classes of perfect complexes in general and
+  prove that \eqref{eq:equivariant-localization} still holds, as
+  explained by \cite{Aranha2024} for Chow homology. So, if it is known
+  by other means that the former usage is unnecessary, e.g. \cite[Ex.
+    2.6, Rem. 2.7]{liu_ss_vw}, then the assumption that $X^{\sT}$ has
+  the resolution property may be entirely removed from this paper.
+
+  In all applications of symmetrized pullback in this paper, the
+  source of the smooth morphism will be a semistable locus in an
+  auxiliary framed stack for a moduli stack of some complexes or
+  sheaves on a smooth quasi-projective variety. Thus, it will admit a
+  GIT construction via Quot schemes, and is therefore quasi-projective
+  and automatically has the resolution property. So, we do not worry
+  about the resolution property throughout this paper.
+\end{remark}
+
+\subsubsection{}
+
+\begin{theorem}[Comparison of virtual cycles, {\cite[Prop. 2.5.2]{klt_dtpt}}] \label{thm:APOT-comparison}
+  Consider the following objects and morphisms in $\cat{Art}_\sT$:
+  \[ \begin{tikzcd}
+    Z \ar{d}{f} \ar[hookrightarrow]{r} & \bM \ar[loop right]{r}{\bC^\times} \ar{d}{g} \\
+    \fY & \fX, 
+  \end{tikzcd} \]
+  where $f$ and $g$ are smooth, $\bM$ is an algebraic space with
+  $\bC^\times$-action compatible with the $\sT$-action, and $Z \subset
+  \bM$ is a $\bC^\times$-fixed component. Suppose both $\fX$ and $\fY$
+  have symmetric obstruction theories. By
+  Theorem~\ref{thm:APOTs}\ref{it:APOT-sym-pullback}, $Z$ has two
+  symmetric APOTs:
+  \begin{itemize}
+  \item the one obtained by symmetrized pullback along $f$;
+  \item the $\bC^\times$-fixed part of the restriction of the
+    symmetric APOT on $\bM$ obtained by symmetrized pullback along
+    $g$.
+  \end{itemize}
+  Let $\bT^\vir_Z$ and $\bT^\vir_{\bM}\big|_Z^{\text{fix}}$ denote
+  their global virtual tangent bundles, respectively, from
+  Theorem~\ref{thm:APOTs}\ref{it:APOT-localization}. If $\bM$ has the
+  $(\sT \times \bC^\times)$-equivariant resolution property, and
+  \begin{equation} \label{eq:APOT-comparison-Tvir}
+    \bT^\vir_Z = \bT^\vir_{\bM}\Big|_Z^{\text{fix}},
+  \end{equation}
+  then the (symmetrized) virtual structure sheaves of these two APOTs
+  on $Z$ coincide.
+\end{theorem}
+
+\begin{proof}[Proof sketch.]
+  Denote the two virtual structure sheaves by $\cO_Z^{\vir}$ and
+  $\cO_{Z \subset \bM}^\vir$ respectively.
+  
+  A {\it (equivariant) Jouanolou device} for $\bM$ is an (equivariant)
+  affine bundle $b\colon B \to \bM$ such that $B$ is an affine scheme
+  \cite{Jouanolou1973}. Since $\bM$ has the $(\sT \times
+  \bC^\times)$-equivariant resolution property, there exists a $(\sT
+  \times \bC^\times)$-equivariant Jouanolou device for $\bM$ \cite[\S
+    2.5.3]{klt_dtpt}. In this stronger setting, all obstructions to
+  the existence of the diagram
+  \eqref{eq:obstruction-theories-symmetric-pullback} vanish after
+  pullback along $b$, because $B$ is affine, yielding a global element
+  and morphism $\hat\bE_{\bM}^B \to b^*\bL_\bM$ which would be a
+  symmetrized pullback POT for $\bM$ if it existed on $\bM$. Moreover,
+  $\Omega_b[-1] \to b^*\bL_\bM$ is the zero map because $B$ is affine,
+  so
+  \[ \bE_{\bM}^B \coloneqq \hat\bE_{\bM}^B \oplus \Omega_b \]
+  is easily checked to be a POT for $B$. It is straightforward to
+  check that it agrees with the smooth pullback along $b$ of the
+  symmetrized pullback along $g$ of the symmetric obstruction theory
+  on $\fX$.
+
+  This procedure may be repeated for the $\bC^\times$-fixed part of
+  the induced $(\sT \times \bC^\times)$-equivariant Jouanolou device
+  $B|_Z \to Z$, which is a $\sT$-equivariant Jouanolou device $a\colon
+  A \to Z$, to produce a POT
+  \[ \bE_Z^A \coloneqq \hat\bE_Z^A \oplus \Omega_a \]
+  on $A$ which agrees with the smooth pullback along $a$ of the
+  symmetrized pullback along $f$ of the symmetric obstruction theory
+  on $\fY$.
+
+  The hypothesis \eqref{eq:APOT-comparison-Tvir} is equivalent to
+  $(\bE_{\bM}^B|_A)^{\text{fix}} = \bE_Z^A \in K_\sT^\circ(A)$. Thus
+  their induced virtual cycles agree \cite{Thomas2022}. Because smooth
+  pullback preserves virtual cycles, this means $a^*\cO_Z^{\vir} =
+  a^*\cO_{Z \subset \bM}^\vir$. We conclude because $a^*\colon
+  K_\sT(Z) \to K_\sT(A)$ is an isomorphism by the Thom isomorphism
+  theorem.
+\end{proof}
+  
+\subsubsection{}
+
+\begin{remark}
+  Throughout this paper, we only use APOTs in order to construct and
+  localize virtual cycles (on semistable=stable loci of auxiliary
+  framed stacks) corresponding to the symmetrized pullback of a
+  symmetric obstruction theory. Using this Jouanolou trick, this usage
+  of APOTs may be completely avoided. First, let $a\colon A \to X$ be
+  a $\sT$-equivariant Jouanolou device and construct the POT $\bE_X^A
+  \coloneqq \hat\bE_X^A \oplus \Omega_a$ as above, let
+  $\cO_X^{\vir,A}$ be its virtual structure sheaf, and then {\it
+    define}
+  \[ \cO_X^{\vir} \coloneqq (a^*)^{-1}\cO_X^{\vir,A}. \]
+  In other words, instead of constructing a symmetrized pullback APOT
+  on $X$ and then using the Kiem--Savvas machinery, we work throughout
+  with a POT on $A$ (corresponding to the smooth pullback of the APOT
+  on $X$ along $a$), do all K-theoretic constructions on $A$, and then
+  apply the isomorphism $(a^*)^{-1}$ afterward. Then an analogue of
+  Theorems~\ref{thm:APOTs} and \ref{thm:APOT-comparison} continues to
+  hold. In particular, the proof of
+  Theorem~\ref{thm:APOTs}\ref{it:APOT-localization} now only requires
+  the torus localization formula for POTs and not APOTs.
+
+  Note that the construction of a Jouanolou device is more involved
+  than the construction \cite[Lemma 2.4.6]{klt_dtpt} of an affine
+  bundle, whose total space may not be affine nor a scheme, such that
+  certain extension classes vanish. Indeed, the latter suffices for
+  all our actual applications of Theorem~\ref{thm:APOT-comparison}: by
+  directly comparing the two obstruction theories --- see the argument
+  in \S\ref{rc:sec:master-space-argument} --- we can avoid any use of
+  \cite{Thomas2022}, the only place in the proof where we used that
+  the total space of the affine bundle is an affine scheme.
+\end{remark}
+
+\subsection{Symmetrized enumerative invariants}
+
+\subsubsection{}
+
+\begin{definition} \label{def:symmetrized-virtual-structure-sheaf}
+  Let $X \in \cat{Art}_\sT$ be an algebraic space with a
+  $\kappa$-symmetric $\sT$-equivariant APOT obtained by symmetrized
+  pullback (Theorem~\ref{thm:APOTs}\ref{it:APOT-sym-pullback}) along a
+  smooth morphism (which may be the identity). By
+  Theorem~\ref{thm:APOTs}\ref{it:APOT-localization}, the APOT has a
+  global virtual tangent bundle $\bT_X^\vir$. Let
+  \[ \cK_X^\vir \coloneqq \det(\bT_X^\vir)^\vee \]
+  be the {\it virtual canonical bundle}. Assuming that $X^{\sT}$ has
+  the resolution property, and under the conditions of
+  Lemma~\ref{lem:virtual-canonical-half} below, define the {\it
+    symmetrized virtual structure sheaf} (cf.
+  \eqref{eq:equivariant-localization})
+  \begin{equation} \label{eq:symmetrized-virtual-sheaf}
+    \hat\cO_X^\vir \coloneqq \iota_*\left(\frac{\cO_{X^\sT}^\vir}{\se(N_\iota^\vir)} \otimes \left(\iota^*\cK_X^\vir\right)^{\frac{1}{2}}\right) \in K_{\tilde\sT}(X)_{\loc}
+  \end{equation}
+  where $\tilde\sT \twoheadrightarrow \sT$ is any cover where
+  $\kappa^{1/2} \in \bk_{\tilde\sT}$ exists.
+\end{definition}
+
+\subsubsection{}
+
+\begin{lemma}[cf. {\cite[Proposition 2.6]{Thomas2020}}] \label{lem:virtual-canonical-half}
+  Let $\kappa = t^\theta$ be a $\sT$-weight and suppose that $E =
+  \sum_\mu t^\mu E_\mu$ is $\kappa$-symmetric with $E_{\theta/2} = 0$.
+  Pick any $\sT$-cocharacter $\sigma$, generic in the sense that
+  \[ s(\mu) \coloneqq \inner{\sigma, \mu - \theta/2} \neq 0 \]
+  for all $\mu$ such that $E_\mu \neq 0$. Then $\det(E)$ has a square
+  root given by
+  \[ \det(E)^{\frac{1}{2}} \coloneqq \kappa^{-\frac{1}{2} \rank E_\sigma^{>0}} \det(E_\sigma^{>0}), \]
+  where $E^{>0}_\sigma \coloneqq \sum_{\mu :\, s(\mu) > 0} t^\mu E_\mu$, and
+  this square root is independent of $\sigma$.
+\end{lemma}
+
+In practice, $\kappa^{1/2}$ will not even be an integral $\sT$-weight,
+i.e. $\theta$ is not divisible by two in the character lattice of
+$\sT$, so $E_{\theta/2} = 0$ automatically. We assume this is the
+case, from now on.
+
+\begin{proof}
+  The $\kappa$-symmetry $E = -\kappa E^\vee$ identifies $E_\mu =
+  -E_{\theta-\mu}^\vee$, and by hypothesis $\mu \mapsto \theta-\mu$ is
+  a fixed-point-free involution on $\{\mu : E_\mu \neq 0\}$ which
+  flips the sign of $s(-)$. Hence
+  \begin{align*}
+    \det(E)
+    &= \bigotimes_{\mu :\, s(\mu) > 0} \det (t^\mu E_\mu) \otimes \bigotimes_{\mu :\, s(\mu) < 0} \det (t^\mu E_\mu) \\
+    &= \bigotimes_{\mu :\, s(\mu) > 0} \det (t^\mu E_\mu) \otimes \bigotimes_{\mu :\, s(\mu) < 0} \det (-t^{\mu} E_{\theta-\mu}^\vee) \\
+    &= \bigotimes_{\mu :\, s(\mu) > 0} \det (t^\mu E_\mu) \otimes \bigotimes_{\mu :\, s(\mu) > 0} \det (-t^{\theta-\mu} E_{\mu}^\vee) \\
+    &= \bigotimes_{\mu :\, s(\mu) > 0} \det (t^\mu E_\mu) \otimes \bigotimes_{\mu :\, s(\mu) > 0} \det (t^{-\theta+\mu} E_{\mu}) \\
+    &= \bigg(\bigotimes_{\mu :\, s(\mu) > 0} \det (t^\mu E_\mu)\bigg)^{\otimes 2} \kappa^{-\sum_{\mu :\, s(\mu) > 0} \rank E_\mu}.
+  \end{align*}
+  If $\sigma'$ is another choice of cocharacter, then
+  \[ E_\sigma^{> 0} - E_{\sigma'}^{> 0} = F + \kappa F^\vee \]
+  for some K-theory class $F$. The computation
+  \[ \det(F + \kappa F^\vee) = \kappa^{\rank F} = \kappa^{\frac{1}{2} (\rank E_\sigma^{> 0} - \rank E_{\sigma'}^{> 0})} \]
+  shows that the square roots defined by $\sigma$ and $\sigma'$ are
+  the same.
+\end{proof}
+
+\subsubsection{}
+
+\begin{definition}\label{bg:def:univ-enum-inv}
+  Let $X$ be an algebraic space with $\sT$-action and a symmetrized
+  virtual structure sheaf $\hat\cO_X^\vir$ as defined in
+  \eqref{eq:symmetrized-virtual-sheaf}, and furthermore suppose that
+  $X^\sT$ is a proper algebraic space with the resolution property.
+  Define the {\it universal enumerative invariant}
+  \begin{equation} \label{eq:univ-enum-inv}
+    \begin{aligned}
+      \sZ_X
+      &\coloneqq \chi\left(X, \hat\cO_X^\vir \otimes -\right) \\
+      &\coloneqq \chi\left(X^{\sT}, \frac{\cO^{\vir}_{X^{\sT}}}{\se(N_\iota^\vir)} \otimes \left(\iota^*\cK_X^\vir\right)^{\frac{1}{2}} \otimes \iota^*(-)\right) \in K_\circ^{\tilde\sT}(X)_\loc
+    \end{aligned}
+  \end{equation}
+  where the first line is an abbreviation for the second (see
+  \eqref{eq:symmetrized-virtual-sheaf}), and we are using the
+  shorthand notation of \S\ref{sec:universal-invariants-shorthand} for
+  elements of ``concrete'' K-homology.
+
+  The typical setting is that $j\colon X \hookrightarrow \fX$ is a
+  $\sT$-invariant open locus in a moduli stack $\fX \in \cat{Art}_\sT$
+  with a $\sT$-equivariant $\kappa$-symmetric obstruction theory, and
+  we will be interested in $j_*\sZ_X \in
+  K_\circ^{\tilde\sT}(\fX)_{\loc}$.
+\end{definition}
+
+\subsubsection{}
+
+\begin{lemma}[Pole cancellation] \label{lem:master-space-no-poles}
+  Let $\sT$ and $\sS$ be tori with coordinates denoted $t$ and $s$
+  respectively. Consider symmetrized pullback (as in
+  Theorem~\ref{thm:APOTs}\ref{it:APOT-sym-pullback}) along a smooth
+  $(\sT \times \sS)$-equivariant morphism $f\colon M \to \fX$. Suppose
+  that:
+  \begin{enumerate}[label = (\alph*)]
+  \item the $(\sT \times \sS)$-equivariant obstruction theory on $\fX$
+    is $\kappa$-symmetric for a $\sT$-weight $\kappa$;
+  \item \label{it:no-poles-properness} the fixed locus $M^{\sT_w}$ is
+    proper for all $(\sT \times \sS)$-weights $w = t^\mu s^\nu$ with
+    $\nu \neq 0$, where
+    \[ \sT_w \subset \ker(w) \]
+    is the maximal torus in $\sT \times \sS$ where $w = 1$.
+  \end{enumerate}
+  Then, for the $(\sT \times \sS)$-equivariant APOT on $M$ obtained by
+  symmetrized pullback,
+  \[ \chi(M, \hat\cO_M^\vir \otimes \cE) \in \bk_{\sT,\loc}[\kappa^{\pm\frac{1}{2}}] \otimes_\bZ \bk_{\sS} \]
+  for any $\cE \in K_{\sT \times \sS}^\circ(M) \otimes_{\bk_\sT}
+  \bk_{\sT,\loc}$.
+\end{lemma}
+
+\begin{proof}
+  For any $w$ appearing in condition~\ref{it:no-poles-properness},
+  consider the obvious closed embeddings
+  \[ \iota\colon M^{\sT \times \sS} \hookrightarrow M^{\sT_w} \xrightarrow{\iota_w} M. \]
+  Since $M^{\sT_w}$ is proper by hypothesis, so is $M^{\sT \times
+    \sS}$. So,
+  \[ \chi(M, \hat\cO_M^\vir \otimes \cE) = \chi\left(M^{\sT \times \sS}, \frac{\cO_{M^{\sT \times \sS}}^\vir}{\se(N_\iota^\vir)} \otimes (\iota^*\cK_M^\vir)^{\frac{1}{2}} \otimes \iota^*\cE\right) \in \bk_{\sT \times \sS, \loc}[\kappa^{\pm\frac{1}{2}}] \]
+  is well-defined, using Lemma~\ref{lem:virtual-canonical-half} to
+  define $(\iota^*\cK_M^\vir)^{1/2}$. To show that it actually lies in
+  $\bk_{\sT,\loc}[\kappa^{\pm 1/2}] \otimes_\bZ \bk_\sS$, we claim that
+  \[ (\iota_w^*\cK_M^{\vir})^{\frac{1}{2}} \in K_{\sT \times \sS}(M^{\sT_w})[\kappa^{\pm \frac{1}{2}}] \]
+  exists, and therefore, by localization with respect to a
+  $\bC^\times$ (non-canonical) such that $\sT_w \times \bC^\times =
+  \sT \times \sS$,
+  \[ \chi(M, \hat\cO_M^\vir \otimes \cE) = \chi\left(M^{\sT_w}, \frac{\cO_{M^{\sT_w}}^\vir}{\se(N_{\iota_w}^\vir)} \otimes (\iota_w^*\cK_M^\vir)^{\frac{1}{2}} \otimes \iota_w^*\cE\right). \]
+  The right hand side is clearly well-defined $\sT_w$-equivariantly,
+  i.e. after specialization to $w = 1$, and therefore has no poles $(1
+  - w)^{-1}$. Since this holds for all $w$ appearing in
+  condition~\ref{it:no-poles-properness}, we are done.
+
+  It remains to explain why a square root of $\iota_w^*\cK_M^\vir$
+  exists. In the formula \eqref{eq:symmetrized-pullback-Tvir} for
+  $\bT_M^\vir$, clearly
+  \[ \det(\bT_f - \kappa^{-1} \bT_f^\vee) = \kappa^{\rank \bT_f} \det(\bT_f)^{\otimes 2} \]
+  already has a square root, so it suffices to show that the remaining
+  piece $\iota_w^*\det(f^*\bT_{\fX}^\vir)$ has a square root. Apply
+  Lemma~\ref{lem:virtual-canonical-half} to the splitting of
+  $\iota_w^*(f^*\bT_{\fX}^\vir)$ into its $\sT_w$-weight pieces.
+  Because $\kappa$ is still non-trivial as a $\sT_w$-weight (here we
+  use that $\nu \neq 0$), the lemma provides the desired square root.
+\end{proof}
+
+\subsubsection{}
+
+\begin{remark}
+  In the special case where a square root of $\cK_X^\vir$ actually
+  exists, $(\iota^*\cK_X^\vir)^{1/2} = \iota^*(\cK_X^\vir)^{1/2}$ and
+  therefore
+  \[ \hat\cO_X^\vir = \cO_X^\vir \otimes (\cK_X^\vir)^{\frac{1}{2}} \]
+  by the projection formula. For the rest of this paper, the following
+  abuses of notation will be convenient.
+  \begin{itemize}
+  \item We will write everything {\it as if} such a square root of
+    $\cK_X^\vir$ exists. By appropriately pushing and pulling from the
+    fixed locus, all formulas and proofs may be modified to work in
+    the general case.
+  \item Expressions of the form $\hat\cO_X^\vir \otimes \cE$ will
+    always be shorthand for $\iota_*(\cdots \otimes \iota^*\cE)$ when
+    $\iota^*\cE$ is well-defined but $\cE$ is not. This is consistent
+    with the conventions in
+    \S\ref{sec:monoidal-stack-vertex-product-well-defined} and
+    Proposition~\ref{prop:rigidity}.
+  \end{itemize}
+  Both are well-illustrated by the statement and proof of
+  Lemma~\ref{lem:symmetrized-projective-bundle-formula} below.
+\end{remark}
+
+\subsubsection{}
+
+\begin{definition}\label{def:symm-pullback-homology}
+  Given a non-trivial $\sT$-weight $\kappa$ and a smooth proper
+  $\sT$-equivariant map $\pi\colon \fX \to \fY$ of Artin stacks with
+  $\sT$-action, the {\it $\kappa$-symmetrized pullback on K-homology}
+  is
+  \begin{align*}
+    \hat\pi^*\colon K_\circ^\sT(\fY) &\to K_\circ^\sT(\fX) \\
+    \phi &\mapsto \pi^*\phi \cap \left(\se(\kappa^{-1} \otimes \bL_\pi) \otimes \kappa^{-\frac{\dim \pi}{2}} \cK_\pi\right).
+  \end{align*}
+  Here $\dim \pi$ is the relative dimension of $\pi$, and $\cK_\pi
+  \coloneqq \det(\bL_\pi)$ is the relative canonical.
+\end{definition}
+
+\subsubsection{}
+\label{bg:rem:symm-pb-formula-alg-sp}
+
+In the set-up of Definition~\ref{def:symm-pullback-homology}, suppose
+further that $\fX = X$ and $\fY = Y$ are algebraic spaces, and that
+$Y$ carries a $\sT$-equivariant $\kappa$-symmetric APOT. Endow $X$
+with the symmetrized pullback APOT. Then both $X$ and $Y$ admit
+symmetrized virtual structure sheaves, related by the formula
+\begin{equation} \label{eq:symm-pullback-Ovir}
+  \hat\cO_X^{\vir} = \pi^*\hat\cO_Y^{\vir} \otimes \se(\kappa^{-1} \otimes \bL_{\pi}) \otimes \kappa^{-\frac{\dim \pi}{2}}\cK_{\pi}.
+\end{equation}
+If, additionally, $Y^{\sT}$ is proper, then $X^{\sT}$ is proper as
+well. Assume $X^{\sT}, Y^{\sT}$ are proper algebraic spaces with the
+resolution property, so that there are universal enumerative
+invariants
+\begin{align*}
+  \sZ_X &\coloneqq \chi(\hat\cO_X^{\vir} \otimes -) \in K_\circ^{\tilde\sT}(X)_{\loc}, \\
+  \sZ_Y &\coloneqq \chi(\hat\cO_Y^{\vir} \otimes -) \in K_\circ^{\tilde\sT}(Y)_{\loc}.
+\end{align*}
+By the projection formula, \eqref{eq:symm-pullback-Ovir} becomes
+\[ \sZ_X = \hat\pi^* \sZ_Y. \]
+This motivates the definition of symmetrized pullback on K-homology.
+We will use it to prove a K-homology version
+(Lemma~\ref{lem:homology-projective-bundle-formula}) of the following
+lemma.
+
+\subsubsection{}
+
+\begin{lemma}[Virtual projective bundle formula] \label{lem:symmetrized-projective-bundle-formula}
+  Let $X$ be an algebraic space with $\sT$-action and a
+  $\sT$-equivariant $\kappa$-symmetric APOT for a $\sT$-weight
+  $\kappa$. Let $\cV \in \cat{Vect}_\sT(X)$, and equip $\bP(\cV)$ with the
+  APOT obtained by symmetrized pullback along the natural projection
+  \[ \pi\colon \bP(\cV) \to X. \]
+  Let $s = \cO_{\bP(\cV)}(1)$ be the dual of the universal line bundle
+  on $\bP(\cV)$. If $\sT$ acts trivially on $X$, then for any $f(s) \in
+  K_\sT^\circ(X)[s^\pm]$,
+  \begin{equation} \label{eq:symmetrized-projective-bundle-formula}
+    (\kappa^{-\frac{1}{2}} - \kappa^{\frac{1}{2}}) \cdot \pi_*\left(f(s) \otimes \hat\cO_{\bP(\cV)}^{\vir}\right) = \rho_{K,z} \left(f(z) \frac{\hat\se_{z^{-1}}(\kappa^{-1} \cV^\vee)}{\hat\se_z(\cV)}\right) \otimes \hat\cO_X^{\vir}.
+  \end{equation}
+\end{lemma}
+
+\begin{proof}
+  Use the formula \eqref{eq:symm-pullback-Ovir} for
+  $\hat\cO_{\bP(\cV)}^\vir$ and the formula
+  \[ \bT_\pi = s \otimes (\pi^* \cV - s^{-1}) = s\pi^* \cV - 1. \]
+  The left hand side of
+  \eqref{eq:symmetrized-projective-bundle-formula} becomes
+  \begin{align*}
+    &(\kappa^{-\frac{1}{2}} - \kappa^{\frac{1}{2}}) \cdot \pi_*\left(f(s) \otimes \pi^*\hat\cO_X^\vir \otimes \se(\kappa^{-1} s^{-1} \pi^* \cV^\vee - \kappa^{-1}) \otimes \kappa^{-\frac{\rank \cV-1}{2}} \det(s \pi^* \cV)^\vee \right) \\
+    &= \pi_*\left(f(s) \otimes \se_{s^{-1}}(\kappa^{-1} \pi^* \cV^\vee) \otimes \kappa^{-\frac{\rank \cV}{2}} \det(s \pi^* \cV)^\vee\right) \otimes \hat\cO_X^\vir \\
+    &= \rho_{K,z} \left(f(z) \frac{\se_{z^{-1}}(\kappa^{-1} \cV^\vee)}{\se_z(\cV)} \kappa^{-\frac{\rank \cV}{2}} \det(z \cV)^\vee\right) \otimes \hat\cO_X^\vir,
+  \end{align*}
+  where the first equality is the projection formula and the second
+  equality is the projective bundle formula
+  \eqref{eq:projective-bundle-formula}. This is equal to
+  the right hand side by the definition of $\hat\se$.
+\end{proof}
+
+\subsubsection{}
+
+\begin{corollary} \label{cor:symmetrized-projective-bundle-formula}
+  In the setting of
+  Lemma~\ref{lem:symmetrized-projective-bundle-formula},
+  \[ \pi_* \hat\cO_{\bP(\cV)}^{\vir} = [\rank \cV]_\kappa \cdot \hat\cO_X^\vir \in K_{\tilde\sT}(X). \]
+\end{corollary}
+
+\begin{proof}
+  We may do this computation analytically, i.e. treating the Chern
+  roots $\cL$ of $\cV$ as generic non-zero complex numbers close to $1$.
+  Then
+  \begin{equation} \label{eq:k-theoretic-residue-rigidity}
+    \rho_{K,z} \frac{\hat\se_{z^{-1}}(\kappa^{-1} \cV^\vee)}{\hat\se_z(\cV)} = \left(\lim_{z \to \infty} - \lim_{z \to 0}\right) \frac{\hat\se_{z^{-1}}(\kappa^{-1} \cV^\vee)}{\hat\se_z(\cV)}
+  \end{equation}
+  because both limits exist, namely:
+  \[ \lim_{z \to \infty} = (-\kappa^{\frac{1}{2}})^{\rank \cV}, \qquad \lim_{z \to 0} = (-\kappa^{-\frac{1}{2}})^{\rank \cV} \]
+  by writing
+  \[ \frac{\hat\se_{z^{-1}}(\kappa^{-1} \cV^\vee)}{\hat\se_z(\cV)} = \prod_\cL \frac{(z\kappa \cL)^{-\frac{1}{2}} - (z\kappa\cL)^{\frac{1}{2}}}{(z\cL)^{\frac{1}{2}} - (z\cL)^{-\frac{1}{2}}}. \qedhere \]
+\end{proof}
+
+This computation motivates the sign $(-1)^{N-1}$ in the definition
+\eqref{eq:quantum-integer} of $[N]_\kappa$.
+
+\subsubsection{}
+
+\begin{remark}
+  The remarkably explicit form of the residue
+  \eqref{eq:k-theoretic-residue-rigidity} as a quantum integer is the
+  crucial ``rigidity'' property that enables us to obtain explicit
+  wall-crossing formulas in practical applications later on. The
+  existence of the limits really requires the $\kappa$-symmetry of the
+  APOTs, as well as the usage of the symmetrized $\hat\se$ and
+  $\hat\cO^\vir$ instead of $\se$ and $\cO^\vir$.
+\end{remark}
+
+\subsubsection{}
+
+\begin{lemma}[Homology projective bundle formula] \label{lem:homology-projective-bundle-formula}
+  Let $\Pi_X\colon \fX \to X$ be a $\sT$-equivariant
+  $\bC^\times$-gerbe over an Artin stack $X$ with $\sT$-action, and
+  $\cV \in \cat{Vect}_\sT(\fX)$ have weight $1$ with respect to
+  $\Pi_X$. Let
+  \[ P_{\fX}(\cV) \coloneqq \tot_{\fX}(\cV) \setminus \{0\} \]
+  and consider the commutative diagram
+  \[ \begin{tikzcd}
+    P_{\fX}(\cV) \ar{drr}{\pi_X} \ar[hookrightarrow]{d}{j} \\
+    \tot_{\fX}(\cV) \ar[shift left]{r} & \fX \ar[shift left]{l}{i} \ar{r}[swap]{\Pi_X} & X
+  \end{tikzcd} \]
+  where $j$ and $\pi_X$ are the natural inclusion and projection
+  respectively, and $i$ is the zero section. Given $\phi \in
+  K_\circ^\sT(X)$,
+  \[ (\kappa^{-\frac{1}{2}} - \kappa^{\frac{1}{2}}) \cdot j_*\hat\pi_X^*\phi = \rho_{K,z} \left(i_* D(z)\left(\tilde \phi \cap \frac{\hat\se_{z^{-1}}(\kappa^{-1} \cV^\vee)}{\hat\se_z(\cV)}\right)\right) \]
+  where $\tilde\phi \in K_\circ^\sT(\fX)$ is an
+  arbitrary lift of $\phi$ (i.e. $\phi = (\Pi_X)_*\tilde\phi$).
+\end{lemma}
+
+Throughout the following proof, since $\tilde\phi$ is ultimately
+computed in $K_\sT(-)$ rather than $K_\sT^\circ(-)$, without loss of
+generality we may let $K_\sT^\circ(-)$ denote its image inside
+$K_\sT(-)$.
+
+\begin{proof}
+  Let $\cL$ be the weight-$1$ line bundle on $[\pt/\bC^\times]$. Since
+  $\pi_X$ is not necessarily a projective bundle, we replace it by one
+  using the diagram
+  \[ \begin{tikzcd}
+    \tot_{[\pt/\bC^\times] \times \fX}(\cL \boxtimes \cV) \ar{d}{\Pi_{\tot(\cV)}} & \bP_{\fX}(\cV) \ar{l}{\tilde j} \ar{r}{\pi_{\fX}} \ar{d}{\Pi_{P(\cV)}} & \fX \ar{d}{\Pi_X} \\
+    \tot_{\fX}(\cV) & P_{\fX}(\cV) \ar{l}{j} \ar{r}{\pi_X} & X.
+  \end{tikzcd} \]
+  Both squares are Cartesian: the base change of $\pi_X$ along $\Pi_X$
+  is naturally identified with the projection $\tot(\cL \boxtimes \cV)
+  \setminus \{0\} \to \fX$, because $\cV$ has weight one, but there is
+  a natural isomorphism $\bP(\cV) \xrightarrow{\sim} \tot(\cL
+  \boxtimes \cV) \setminus \{0\}$ which identifies the pullback of
+  $\cL^\vee$ with the universal line bundle on $\bP(\cV)$. By
+  functoriality and base change,
+  \begin{equation} \label{eq:P-to-projective-bundle}
+    j_*\hat\pi_X^*\phi = j_*\hat\pi_X^*(\Pi_X)_*\tilde\phi = j_*(\Pi_{P(\cV)})_* \hat\pi_{\fX}^*\tilde\phi = (\Pi_{\tot(\cV)})_*\tilde j_* \hat\pi_{\fX}^*\tilde\phi.
+  \end{equation}
+
+  The virtual projective bundle formula
+  (Lemma~\ref{lem:symmetrized-projective-bundle-formula}) is now
+  applicable to $\pi_{\fX}\colon \bP(\cV) \to \fX$, as follows.
+  By the equivariant localization axiom for $\tilde\phi$, we may
+  assume without loss of generality that $\fX$ is an algebraic space
+  with trivial $\sT$-action. Then the proof of
+  Lemma~\ref{lem:symmetrized-projective-bundle-formula}, applied to
+  $\pi_{\fX}\colon \bP(\cV) \to \fX$ with $s = \cO_{\bP(\cV)}(1)$,
+  shows that
+  \begin{align} 
+    &(\kappa^{-\frac{1}{2}} - \kappa^{\frac{1}{2}}) \cdot (\hat\pi_{\fX}^*\tilde\phi)(f(s)) \nonumber \\
+    &=(\kappa^{-\frac{1}{2}} - \kappa^{\frac{1}{2}}) \cdot \tilde\phi\left((\pi_{\fX})_*\left(f(s) \otimes \se(\kappa^{-1} \bL_{\pi_{\fX}}) \otimes \kappa^{-\frac{\rank \cV-1}{2}} \cK_{\pi_{\fX}}\right)\right) \nonumber \\
+    &= \rho_{K,z} \tilde\phi\left(f(z) \frac{\hat\se_{z^{-1}}(\kappa^{-1} \cV^\vee)}{\hat\se_z(\cV)}\right). \label{eq:homology-symmetrized-pullback-projective-bundle}
+  \end{align}
+  
+  It remains to express the operation $\tilde
+  j^*(\Pi_{\tot(\cV)})^*\colon K^\circ_\sT(\tot(\cV)) \to
+  K^\circ_\sT(\bP(\cV))$ as an explicit polynomial in $s$. The square
+  (of solid arrows)
+  \[ \begin{tikzcd}
+    \tot(\cL \boxtimes \cV) \ar{r}{\tilde p} \ar{d}{\Pi_{\tot(\cV)}} & {[\pt/\bC^\times]} \times \fX \ar{d}{\Psi} \\
+    \tot(\cV) \ar[shift left]{r}{p} & \fX \ar[dotted,shift left]{l}{i}
+  \end{tikzcd} \]
+  is Cartesian, and the dotted arrow $i$ is the zero section of $\cV$.
+  By the Thom isomorphism theorem, $i^*$ and $p^*$ are isomorphisms on
+  $K_\sT(-)$, so
+  \[ \tilde j^*(\Pi_{\tot(\cV)})^* = \tilde j^* \tilde p^* \Psi^* i^*. \]
+  If $\cG$ is a $\sT$-equivariant sheaf on $\fX$ with weight
+  decomposition $\cG = \bigoplus_{i \in \bZ} \cG_i$ with respect to
+  $\Pi_X$, then
+  \[ \tilde j^* \tilde p^* \Psi^* \cG = \bigoplus_{i \in \bZ} \tilde j^* \tilde p^*(\cL^i \boxtimes \cG_i) = \bigoplus_{i \in \bZ} s^i \otimes \pi_{\fX}^*\tilde \cG_i, \]
+  since $s = \tilde j^* \tilde p^*(\cL \boxtimes \cO)$. It follows
+  that
+  \begin{equation} \label{eq:homology-symmetrized-pullback-projective-bundle-2}
+    \tilde j^*(\Pi_{\tot(\cV)})^* = s^{\deg} i^*.
+  \end{equation}
+  Combining \eqref{eq:P-to-projective-bundle},
+  \eqref{eq:homology-symmetrized-pullback-projective-bundle}, and
+  \eqref{eq:homology-symmetrized-pullback-projective-bundle-2}, we
+  obtain the desired result.
+\end{proof}

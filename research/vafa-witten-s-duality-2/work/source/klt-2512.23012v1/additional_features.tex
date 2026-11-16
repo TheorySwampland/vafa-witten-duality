@@ -1,0 +1,1702 @@
+\section{Additional features}
+\label{sec:additional-features}
+
+\subsection{(Co)homological version}
+\label{sec:cohomological-version}
+
+\subsubsection{}
+
+In this subsection, we prove cohomological analogues of the main
+Theorems~\ref{thm:sst-invariants} and \ref{thm:wcf}.
+
+The main and only technical point is to provide a suitable {\it
+  equivariant homology theory} $A_*^\sT(-)$ for $\fX \in
+\cat{Art}_\sT$, i.e. Artin stacks locally of finite type (over any
+base field $k$, not just $\bC$). By ``suitable'' we mean that all
+results in \S\ref{sec:background} concerning the K-homology group
+$K_\circ^\sT(-)$ must have analogues with $A_*^\sT(-)$. We give one
+possibility for $A_*^\sT(-)$ in
+Definition~\ref{def:homology-theory-operational} --- a certain dual of
+equivariant operational Chow cohomology --- and state its relevant
+analogous properties in
+\S\ref{sec:homology-basic-properties}--\S\ref{sec:homology-enumerative-invariants}.
+The main Theorems~\ref{thm:sst-invariants} and \ref{thm:wcf} are then
+stated and proved by replacing all the K-theoretic pieces in
+\S\ref{sec:semistable-invariants} and \S\ref{sec:wall-crossing},
+respectively, by their (co)homological analogues. This adaptation is
+done in Theorems~\ref{thm:sst-invariants-cohom} and
+\ref{thm:wcf-cohom}.
+
+\subsubsection{}
+
+Throughout (cf. Definition~\ref{def:equivariant-k-theory}), let
+\[ \bh_\sT^* \coloneqq \bZ[\Char\sT] = \bZ[\zeta_\mu : \mu \in \Char\sT] \]
+be the group ring of the character lattice of $\sT$, where the
+generators $\zeta_\mu$ satisfy $\zeta_{\mu} + \zeta_{\mu'} =
+\zeta_{\mu+\mu'}$ and lie in degree $1$. Canonically, $\Spec
+\bh_\sT^*$ is the Lie algebra of $\sT$ and therefore $\bh_\sT^*$ is
+the $\sT$-equivariant cohomology of a point for any reasonable
+equivariant cohomology theory. Let $\bh_{\sT,\loc}^* \coloneqq \Frac
+\bh_\sT^*$.
+
+We emphasize that, unlike in K-theory, in the cohomological version of
+our machinery there is no symmetrization of characteristic classes
+(like in \eqref{eq:k-theoretic-wedge-symmetrized}) or virtual cycles
+(like in \eqref{eq:symmetrized-virtual-sheaf}). Consequently there is
+no need to replace $\sT$ with a double cover $\tilde\sT
+\twoheadrightarrow \sT$ where $\kappa^{1/2}$ exists.
+
+\subsubsection{}
+
+Within the framework of this paper, we believe the simplest way to
+construct the desired functor $A_*^\sT(-)$ is to begin with an {\it
+  equivariant Chow cohomology theory} $A_\sT^*(-)$ and then apply the
+constructions of \S\ref{sec:equivariant-k-homology} using $A_\sT^*(-)$
+in place of $K_\sT^\circ(-)$. By ``Chow cohomology'' we mean a functor
+which is to singular cohomology as Chow homology $\CH_*^\sT(-)$
+\cite{Kresch1999} is to Borel--Moore homology. Recall that
+$\CH_{-p}^\sT(\pt) \cong \bh_\sT^p$.
+
+For $\fX \in \cat{Art}_\sT$, take $A_\sT^*(\fX)$ to be the natural
+$\sT$-equivariant version of {\it operational Chow cohomology}
+\cite[Appendix C]{Bae2022}. \footnote{This is the natural
+generalization to Artin stacks of the bivariant Chow groups of
+\cite[\S 17.1]{Fulton1998} for the identity morphism $\id\colon \fX
+\to \fX$.} Namely, an element $c \in A_\sT^p(\fX)$ is a collection of
+homomorphisms
+\[ c_g\colon \CH_*^\sT(\fY) \to \CH_{*-p}^\sT(\fY), \]
+for all $m \in \bZ$ and all morphisms $g\colon \fY \to \fX$ in
+$\cat{Art}_\sT$ where $\fY$ is of finite type and stratified by global
+quotient stacks, and these homomorphisms must be compatible with
+representable proper pushforwards, flat pullback, and refined Gysin
+pullback along representable lci morphisms. We will sometimes use the
+conventional notation
+\[ c \cap \omega \coloneqq c_g(\omega) \qquad \text{for } \omega \in \CH_*^\sT(\fY). \]
+Let $A_\sT^*(X)_\bQ$ and $A_\sT^*(X)_{\loc}$ denote the analogous
+operational Chow cohomology groups after base change from $\bh_\sT^*$
+to $\bh_\sT^* \otimes_{\bZ} \bQ$ and $\bh_{\sT,\loc}^*$ respectively.
+
+We claim that $\CH_*^\sT(-)$ and $A_\sT^*(-)$ are appropriate
+cohomological analogues of $K_\sT(-)$ and $K_\sT^\circ(-)$
+respectively.
+
+\subsubsection{}
+\label{sec:homology-basic-properties}
+
+We review some basic properties of $A_\sT^*(-)$ and $\CH_*^\sT(-)$.
+This is the cohomological analogue of
+\S\ref{sec:k-theory-basic-properties}. We will only consider
+$\CH_*^\sT(-)$ for Artin stacks stratified by global quotient stacks.
+\begin{itemize}
+\item Composition naturally makes $A_\sT^*(\fX)$ into a graded
+  $\bh_\sT^*$-algebra, and by definition $\CH_*^\sT(\fX)$ is a graded
+  $A_\sT^*(\fX)$-module.
+
+\item If $\fX$ is equidimensional and stratified by global quotient
+  stacks, then there is a well-defined homomorphism $- \cap
+  [\fX]\colon A_\sT^*(\fX) \to \CH_{\dim \fX-*}^\sT(\fX)$. If $\fX$ is
+  smooth, then this induces an isomorphism $A_\sT^*(\fX)_{\bQ} \cong
+  \CH_{\dim \fX-*}^\sT(\fX)_\bQ$. If moreover $\fX$ is a scheme, then
+  the base change to $\bQ$ is unnecessary. So in particular
+  $A_\sT^*(\pt) \cong \bh_\sT^*$.
+
+\item A $\sT$-equivariant morphism $f\colon \fX \to \fY$ induces a
+  functorial pullback $f^*\colon A_\sT^p(\fY) \to A_\sT^p(\fX)$. If
+  $f$ is proper and representable, there is a functorial pushforward
+  $f_*\colon \CH_*^\sT(\fX) \to \CH_*^\sT(\fY)$ satisfying the {\it
+    projection formula}
+  \[ c \cap f_*\omega = f_*(f^*c \cap \omega), \qquad \omega \in \CH_*^\sT(\fX), \, c \in A_\sT^*(\fY). \]
+  If in addition $f$ is flat, there is a functorial pullback
+  $f^*\colon \CH_*^\sT(\fY) \to \CH_{*+\dim f}^\sT(\fX)$ and a
+  functorial pushforward $f_*\colon A_\sT^*(\fX) \to A_\sT^{*+\dim
+    f}(\fY)$ satisfying the {\it projection formula}
+  \[ f_*c \cap \omega = f_*(c \cap f^*\omega), \qquad \omega \in \CH_*^\sT(\fY), \, c \in A_\sT^*(\fX). \]
+  In particular, both $f^*$ and $f_*$ are $\bh_\sT^*$-linear.
+\end{itemize}
+
+\subsubsection{}
+
+We provide the cohomological analogues of characteristic classes, the
+residue map, and the projective bundle formula. This is the
+cohomological analogue of the remainder of \S\ref{sec:k-theory}.
+\begin{itemize}
+\item (Chern/Segre classes, cf.
+  Definition~\ref{def:k-theoretic-wedge}) Given $\cE \in
+  \cat{Vect}_\sT(\fX)$ of rank $r$ and a formal variable $u$, let
+  \[ c_u(\cE) \coloneqq \sum_i u^i c_i(\cE) = \prod_\cL (1 + u c_1(\cL)) \in A_\sT^*(\fX)[u] \]
+  be its {\it total Chern class} in operational Chow cohomology, where
+  $c_i(\cE)_g\colon \CH_*^\sT(\fY) \to \CH_{*-i}^\sT(\fY)$ is the
+  operator $c_i(g^*\cE) \cap -$. Its power series inverse is the {\it
+    total Segre class}
+  \[ s_u(\cE) \eqqcolon \sum_i u^i s_i(\cE) \in A_\sT^*(\fX)\pseries*{u}, \]
+  and therefore $c_u(-)$ extends to $K_0(\cat{Vect}_\sT(\fX))$ by
+  defining $c_u(\cE_1 - \cE_2) \coloneqq c_u(\cE_1) s_u(\cE_2)$.
+
+\item (Euler class) In the setting of
+  Definition~\ref{def:k-theoretic-euler-class}, the {\it cohomological
+    Euler class} is
+  \[ e_u(\cE) \coloneqq \prod_\mu (u + \zeta_\mu)^{\rank \cE_\mu} c_{-(u + \zeta_\mu)^{-1}}(\cE_\mu) \in A_\sT^*(\fX)[u]\pseries*{(u + \zeta_\mu)^{-1} : \mu \in \Char(\sT)}. \]
+  The filtration by powers of $I^\circ(X)$ on $K(X)$ is replaced by
+  the dimension grading on $\CH_*(X)$, so the analogue of
+  Lemma~\ref{lem:k-theory-finiteness} is that $\CH_N(X) = 0$ for all
+  $N < 0$ if $X$ is a finite-type algebraic space, and, consequently,
+  for $\cE \in K_0(\cat{Vect}_\sT(X))$,
+  \[ e_u(\cE) \in A_\sT^*(X)[u][(u + \zeta_\mu)^{-1} : \mu \in \Char(\sT)]. \]
+  Its expansion as a formal power series around $u^{-1} = 0$ is
+  \begin{equation} \label{eq:cohomological-euler-class-expansion}
+    u^{\rank \cE_1 - \rank \cE_2} \sum_{i,j \ge 0} u^{-i-j} c_i(\cE_1) \cdot s_j(\cE_2) \in A_\sT^*(X)\lseries*{z^{-1}}.
+  \end{equation}
+\end{itemize}
+
+\subsubsection{}
+
+\begin{definition}[cf. Definition~\ref{def:k-theoretic-residue-map}]
+  Given a rational function $f \in \bh_{\sT \times \bC^\times,\loc}^*$
+  with the cohomological weight of the $\bC^\times$ denoted $u$, let
+  $f_- \in \bh_{\sT,\loc}^*\lseries*{u^{-1}}$ be its formal series
+  expansion around $u = \infty$. The {\it ($\sT$-equivariant)
+    cohomological residue map} is the $\bh_{\sT,\loc}^*$-module
+  homomorphism
+  \begin{align*}
+    \rho\colon \bh_{\sT \times \bC^\times,\loc}^* &\to \bh_{\sT,\loc} \\
+    f &\mapsto u^{-1} \text{ term in } f_-.
+  \end{align*}
+  Treating cohomological $\sT$-weights as generic non-zero complex
+  numbers, this is equivalent to
+  \[ \rho(f) = \Res_{u=\infty}(f \, du) = \sum_{p \in \bC} \Res_{u=p} (f \, du) \]
+  where the second equality is the residue theorem. We write $\rho_u$
+  to emphasize that the residue is being taken in the variable $u$.
+\end{definition}
+
+\subsubsection{}
+
+\begin{lemma}[Cohomological projective bundle formula] \label{lem:cohomological-projective-bundle-formula}
+  Take the setting of Lemma~\ref{lem:projective-bundle-formula}, with
+  $h \coloneqq c_1(s) \in A_\sT^*(\bP(\cV))$.
+  \begin{enumerate}[label = (\roman*)]
+  \item There is an isomorphism of $\CH_*^\sT(X)$-modules
+    \[ \CH_*^\sT(\bP(\cV)) \cong \bigoplus_{k=0}^{\rank \cV - 1} (h^k \cap \pi^*\CH_*^\sT(X)); \]
+  \item If $\sT$ acts trivially on $X$, then for any $f(h) \in
+    A_\sT^*(X)[h]$,
+    \begin{equation} \label{eq:cohomological-projective-bundle-formula}
+      \pi_* f(h) = \rho_u \frac{f(u)}{e_u(\cV)}.
+    \end{equation}
+  \end{enumerate}
+\end{lemma}
+
+\begin{proof}
+  Adapt the proof of Lemma~\ref{lem:projective-bundle-formula}. By
+  linearity, it suffices to take $f(h) = h^k$ for $k \in \bZ_{\ge 0}$.
+  The analogue of
+  \eqref{eq:projective-bundle-tautological-pushforward} for the left
+  hand side of \eqref{eq:cohomological-projective-bundle-formula} is
+  \[ \pi_*(h^k) \cap \omega = \pi_*(h^k \cap \pi^*\omega) = s_{k - \rank \cV + 1}(\cV) \cap \omega, \]
+  where the first equality is the projection formula and the second is
+  the definition of the Segre class \cite[\S 3.1]{Fulton1998}. Since The
+  analogue of \eqref{eq:projective-bundle-residue} for the right hand
+  side of \eqref{eq:cohomological-projective-bundle-formula} is
+  \[ u^{-1} \text{ term in } u^k \cdot u^{-\rank \cV} \sum_{i \ge 0} u^{-i} s_i(\cV) = s_{k - \rank \cV + 1}(\cV) \]
+  using the expansion \eqref{eq:cohomological-euler-class-expansion}.
+  We see that these match up exactly. 
+\end{proof}
+
+\subsubsection{}
+
+\begin{definition} \label{def:homology-theory-operational}
+  We provide an equivariant homology theory which requires minimal
+  changes from the ``concrete'' K-homology theory of
+  Definition~\ref{def:concrete-k-homology}. Let $A_*^\sT(\fX)_{\loc}$
+  be the set of all triples $\phi = (Z_\phi, \fix_\phi, \omega_\phi)$
+  where:
+  \begin{itemize}
+  \item $Z_\phi$ is a proper algebraic space with the resolution
+    property;
+  \item $\fix_\phi\colon Z_\phi \to \fX$ is a $\sT$-equivariant
+    morphism for the trivial $\sT$-action on $Z_\phi$;
+  \item $\omega_\phi \in \CH_*^\sT(Z_\phi)_{\loc}$ is an element in
+    Chow homology.
+  \end{itemize}
+  Equip it with the group operation where $\fix_{\phi+\psi}$ is the
+  obvious map from $Z_{\phi+\psi} \coloneqq Z_\phi \sqcup Z_\psi$ and
+  $\omega_{\phi+\psi} \coloneqq \omega_\phi + \omega_\psi$, and the
+  $\bh_\sT^*$-module structure given by $\zeta \cdot \phi \coloneqq
+  (Z_\phi, \fix_\phi, \zeta \cdot \omega_\phi)$ for $\zeta \in
+  \bh_\sT^*$. View $\phi \in A_p^\sT(\fX)_{\loc}$ as a
+  $\bh_\sT^*$-linear homomorphism
+  \begin{align*}
+    \phi\colon A_\sT^*(\fX)_{\loc} &\to \bh_{\sT,\loc}^* \\
+    c &\mapsto \int c \cap \omega_\phi \coloneqq \int c_{\fix_\phi}(\omega_\phi),
+  \end{align*}
+  where $\int$ denotes (proper) pushforward from $Z_\phi$ to a point,
+  and identify two such triples if their associated homomorphisms are
+  equal.
+\end{definition}
+
+\subsubsection{}
+
+We verify that $A_*^\sT(-)_{\loc}$ is a {\it commutative
+  $\sT$-equivariant operational homology theory}, meaning that it
+satisfies the following properties. This is the analogue of
+Definition~\ref{def:operational-k-homology} and
+Proposition~\ref{prop:actual-k-homology}. Given $\phi \in
+A_*^\sT(\fX)_{\loc}$ and a base $S \in \cat{Art}_\sT$, define (cf.
+\eqref{eq:actual-k-homology-elements})
+\begin{align*}
+  \phi_S\colon A_\sT^*(\fX \times S)_{\loc} &\to A_\sT^*(S)_{\loc} \\
+  c &\mapsto (\pi_S)_*(c_{\fix_\phi \times \id}(\pi_Z^*\omega_\phi))
+\end{align*}
+where $\pi_Z$ and $\pi_S$ are the projections from $Z_\phi \times S$
+to $Z_\phi$ and $S$ respectively. Replace the $\bk_\sT$-algebra
+$K_\sT^\circ(-)$ by the graded $\bh_\sT^*$-algebra $A_\sT^*(-)$, and
+the $I^\circ$-adic filtration on $K^\circ(\fF \times S)$ by the
+dimension grading on $A^*(-)$ (for the finiteness axiom). Then:
+\begin{itemize}
+\item the collection $\{\phi_S\}_S$, for all $S \in \cat{Art}_\sT$,
+  satisfies all axioms in Definition~\ref{def:operational-k-homology};
+  
+\item $A_*^\sT(-)$ has the same structures as $\bK_\circ^\sT(-)$ in
+  \S\ref{sec:k-homology-properties};
+
+\item writing $A_\sT^*([\pt/\bC^\times]) \cong \bh_{\sT \times
+  \bC^\times}^* = \bh_\sT^*[x]$, we have
+  \begin{equation} \label{eq:homology-BGm}
+    A_*^\sT([\pt/\bC^\times]) = \bZ[\zeta], \qquad \zeta^m(x^n) \coloneqq \delta_{m,n}
+  \end{equation}
+  by the same argument as in \cite[Theorem 2.3.2, Prop.
+    2.3.5]{liu_eq_k_theoretic_va_and_wc} using that $\zeta^m = \int -
+  \cap [\bP^k_\bC]$ for the map $\fix_{\zeta^m} \coloneqq \bP^k_\bC =
+       [\bC^{m+1} \setminus \{0\}/\bC^\times] \hookrightarrow
+       [\bC^{m+1}/\bC^\times] \to [\pt/\bC^\times]$.
+\end{itemize}
+
+\subsubsection{}
+
+We provide the cohomological analogue of the vertex algebra of
+\S\ref{sec:vertex-algebra}.
+\begin{itemize}
+\item (Series rings, cf. \S\ref{sec:series-rings}) For formal
+  variables $u_1, \ldots, u_m$ and a $\bh_\sT^*$-module $M$, define
+  \[ M\left[(u_1 + u_2 + \cdots + u_m)^{-1}\right]_\sT \coloneqq M\left[(i_1 u_1 + \cdots + i_m u_m + \zeta_\mu)^{-1} : \begin{array}{c} \mu \in \Char(\sT) \\ i_1,\ldots,i_m \in \bZ \setminus \{0\}\end{array}\right]. \]
+  In the case of a single variable $u$, let $M\lseries*{u}_{\sT}
+  \coloneqq M\pseries*{u}[u^{-1}]_\sT$.
+
+\item (Equivariant expansion, cf. Definition~\ref{def:expansion}) For
+  two formal variables $u$ and $v$, the {\it (additive) expansion}
+  $\iota_{u,v}$ is the injective ring homomorphism
+  \begin{align*}
+    \iota_{u,v}\colon \bZ[(u - v)^{-1}] &\hookrightarrow \bZ[v^{-1}]\pseries*{u} \\
+    (u - v)^k &\mapsto v^k (u - 1)^k.
+  \end{align*}
+  Since $1 - u \in \bZ\pseries*{u}$ is invertible, this is
+  well-defined for all $k \in \bZ$. The {\it (additive) equivariant
+    expansion}
+  \[ \iota_{u,v}^\sT\colon \bh_\sT^*[(u - v)^{-1}]_\sT \to \bh_\sT^*[v^{-1}]_\sT\pseries*{u} \]
+  is the $\bh_\sT^*$-algebra homomorphism given by applying the expansion
+  \[ \iota_{iu, \zeta_\mu + jv}\colon \bh_\sT^*\left[(iu + jv + \zeta_\mu)^{-1}\right] \to \bh_\sT^*\left[(jv + \zeta_\mu)^{-1}\right]\pseries*{u^{-1}} \]
+  to the monomial $(iu + jv + \zeta_\mu)^k$.
+\end{itemize}
+
+\subsubsection{}
+
+\begin{definition}[cf. Definition~\ref{def:multiplicative-vertex-algebra}]
+  A {\it $\sT$-equivariant additive vertex algebra} is the data of:
+  \begin{enumerate}[label = (\roman*)]
+  \item a $\bh_\sT^*$-module $V$ of {\it states} with a distinguished
+    vacuum vector $\vac \in V$;
+  \item an additive {\it translation operator} $D(u)
+    \in \End(V)\pseries*{u}$, i.e. $D(u)D(v) = D(u+v)$;
+  \item a {\it vertex product} $Y(-, u)\colon V \otimes V \to
+    V\lseries{u}_\sT$.
+  \end{enumerate}
+  This data must satisfy the following axioms:
+  \begin{enumerate}[label = (\alph*)]
+  \item (vacuum) $Y(\vac, u) = \id$ and $Y(a, u)\vac \in V\pseries{u}$
+    with $Y(a,0)\vac = a$;
+  \item (skew symmetry) $Y(a, u)b = D(u) Y(b, -u) a$;
+  \item (weak associativity) $Y(Y(a,u) b, v) \equiv Y(a, u+v) Y(b,
+    v)$, where $\equiv$ means that when applied to any $c \in V$, both
+    sides are additive equivariant expansions of the same element in
+    \[ V\pseries*{u, v}\left[u^{-1}, v^{-1}, (u-v)^{-1}\right]_{\sT}. \]
+  \end{enumerate}
+\end{definition}
+
+\subsubsection{}
+
+\begin{theorem} \label{thm:cohVOA-monoidal-stack}
+  In the setting of Theorem~\ref{thm:mVOA-monoidal-stack},
+  \[ A_*^\sT(\fM) \coloneqq \bigoplus_\alpha A_*^\sT(\fM_\alpha) \]
+  has the structure of a $\sT$-equivariant additive vertex algebra.
+  \begin{itemize}
+  \item The vacuum $\vac \in A_*^{\sT}(\fM_0)$ is given by
+    the identity map $\bh_\sT^* \to \bh_\sT^*$.
+
+  \item The translation operator is
+    \[ D(u)\phi \coloneqq \sum_{k \ge 0} u^k \Psi_*\left(\zeta^k \boxtimes \phi\right) \in A_*^\sT(\fM)\pseries{u} \]
+    where $A_*^\sT([\pt/\bC^\times]) = \bh_\sT^*[\zeta]$ as in
+    \eqref{eq:homology-BGm}. Explicitly, $(D(u)\phi)(c) = \phi(\deg_u
+    c)$ where $\deg_u$ is the \emph{degree operator}
+    \[ \deg_u\colon A_\sT^*(\fM) \xrightarrow{\Psi^*} A_\sT^*([\pt/\bC^\times] \times \fM) \cong A_\sT^*(\fM)[u] \]
+    associated to $\Psi$ (cf. Definition~\ref{def:degree-map}). Here
+    we identify $A_\sT^*([\pt/\bC^\times]) = A_*^\sT([\pt/\bC^\times])
+    = \bh_\sT^*[u]$.
+
+  \item The vertex product is given on $\phi \in A_*^\sT(\fM_\alpha)$
+    and $\psi \in A_*^\sT(\fM_\beta)$ by
+    \[ \begin{aligned}
+        Y(\phi, u) \psi
+        &\coloneqq (\Phi_{\alpha,\beta})_* (D(u) \times \id) \left((\phi \boxtimes \psi) \cap \Theta_{\alpha,\beta}(u)\right) \\
+        \CH_\sT^*(\fM_{\alpha+\beta}) \ni \zeta
+        &\mapsto (\phi \boxtimes \psi)\left(\Theta_{\alpha,\beta}(u) \cup (\deg_u \times \id) \Phi_{\alpha,\beta}^* \zeta \right) \in \bh_\sT^*[u^\pm]_\sT
+      \end{aligned} \]
+    where (see \S\ref{sec:monoidal-stack-vertex-product-well-defined}
+    for details)
+    \[ \Theta_{\alpha,\beta}(u) \coloneqq e_{-u}\left(\scE_{\alpha,\beta}\right) \cup e_u\left((12)^*\scE_{\beta,\alpha}\right). \]
+  \end{itemize}
+\end{theorem}
+
+This applies to the auxiliary stacks in exactly the same way as in
+Theorem~\ref{thm:auxiliary-stack-vertex-algebra}.
+
+\subsubsection{}
+\label{sec:coh-lie-algebra}
+
+We provide the cohomological analogue of the Lie algebra and rigidity
+calculation of \S\ref{sec:vertex-algebra}.
+\begin{itemize}
+\item (Homology $\pl$ groups, cf. Definition~\ref{def:pl-groups})
+  Given a $\sT$-equivariant additive vertex algebra $(V, \vac, D, Y)$,
+  let
+  \[ V^\pl \coloneqq V / \im(1 - D(u)). \]
+  Lemmas~\ref{lem:k-homology-pl} and \ref{lem:pl-group-functoriality}
+  still hold as they rely only on formal properties of $A_*^\sT(-)$
+  and $A_\sT^*(-)$.
+
+\item (Lie algebra, cf.
+  Theorem~\ref{thm:mVOA-monoidal-stack-lie-algebra})
+  Theorem~\ref{thm:cohVOA-monoidal-stack} induces a Lie algebra
+  structure on $A_*^\sT(\fM)^\pl$, with Lie bracket given by
+  \begin{align}
+    -\hbar \cdot [\phi, \psi](c)
+    &\coloneqq \rho_u\left(Y(\tilde\phi, u) \tilde\psi\right)(c) \nonumber \\
+    &= \rho_u\left[ (\tilde\phi \boxtimes \tilde\psi)\left(\Theta_{\alpha,\beta}(u) \otimes (\deg_u \times \id) \Phi_{\alpha,\beta}^*c\right)\right] \label{eq:monoidal-stack-cohomological-lie-bracket}
+  \end{align}
+  for $\phi \in A_*^\sT(\fM_\alpha)^\pl$ and $\psi \in
+  A_*^\sT(\fM_\beta)^\pl$, and $\tilde\phi \in A_*^\sT(\fM_\alpha)$
+  and $\tilde\psi \in A_*^\sT(\fM_\beta)$ are any lifts of $\phi$ and
+  $\psi$ respectively.
+  
+\item (Rigidity, cf. Proposition~\ref{prop:rigidity}) Let $1 \in
+  A_\sT^*(\fX)$ denote the identity operator. For any $\phi \in
+  A_*^\sT(\fM_\alpha)^\pl$ and $\psi \in A_*^\sT(\fM_\beta)^\pl$,
+  \[ [\phi, \psi](1) = (\phi \boxtimes \psi)\left( (-1)^{\rank(\scE_{\alpha,\beta})-1} \rank(\scE_{\alpha,\beta}) \cdot (1 \boxtimes 1) \right). \]
+  This follows from the same computation as in the proof of
+  Lemma~\ref{lem:cohomological-projective-bundle-formulas}\ref{it:rigidity}.
+\end{itemize}
+
+\subsubsection{}
+\label{sec:homology-enumerative-invariants}
+
+We provide the cohomological analogues of virtual cycles, enumerative
+invariants, and the homology projective bundle formula.
+\begin{itemize}
+\item (Virtual cycle) In the setting of
+  Definition~\ref{def:symmetrized-virtual-structure-sheaf}, let
+  $[X]^{\vir} \in \CH_{\vdim X}^\sT(X)$ be the {\it virtual
+    fundamental class} induced by the (A)POT on $X$
+  \cite{kiem_savvas_apot, kiem_savvas_loc}, \footnote{The equivariant
+    K-theoretic machinery of Kiem and Savvas continues to work in
+    equivariant Chow homology, see e.g. \cite[Theorem 1.1]{Chang2011}.
+    Note that an APOT induces a semi-perfect obstruction theory \cite[Appendix
+      A]{kiem_savvas_apot}.} satisfying the $\sT$-equivariant
+  localization formula 
+  \[ [X]^\vir = \iota_* \frac{[X^\sT]^\vir}{e(\cN_\iota^\vir)}. \]
+  Here $\vdim X$ is the {\it virtual dimension} of (the (A)POT on)
+  $X$. Note that there is no symmetrization in cohomology, i.e.
+  $[X]^\vir$ and $e(-)$ are the direct analogues of the K-theoretic
+  $\hat\cO_X^\vir$ and $\hat\se(-)$ respectively.
+
+\item (Universal enumerative invariant) In the setting of
+  Definition~\ref{bg:def:univ-enum-inv}, let
+  \[ \sZ_X \coloneqq \int - \cap [X]^\vir \coloneqq \int \frac{\iota^*(-)}{e(N_\iota^\vir)} \cap [X^{\sT}]^{\vir} \in A_*^\sT(X)_{\loc} \]
+  where $\iota\colon X^\sT \hookrightarrow X$ is the $\sT$-fixed
+  locus. In general, all Euler characteristics $\chi(X, \hat\cO_X^\vir
+  \otimes -)$ must be replaced by $\int - \cap [X]^\vir$. For
+  instance, the pole cancellation
+  Lemma~\ref{lem:master-space-no-poles} becomes
+  \[ \int \omega \cap [M]^\vir \in \bh_{\sT,\loc}^* \otimes_{\bZ} \bh_{\sS}^* \]
+  for any $\omega \in A_{\sT \times \sS}^*(M) \otimes_{\bh_\sT^*}
+  \bh_{\sT,\loc}^*$.
+
+\item (Symmetrized pullback on homology) In the setting of
+  Definition~\ref{def:symm-pullback-homology}, the {\it
+    $\kappa$-symmetrized pullback on homology} is
+  \begin{align*}
+    \hat\pi^*\colon A_*^\sT(\fY) &\to A_*^\sT(\fX) \\
+    \phi &\mapsto \pi^*\phi \cap \left(e(\kappa^{-1} \otimes \bL_\pi)\right).
+  \end{align*}
+  In the setting of \S\ref{bg:rem:symm-pb-formula-alg-sp}, the
+  analogue of \eqref{eq:symm-pullback-Ovir} is
+  \begin{equation} \label{eq:symm-pullback-Xvir}
+    [X]^\vir = e(\kappa^{-1} \otimes \bL_\pi) \cap \pi^*[Y]^\vir.
+  \end{equation}
+\end{itemize}
+
+\subsubsection{}
+
+\begin{lemma} \label{lem:cohomological-projective-bundle-formulas}
+  \begin{enumerate}[label = (\roman*)]
+  \item (Virtual projective bundle formula) In the setting of
+    Lemma~\ref{lem:symmetrized-projective-bundle-formula}, with $h
+    \coloneqq c_1(s) \in A_\sT^*(\bP(\cV))$,
+    \begin{equation} \label{eq:cohomological-virtual-projective-bundle-formula}
+      -\hbar \cdot \pi_*(f(h) \cap [\bP(\cV)]^\vir) = \rho_u\left(f(u) \frac{e_{-u}(\kappa^{-1} \cV^\vee)}{e_u(\cV)}\right) \cap [X]^\vir
+    \end{equation}
+    where $\hbar \coloneqq c_1(\kappa) \in \bh_\sT^*$.
+
+  \item \label{it:rigidity} (cf.
+    Corollary~\ref{cor:symmetrized-projective-bundle-formula}) In
+    particular,
+    \[ \pi_* [\bP(\cV)]^\vir = (-1)^{\rank(\cV)-1} \rank(\cV) \cdot [X]^\vir \in \CH_*^\sT(X). \]
+
+  \item (Homology projective bundle formula) In the setting of
+    Lemma~\ref{lem:homology-projective-bundle-formula}, given $\phi
+    \in A_*^\sT(X)$,
+    \[ -\hbar \cdot j_*\hat\pi_X^*\phi = \rho_u\left(i_*D(u) \left(\tilde\phi \cap \frac{e_{-u}(\kappa^{-1} \cV^\vee)}{e_u(\cV)}\right)\right) \]
+    where $\tilde\phi \in A_*^\sT(\fX)$ is an arbitrary lift of $\phi$
+    (i.e. $\phi = (\Pi_X)_* \tilde\phi$).
+  \end{enumerate}
+\end{lemma}
+
+\begin{proof}
+  The proof of Lemma~\ref{lem:symmetrized-projective-bundle-formula}
+  continues to hold using \eqref{eq:symm-pullback-Xvir} and the
+  cohomological projective bundle formula
+  (Lemma~\ref{lem:cohomological-projective-bundle-formula}).
+
+  Here is the cohomological analogue of the rigidity computation in
+  Corollary~\ref{cor:symmetrized-projective-bundle-formula}: write
+  \begin{align*}
+    \frac{e_{-u}(\kappa^{-1} \cV^\vee)}{e_u(\cV)}
+    = \prod_\omega \frac{-u - \hbar - \omega}{u + \omega}
+    &= (-1)^{\rank \cV} \prod_\omega \left( 1 + \frac{\hbar}{u + \omega} \right) \\
+    &= (-1)^{\rank \cV} \left(1 + \hbar \cdot \rank(\cV) \cdot u^{-1} + O(u^{-2})\right)
+  \end{align*}
+  where $\omega$ ranges over all (cohomological) equivariant Chern
+  roots of $\cV$. The result follows by applying $\rho_u$ to both
+  sides.
+
+  The proof of Lemma~\ref{lem:homology-projective-bundle-formula}
+  continues to hold, using
+  \eqref{eq:cohomological-virtual-projective-bundle-formula} and that
+  $A_\sT^*(-)$ has a Thom isomorphism theorem
+  (Lemma~\ref{lem:operational-chow-cohomology-thom-isomorphism}). This
+  was essentially already observed in \cite[Example
+    17.5.1]{Fulton1998} but we sketch the proof below for
+  completeness.
+\end{proof}
+
+\subsubsection{}
+
+\begin{lemma}[Thom isomorphism for $A_\sT^*(-)$] \label{lem:operational-chow-cohomology-thom-isomorphism}
+  If $\cV \in \cat{Vect}_\sT(\fX)$ with projection $\pi\colon
+  \tot(\cV) \to \fX$, then there is an isomorphism
+  \[ \pi^*\colon A_\sT^*(\fX) \xrightarrow{\sim} A_\sT^*(\tot(\cV)). \]
+\end{lemma}
+
+\begin{proof}
+  Let $i\colon \fX \to \cV$ be the zero section. Then clearly $i^*
+  \circ \pi^* = \id$ so $\pi^*$ is injective. Now we show $\pi^*$ is
+  surjective. Given a morphism $g\colon \fY \to \fX$, form the
+  Cartesian square
+  \[ \begin{tikzcd}
+    \tot_{\fY}(g^*\cV) \ar{r}{g'} \ar{d}{\pi''} & \tot_{\fX}(\cV) \ar{d}{\pi} \\
+    \fY \ar{r}{g} & \fX
+  \end{tikzcd} \]
+  and, given $c \in A_\sT^*(\tot(\cV))$, define $\bar c \in
+  A_\sT^*(\fX)$ by
+  \[ \bar c_g(\omega) \coloneqq ((\pi'')^*)^{-1} c_{g'}((\pi'')^*\omega) \in \CH_*^\sT(\fY) \]
+  for $\omega \in \CH_*^\sT(\fY)$. This is well-defined because
+  $(\pi'')^*\colon \CH_*^\sT(\fY) \xrightarrow{\sim}
+  \CH_*^\sT(\tot(g^*\cV))$ is an isomorphism by the usual Thom
+  isomorphism theorem. We claim $c = \pi^* \bar c$. Unraveling
+  notation, this boils down to the claim that
+  \[ (\pi'')^* c_f(\omega) = c_{\pi' \circ f'}((\pi'')^*\omega) \]
+  for a given morphism $f\colon \fY \to \tot(\cV)$ and the induced
+  Cartesian squares
+  \[ \begin{tikzcd}
+    \tot(f^*\pi^*\cV) \ar{d}{\pi''} \ar{r}{f'} & \tot(\pi^*\cV) \ar{d}{\pi'} \ar{r}{\pi'} & \tot(\cV) \ar{d}{\pi} \\
+    \fY \ar{r}{f} & \tot(\cV) \ar{r}{\pi} & \fX.
+  \end{tikzcd} \]
+  By definition the left hand side is $c_{\pi'' \circ
+    f}((\pi'')^*\omega)$, so the claim holds by commutativity of the
+  left-most square.
+\end{proof}
+
+\subsubsection{}
+
+\begin{remark} \label{rem:khan-homology}
+  As an alternative to our $A_*^\sT(-)$, the standard six-functor
+  formalism for the derived $\infty$-category of sheaves on stacks may
+  be used to construct an equivariant homology functor $H_*^\sT(-)$
+  \cite{Khan2025}. For (topological) Artin stacks, this may be viewed
+  as an equivariant version of singular homology. Although we have not
+  checked this thoroughly, we believe it functions equally well as a
+  cohomological analogue of our $K_\circ^\sT(-)$.
+
+  Khan also explains how to refine this to a Chow-type functor ---
+  ``equivariant motivic homology'' --- by upgrading to the six-functor
+  formalism for motivic sheaves. However, for this paper, we have
+  instead chosen to use our much more low-tech
+  Definition~\ref{def:homology-theory-operational} for $A_*^\sT(-)$
+  due to the relative familiarity and maturity of the theory of
+  (operational) Chow groups.
+\end{remark}
+
+\subsubsection{}
+
+\begin{theorem} \label{thm:sst-invariants-cohom}
+  Suppose $\tau$ is a stability condition on $\cat{A}$ for which
+  Assumption~\ref{assump:semistable-invariants} holds. Then there
+  exists a unique collection
+  \begin{equation}
+    \left(\sz_{\alpha}(\tau)\in A_*^{\sT}(\fM_{\alpha})^\pl_{\loc,\bQ}\right)_{\alpha\in C(\cat{A})}
+  \end{equation}
+  of homology classes satisfying the same properties as in
+  Theorem~\ref{thm:sst-invariants}, with the modifications:
+  \begin{enumerate}[label = (\roman*')]
+    \addtocounter{enumi}{1}
+
+  \item for any $\alpha$ for which $\fM_\alpha^{\st}(\tau) =
+    \fM_{\alpha}^{\sst}(\tau)$,
+    \[ (\Pi^\pl_\alpha)_*\sz_{\alpha}(\tau) = \int - \cap [\fM^{\sst}_{\alpha}(\tau)]^{\vir}; \]
+
+    \addtocounter{enumi}{1}
+
+  \item for any framing functor $\Fr \in \Frs$, in the notation of
+    Definition~\ref{def:pair-invariant} and \S\ref{sec:pairs-maps},
+    \[ I_*\tilde\sZ_{\alpha,1}^{\Fr}(\tau^Q) = \sum_{\substack{n>0 \\ \alpha = \alpha_1+\cdots+\alpha_n\\ \forall i: \,\tau(\alpha_i) = \tau(\alpha)\\ \;\;\fM_{\alpha_i}^{\sst}(\tau) \neq \emptyset}} \frac{1}{n!} \left[\iota^Q_*\sz_{\alpha_n}(\tau), \left[\cdots,\left[\iota^Q_*\sz_{\alpha_2}(\tau), \left[\iota^Q_*\sz_{\alpha_1}(\tau), \partial\right]\right]\cdots\right]\right], \]
+    in
+    $A_*^{\sT}(\tilde\fM^{Q(\Fr)}_{\alpha,1})^\pl_{\loc,\bQ}$,
+    with Lie bracket $[-, -]$ defined by
+    Theorem~\ref{thm:cohVOA-monoidal-stack}. 
+  \end{enumerate}
+\end{theorem}
+
+Here, $\tilde\sZ_{\alpha,1}^{\Fr}(\tau^Q)$ denotes the cohomological
+version of the universal enumerative invariant in
+Definition~\ref{def:pair-invariant}, i.e. as described in
+\S\ref{sec:homology-enumerative-invariants}.
+
+\begin{proof}
+  All steps in \S\ref{sec:semistable-invariants} hold upon the
+  replacements described in
+  \S\ref{sec:homology-basic-properties}--\S\ref{sec:homology-enumerative-invariants}.
+  In particular, the master space localization step in
+  \S\ref{sec:pairs-master-space-localization} must be done in
+  $\CH_*^\sT(-)_{\loc}$. Note that, in formulas, all quantum integers
+  become ``un-quantized'', i.e. $[n]_\kappa \leadsto (-1)^{n-1} n$.
+  For instance, Lemma~\ref{lem:pushforward-of-bracket-partial} becomes
+  \[ (\pi_{\fM_\alpha^{\Fr}})_* [\iota^Q_*\phi, I_*\partial] = (-1)^{\fr(\alpha)-1} \fr(\alpha) \cdot \phi \]
+  for $\phi \in A_*^{\sT}(\fM_\alpha^{\Fr})^\pl_{\loc}$, and a similar
+  replacement happens in the explicit construction
+  \eqref{eq:sstable-explicit} of semistable invariants.
+\end{proof}
+
+\subsubsection{}
+
+\begin{theorem} \label{thm:wcf-cohom}
+  Consider the situation of Theorem~\ref{thm:wcf}. Then the semistable
+  invariants of Theorem~\ref{thm:sst-invariants-cohom} satisfy
+  \[ \sz_\alpha(\mathring\tau) = \sum_{\substack{n>0\\\alpha = \alpha_1 + \cdots + \alpha_n\\\forall i:\, \tau(\alpha_i) = \tau(\alpha)\\\fM^{\sst}_{\alpha_i}(\tau)\neq \emptyset}}\tilde U\left(\alpha_1,\dots,\alpha_n;\tau,\mathring\tau\right)\left[\left[\cdots\left[\sz_{\alpha_1}(\tau),\sz_{\alpha_2}(\tau)\right],\cdots\right],\sz_{\alpha_n}(\tau)\right] \]
+  in $A_*^{\sT}(\fM_\alpha)^\pl_{\loc,\bQ}$, with Lie
+  bracket $[-, -]$ defined by
+  Theorem~\ref{thm:cohVOA-monoidal-stack}.
+\end{theorem}
+
+\begin{proof}
+  All steps in \S\ref{sec:wall-crossing} hold upon the replacements
+  described in
+  \S\ref{sec:homology-basic-properties}--\S\ref{sec:homology-enumerative-invariants}.
+  In particular, the master space localization step in
+  Proposition~\ref{wc:prop:horizontal-wc} must be done in
+  $\CH_*^\sT(-)_{\loc}$. As in the proof of
+  Theorem~\ref{thm:sst-invariants-cohom} above, note that
+  Lemma~\ref{wc:lemma:pushforward-vertical-wall} becomes
+  \[ \pi_*\left[\phi, I_*\partial_{[a,N]}\right] = (-1)^{\fr(\beta)-e_{a-1}} (\fr(\beta) - e_{a-1}) \cdot \phi. \qedhere \]
+\end{proof}
+
+\subsection{Restrictions of classes and moduli}
+\label{sec:restrictions}
+
+\subsubsection{}
+\label{es:sec:description}
+
+In this subsection, we explain how certain conditions in the setting
+for the main Theorems~\ref{thm:sst-invariants} and \ref{thm:wcf} may
+be weakened. We consider three situations.
+\begin{itemize}
+\item The abelian category $\cat{A}$ may be replaced by an exact
+  subcategory $\cat{B} \subseteq \cat{A}$. Put differently, the
+  underlying category is allowed to be exact and not necessarily
+  abelian, as long as it sits inside an ambient abelian category. The
+  existence of an ambient abelian category is needed to work with (weak)
+  stability conditions.
+
+\item We may work with only a given subset of classes $C(\cat{B})_\pe
+  \subseteq C(\cat{B})$ which we call {\it permissible}. Consequently,
+  all assumptions and data involved in constructing semistable
+  invariants and wall-crossing need only be defined on permissible
+  classes instead of all classes, and only permissible classes
+  participate in wall-crossing.
+
+\item The moduli stack $\fM$ (of $\cat{B}$) may be replaced by certain
+  locally closed substacks $\fN \subseteq \fM$. The symmetric bilinear
+  elements $\scE$ need only be defined for $\fN$, e.g. $\fM$ may not
+  carry a symmetric obstruction theory at all. The setting of the
+  equivariant vertices in \S\ref{sec:DT-PT} and \S\ref{sec:PT-BS} is a
+  good example.
+\end{itemize}
+While we treat these three situations simultaneously in this
+subsection, they can occur independently and it is not necessary to
+use all three generalizations simultaneously. The first two situations
+were already covered in \cite{Joyce2021}. The third situation requires
+some care to show that the invariants that come up on the right hand
+side of the wall-crossing formula are invariants of the substack and
+not the original moduli stack.
+
+\subsubsection{}
+\label{es:sec:restricted-monoidal-stacks}
+
+\begin{definition} \label{def:restricted-graded-monoidal-stack}
+  A {\it (commutative) partial additive monoid} is a set $\sA$,
+  together with a symmetric relation $R\subseteq \sA\times\sA$, an
+  identity element $0\in\sA$, and a partial binary operation $+:R\to
+  \sA$, such that:
+  \begin{itemize}
+  \item $(0,\alpha)\in R$ and $0+\alpha=\alpha+0=\alpha$ for every
+    $\alpha\in\sA$;
+  \item for every $\alpha,\beta,\gamma\in\sA$, we have
+    $(\alpha,\beta)\in R$ and $(\alpha+\beta,\gamma)\in R$ if and only
+    if $(\beta,\gamma)\in R$ and $(\alpha,\beta+\gamma)\in R$, and in
+    both cases, we have $(\alpha+\beta)+\gamma=\alpha+(\beta+\gamma)$;
+  \item $+$ is commutative where it is defined.
+  \end{itemize}
+  A {\it graded partially-monoidal $\sT$-stack with bilinear element}
+  is the data of (cf. Definition~\ref{def:graded-monoidal-stack}):
+  \begin{enumerate}[label = (\roman*)]
+  \item an Artin stack $\fM = \bigsqcup_\alpha \fM_\alpha$, where
+    $\alpha$ ranges over a {\it partial} additive monoid $\sA$ and the
+    torus $\sT$ acts on each $\fM_\alpha$;
+  \item for every $\alpha \in \sA$, and every $\beta \in \sA$ where
+    $\alpha + \beta$ is defined, $\sT$-equivariant morphisms
+    \begin{align*}
+      &\Phi_{\alpha,\beta}\colon \fM_\alpha \times \fM_\beta \to \fM_{\alpha+\beta}, \\
+      &\Psi_\alpha \colon [\pt/\bC^\times] \times \fM_\alpha \to \fM_\alpha,
+    \end{align*}
+    and elements $\scE_{\alpha,\beta} \in K_\sT^\circ(\fM_\alpha \times
+    \fM_\beta)$.
+  \end{enumerate}
+  This data must satisfy the same axioms as in
+  Definition~\ref{def:graded-monoidal-stack} whenever the necessary
+  additions are defined. Finally, suppose $\fM = \bigsqcup_{\alpha \in
+    \sA} \fM_\alpha$ is a graded partially-monoidal $\sT$-stack (not
+  necessarily with bilinear element). A {\it restricted graded
+    partially-monoidal $\sT$-stack with ($\kappa$-symmetric) bilinear
+    element} is the data of an injective morphism of partial monoids
+  $c\colon \sB \to \sA$ and locally closed $\sT$-substacks
+  \[ i_\beta\colon \fN_\beta \subset \fM_{c(\beta)} \]
+  for every $\beta \in \sB$, such that:
+  \begin{enumerate}[label = (\alph*)]
+  \item $\fN \coloneqq \bigsqcup_{\beta \in \sB} \fN_\beta$ has the
+    structure of a graded partially monoidal $\sT$-stack with
+    ($\kappa$-symmetric) bilinear element;
+  \item the graded monoidal structure on $\fN$ is inherited from
+    $\fM$, i.e.
+    \[ \Phi^{\fM}_{c(\beta_1),c(\beta_2)} \circ (i_{\beta_1} \times i_{\beta_2}) = i_{\beta_1+\beta_2} \circ \Phi^{\fN}_{\beta_1,\beta_2}, \quad \Psi^{\fM}_{c(\beta)} \circ (\id_{[\pt/\bC^\times]} \times i_\beta) = i_\beta \circ \Psi^\fN_{\beta} \]
+    for any $\beta_1, \beta_2 \in \sB$ such that $\beta_1 + \beta_2$
+    is defined and for any $\beta \in \sB$. Here, the superscripts on
+    $\Phi$ and $\Psi$ are to distinguish the graded monoidal structure
+    on $\fM$ from that on $\fN$.
+  \end{enumerate}
+  A {\it morphism} of two restricted graded partially-monoidal
+  $\sT$-stacks with ($\kappa$-symmetric) bilinear elements is a
+  morphism of their ambient graded monoidal $\sT$-stacks which
+  restricts to a morphism of graded partially monoidal $\sT$-stacks
+  with ($\kappa$-symmetric) bilinear elements.
+\end{definition}
+
+\subsubsection{}
+\label{es:sec:partial-vertex-algebra}
+
+Let $\fN$ be a restricted graded partially-monoidal $\sT$-stack with
+bilinear element. All constructions in \S\ref{sec:vertex-algebra}
+continue to work. In particular, they produce a {\it partial
+  $\tilde\sT$-equivariant multiplicative vertex algebra} structure on
+$\bfK_\circ^{\tilde\sT}(\fN)$ and a {\it partial Lie algebra}
+structure on $\bfK_\circ^{\tilde\sT}(\fN)^\pl$, meaning that the
+vertex product and Lie bracket are only defined on objects in classes
+$\alpha_1, \alpha_2 \in \sA$ whenever the addition $\alpha_1 +
+\alpha_2$ is defined. All results concerning the vertex product and
+Lie bracket continue to hold whenever they are defined.
+
+\subsubsection{}
+
+\begin{assumption} \label{es:assump:exact-subcategory}
+  Let $\cat{B} \subset \cat{A}$ be an exact sub-category. In order to
+  replace $\cat{A}$ by $\cat{B}$ throughout, we require the following
+  assumptions.
+  \begin{enumerate}[label=(\alph*)]
+  \item \label{es:assump:it:B-closed} $\cat{B} \subset \cat{A}$ is
+    closed under isomorphisms in $\cat{A}$, i.e. if $B \in \cat{B}$
+    and $B' \in \cat{A}$ with $B' \cong B$ then $B' \in \cat{B}$, and
+    direct summands in $\cat{A}$, i.e. if $B_1 \oplus B_2 \in \cat{B}$
+    for $B_1, B_2 \in \cat{A}$ then $B_1, B_2 \in \cat{B}$.
+
+  \item \label{es:assump:it:permissible-classes} (cf.
+    \S\ref{sec:abelian-category-moduli-stack}) Let $C(\cat{B}) \subset
+    K(\cat{B})$ be the cone of non-zero effective
+    classes.\footnote{Here $K(\cat{B}) \subset K(\cat{A})$ is the
+      subset of classes arising from the Grothendieck group
+      $K_0(\cat{B})$.} There is a partial sub-monoid $C(\cat{B})_{\pe}
+    \subset C(\cat{B})$ of {\it permissible classes}, and, for every
+    $\beta \in C(\cat{B})_{\pe}$, there is a moduli stack $\fM_\beta$,
+    Artin and locally of finite type, parameterizing objects $B \in
+    \cat{B}$ of class $\beta$. Direct sum and scaling automorphisms
+    make $\fM \coloneqq \bigsqcup_{\beta \in C(\cat{B})_{\pe}}
+    \fM_\beta$ into a graded partially-monoidal $\sT$-stack (not
+    necessarily with bilinear element). We say an object $A \in
+    \cat{A}$ is {\it permissible} if its class lies in
+    $C(\cat{B})_{\pe}$.
+
+  \item \label{es:assumption-restricted-substack} (cf.
+    \S\ref{sec:equivariant-3CY-category}) For every $\beta \in
+    C(\cat{B})_{\pe}$, there is a locally closed $\sT$-invariant
+    moduli substack $\fN_\beta \subset \fM_\beta$, such that
+    \[ \fN = \bigsqcup_{\beta \in C(\cat{B})_{\pe}} \fN_\beta \]
+    is a restricted graded partially-monoidal $\sT$-substack of $\fM$
+    with $\kappa$-symmetric bilinear elements defined from
+    $\kappa$-symmetric bilinear perfect complexes
+    \[ \scE_{\beta_1,\beta_2} \in \cat{Perf}_\sT(\fN_{\beta_1} \times \fN_{\beta_2}). \]
+    If $\Delta\colon \fN \to \fN \times \fN$ denotes the diagonal map,
+    then there are $\sT$-equivariant $\kappa$-symmetric obstruction
+    theories
+    \begin{align*}
+      \varphi_\beta\colon \Delta^*\scE_{\beta,\beta}^\vee[-1] &\to \bL_{\fN_\beta} \\
+      \varphi_\beta^\pl\colon \bE_{\beta}^\pl &\to \bL_{\fN_\beta^\pl},
+    \end{align*}
+    for each $\beta \in C(\cat{B})_\pe$, such that $\varphi_\beta$ and
+    $\varphi_\beta^\pl$ are $\kappa$-symmetrically compatible under
+    $\Pi_\beta^\pl$, and the various $\varphi_\beta$ are compatible
+    with $\Phi$ whenever it is defined.
+  \end{enumerate}
+\end{assumption}
+
+For $\beta \in C(\cat{B})_{\pe}$, we adopt the same notation for
+various loci in $\fN_\beta$ as for $\fM_\beta$. For example, the
+(semi)stable loci $\fN_\beta^{\mathrm{(s)st}}(\tau) \subset
+\fN_\beta^\pl$ are given by restriction of
+$\fM_\beta^{\mathrm{(s)st}}(\tau) \subset \fM_\beta^\pl$ along
+$\fN_\beta^\pl \hookrightarrow \fM_\beta^\pl$. Recall that open
+immersions are preserved under base change.
+
+\subsubsection{}
+\label{es:sec:auxiliary-stacks}
+
+In the setting of Assumption~\ref{es:assump:exact-subcategory}, the
+constructions in \S\ref{sec:auxiliary-stacks} are generalized as
+follows.
+\begin{itemize}
+\item Define a {\it framing functor for $\cat{B}$} following
+  Definition~\ref{bg:def:framing-functor}, by replacing $\cat{A}$ by
+  $\cat{B}$ and imposing the conditions there only on the moduli
+  substacks $\fN_\beta$ for $\beta \in C(\cat{B})_{\pe}$, and the
+  objects $[E] \in \fN_\beta$ that they parameterize. For instance,
+  $\fM_\beta^{\Fr} \subset \fM_\beta$ may not be an open substack, but
+  its restriction to $\fN_\beta^{\Fr} \subset \fN_\beta$ must be open.
+
+\item Define the auxiliary category $\tilde{\cat{B}}^{Q(\vec \Fr)}$
+  following Definition~\ref{def:auxiliary-stack}, and let
+  $\tilde\fN^{Q(\vec\Fr)}$ be the moduli stack parameterizing triples
+  $(E, \vec V, \vec\rho)$ such that $[E] \in \fN^{\vec\Fr} \coloneqq
+  \bigcap_{v \in Q_0^\circ} \fN^{\Fr_v}$. The content of
+  \S\ref{bg:sec:aux-stacks} holds for $\tilde\fN^{Q(\vec\Fr)}$, but
+  not necessarily for the moduli stack $\tilde\fM^{Q(\vec\Fr)}$ of
+  $\tilde{\cat{B}}^{Q(\vec \Fr)}$ itself.
+\end{itemize}
+Then Theorem~\ref{thm:auxiliary-stack-vertex-algebra} produces a
+restricted graded partially-monoidal $\sT$-stack structure on
+$\tilde\fN^{Q(\vec\Fr)} \subset \tilde\fM^{Q(\vec\Fr)}$ with unchanged
+$\kappa$-symmetric bilinear elements, a partial multiplicative vertex
+algebra structure on $\bfK_\circ^{\tilde\sT}(\tilde\fN^{Q(\vec\Fr)})$,
+and a partial Lie algebra structure on
+$\bfK_\circ^{\tilde\sT}(\tilde\fN^{Q(\vec\Fr)})^\pl$.
+
+\subsubsection{}
+\label{es:sec:assumptions-semistable-invariants}
+
+\begin{assumption} \label{es:assump:semistable-invariants}
+  Let $\tau$ be a stability condition on $\cat{A}$. We modify some
+  conditions in Assumption~\ref{assump:semistable-invariants} as
+  follows, in order to construct semistable invariants.
+  \begin{enumerate}[label = (\alph*')]
+  \item \label{es:assump:it:tau-artinian} $\cat{B}$ admits {\it
+    $\tau$-HN filtrations for permissible classes}: given an object $A
+    \in \cat{B}$ of class in $C(\cat{B})_{\pe}$, the $\tau$-HN
+    filtration $0 = A_0 \subsetneq A_1 \subsetneq \cdots \subsetneq
+    A_n = A$ of $A \in \cat{A}$ (from
+    Assumption~\ref{assump:semistable-invariants}\ref{assump:it:tau-artinian})
+    satisfies $A_i \in \cat{B}$ for all $i = 1, \ldots, n$.
+
+  \item \label{es:assump:it:semistable-loci} $\tau$-(semi)stability is
+    {\it open for permissible classes}: $\fN^{\st}_\alpha(\tau)
+    \subset \fN^{\sst}_\alpha(\tau) \subset \fN_\alpha^\pl$ are open
+    substacks of finite type for all $\alpha \in C(\cat{B})_{\pe}$.
+
+  \item \label{es:assump:it:framing-functor} There exists a set $\Frs$
+    of framing functors (as discussed in
+    \S\ref{es:sec:auxiliary-stacks}) such that for any finite
+    collection of classes $\{\alpha_i\}_{i \in I} \subset
+    C(\cat{B})_{\pe}$, there is some $\Fr \in \Frs$ such that
+    $\fN_{\alpha_i}^{\sst}(\tau) \subset \fN_{\alpha_i}^{\Fr,\pl}$ for
+    all $i \in I$.
+  \end{enumerate}
+  When $C(\cat{B})_{\pe} \subsetneq C(\cat{B})$, we gain the freedom
+  to identify, in the new
+  assumption~\ref{es:assump:it:inert-classes} below, a subset
+  $C(\cat{B})_{\inert} \subsetneq C(\cat{B})$ which makes it easier to
+  construct our weak stability conditions on auxiliary stacks.
+  \begin{enumerate}[resume, label = (\alph*')]
+  \item \label{es:assump:it:rank-function} There exists a ``rank
+    function'' $r\colon C(\cat{A}) \to \bZ$ such that
+    \begin{itemize}
+    \item if $A \in \cat{A}$ is $\tau$-semistable and permissible then
+      $r(A) > 0$, and moreover
+    \item if $A' \subset A$ with $\tau(A') = \tau(A/A')$, then $r(A) =
+      r(A') + r(A/A')$ and $r(A'), r(A/A') > 0$.
+    \end{itemize}
+
+  \customitem[(T)] \label{es:assump:it:inert-classes} There exists
+    a set of {\it inert classes} $C(\cat{B})_{\inert} \subset
+    C(\cat{B})$ such that:
+    \begin{itemize}
+    \item $\tau(C(\cat{B})_{\inert}) \cap \tau(C(\cat{B})_{\pe}) =
+      \emptyset$; \footnote{Consequently, inert classes do not
+      participate in wall-crossing --- hence the name ``inert''.}
+    \item if $\gamma \in C(\cat{B})_{\inert}$ and $\delta \in C(\cat{B})$
+      such that $\gamma+\delta \in C(\cat{B})_{\pe}$, then
+      $\tau(\gamma+\delta) = \tau(\delta)$ and $r(\gamma+\delta) =
+      r(\delta)$.
+    \end{itemize}
+
+  \item \label{es:assump:it:semi-weak-stability} Let $0 < \beta <
+    \alpha$ be the classes of $\tau$-semistable and permissible
+    objects $0 \neq B \subsetneq A$ in $\cat{A}$ with $\tau(\beta) =
+    \tau(\alpha-\beta)$. Then for the class $\beta'$ of any sub-object
+    $0 \neq B' \subsetneq B$:
+    \begin{itemize}
+    \item if $\tau(\beta') < \tau(\alpha-(\beta-\beta')) =
+      \tau(\beta-\beta')$, then $\beta' \in C(\cat{B})_{\inert}$;
+    \item if $\tau(\beta') = \tau(\alpha-\beta') <
+      \tau(\beta-\beta')$, then $\beta-\beta' \in C(\cat{B})_{\inert}$.
+    \end{itemize}
+  \end{enumerate}
+  We need to be able to construct virtual cycles and their enumerative
+  invariants, now for the restricted stacks $\fN_\alpha$ instead of
+  $\fM_\alpha$.
+  \begin{enumerate}[resume, label = (\alph*')]
+  \item \label{es:assump:it:properness} The following algebraic spaces
+    are proper and have the resolution property (see
+    Remark~\ref{rem:localization-resolution-property}):
+    \begin{itemize}
+    \item $\fN_\alpha^{\sst}(\tau)^\sT$ for all $\alpha \in
+      C(\cat{B})_{\pe}$ with no strictly $\tau$-semistable objects in
+      $\fN$;
+    \item $\tilde\fN_{\alpha,1}^{Q(\Fr),\sst}(\tau^Q)^\sT$ (the
+      auxiliary stack in Definition~\ref{def:pair-invariant}) for all
+      $\alpha \in C(\cat{B})_{\pe}$ and $\Fr \in \Frs$;
+    \item $\bN_\alpha^{\sT_w}$ (the master space in
+      Proposition~\ref{prop:pairs-master-space-fixed-loci} after base
+      change along $\fN \hookrightarrow \fM$) for all $w$ in
+      Lemma~\ref{lem:master-space-no-poles}, and all $\alpha \in
+      C(\cat{B})_{\pe}$ and $\Fr_1, \Fr_2 \in \Frs$.
+    \end{itemize}
+  \end{enumerate}
+  Furthermore, we make the following extra assumption.
+  \begin{enumerate}[label = (\alph*), resume]
+  \item \label{es:assump:it:Bpe-sst-summands} Suppose $B_1, B_2 \in
+    \cat{B}$ have classes $\beta_1$ and $\beta_2$, and are
+    $\tau$-semistable with $\tau(B_1) = \tau(B_2)$. If $\beta_1 +
+    \beta_2 \in C(\cat{B})_{\pe}$, then $\beta_1, \beta_2 \in
+    C(\cat{B})_{\pe}$. Moreover, in this case, we require that the
+    following commutative square is Cartesian:
+    \[ \begin{tikzcd}
+      \fN_{\beta_1} \times \fN_{\beta_2} \ar{d}{\Phi_{\beta_1,\beta_2}} \ar[hookrightarrow]{r} & \fM_{\beta_1} \times \fM_{\beta_2} \ar{d}{\Phi_{\beta_1,\beta_2}} \\
+      \fN_{\beta_1+\beta_2} \ar[hookrightarrow]{r} & \fM_{\beta_1+\beta_2}.
+    \end{tikzcd} \]
+  \end{enumerate}
+  Without loss of generality, by shrinking $C(\cat{B})_{\pe}$ if
+  necessary, we may assume that if $\beta \in C(\cat{B})_{\pe}$ then
+  $\fN_\beta^{\sst}(\tau) \neq \emptyset$.
+\end{assumption}
+
+\subsubsection{}
+
+\begin{theorem}[Semistable invariants] \label{es:thm:sst-invariants}
+  Suppose $\tau$ is a stability condition on $\cat{A}$ for which
+  Assumption~\ref{es:assump:semistable-invariants} holds. Then there
+  exists a unique collection
+  \begin{equation}
+    \left(\sz_{\alpha}(\tau)\in K_{\circ}^{\tilde{\sT}}(\fN_\alpha)^\pl_{\loc,\bQ}\right)_{\alpha\in C(\cat{B})_{\pe}}
+  \end{equation}
+  of K-homology classes satisfying the same properties as in
+  Theorem~\ref{thm:sst-invariants} with $\fM$ replaced by $\fN$ and
+  all classes required to belong to $C(\cat{B})_{\pe}$.
+\end{theorem}
+
+\begin{proof}
+  All steps in \S\ref{sec:semistable-invariants} hold upon replacing
+  $\cat{A}$ by $\cat{B}$ and $\fM$ by $\fN$ whenever a geometric
+  construction is required, and working only with classes $\alpha \in
+  C(\cat{B})_{\pe}$, and adapting the auxiliary weak stability
+  conditions \eqref{eq:pair-stability} and
+  \eqref{eq:master-pair-stability} according to
+  \eqref{es:eq:joyce-framed-stack-stability} below. Note that
+  stability conditions are always still defined on $\cat{A}$ and its
+  auxiliary categories.
+  Assumptions~\ref{es:assump:exact-subcategory}\ref{es:assump:it:B-closed},
+  \ref{es:assump:semistable-invariants}\ref{es:assump:it:tau-artinian},
+  and (the first half of)
+  \ref{es:assump:semistable-invariants}\ref{es:assump:it:Bpe-sst-summands}
+  guarantee that the classes $\alpha_1,\ldots,\alpha_n$ in
+  \eqref{eq:sstable-def-intro} belong to $C(\cat{B})_{\pe} \subset
+  C(\cat{B})$. Generally speaking, the restriction to
+  $C(\cat{B})_{\pe}$ and to $\cat{B} \subset \cat{A}$ works exactly as
+  in \cite{Joyce2021}.
+
+  We discuss the restriction to $\fN \subset \fM$. To work with
+  invariants supported on $\fN$, we must ensure that, in all steps
+  where an object $[E] \in \fN$ is decomposed, the resulting summands
+  still lie in $\fN$ instead of the ambient moduli stack $\fM$. This
+  discussion is independent of any auxiliary structures, and is where
+  we use the extra
+  Assumption~\ref{es:assump:semistable-invariants}\ref{es:assump:it:Bpe-sst-summands}.
+  Concretely, it is used in the explicit construction of semistable
+  invariants in Definition~\ref{def:sstable-explicit} to ensure the
+  inductive definition is valid, and again in
+  Proposition~\ref{prop:pairs-master-space-fixed-loci}\ref{sst:it:complicated-locus}
+  to guarantee that both instances of $\tilde\fM$ in
+  \eqref{eq:pairs-master-space-complicated-locus} become $\tilde\fN$,
+  i.e. that, in the splitting $E = E_1 \oplus E_2$ appearing there,
+  the summands $E_i$ lie in $\fN_{\alpha_i} \subset \fM_{\alpha_i}$.
+
+  We make some additional comments. The universal enumerative
+  invariant $\tilde\sZ_{\alpha,1}^{\Fr}(\tau^Q)$ from
+  \eqref{eq:pairs-stack-enumerative-invariant} is well-defined by
+  Assumption~\ref{es:assump:exact-subcategory}\ref{es:assumption-restricted-substack}.
+  The key Theorem~\ref{thm:sst-invariants-construction} becomes
+  \[ I_*\tilde{\sZ}_{\alpha,1}^{\Fr}(\tau^Q) = \sum_{\substack{n>0, \, \alpha_1,\ldots,\alpha_n \in C(\cat{B})_{\pe} \\ \alpha = \alpha_1+\cdots+\alpha_n\\ \forall i: \,\tau(\alpha_i) = \tau(\alpha)\\ \;\;\fM_{\alpha_i}^{\sst}(\tau) \neq \emptyset}} \frac{1}{n!} \left[\iota^Q_*\sz^{\Fr}_{\alpha_n}(\tau), \left[\cdots,\left[\iota^Q_*\sz^{\Fr}_{\alpha_2}(\tau), \left[\iota^Q_*\sz^{\Fr}_{\alpha_1}(\tau), I_*\partial\right]\right]\cdots\right]\right] \]
+  for $\alpha \in C(\cat{B})_{\pe}$ and framing functors $\Fr$ such
+  that $\fM_\alpha^{\sst}(\tau) \subset \fM_\alpha^{\Fr,\pl}$, and the
+  Lie bracket is defined by the discussion in
+  \S\ref{es:sec:partial-vertex-algebra}. Note that, since
+  $\sz_\beta(\tau)$ is supported on $\fN_\beta^{\sst}(\tau)$, the
+  condition $\fM_{\alpha_i}^{\sst}(\tau) \neq \emptyset$ in the sum
+  may be replaced by $\fN_{\alpha_i}^{\sst}(\tau) \neq \emptyset$.
+\end{proof}
+
+\subsubsection{}
+
+\begin{assumption} \label{es:assump:wall-crossing}
+  Let $\tau$ and $\mathring\tau$ be stability conditions on $\cat{A}$.
+  We relax some conditions in Assumption~\ref{assump:wall-crossing} as
+  follows, in order to obtain a wall-crossing formula.
+  \begin{enumerate}[label = (\alph*')]
+  \item \label{es:assump:it:tau-circ} The stability condition $\tau$
+    satisfies Assumption~\ref{es:assump:semistable-invariants}. In
+    addition, $\cat{B}$ is $\mathring\tau$-Artinian for permissible
+    classes
+    (Assumption~\ref{es:assump:semistable-invariants}\ref{es:assump:it:tau-artinian}),
+    $\mathring\tau$-(semi)stability is open for permissible classes
+    (Assumption~\ref{es:assump:semistable-invariants}\ref{es:assump:it:semistable-loci}),
+    and $\mathring\tau$ satisfies
+    Assumption~\ref{es:assump:semistable-invariants}\ref{es:assump:it:Bpe-sst-summands}.
+
+  \item \label{es:assump:it:lambda} For any $\alpha \in
+    C(\cat{B})_{\pe}$, there exists a group homomorphism
+    \[ \lambda\colon K(\cat{A})\to \bR \]
+    such that for any class $\beta \in R_\alpha$, we have
+    $\lambda(\beta) > 0$ (resp. $\lambda(\beta) < 0$) if and only if
+    $\mathring\tau(\beta) > \mathring\tau(\alpha-\beta)$ (resp.
+    $\mathring\tau(\beta) < \mathring\tau(\alpha-\beta)$).
+
+  \item \label{es:assump:it:properness-wcf} The following algebraic
+    spaces are proper and have the resolution property (see
+    Remark~\ref{rem:localization-resolution-property}):
+    \begin{itemize}
+    \item $\tilde\fN_{\alpha,\vec d}^{\vec Q(\Fr),\sst}(\tau_x^s)^\sT$
+      for all $\Fr \in \Frs$ and $\alpha \in C(\cat{B})_{\pe}$ and
+      $\vec d$ with no strictly $\tau^s_x$-semistable objects;
+    \item $\bN_{\alpha,\vec d}^{\sT_w}$ for all $w$ in
+      Lemma~\ref{lem:master-space-no-poles}, where $\bN_{\alpha,\vec
+        d}$ is the master space in the proof of
+      Proposition~\ref{wc:prop:horizontal-wc} after base change along
+      $\fN \hookrightarrow \fM$, for all classes $\alpha \in
+      C(\cat{B})_{\pe}$ and $\vec d$ and $\Fr \in \Frs$.
+    \end{itemize}
+  \end{enumerate}
+\end{assumption}
+
+\subsubsection{}
+
+\begin{theorem}[Dominant wall-crossing formula] \label{es:thm:wcf}
+  Let $\tau$ and $\mathring\tau$ be weak stability conditions on
+  $\cat{A}$ for which Assumption~\ref{es:assump:wall-crossing} holds.
+  Suppose $\tau$ weakly dominates $\mathring\tau$ at $\alpha \in
+  C(\cat{B})_{\pe}$. Then the semistable invariants of
+  Theorem~\ref{es:thm:sst-invariants} satisfy
+  \[ \sz_\alpha(\mathring\tau) = \sum_{\substack{n>0, \, \alpha_1,\ldots,\alpha_n \in C(\cat{B})_{\pe} \\\alpha = \alpha_1 + \cdots + \alpha_n\\\forall i:\, \tau(\alpha_i) = \tau(\alpha)\\\fN^{\sst}_{\alpha_i}(\tau)\neq \emptyset}}\tilde U\left(\alpha_1,\dots,\alpha_n;\tau,\mathring\tau\right)\left[\left[\cdots\left[\sz_{\alpha_1}(\tau),\sz_{\alpha_2}(\tau)\right],\cdots\right],\sz_{\alpha_n}(\tau)\right] \]
+  in $K_\circ^{\tilde\sT}(\fN_\alpha)^\pl_{\loc,\bQ}$, with Lie
+  bracket $[-, -]$ as in \S\ref{es:sec:auxiliary-stacks}.
+\end{theorem}
+
+Note that all appearances of $\fM$ in the dominance conditions of
+Definition~\ref{def:dominates-at} should be replaced with $\fN$.
+
+\begin{proof}
+  All steps in \S\ref{sec:wall-crossing} hold upon replacing $\cat{A}$
+  by $\cat{B}$ and $\fM$ by $\fN$ whenever a geometric construction is
+  required, and working only with classes $\alpha \in
+  C(\cat{B})_{\pe}$, and replacing the auxiliary weak stability
+  condition \eqref{wc:eq:joyce-framed-stack-stability} with the more
+  general \eqref{es:eq:joyce-framed-stack-stability} below. The same
+  considerations as in the proof of
+  Theorem~\ref{es:thm:sst-invariants} continue to hold. The extra
+  Assumption~\ref{es:assump:semistable-invariants}\ref{es:assump:it:Bpe-sst-summands}
+  guarantees that $R_\alpha \subset C(\cat{B})_{\pe}$, and is also is
+  used in the ``horizontal'' wall-crossing step in
+  Proposition~\ref{wc:prop:horizontal-wc} to guarantee that all
+  occurrences of $\fM$ in the right hand side of
+  \eqref{wc:eq:master-space-complicated-locus} may be replaced by
+  $\fN$.
+
+  We now discuss the auxiliary weak stability condition. The extra
+  Assumption~\ref{es:assump:semistable-invariants}\ref{es:assump:it:inert-classes}
+  on inert classes, and the weakened
+  Assumptions~\ref{es:assump:semistable-invariants}\ref{es:assump:it:rank-function}
+  and \ref{es:assump:it:semi-weak-stability}, allow us to replace the
+  auxiliary weak stability condition
+  \eqref{wc:eq:joyce-framed-stack-stability} with the more general
+  \begin{equation}\label{es:eq:joyce-framed-stack-stability}
+    \tau_x^s\colon (\beta,\vec e) \mapsto \begin{cases}
+      \left(\tau(\beta), \frac{s\lambda(\beta)+(\vec\mu+x\vec 1)\cdot \vec e}{r(\beta)}\right), & \beta \notin C(\cat{B})_{\inert} \sqcup \{0\}, \, \tau(\beta) = \tau(\alpha-\beta) \text{ or } \beta = \alpha, \\
+      \left(\tau(\beta), \infty\right), & \beta \notin C(\cat{B})_{\inert} \sqcup \{0\}, \, \tau(\beta) > \tau(\alpha - \beta),\\
+      \left(\tau(\beta), -\infty\right), & \beta \notin C(\cat{B})_{\inert} \sqcup \{0\}, \, \tau(\beta) < \tau(\alpha - \beta), \\
+      \left(\infty, \frac{s\lambda(\beta)+(\vec\mu+x\vec 1)\cdot \vec e}{\vec 1\cdot \vec e}\right), & \beta \in C(\cat{B})_{\inert} \sqcup \{0\},\, s\lambda(\beta) + (\vec\mu+x\vec 1)\cdot \vec e>0,\\
+      \left(-\infty, \frac{s\lambda(\beta)+(\vec\mu+x\vec 1)\cdot \vec e}{\vec 1\cdot \vec e}\right), &\beta \in C(\cat{B})_{\inert} \sqcup \{0\},\, s\lambda(\beta) + (\vec\mu+x\vec 1)\cdot \vec e\leq 0.
+    \end{cases}
+  \end{equation}
+  Lemma~\ref{wc:lem:R-sets}\ref{it:R-sets-ii} continues to hold
+  assuming that $\beta', \beta-\beta' \notin C(\cat{B})_{\inert}$.
+  Lemma~\ref{lem:joyce-framed-stack-stability} also continues to hold,
+  namely the three cases in its proof are now:
+  \begin{itemize}
+  \item $\beta'$ or $\beta-\beta'$ belong to $C(\cat{B})_{\inert}
+    \sqcup \{0\}$, in which case we use
+    Assumption~\ref{es:assump:semistable-invariants}\ref{es:assump:it:inert-classes}
+    to make the original argument go through;
+  \item $\beta', \beta-\beta' \notin C(\cat{B})_{\inert} \sqcup \{0\}$
+    and $\tau(\beta') \neq \tau(\beta-\beta')$, in which case we use
+    Assumption~\ref{es:assump:semistable-invariants}\ref{es:assump:it:semi-weak-stability}
+    to make the original argument go through;
+  \item $\beta', \beta-\beta' \notin C(\cat{B})_{\inert} \sqcup \{0\}$
+    and $\tau(\beta') = \tau(\beta-\beta')$, in which case the
+    original argument continues to hold verbatim.
+  \end{itemize}
+  Consequently, $\tau^s_x$ is still effectively a weak stability
+  condition on $\tilde{\cat{A}}^{\vec Q(\Fr)}$.
+\end{proof}
+
+\subsection{Reduced obstruction theories}
+\label{sec:reduced-obstruction-theories}
+
+\subsubsection{}
+\label{rc:sec:reduced-virtual-classes}
+
+In this subsection, we explain how to prove generalizations of the
+main Theorems~\ref{thm:sst-invariants} and \ref{thm:wcf} for {\it
+  reduced} (semistable) enumerative invariants, given a collection of
+cosections for the symmetric obstruction theory.
+
+Recall from \S\ref{sec:equivariant-3CY-category} that the moduli stack
+$\fM_\alpha$, for every $\alpha$, is equipped with a $\sT$-equivariant
+$\kappa$-symmetric obstruction theory which we denote
+\[ \varphi_\alpha\colon \bE_{\fM_\alpha} \to \bL_{\fM_\alpha}. \]
+Throughout this subsection we suppose that, for each $\alpha$, we are
+given a finite-dimensional vector space $\sU_\alpha$ and a morphism
+\begin{equation} \label{eq:cosection}
+  \sigma_\alpha\colon \bE_{\fM_\alpha}^\vee[1] \to \sU_\alpha \otimes \cO_{\fM_\alpha}
+\end{equation}
+whose $h^0$ induces a surjective morphism
+\begin{equation} \label{eq:cosection-of-obs}
+  h^0(\sigma_\alpha)\colon \cOb_\alpha \twoheadrightarrow \sU_\alpha \otimes \cO_{\fM_\alpha}.
+\end{equation}
+Let $o_\alpha \coloneqq \dim \sU_\alpha$. We say that {\it the
+  obstruction theory on $\fM_\alpha$ has $o_\alpha$ cosections}, and
+that the {\it the obstruction sheaf $\cOb_\alpha$ has $o_\alpha$
+  surjective cosections}. Note that $o_\alpha$ may be $0$ for some or
+even all classes $\alpha$.
+
+\subsubsection{}
+
+\begin{lemma} \label{lem:cosection-for-reductions}
+  Let $\Pi^\pl\colon \fX \to \fX^\pl$ be a $\sT$-equivariant
+  $\bC^\times$-gerbe in $\cat{Art}_\sT$ over a smooth equidimensional
+  base Artin stack $\fB$. Suppose that $\fX$ has an obstruction theory
+  $\varphi\colon \bE_{\fX/\fB} \to \bL_{\fX/\fB}$, of trivial
+  $\bC^\times$-weight, with cosections $\sigma\colon
+  \bE_{\fX/\fB}^\vee[1] \to \sU \otimes \cO_{\fX}$.
+  \begin{enumerate}[label = (\roman*)]
+  \item \label{it:cosection-for-smooth-reduction} If
+    $\tilde\varphi^\pl\colon \tilde\bE_{\fX^\pl/\fB} \to
+    \bL_{\fX^\pl/\fB}$ is an obstruction theory on $\fX^\pl$
+    which is compatible with $\varphi$ under $\Pi^\pl$, then it also has
+    cosections $\tilde\sigma^\pl\colon \tilde\bE_{\fX^\pl/\fB}^\vee[1]
+    \to \sU \otimes \cO_{\fX^\pl}$.
+  \item \label{it:cosection-for-symmetrized-reduction} If
+    $\varphi^\pl\colon \bE_{\fX^\pl/\fB} \to \bL_{\fX^\pl/\fB}$ is a
+    $\kappa$-symmetric obstruction theory on $\fX^\pl$ which is
+    $\kappa$-symmetrically compatible with $\varphi$ under $\Pi^\pl$,
+    then it also has cosections $\sigma^\pl\colon
+    \bE_{\fX^\pl/\fB}^\vee[1] \to \sU \otimes \cO_{\fX^\pl}$.
+  \end{enumerate}
+\end{lemma}
+
+Hence \eqref{eq:cosection} induces cosections
+\[ \sigma_\alpha^\pl\colon \bE_{\fM_\alpha^\pl}^\vee[1] \to \sU_\alpha \otimes \cO_{\fM_\alpha^\pl} \]
+for the $\kappa$-symmetrically compatible symmetric obstruction theory
+$\varphi_\alpha^\pl\colon \bE_{\fM_\alpha^\pl} \to
+\bL_{\fM_\alpha^\pl}$ on $\fM_\alpha^\pl$.
+
+\begin{proof}
+  As in the proof of Lemma~\ref{lem:obstruction-theory-pl}, we
+  implicitly identify sheaves on $\fX^\pl$ with sheaves on $\fX$ of
+  trivial $\bC^\times$-weight, and omit writing $(\Pi^\pl)^*$.
+  
+  For \ref{it:cosection-for-smooth-reduction}, apply $(-)^\vee[1]$ to
+  the top row of \eqref{eq:obstruction-theories-compatibility}. Since
+  $\Hom(\bL_{\Pi^\pl}^\vee[1], \cO) = 0$ for degree reasons, $\sigma$
+  induces a morphism $\tilde\sigma^\pl\colon
+  \tilde\bE_{\fX^\pl/\fB}^\vee[1] \to \sU \otimes \cO$. The associated
+  long exact sequence provides a commutative square
+  \[ \begin{tikzcd}
+    h^0(\bE_{\fX/\fB}^\vee[1]) \ar{r}{\xi} \ar[twoheadrightarrow]{d}{h^0(\sigma)} & h^0(\tilde\bE_{\fX^\pl/\fB}^\vee[1]) \ar{d}{h^0(\tilde\sigma^\pl)} \\
+    \sU \otimes \cO_{\fX} \ar[equals]{r} & \sU \otimes \cO_{\fX}
+  \end{tikzcd} \]
+  so surjectivity of $h^0(\sigma)$ implies surjectivity of
+  $h^0(\tilde\sigma^\pl)$, making $\tilde\sigma^\pl$ into a cosection.
+
+  For \ref{it:cosection-for-symmetrized-reduction}, take the middle
+  row of \eqref{eq:obstruction-theories-symmetric-compatibility}
+  (where $\tilde\bE_{\fX^\pl/\fB}^\vee[1]$ was denoted $\bF$) and
+  consider the composition
+  \[ \sigma^\pl\colon \bE_{\fX^\pl/\fB}^\vee[1] \xrightarrow{\eta} \tilde\bE_{\fX^\pl/\fB}^\vee[1] \xrightarrow{\tilde\sigma^\pl} \sU \otimes \cO. \]
+  We know $h^0(\tilde\sigma^\pl)$ is surjective, and $h^0(\eta)$ is
+  surjective because $h^0(\bL_{\Pi^\pl}) = 0$. Hence $h^0(\sigma^\pl)$
+  is also surjective, making $\sigma^\pl$ into a cosection.
+\end{proof}
+
+\subsubsection{}
+
+\begin{remark}
+  It is possible that the results of this subsection continue to hold
+  if we are only given the cosections \eqref{eq:cosection-of-obs} of
+  the obstruction sheaf, instead of the cosections
+  \eqref{eq:cosection} of the obstruction theory. Certainly, the
+  construction (\S\ref{rc:sec:different-approaches}) of reduced
+  virtual cycles uses only cosections of the obstruction sheaf.
+  However, as the proof of Lemma~\ref{lem:cosection-for-reductions}
+  demonstrates, in order to ``lift''/``reduce'' cosections along
+  smooth or symmetrized pullbacks, it seems more convenient to assume
+  that cosections are given at the level of the obstruction theory
+  instead of the obstruction sheaf.
+\end{remark}
+
+\subsubsection{}
+\label{rc:sec:different-approaches}
+
+We review some generalities about reduced virtual cycles. Suppose we
+have restricted to a locus $X \subset \fM_\alpha^\pl$ which is an
+algebraic space, so that $\varphi_\alpha$ becomes a {\it perfect}
+obstruction theory
+(Lemma~\ref{lem:perfect-symmetric-obstruction-theory}). Suppose
+furthermore that there are $o_\alpha > 0$ cosections
+\eqref{eq:cosection-of-obs} of the obstruction sheaf. Then the virtual
+cycle associated to the perfect obstruction theory $\varphi_\alpha$
+will vanish, e.g. by \cite[Remark 3.3]{kiem_li_loc_vir_str_sh}.
+
+In this setting, there are two different ways of obtaining a {\it
+  reduced} virtual cycle. The most natural and conceptual method is to
+take the co-cone of $\sigma_\alpha$ and hope it is still a perfect
+obstruction theory. When it is, in which case we refer to it as a {\it
+  reduced POT}, we may then take its associated virtual cycle.
+However, in general it is not \cite[Appendix
+  A]{mpt-curves-k3-modular}. Instead, one can reduce the virtual cycle
+directly. This approach, due to Kiem and Li, works generally and will
+be explained in detail in \S\ref{rc:sec:reduced-apot} below. The
+result is a {\it reduced virtual structure sheaf}
+\[ \cO_X^{\vir,\red} \in K_\sT(X) \]
+which satisfies all the usual properties of a virtual structure sheaf
+and agrees with the one defined via the reduced POT whenever it
+exists. Since extensions by copies of $\cO$ do not affect the
+determinant, the {\it symmetrized} reduced virtual structure sheaf
+$\hat\cO_X^{\vir,\red}$ is defined by the same twist
+\eqref{eq:symmetrized-virtual-sheaf} as in the non-reduced case. As in
+Definition~\ref{bg:def:univ-enum-inv}, this allows us to define the
+{\it reduced universal enumerative invariant}
+\[ \sZ_X^{\red} \coloneqq \chi\left(X, \hat\cO_X^{\vir,\red} \otimes -\right) \in K_\circ^{\tilde\sT}(X)_{\loc}. \]
+By convention, if $o_\alpha = 0$ then we set $\cO_X^{\vir,\red}
+\coloneqq \cO_X^\vir$, and then in particular $\sZ_X^{\red} = \sZ_X$.
+
+\subsubsection{}
+
+\begin{assumption} \label{assump:cosections}
+  We make the following assumptions on the cosections
+  \eqref{eq:cosection}, in order to construct reduced semistable
+  invariants and obtain a wall-crossing formula.
+  \begin{enumerate}[label = (\alph*)]
+  \item $o_\alpha + o_\beta \ge o_{\alpha + \beta}$ for all $\alpha$
+    and $\beta$.
+  \end{enumerate}
+\end{assumption}
+
+\subsubsection{}
+
+\begin{theorem}[Reduced semistable invariants] \label{thm:red-sst-invariants}
+  Suppose $\tau$ is a stability condition on $\cat{A}$ for which
+  Assumption~\ref{assump:semistable-invariants} holds, and
+  $\{\sigma_\alpha\}_{\alpha \in C(\cat{A})}$ is a collection of
+  cosections \eqref{eq:cosection} for which
+  Assumption~\ref{assump:cosections} holds. Then there
+  exists a unique collection
+  \begin{equation}
+    \left(\sz_{\alpha}^{\red}(\tau)\in K_{\circ}^{\tilde{\sT}}(\fM_{\alpha})^\pl_{\loc,\bQ}\right)_{\alpha\in C(\cat{A})}
+  \end{equation}
+  of K-homology classes satisfying the same properties as in
+  Theorem~\ref{thm:sst-invariants}, with the modifications:
+  \begin{enumerate}[label = (\roman*')]
+    \addtocounter{enumi}{1}
+
+  \item for any $\alpha$ for
+    which $\fM_\alpha^{\st}(\tau) = \fM_{\alpha}^{\sst}(\tau)$,
+    \[ (\Pi^\pl_\alpha)_*\sz_{\alpha}^{\red}(\tau) = \chi\left(\fM^{\sst}_{\alpha}(\tau), \hat\cO^{\vir,\red}_{\fM_{\alpha}^{\sst}(\tau)}\otimes -\right); \]
+
+    \addtocounter{enumi}{1}
+
+  \item for any framing functor $\Fr \in \Frs$, in the notation of
+    Definition~\ref{def:pair-invariant} and \S\ref{sec:pairs-maps},
+    \[ I_*\tilde\sZ_{\alpha,1}^{\Fr,\red}(\tau^Q) = \sum_{\substack{n>0 \\ \alpha = \alpha_1+\cdots+\alpha_n\\o_\alpha = o_{\alpha_1} + \cdots + o_{\alpha_n}\\ \forall i: \,\tau(\alpha_i) = \tau(\alpha)\\ \;\;\fM_{\alpha_i}^{\sst}(\tau) \neq \emptyset}} \frac{1}{n!} \left[\iota^Q_*\sz_{\alpha_n}^{\red}(\tau), \left[\cdots,\left[\iota^Q_*\sz_{\alpha_2}^{\red}(\tau), \left[\iota^Q_*\sz_{\alpha_1}^{\red}(\tau), \partial\right]\right]\cdots\right]\right], \]
+    where Lemma~\ref{lem:lifting-Obs-cosections} below provides the
+    reduced version $\tilde\sZ_{\alpha,1}^{\Fr,\red}(\tau^Q)$ of
+    $\tilde\sZ_{\alpha,1}^{\Fr}(\tau^Q)$.
+  \end{enumerate}
+\end{theorem}
+
+\subsubsection{}
+
+\begin{theorem}[Reduced dominant wall-crossing formula] \label{thm:red-wcf}
+  Consider the situation of Theorem~\ref{thm:wcf}, and suppose
+  $\{\sigma_\alpha\}_{\alpha \in C(\cat{A})}$ is a collection of
+  cosections \eqref{eq:cosection} for which
+  Assumption~\ref{assump:cosections} holds. Then the reduced
+  semistable invariants of Theorem~\ref{thm:red-sst-invariants}
+  satisfy
+  \[ \sz_\alpha^{\red}(\mathring\tau) = \sum_{\substack{n>0\\\alpha = \alpha_1 + \cdots + \alpha_n\\ o_\alpha = o_{\alpha_1} + \cdots + o_{\alpha_n}\\\forall i:\, \tau(\alpha_i) = \tau(\alpha)\\\fM^{\sst}_{\alpha_i}(\tau)\neq \emptyset}}\tilde U\left(\alpha_1,\dots,\alpha_n;\tau,\mathring\tau\right)\left[\left[\cdots\left[\sz_{\alpha_1}^{\red}(\tau),\sz_{\alpha_2}^{\red}(\tau)\right],\cdots\right],\sz_{\alpha_n}^{\red}(\tau)\right]. \]
+\end{theorem}
+
+Note that, comparing Theorems~\ref{thm:red-sst-invariants} and
+\ref{thm:red-wcf} to the original Theorems~\ref{thm:sst-invariants}
+and \ref{thm:wcf}, the only difference is the extra constraint
+$o_{\alpha_1}+\cdots+o_{\alpha_n}=o_\alpha$ in the sums over
+decompositions $\alpha = \alpha_1 + \cdots + \alpha_n$.
+
+\subsubsection{}
+\label{rc:sec:wall-crossing-formula}
+
+The proof of Theorems~\ref{thm:red-sst-invariants} and
+\ref{thm:red-wcf} work exactly as in \S\ref{sec:semistable-invariants}
+and \S\ref{sec:wall-crossing}, with the following two modifications.
+\begin{enumerate}
+\item Virtual cycles on auxiliary spaces are induced from APOTs
+  obtained by symmetrized pullback (Theorem~\ref{thm:APOTs}). To
+  obtain {\it reduced} virtual cycles on auxiliary spaces, we
+  therefore need to lift the cosections \eqref{eq:cosection} to the
+  symmetrized pullback APOT in a compatible way. This is done by
+  Lemma~\ref{lem:lifting-Obs-cosections}.
+
+\item In the master space wall-crossing steps of
+  \S\ref{sec:pairs-master-term-3} and \S\ref{sec:horizontal-wc},
+  virtual cycles induced by APOTs of different origins are compared
+  using Theorem~\ref{thm:APOT-comparison}. To compare {\it reduced}
+  virtual cycles, we therefore also need to compare cosections. This
+  is done in \S\ref{rc:sec:master-space-argument} using a general
+  deformation invariance result for reduced virtual cycles
+  (Lemma~\ref{lem:red-APOT-virtual-cycle-functoriality}), and produces
+  the $o_{\alpha_1}+\cdots+o_{\alpha_n}=o_\alpha$ condition.
+\end{enumerate}
+These constructions will occupy the remainder of this subsection. 
+
+\subsubsection{}
+\label{rc:sec:reduced-apot}
+
+We first provide some detail on the construction of reduced
+(K-theoretic) virtual cycles associated to APOTs with surjective
+cosections, and their deformation invariance. The tools for this are
+mostly already in \cite[\S 4]{kiem_li_loc_vir_str_sh}, and the basic
+idea is already implicitly present in \cite[\S 4]{Kiem2013}; see also
+\cite[\S 3.6]{mpt-curves-k3-modular}. We freely use the
+notation in \S\ref{sec:APOTs}, and the following construction should
+be compared with the construction there.
+
+Suppose $\fX$ is Deligne--Mumford and of finite presentation, and let
+$\varphi$ be a $\sT$-equivariant APOT on $\fX$ relative to $\fB$.
+Given a surjective cosection
+\[ \varsigma\colon \cOb_\varphi \twoheadrightarrow \sU \otimes \cO_\fX, \]
+let $\cOb_\varphi(\varsigma)$ denote the sheaf stack associated with
+$\ker(\varsigma)$, in the terminology of \cite[\S
+  2]{kiem_savvas_apot}. Then the argument in \cite[\S
+  4.2]{kiem_savvas_loc} shows that the coherent sheaf
+$\cO_{\fc_\varphi}$ of the intrinsic normal cone stack $\fc_\varphi
+\subset \cOb_\varphi$ is actually supported on the closed substack
+$\cOb_\varphi(\varsigma)$. A standard d\'evissage argument, see e.g.
+\cite[(4.9)]{kiem_savvas_loc}, expresses $\cO_{\fc_\varphi}$ as a
+linear combination of classes supported on $\cOb_\varphi(\varsigma)$.
+Pulling these classes back along $f\colon \cOb_\varphi(\varsigma) \to
+\cOb_\varphi$ \cite[(3.10)]{kiem_savvas_loc} produces actual classes
+on $\cOb_\varphi(\varsigma)$. Applying
+$0^!_{\cOb_\varphi(\varsigma)}\colon K_\sT(\cOb_\varphi(\varsigma))
+\to K_\sT(\fX)$, the K-theoretic Gysin map of the sheaf stack
+$\cOb_\varphi(\varsigma)$, we can define a Gysin map \footnote{Since
+  we start with a sheaf supported on $\cOb_\varphi(\varsigma)$, on
+  charts $E$ of $\cOb_\varphi$, these are pushed forward from the
+  associated chart $E(\varsigma)$ of $\cOb_\varphi(\varsigma)$, and
+  this operation locally simply applies
+  $0^!_{\cOb_\varphi(\varsigma)}$ to this underlying sheaf on
+  $E(\varsigma)$. This way, we avoid having to use a genuine
+  d\'evissage argument for sheaf stacks.}
+\[ 0^!_{\cOb_\varphi,\varsigma}\coloneqq 0^!_{\cOb_\varphi(\varsigma)}\circ f^*\colon \cat{Coh}_\sigma(\cOb_\varphi) \to K_\sT(\fX). \]
+The {\it reduced virtual structure sheaf} is then defined as
+\[ \cO_\fX^{\vir,\red} \coloneqq 0^!_{\cOb_\varphi,\varsigma}\cO_{\fc_\varphi} \in K_\sT(\fX).\]
+
+\subsubsection{}
+
+\begin{lemma}[Lifting cosections along symmetrized pullbacks] \label{lem:lifting-Obs-cosections}
+  Let $\fX$ be an algebraic space and $f\colon X \to \fY$ be a smooth
+  morphism in $\cat{Art}_\sT$ over a base $\fB$. Suppose
+  $\varphi_{\fY/\fB}\colon \bE_{\fY/\fB} \to \bL_{\fY/\fB}$ is a
+  $\kappa$-symmetric obstruction theory on $\fY$ relative to $\fB$
+  with cosections $\sigma_\fY\colon \bE_{\fY/\fB}^\vee[1] \to \sU
+  \otimes \cO_{\fY}$. Then the obstruction sheaf of the symmetrized
+  pullback APOT $\varphi_{X/\fB}$ has cosections
+  $\cOb_{\varphi_{X/\fB}} \twoheadrightarrow \sU \otimes \cO_X$.
+\end{lemma}
+
+Combined with the construction of \S\ref{rc:sec:reduced-apot}, this
+allows us to construct reduced universal enumerative invariants of
+semistable=stable loci in auxiliary stacks.
+
+In theory, we could define what it means for an APOT itself to have
+cosections and check that the cosections of $\varphi_{\fY/\fB}$ lift
+compatibly to cosections of $\varphi_{X/\fB}$ by lifting the
+cosections along each affine \'etale chart, but this is cumbersome and
+we will not need this.
+
+\begin{proof}
+  As in the proof of Theorem~\ref{thm:APOTs}, let $a\colon A \to X$ be
+  a suitable affine bundle and $\bE_{X/\fB}^A$ be the object on $A$
+  representing the symmetrized pullback of $\varphi_{\fY/\fB}$ along
+  $f$. By construction,
+  \[ h^0\left((\bE_{X/\fB}^A)^\vee[1]\right) = a^*\cOb_{\varphi_{X/\fB}}, \]
+  and therefore it suffices to construct cosections for
+  $\bE_{X/\fB}^A$ and then apply the isomorphism $(a^*)^{-1}$. This is
+  done by lifting the cosection $\sigma_{\fY/\fB}$ along ($a^*$ of)
+  various parts of the compatibility diagram
+  \eqref{eq:obstruction-theories-symmetric-pullback}.
+  \begin{itemize}
+  \item Apply $(-)^\vee[1]$ to the middle row of
+    \eqref{eq:obstruction-theories-symmetric-pullback} to get the
+    composition
+    \[ \sigma_{\bF}^A\colon \bF^\vee[1] \xrightarrow{\eta^\vee[1]} a^*f^*\bE_{\fY/\fB}^\vee[1] \to \sU \otimes \cO_A. \]
+    Note that $h^0(\eta^\vee[1])$ is surjective because the next term
+    is $h^0(\bL_f^\vee[2]) = 0$.
+  \item Apply $(-)^\vee[1]$ to the right-most column of
+    \eqref{eq:obstruction-theories-symmetric-pullback} to obtain an
+    exact triangle
+    \[ \kappa^{-1} \otimes a^*\bL_f[-1] \xrightarrow{\zeta^\vee[1]} \bF^\vee[1] \to (\bE_{X/\fB}^A)^\vee[1] \xrightarrow{+1}. \]
+    We may choose the affine bundle $a$ such that $\sigma_{\bF}^A
+    \circ \zeta^\vee[1] = 0$. Then $\sigma_{\bF}^A$ factors through
+    \[ \sigma_X^A\colon (\bE_{X/\fB}^A)^\vee[1] \to \sU \otimes \cO_A. \]
+    Note that $h^0(\sigma_X^A)$ is surjective because
+    $h^0(\sigma_{\bF}^A)$ is.
+  \end{itemize}
+  So we have constructed the desired cosections $\sigma_X^A$.
+
+\subsubsection{}
+
+  We verify that this lifting procedure is independent of the choice
+  of affine bundle as follows. Given any two suitable affine bundles
+  $a_1\colon A_1\to X$ and $a_2\colon A_2\to X$, we may form their
+  fiber product
+  \[ \begin{tikzcd}
+      A \ar{d}[swap]{\pr_1} \ar{r}{\pr_2} & A_2 \ar{d}{a_2} \\
+      A_1 \ar{r}{a_1} & X,
+  \end{tikzcd} \]
+  which continues to be an affine bundle. By flatness of $\pr_i$, we
+  can pull back the construction
+  \eqref{eq:obstruction-theories-symmetric-pullback} of
+  $\bE_{X/\fB}^{A_i}$ along $\pr_i$, and use $a_1 \circ \pr_1 = a_2
+  \circ \pr_2$ to identify
+  \[ \pr_1^* \bE_{X/\fB}^{A_1} = \pr_2^* \bE_{X/\fB}^{A_2} \]
+  along with all the relevant morphisms, including
+  $\pr_i^*\sigma_X^{A_i}$. Upon applying $((a_i \circ \pr_i)_*)^{-1}$,
+  this shows that the two constructed cosections of
+  $\cOb_{\varphi_{X/\fB}}$ are equal.
+\end{proof}
+
+\subsubsection{}
+
+\begin{lemma}[Deformation invariance of $\cO^{\vir,\red}$] \label{lem:red-APOT-virtual-cycle-functoriality}
+  Consider a Cartesian square
+  \[ \begin{tikzcd}
+    \fY \ar{r}{u}\ar{d} & \fX \ar{d} \\
+    Z \ar{r}{v} & W
+  \end{tikzcd} \]
+  in $\cat{Art}_\sT$, where $v\colon Z \to W$ is a regular closed
+  immersion of smooth varieties. Suppose we are given
+  $\sT$-equivariant APOTs
+  \[ \varphi = (U_i, \, \varphi_i\colon \bE_i \to \bL_{U_i})_{i \in I}, \qquad \varphi' = (V_i \coloneqq U_i \times_{\fX} \fY, \, \varphi_i'\colon \bE_i' \to \bL_{V_i})_{i \in I}, \]
+  on $\fX$ and $\fY$ respectively, relative to a base $\fB$, which are
+  compatible under $u$ in the sense that there is a morphism of exact
+  triangles (cf.
+  Definition~\ref{def:obstruction-theories-compatibility})
+  \begin{equation} \label{eq:functoriality-compatibility-diagram}
+    \begin{tikzcd}
+      \cN_{Z/W}\big|_{V_i} \ar{d} \ar{r} & \bE_i|_{V_i} \ar{r}{g_i} \ar{d}{\varphi_i\big|_{V_i}} & \bE'_i \ar{d}{\varphi'_i} \ar{r}{+1} & {} \\
+      \bL_{V_i/U_i}[-1] \ar{r} & \bL_{U_i/\fB}\big|_{V_i} \ar{r} & \bL_{V_i/\fB} \ar{r}{+1} & {}
+    \end{tikzcd}
+  \end{equation}
+  compatible with the isomorphisms in the Definition~\ref{bg:def:apot}
+  of an APOT. Then any surjective cosections $\sigma\colon
+  \cOb_\varphi \twoheadrightarrow \cO_{\fX}^{\oplus o}$ induce
+  surjective cosections
+  \[ \sigma'\colon \cOb_{\varphi'} \twoheadrightarrow \cOb_\varphi|_\fY \xrightarrow{\sigma|_\fY} \cO_\fY^{\oplus o}, \]
+  and moreover, letting $v^! \coloneqq v_*\cO_Z \otimes_{\cO_{\fX}}
+  -\colon K_\sT(\fX) \to K_\sT(\fY)$ be the Gysin map,
+  \[ \cO^\red_{\fY} = v^!\cO^\red_{\fX} \in K_\sT(\fY). \]
+\end{lemma}
+
+The proof, in \S\ref{af:sec:rd-functoriality-proof}, will follow from
+various ingredients already in the literature.
+
+\subsubsection{}
+\label{af:rmk:deformation-invariance}
+
+Recall that the universal enumerative invariant $\sZ_X \coloneqq
+\chi(X, \hat\cO_X^\vir \otimes -)$ is {\it deformation invariant} in
+the sense \cite[\S 3.5]{Fantechi2010} that if
+\[ \begin{tikzcd}
+  X_b \ar[hookrightarrow]{r} \ar{d} & \fX \ar{d} \\
+  \{b\} \ar[hookrightarrow]{r}{i_b} & B,
+\end{tikzcd} \]
+is a flat family of such $X$'s with compatible $\sT$-equivariant
+APOTs, then for every $E \in K_\sT^\circ(\fX)$, the quantity
+$\sZ_{X_b}(E|_{X_b})$ is locally constant in $b$. This deformation
+invariance follows directly from $i_b^!\cO^\vir_{\fX} =
+\cO^\vir_{X_b}$ and the local constancy of Euler characteristic in
+proper flat families.
+
+Since Lemma~\ref{lem:red-APOT-virtual-cycle-functoriality} implies
+$i_b^!\cO^{\vir,\red}_{\fX} = \cO^{\vir,\red}_{X_b}$, it immediately
+implies the same deformation invariance for the reduced universal
+enumerative invariant $\sZ_X^{\red}$.
+
+Note that if $\fX = X \times B \to B$ is a trivial family over $B$,
+with projection $p\colon \fX \to X$, then evaluation on the image of
+$p^*\colon K_\sT^\circ(X) \to K_\sT^\circ(\fX)$ shows that the element
+$\sZ_{X_b} \in K_\circ^{\tilde\sT}(X)$ is locally constant in $b$.
+
+\subsubsection{}
+\label{af:sec:rd-functoriality-proof}
+
+\begin{proof}[Proof of Lemma~\ref{lem:red-APOT-virtual-cycle-functoriality}.]
+  We follow the proof of \cite[Theorem A.1]{kiem_savvas_loc} closely.
+  Let $\cM_{\fX}^\circ \to \bP^1$ denote the deformation of $\fX$ to
+  the intrinsic normal cone $\fC_{\fX} = \fC_{\fX/\fB}$. Following a
+  standard argument in \cite[Theorem 1]{kkp-funct-vir-class},
+  Kiem--Savvas use a ``double deformation space'' $\fW$, which is the
+  deformation of $\fY\times \bP^1$ to its normal cone stack in
+  $\cM_{\fX}^\circ$, to prove \cite[(A.8)]{kiem_savvas_loc}
+  \[ \cO_{\fC_{\fY}} = \cO_{\fC_{\fY/\fC_{\fX}}} \in K_\sT(\fN_{\fY\times\bP^1/\cM_{\fX}^\circ}). \]
+  As in the proof of \cite[Theorem 2.1.6]{klt_dtpt}, applying the
+  ``coarsifying'' operation $(\pi_{\fY\times
+    \bP^1/\cM_\fX^\circ})_\diamond$ defined in \cite[Def.
+    2.1.8]{klt_dtpt}, we obtain
+  \begin{equation} \label{eq:coarse-normal-cone-eq-ks}
+    \cO_{\fc_{\fY}} = \cO_{\fc_{\fY/\fC_{\fX}}}\in K_\sT(\fn_{\fY\times\bP^1/\cM_{\fX}^\circ}).
+  \end{equation}
+  Following \cite{kkp-funct-vir-class}, consider the morphism
+  \begin{equation}\label{eq:kappa-def-cd}
+    \begin{tikzcd}
+      \bE_i\big|_{V_i}(-1) \ar{r}{\kappa_i} \ar{d} & \bE_i\big|_{V_i}\oplus \bE_i' \ar{r}\ar{d} & \cone(\kappa_i) \ar{r}{+1}\ar{d} & {}\\
+      \bL_{U_i/\fB}\big|_{V_i}(-1) \ar{r}{\lambda_i} & \bL_{U_i/\fB}\big|_{V_i}\oplus \bL_{V_i/\fB} \ar{r} & \cone(\lambda_i) \ar{r}{+1} & {}
+    \end{tikzcd}
+  \end{equation}
+  of exact triangles, for each $i \in I$. Here, $\kappa_i = (x_0 \cdot
+  \id, x_1 \cdot g_i)$ where $[x_0 : x_1] \in \bP^1$ are coordinates,
+  and $\lambda_i$ is the restriction of the global morphism $\lambda$
+  from \cite[Prop. 1]{kkp-funct-vir-class}, which gives us
+  $h^1/h^0(\cone(\lambda)^\vee)=\cN_{\fY\times \bP^1/\cM_\fX^\circ}$.
+  By \cite{kkp-funct-vir-class}, we get a closed embedding
+  \[ \cN_{\fY\times \bP^1/\cM_\fX^\circ}\hookrightarrow \cK \]
+  of vector bundle stacks, where $\cK$ is glued from
+  $h^1/h^0(\cone(\kappa_i)^\vee)$. By the defining gluing property of
+  APOTs and \eqref{eq:functoriality-compatibility-diagram}, the closed
+  embeddings $h^1(\cone(\lambda_i)^\vee)\hookrightarrow
+  h^1(\cone(\kappa_i)^\vee)$ glue to a compatible closed embedding
+  \[ \fn_{\fY\times \bP^1/\cM_\fX^\circ}\hookrightarrow \fK \]
+  of sheaf stacks, where $\fK$ is glued from
+  $h^1(\cone(\kappa_i)^\vee)$.
+
+\subsubsection{}
+
+  The upper row of \eqref{eq:kappa-def-cd} is used in
+  \cite[Eq. (5.7)]{Kiem2013} to induce a surjective twisted
+  cosection $\tilde{\sigma}\colon \cK \twoheadrightarrow
+  \cO_{\fY\times \bP^1}(-1)$. Similarly, the upper row of
+  \eqref{eq:kappa-def-cd} together with
+  \eqref{eq:functoriality-compatibility-diagram} are used to obtain
+  the commutative diagram
+  \begin{equation} \label{eq:cd-K-cosection}
+    \begin{tikzcd}
+      \fK \ar{r}\ar{d} & \cOb_\varphi|_\fY\oplus \cOb_{\varphi'} \ar{r}\ar{d} & \cOb_\varphi|_\fY(1) \ar{r}\ar{d} & 0\\
+      \cO_{\fY\times \bP^1}(-1) \ar{r} & \cO_{\fY\times \bP^1}\oplus \cO_{\fY\times \bP^1} \ar{r} & \cO_{\fY\times \bP^1}(1) \ar{r} & 0
+    \end{tikzcd}
+  \end{equation}
+  of sheaves, which gives us a twisted cosection $\bar\sigma\colon
+  \fK \to \cO_{\fY\times \bP^1}(-1)$. Collecting all the embeddings and
+  cosections, we get a commutative diagram
+  \begin{equation}\label{eq:cosections-emb-cd}
+    \begin{tikzcd}
+      \fC_{Y \times \bP^1/\cM_\fX^\circ} \ar[hookrightarrow]{r}\ar[twoheadrightarrow]{d} & \cN_{\fY\times \bP^1/\cM_\fX^\circ} \ar[hookrightarrow]{r}\ar{d}{\pi_{\fY\times \bP^1/\cM_\fX^\circ}} & \cK \ar[twoheadrightarrow]{rd}{\tilde{\sigma}}\ar{d}{\pi_\cK} & {}\\
+      \fc_{Y\times \bP^1/\cM_\fX^\circ} \ar[hookrightarrow]{r} & \fn_{\fY\times \bP^1/\cM_\fX^\circ} \ar[hookrightarrow]{r} & \fK \ar[twoheadrightarrow]{r}{\bar\sigma} & \cO_{\fY\times \bP^1}(-1).
+    \end{tikzcd}
+  \end{equation}
+  The fiber of $\fK$ over $0 \in \bP^1$ is $u^*\cOb_\varphi \oplus
+  \cN_{Z/W}|_{\fY}$ and the fiber over $1 \in \bP^1$ is
+  $\cOb_{\varphi'}$. By construction, the twisted cosection
+  $\bar\sigma$ restricts to the corresponding cosections over these
+  fibers. Then, as in \cite[Lemma 5.3]{Kiem2013}, the
+  class $\cO_{\fC_{Y\times \bP^1/\cM_\fX^\circ}}$ has reduced support
+  in $\cK(\tilde{\sigma})$, the vector bundle stack associated to
+  $\ker \tilde\sigma$. Applying the ``coarsifying'' operation
+  $(\pi_{\fY\times \bP^1/\cM_\fX^\circ})_\diamond$, and using
+  \eqref{eq:cosections-emb-cd}, we see that $\fc_{Y\times
+    \bP^1/\cM_\fX^\circ}$ has reduced support in $\fK(\bar\sigma)$, so
+  that \eqref{eq:coarse-normal-cone-eq-ks} holds in $\fK(\bar\sigma)$.
+  Applying $0^!_{\cOb_\fY(\sigma')}$ and using the usual properties of
+  Gysin maps yields the desired equality.
+\end{proof}
+
+\subsubsection{}
+\label{rc:sec:master-space-argument}
+
+\begin{proof}[Proof of Theorems~\ref{thm:red-sst-invariants} and \ref{thm:red-wcf}.]
+  With all auxiliary reduced universal enumerative invariants defined
+  using Lemma~\ref{lem:lifting-Obs-cosections}, it remains to modify
+  the master space wall-crossing steps of
+  \S\ref{sec:pairs-master-term-3} and \S\ref{sec:horizontal-wc} to use
+  the reduced invariants. The rest of the content in
+  \S\ref{sec:semistable-invariants} and \S\ref{sec:wall-crossing} go
+  through with only obvious modifications.
+
+  The key modification is the usage of a reduced version of
+  Theorem~\ref{thm:APOT-comparison} in the master space wall-crossing
+  steps. Namely, let $\beta = \gamma + \delta \in C(\cat{A})$ and
+  consider the following in $\cat{Art}_\sT$:
+  \[ \begin{tikzcd}
+    Z \ar{d}{f} \ar[hookrightarrow]{r} & \bM \ar[loop right]{r}{\bC^\times} \ar{d}{g} \\
+    \fM_{\gamma} \times \fM_{\delta} & \fM_\beta, 
+  \end{tikzcd} \]
+  where $f$ and $g$ are smooth, $\bM$ is an algebraic space with
+  $\bC^\times$-action compatible with the $\sT$-action (the master
+  space), and $Z \subset \bM$ is a $\bC^\times$-fixed component (the
+  complicated locus \eqref{eq:pairs-master-space-complicated-locus} or
+  \eqref{wc:eq:master-space-complicated-locus}). Let $\sZ_Z^{\red}$
+  and $\sZ_{Z \subset \bM}^{\red}$ be the reduced universal
+  enumerative invariants associated to symmetrized pullback APOT on
+  $Z$ and the $\bC^\times$-fixed part of the restriction of the
+  symmetrized pullback APOT on $\bM$, respectively. We claim
+  \[ \sZ_{Z \subset \bM}^{\red} = \begin{cases} \sZ_Z^{\red} & o_\beta = o_{\gamma} + o_{\delta} \\ 0 & \text{otherwise}. \end{cases} \]
+
+  We prove this by adapting the proof of
+  Theorem~\ref{thm:APOT-comparison}. First, build compatible affine
+  bundles $a\colon A \to Z$ and $b\colon B \to \bM$ which remove the
+  obstructions to the existence of the diagram
+  \eqref{eq:obstruction-theories-symmetric-pullback} which constructs
+  the would-be symmetrized pullback POTs $\hat\bE_Z^A \to a^*\bL_Z$
+  and $\hat\bE_{\fM}^B \to b^*\bL_{\bM}$ for $Z$ and $\bM$
+  respectively. We claim that
+  \begin{equation} \label{eq:APOT-comparison-underlying-POTs}
+    \hat\bE_Z^A \oplus \Omega_a \cong \left((\hat\bE_{\bM}^B \oplus \Omega_b)\big|_A\right)^{\text{fix}}
+  \end{equation}
+  as objects in the derived category. (Here, the superscript
+  $\text{fix}$ means the $\bC^\times$-fixed part.) This is because
+  both sides are constructed via taking cones, which is unique up to
+  isomorphism, of objects which may be identified as
+  \[ f^*\left((\bE_{\fM_{\gamma}} \boxplus \bE_{\fM_{\delta}}\right) = \left((g^*\bE_{\fM_{\beta}})\big|_Z\right)^{\text{fix}}, \quad \bL_f = \left(\bL_g\big|_Z\right)^{\text{fix}}, \]
+  by the bilinearity of the obstruction theory on $\fM$ and of $\bL_f$
+  and $\bL_g$, and moreover $\Omega_a \cong
+  (\Omega_b|_A)^{\text{fix}}$ by construction.
+
+  Hence, for any \'etale cover $\{U_i \to A\}_{i \in I}$, the two
+  sides of \eqref{eq:APOT-comparison-underlying-POTs} define APOTs
+  $\varphi_Z^A$ and $\varphi_{Z \subset \bM}^A$, respectively, whose
+  underlying objects $\bE_{Z,i}^A \cong \bE_{Z \subset \bM,i}^A$ are
+  isomorphic but whose local POTs $\varphi_{Z,i}^A, \varphi_{Z \subset
+    \bM,i}^A\colon \bE_{Z,i}^A \to \bL_{U_i}$ may be different.
+  Moreover, by the proof of Lemma~\ref{lem:lifting-Obs-cosections},
+  the obstruction sheaves $\cOb_Z^A$ and $\cOb_{Z \subset \bM}^A$ of
+  these APOTs carry surjective cosections $\sigma_Z^A$ and $\sigma_{Z
+    \subset \bM}^A$, lifted from $\fM_{\gamma} \times \fM_{\delta}$
+  and $\fM_\beta$ respectively, and these cosections may be different.
+
+  We follow the idea of the deformation argument in \cite[Proof of
+    Prop. 9.6(c)]{Joyce2021} in order to identify the reduced
+  universal enumerative invariants. Let $d \coloneqq
+  o_{\gamma}+o_{\delta}-o_\beta$; note that $d \ge 0$ by
+  Assumption~\ref{assump:cosections}. Choose a projection $q\colon
+  \cO_A^{o_{\gamma}+o_{\delta}} \twoheadrightarrow \cO_A^{o_{\beta}}$.
+  We consider the family of objects
+  \begin{align*}
+    \varphi_{i,t} \coloneqq t\varphi_{Z,i}^A + (1-t)\varphi_{Z \subset \bM,i}^A&\colon \bE_{Z,i}^A \to \bL_{U_i}, \quad i \in I, \\
+    \sigma_t \coloneqq t q \circ \sigma_Z^A + (1 - t) \sigma_{Z \subset\bM}^A&\colon  \to \cO_A^{o_{\beta}}
+  \end{align*}
+  on $A$ linearly interpolating between $(\varphi_Z^A, q \circ
+  \sigma_Z^A)$ and $(\varphi_{Z \subset \bM}^A, \sigma_{Z \subset
+    \bM}^A)$. Relative to the trivial flat family $A \times \bA^1 \to
+  \bA^1$, the conditions that $\varphi_{i,t}$ is a {\it perfect}
+  obstruction theory and that $\sigma_t$ is surjective are open
+  conditions on $t \in \bA^1$. Restricting to the open subset where
+  these conditions hold, which includes $0, 1 \in \bA^1$ by
+  construction, we obtain a compatible family of APOTs (whose
+  obstruction sheaves have surjective cosections) over a connected
+  base. Then Lemma~\ref{lem:red-APOT-virtual-cycle-functoriality} and
+  the discussion of \S\ref{af:rmk:deformation-invariance} apply, and
+  yield the deformation invariance
+  \[ \sZ_Z^{\red} = \sZ_{Z \subset \bM}^{\red} \in K_\circ^{\tilde\sT}(Z)_{\loc} \]
+  if $q$ is an isomorphism, i.e. if $o_{\gamma} + o_{\delta} =
+  o_\beta$. Otherwise, if $o_{\gamma} + o_{\delta} > o_\beta$, then
+  the other projection $\cO_A^{o_{\gamma}+o_{\delta}}
+  \twoheadrightarrow \cO_A^d$ gives $d > 0$ extra cosections of the
+  $\cOb_{Z \subset \bM}^A$, which makes $\sZ_{Z \subset \bM}^{\red}$
+  vanish.
+\end{proof}

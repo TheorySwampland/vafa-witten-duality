@@ -160,6 +160,15 @@ $$
 
 on every sectioned nodal $E(n)$, including surfaces of larger Picard rank. The zero-flux comparison uses odd Euler characteristic and identical universal inputs on the target surface itself, so it does not assume a coprime deformation theorem for zero flux. Even zero-flux charges remain outside this argument.
 
+The [all-height sector table](../work/all-height-remainder.md) evaluates all four SU and PSU functions in terms of this single remaining $I_0$. In particular, on a very general $E(n)$,
+
+$$
+U_F=-\frac{(-1)^n}{16}\eta(2\tau)^{-12n},\qquad
+F_F^{\mathrm{PSU}}=I_0-2^{12n-4}\eta(\tau/2)^{-12n}.
+$$
+
+The eta transformation already matches the displayed terms, so the electric-$F$ S-identity alone forces $I_0=0$. Conversely, this vanishing makes every SU and PSU function a finite holomorphic eta combination, with absolute convergence and the required S-transformations. Thus the full rank-two target on every very general $E(n)$, $n\ge3$, is equivalent to the remaining even-charge zero-flux horizontal vanishing.
+
 ## Generalized blowup route
 
 The [odd-exceptional theorem](../work/exceptional-horizontal.md) proves the stable horizontal series $\widehat I_e$ is zero at every charge after blowing up a point on a smooth fiber away from the section. It extends the twisted cover argument to the blowup and matches its twisted and ordinary determinants through Mochizuki's numerical inputs.
@@ -172,6 +181,10 @@ $$
 $$
 
 and hence $I_0=0$. The [source investigation](../work/divisible-blowup-source.md) identifies the precise missing extension: the published virtual blowup proof assumes a coprime base determinant, while a stable odd-exceptional bundle can push forward to $I_x\oplus I_x$. Its universal exceptional coefficients are already formally independent of all point-descendant variables. What remains is a trace-compatible framed or perverse wall identity for the actual generalized horizontal pair invariant. Killing the extra positive-rank split terms and identifying the same exceptional operator would complete this route; that operational construction is not yet proved.
+
+The [operational continuation](../work/operational-blowup-wall.md) now constructs the relevant threefold perverse heart and bounds the nilpotent support of torus-fixed wall objects. The [mixed extension calculation](../work/exceptional-extension-operator.md) compares the actual deformation complexes: two positive-rank factors retain a genuine trace cosection, while positive-plus-exceptional factors give a reduced/unreduced module bracket. KLT's numerical rigidity then determines the individual exceptional action. This is not an identification of virtual VW numbers with Behrend-weighted Euler numbers.
+
+On the geometric side, [both adjacent completion functors](../work/finite-algebra-git.md) are projective in families, and the [pushout construction](../work/pushout-wall.md) proves projectivity for a single coarse-wall Joyce–Song pair. It avoids the failed base-change assumption for coinduction. The remaining gate is full flag/master stability: its Hilbert–Mumford conditions still need to be matched to the actual KLT auxiliary conditions before the wall sequence can be assembled. A direct flag-forgetting shortcut is false. No generalized blowup formula or even-charge $I_0$ vanishing is claimed from these components alone.
 
 ## Analytic progress
 
