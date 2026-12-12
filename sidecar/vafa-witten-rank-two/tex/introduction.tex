@@ -1,0 +1,78 @@
+\begin{synopsis}
+\Bi{We compute the virtual Euler numbers of moduli spaces of stable rank-two sheaves on smooth connected projective complex surfaces $S$ with $H_1(S,\Z)=0$ and $p_g>0$ when there are no strictly semistable sheaves of the given charge. The answer is the Euler specialization of a formula conjectured by Göttsche and Kool. We turn Mochizuki's residue into a Laurent coefficient and determine its tail on elliptic surfaces and their blowups. A degree bound brings the required coefficient into that tail. A wall crossing with two section lines gives the same formula for the horizontal Vafa--Witten contribution at every polarization, including strictly semistable charges. Together with the known vertical term this evaluates every algebraic flux. A coefficientwise deformation argument proves the rank-two S-transformation when each nonalgebraic flux can specialize as specified below. We give an exact criterion for the other sectors and separate the extra gauge-theoretic comparison needed by a second approach.}
+{设 $S$ 为光滑连通复射影曲面，满足 $H_1(S,\Z)=0$ 和 $p_g>0$。当给定荷没有严格半稳定层时，本文计算秩二稳定层模空间的虚 Euler 数，得到 Göttsche 与 Kool 所猜公式的 Euler 特化。我们把 Mochizuki 留数化为一个 Laurent 系数，在椭圆曲面及其吹起上确定展开的尾部，再以次数界证明所求系数已落入这段尾部。通过带两条截面直线的换壁，同一公式给出任意极化下的 Vafa--Witten 水平贡献，涵盖严格半稳定荷。与已知垂直项合并后，得到所有代数通量的级数。若每个非代数通量都能按文中的条件特化，逐系数形变即可证明秩二 S 变换。对于其余扇区，本文给出精确判据，并单列另一条途径所需的额外规范理论比较。}
+\end{synopsis}
+
+\section{\Bi{The horizontal formula}{水平公式}}\label{sec:main}
+
+\Bi{Fix a smooth connected projective surface $S$ over $\C$ and an ample line bundle $H$. Assume $H_1(S,\Z)=0$ and $p_g(S)>0$. Write $K=c_1(\omega_S)$ and use juxtaposition for the intersection product. For a rank-two sheaf with algebraic first Chern class $c$ and second Chern number $N$ put}
+{固定 $\C$ 上的光滑连通射影曲面 $S$ 及充沛线丛 $H$，假设 $H_1(S,\Z)=0$ 且 $p_g(S)>0$。记 $K=c_1(\omega_S)$，用并置表示交数。对第一陈类为代数类 $c$、第二陈数为 $N$ 的秩二层，令}
+\begin{equation}\label{eq:data}
+    \begin{gathered}
+        h=\chi(\OO_S)=1+p_g,\qquad k=K^2,\qquad e=e(S)=12h-k,\\
+        x=c^2,\quad y=cK,\quad p=(x-y)/2,\quad v=4N-x-3h .
+    \end{gathered}
+\end{equation}
+\Bi{The class $c$ determines the determinant line bundle and $p$ is integral by Riemann--Roch. The number $v$ is the virtual dimension for fixed determinant. If all semistable torsion-free sheaves of this type are stable, their projective moduli scheme $M=M_S^H(2,c,N)$ carries the trace-free obstruction theory. Its virtual Euler number is}
+{类 $c$ 唯一确定行列式线丛，由 Riemann--Roch 公式知 $p$ 为整数。固定行列式的虚维数为 $v$。若此类型的半稳定无挠层均稳定，则其射影模概形 $M=M_S^H(2,c,N)$ 带有无迹障碍理论，虚 Euler 数为}
+\begin{equation*}
+    \evir(M)=\int_{[M]^{\vir}} c_v(T^{\vir}_M),\qquad
+    T^{\vir}_M=R\mathcal{H}om_{\pi}(\mathcal{E},\mathcal{E})_0[1].
+\end{equation*}
+\Bi{Here $\pi$ forgets $S$, and the trace-free complex is global even when a universal sheaf $\mathcal{E}$ exists only étale locally. We set negative-index Chern classes and coefficients of negative powers in ordinary power series equal to zero.}
+{这里 $\pi$ 表示略去 $S$ 的投影。即使万有层 $\mathcal{E}$ 仅在平展局部存在，无迹复形仍全局有定义。约定负指标陈类及普通幂级数中的负次幂系数为零。}
+
+\Bi{The same invariant occurs in a localization problem. Tanaka and Thomas \cite{TTs,TT} count semistable Higgs pairs $(E,\phi)$, with $\phi\colon E\to E\otimes\omega_S$ trace free, by adjoining a nonzero section of $E(\nu H)$ for $\nu\gg0$. Write $p_F(m)=\chi(F(mH))/\rk F$. For every proper nonzero $\phi$-invariant subsheaf $F$ one requires $p_F\leq p_E$, with strict inequality when the section factors through $F(\nu H)$. Polynomial comparisons are made for large $m$. Denote the resulting pair scheme by $P_\nu$, let $\lambda_\nu=\chi(E(\nu H))$, and let $\C^*$ scale $\phi$. With the fixed-determinant and trace-free theory put}
+{同一个不变量也出现在局部化问题中。Tanaka 与 Thomas \cite{TTs,TT} 通过给 $E(\nu H)$ 添加非零截面来计数半稳定 Higgs 对 $(E,\phi)$，其中 $\nu\gg0$，$\phi\colon E\to E\otimes\omega_S$ 无迹。记 $p_F(m)=\chi(F(mH))/\rk F$。对每个非零的 $\phi$-不变真子层 $F$，要求 $p_F\leq p_E$，若截面经 $F(\nu H)$ 分解则要求严格不等式。多项式在充分大的 $m$ 处比较。所得对概形记为 $P_\nu$，令 $\lambda_\nu=\chi(E(\nu H))$，并令 $\C^*$ 缩放 $\phi$。用定行列式无迹理论定义}
+\begin{equation}\label{eq:paircount}
+    \VW(c,N)=
+    \frac{(-1)^{\lambda_\nu-1}}{\lambda_\nu}
+    \int_{[P_\nu^{\C^*}]^{\vir}}\frac{1}{\operatorname{Eu}(N^{\vir})} .
+\end{equation}
+\Bi{Here $N^{\vir}$ is the virtual normal bundle and $\operatorname{Eu}$ denotes equivariant Euler class. The independence of sufficiently large $\nu$ for this surface class follows from Liu \cite[\S\S1.4, 4.6]{Liu}. Denote by $\mathsf{h}_{c,N}$ the part of $(-1)^v\VW(c,N)$ coming from $\phi=0$. We call it the horizontal coefficient. It has flux normalization, before division by two for $\SU(2)$.}
+{这里 $N^{\vir}$ 为虚法丛，$\operatorname{Eu}$ 表示等变 Euler 类。在上述曲面上，Liu 的结果 \cite[第~1.4、4.6 节]{Liu} 保证充分大的 $\nu$ 不影响取值。把 $(-1)^v\VW(c,N)$ 中来自 $\phi=0$ 的部分记为 $\mathsf{h}_{c,N}$，称为水平系数。它采用通量归一化，转入 $\SU(2)$ 配分函数时还要除以二。}
+
+\Bi{Use the divisor convention for Seiberg--Witten invariants. Thus $a$ corresponds to $2a-K$ in characteristic-class notation. The classes with $\SW(a)\ne0$ are algebraic and finite in number. We will use}
+{Seiberg--Witten 不变量采用除子约定，即 $a$ 对应于特征类记号中的 $2a-K$。满足 $\SW(a)\ne0$ 的基本类都是代数类，且只有有限个。下文用到}
+\begin{equation}\label{eq:sw}
+    \SW(0)=1,\qquad a^2=aK,\qquad \SW(K-a)=(-1)^h\SW(a)
+\end{equation}
+\Bi{for these classes, and the blowup rule that $a$ gives $a$ and $a+E$ with the same multiplicity for an exceptional class $E$ \cite[Theorem~4.12, Proposition~4.20]{DKO}, \cite[\S2.3 and Proposition~B.2]{Kool}. Put}
+{以及吹起公式，即对于例外类 $E$，基本类 $a$ 给出重数相同的 $a$ 和 $a+E$ \cite[定理~4.12、命题~4.20]{DKO}，\cite[第~2.3 节及命题~B.2]{Kool}。令}
+\begin{equation}\label{eq:products}
+    \begin{aligned}
+        g(u)&=\prod_{j\geq 1}(1-u^{2j})^{-12},&
+        D_i(u)&=\frac{\sum_{d\equiv i\bmod 2}u^{d^2}}{\prod_{j\geq 1}(1-u^{4j})^2}
+        \quad (i=0,1),\\
+        D_+&=D_0+D_1,& D_-&=D_0-D_1.
+    \end{aligned}
+\end{equation}
+
+\begin{theorem}[\Bi{Horizontal Euler formula}{水平 Euler 公式}]\label{thm:horizontal}
+\Bi{For every ample $H$, every algebraic $c$ and every $N\in\Z$, define}
+{对任意充沛线丛 $H$、任意代数类 $c$ 及任意 $N\in\Z$，记}
+\begin{equation}\label{eq:horizontal}
+    \mathcal{E}_v(c)=[u^v]\,2^{2+k-h}g(u)^h
+    \sum_a \SW(a)(-1)^{ac}D_+(u)^{aK-k}D_-(u)^{-aK}.
+\end{equation}
+\begin{enumerate}
+    \item \Bi{If there is no strictly Gieseker $H$-semistable rank-two sheaf of Chern classes $(c,N)$, then $\evir(M)=\mathcal{E}_v(c)$.}
+    {若陈类为 $(c,N)$ 的秩二层中没有严格 Gieseker $H$-半稳定层，则 $\evir(M)=\mathcal{E}_v(c)$。}
+    \item \Bi{For arbitrary semistability, $\mathsf{h}_{c,N}=\mathcal{E}_v(c)$. This includes the case $v<0$, for which the horizontal coefficient vanishes.}
+    {无论是否存在严格半稳定层，均有 $\mathsf{h}_{c,N}=\mathcal{E}_v(c)$。这包括 $v<0$ 的情形，此时水平系数为零。}
+\end{enumerate}
+\end{theorem}
+
+\Bi{The hypothesis in the first assertion is coefficientwise. Odd $cH$ suffices for every $N$. The second assertion makes no use of a virtual cycle on a coarse space containing strictly semistable sheaves. In particular it applies to $c=0$.}
+{第一条的假设逐系数提出。若 $cH$ 为奇数，它对所有 $N$ 都成立。第二条无须在含有严格半稳定层的粗模空间上定义虚类，尤其适用于 $c=0$。}
+
+\subsection{\Bi{What has to be evaluated}{求值问题}}
+
+\Bi{The theta expression in \eqref{eq:horizontal} was predicted in the study of the topologically twisted gauge theory \cite[(5.38)]{VW}, \cite[(6.1)]{DPS}. Its precise virtual-sheaf form is the Euler specialization of Göttsche--Kool \cite[Conjecture~5.7]{GK} on the present surface class. Mochizuki's theorem \cite[Theorem~7.28]{Moc} and the universality theorem of \cite[Proposition~3.3]{GK} reduce the calculation to Hilbert schemes. The remaining problem is to evaluate a specific coefficient of products of seven universal series. The strong form of the residue formula of Kool--Manschot--Thomas \cite[Theorem~12.14, (12.17) and Corollary~12.18]{KMT} removes chamber restrictions in the coprime setting. The argument below uses the original chamber and evaluates its coefficients.}
+{式 \eqref{eq:horizontal} 的 theta 表达式源于拓扑扭曲规范理论的预言 \cite[式~(5.38)]{VW}，\cite[式~(6.1)]{DPS}。在这里的曲面范围内，其精确的层模空间虚计数公式是 Göttsche--Kool 猜想 \cite[猜想~5.7]{GK} 的 Euler 特化。Mochizuki 定理 \cite[定理~7.28]{Moc} 及 \cite[命题~3.3]{GK} 的通用性定理将计算化到 Hilbert 概形上。余下的问题是求出七个通用级数的乘积中的特定系数。Kool--Manschot--Thomas 的强留数公式 \cite[定理~12.14、式~(12.17) 及推论~12.18]{KMT} 在互素设定下去掉了腔室限制。下文在原来的腔室内进行系数求值。}
+
+\Bi{There are two steps. First, adding a second section line makes lower Chern classes of the first relative projective tangent bundle invisible after integration. This identifies the full horizontal coefficient with an oriented integral on a surface. Second, an auxiliary Laurent coordinate absorbs all dependence of the integrand on $p$. On a sectioned elliptic surface adding fibers to the determinant varies $p$, while blowing up points produces the moments of two formal roots. These examples determine an entire tail in one residue class modulo four. Symmetric elimination of the two roots gives the degree bound needed to reach every surface. The same argument proves the Euler specialization of the numerical conjecture \cite[Conjecture~5.1]{GK} for its full range of integers (\Theorem{mom:numerical}). We do not address the refined variable.}
+{证明有两步。先引入第二条截面直线，通过换壁使另一条直线的相对射影切丛的低次陈类在积分后消失，从而将整个水平系数识别为曲面上的定向积分。再引入辅助 Laurent 坐标，把被积式对 $p$ 的依赖全部移入所取的次数。在带截面的椭圆曲面上，给行列式加上纤维即可改变 $p$，而吹起点则产生两个形式根的矩。这些例子确定了模四某一余类上的整个尾部。对称地消去两根后，所得次数界便足以处理所有曲面。同一论证还证明数值猜想 \cite[猜想~5.1]{GK} 在其全部整数范围内的 Euler 特化（\Theorem{mom:numerical}）。本文不处理精细化变量。}
+
+\Bi{The known vertical term \cite[Corollary~1.7]{AKL} now gives every algebraic flux (\Theorem{thm:algebraic}). For a nonzero Brauer image a different moduli problem enters. We treat accessible fluxes by deformation (\Theorem{def:twisted}) and prove the analytic transformation and a necessary and sufficient condition on any remaining fluxes (\Theorem{thm:duality}). The appendix gives a separate reduction for arbitrary Brauer classes and spells out the additional comparison with gauge theory. None of these later arguments enters the horizontal formula. The duality in question concerns the specified partition functions in rank two \cite[Conjectures~1.1--1.2]{JK}. We draw no conclusion for general odd primes or for the untwisted physical theory.}
+{结合已知垂直项 \cite[推论~1.7]{AKL}，即可求出每一个代数通量（\Theorem{thm:algebraic}）。Brauer 像非零时涉及另一个模问题。我们用形变处理可达通量（\Theorem{def:twisted}），再证明解析变换并给出其余通量须满足的充要条件（\Theorem{thm:duality}）。附篇另行给出任意 Brauer 类的约化，逐项说明所需的额外规范理论比较。水平公式的证明不依赖这些后续论证。这里的对偶专指秩二配分函数之间的关系 \cite[猜想~1.1--1.2]{JK}。本文不对一般奇素数秩或未经拓扑扭曲的物理理论作结论。}

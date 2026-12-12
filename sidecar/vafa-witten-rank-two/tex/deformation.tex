@@ -1,0 +1,184 @@
+\section{\Bi{Deformation of a twisted coefficient}{扭曲系数的形变}}
+\label{def:section}
+
+\Bi{Fix a nonalgebraic flux $w$ on $S$ and an integral lift $\xi$. In the definition of $M_N$ remove the exponential from the twisted Chern character. The resulting character, the virtual dimension and the exponent of the flux coefficient are}
+{固定 $S$ 上的非代数通量 $w$ 及其整提升 $\xi$。在 $M_N$ 的定义中去掉扭曲陈特征的指数因子。所得陈特征、虚维数与通量系数的指数分别为}
+\begin{align*}
+    e^{-\xi/2}(2,\xi,\xi^2/2-N)&=(2,0,-\kappa),
+    &\kappa&=N-\xi^2/4,\\
+    v&=4\kappa-3h,
+    &\alpha+v/4&=\kappa-e/12 .
+\end{align*}
+\Bi{The character on the right extends in every smooth projective family of surfaces. We will vary the integral lift while keeping $\kappa$ fixed.}
+{右边的陈特征在任一光滑射影曲面族上都能延拓。下文保持 $\kappa$ 不变，允许整提升变化。}
+
+\begin{definition}
+\label{def:access}
+\Bi{Call $w$ \emph{accessible} if there is a smooth projective morphism $f\colon\mathcal{S}\to B$ with connected surface fibers over a smooth connected complex algebraic variety $B$, a relatively ample line bundle $\mathcal{H}$, a fiber $S_o=S$ and a section of $R^2f_*\mu_2$ with value $w$ at $o$, satisfying the following condition. Some point $s$ with $w_s$ nonalgebraic is an analytic limit of points $b$ where $w_b$ admits an integral $(1,1)$ lift. We allow passage to a connected component of the finite étale cover marking the flux.}
+{称 $w$ \emph{可达}，若存在光滑连通复代数簇 $B$ 上具有连通曲面纤维的光滑射影态射 $f\colon\mathcal{S}\to B$、相对充沛线丛 $\mathcal{H}$、纤维 $S_o=S$ 以及 $R^2f_*\mu_2$ 中在 $o$ 处取值 $w$ 的截面，且满足下述条件。存在一点 $s$，使 $w_s$ 非代数，而在解析拓扑中离该点任意近处都有点 $b$ 使 $w_b$ 具有整的 $(1,1)$ 提升。这里允许换到标记通量的有限平展覆盖的一个连通分支上。}
+\end{definition}
+
+\begin{theorem}
+\label{def:twisted}
+\Bi{Let $S$ be a smooth connected projective complex surface with $H_1(S,\Z)=0$ and $p_g(S)>0$. For an accessible nonalgebraic flux $w$ in rank two, every integral lift $\xi$ and every $N\in\Z$,}
+{设 $S$ 为光滑连通复射影曲面，$H_1(S,\Z)=0$ 且 $p_g(S)>0$。对秩二可达非代数通量 $w$、任意整提升 $\xi$ 及任意 $N\in\Z$，有}
+\begin{equation}
+\label{def:formula}
+    \evir(M_N)=[u^{4\kappa-3h}]\,2^{2+k-h}g(u)^h
+    \sum_a\SW(a)(-1)^{a\xi}D_+(u)^{aK-k}D_-(u)^{-aK}.
+\end{equation}
+\Bi{There is no restriction on $w\mathcal{H}_o$. The polarization on $S$ can be arbitrary since the twisted moduli problem at $o$ is independent of it.}
+{这里对 $w\mathcal{H}_o$ 无限制。由于 $o$ 处的扭曲模问题与极化无关，$S$ 上的极化可任取。}
+\end{theorem}
+
+\Bi{Proposition 4.10 and Theorems 4.13 and 5.4 of \cite{BGJK} require coprimality. Two separate issues arise when $w\mathcal{H}_o=0$ modulo two. Properness of the stable locus is needed for virtual specialization, and untwisting can change the constant term in the reduced Hilbert polynomial. We address the first issue by shrinking the base for a fixed charge, and the second by excluding equal slopes.}
+{\cite{BGJK} 的定理 4.13、5.4 及命题 4.10 要求互素。当 $w\mathcal{H}_o=0$ 在模二意义下成立时，有两个问题要分别处理。虚类的特化需要稳定部分固有，而解扭可能改变约化 Hilbert 多项式的常数项。为此先固定荷并缩小基底，再排除等斜率情形。}
+
+\subsection{\Bi{A proper family for one charge}{单个荷的固有族}}
+
+\begin{lemma}
+\label{def:relative}
+\Bi{In the marked family of Definition~\ref{def:access}, the twisted virtual Euler number for $(2,0,-\kappa)$ is the same at all points with nonalgebraic flux. If $v\geq 0$, at each such point it is the fiber degree of a relative virtual integral on a connected étale neighborhood.}
+{在定义~\ref{def:access} 的标记族中，$(2,0,-\kappa)$ 的扭曲虚 Euler 数在通量非代数的各点相同。若 $v\geq 0$，则在每个这样的点，它都可表示为某个连通平展邻域上相对虚积分的纤维次数。}
+\end{lemma}
+
+\begin{proof}
+\Bi{We can take $v\geq 0$, since a negative virtual dimension gives zero. Around any point with nonalgebraic flux, choose a connected affine étale neighborhood $U$ and a $\mu_2$-gerbe on $\mathcal{S}_U$ inducing the marked section \cite[Lemma 3.2.54]{vB}. Indeed $R^2f_*\mu_2$ is the étale sheafification of $U\mapsto H^2(\mathcal{S}_U,\mu_2)$. This suffices even without choosing a relative Azumaya algebra as in \cite[Theorem 4.12]{BGJK}. On each fiber one may choose a degree-two Azumaya representative $\mathcal{A}$ by \cite[Theorem 2.16]{BGJK}. On a nonalgebraic fiber the coefficient at fixed $\kappa$ is independent of the representative, since $\kappa-e/12$ singles out one term of the series in \cite[Theorem 2.10 and Proposition 3.1]{JK}. See also \cite[Proposition 4.9]{BGJK} for the comparison of virtual classes.}
+{可设 $v\geq 0$，因为负虚维数给出零。在通量非代数的任一点附近，取连通仿射平展邻域 $U$ 及 $\mathcal{S}_U$ 上诱导给定标记截面的 $\mu_2$-gerbe \cite[Lemma 3.2.54]{vB}。事实上，$R^2f_*\mu_2$ 正是 $U\mapsto H^2(\mathcal{S}_U,\mu_2)$ 的平展层化。这已足够，无须按 \cite[Theorem 4.12]{BGJK} 选取相对 Azumaya 代数。在每个纤维上可由 \cite[Theorem 2.16]{BGJK} 选择二次 Azumaya 代表 $\mathcal{A}$。在通量非代数的纤维上，固定 $\kappa$ 的系数与代表的选取无关，因为指数 $\kappa-e/12$ 在 \cite[Theorem 2.10 and Proposition 3.1]{JK} 的级数中唯一确定一项。虚类的比较另见 \cite[Proposition 4.9]{BGJK}。}
+
+\Bi{Use the associated $\mu_2$-gerbe and weight-one sheaves. In this description the character is $\ch(A_F)/\sqrt{\ch(\mathcal{A})}$ for the corresponding module $A_F$ on a surface fiber \cite[Lemma 3.1.77 and Theorem 3.2.9]{vB}. Indeed, on the gerbe the module is the sheaf tensored with a rank-two bundle of trivial determinant, whose character is the indicated square root. The determinant of the weight-one sheaf descends in rank two and is trivial precisely when its first Chern class vanishes, since $H_1(S_b,\Z)=0$. Fix that determinant and the twisted Hilbert polynomial}
+{采用相应的 $\mu_2$-gerbe 及权一的层。在曲面纤维上，若对应的模为 $A_F$，则此描述下的陈特征为 $\ch(A_F)/\sqrt{\ch(\mathcal{A})}$，见 \cite[Lemma 3.1.77 and Theorem 3.2.9]{vB}。事实上，拉回 gerbe 后，该模是原层与一个行列式平凡的秩二向量丛的张量积，后者的陈特征正是这个平方根。秩二且权为一时，层的行列式可下降，且由 $H_1(S_b,\Z)=0$ 知其平凡当且仅当第一陈类为零。固定此平凡行列式及扭曲 Hilbert 多项式}
+\begin{equation*}
+    P(m)=\int_{S_b}(2,0,-\kappa)\,e^{m\mathcal{H}_b}\td(S_b).
+\end{equation*}
+\Bi{These data fix exactly the required character by Riemann--Roch. The reduced polynomial for the underlying module differs by a common constant because $c_1(\mathcal{A})=0$. Thus stability agrees with the Brauer--Severi convention.}
+{由 Riemann--Roch 公式，这些数据恰好确定所需的陈特征。由于 $c_1(\mathcal{A})=0$，底层模的约化多项式只相差一个公共常数。因此稳定性与 Brauer--Severi 模型的约定一致。}
+
+\Bi{The relative coarse moduli scheme of semistable twisted sheaves with these data is projective over $U$ and the stable locus is open \cite[Theorems 3.2.11 and 3.2.52]{vB}. The complement has closed image missing the chosen point, since the Brauer class there has order two and rules out rank-one twisted sheaves. Shrinking to a connected affine open leaves a projective stable moduli scheme $p\colon\mathcal{M}_U\to U$.}
+{这些数据的半稳定扭曲层的相对粗模概形在 $U$ 上射影，稳定部分为开集 \cite[Theorems 3.2.11 and 3.2.52]{vB}。其补集的像是闭的，且不含所选点，因为该点的 Brauer 类为二阶，排除了秩一扭曲层。缩小到连通仿射开集后，就得到射影的稳定模概形 $p\colon\mathcal{M}_U\to U$。}
+
+\Bi{The relative trace-free perfect obstruction theory descends to this scheme and its virtual class restricts by refined pullback to the fiber classes \cite[Theorem 3.2.83 and Proposition 3.2.85]{vB}. For the analogous statement with a relative Brauer--Severi variety see \cite[\S 4.1, (12)]{BGJK}. To compare the two models on a fiber, write $\mathcal{G}$ for the gerbe and $Y$ for the Brauer--Severi variety. On $Y\times_{S_b}\mathcal{G}$ with projections $p_1,p_2$ the universal splitting bundle makes $p_2$ a projective bundle. By the sheaf equivalence \cite[\S 2.2]{BGJK}, corresponding families satisfy}
+{相对无迹完美障碍理论下降到该概形，其虚类经精细拉回给出各纤维的虚类 \cite[Theorem 3.2.83 and Proposition 3.2.85]{vB}。相对 Brauer--Severi 簇的对应结论见 \cite[\S 4.1, (12)]{BGJK}。为在纤维上比较两种模型，记 gerbe 为 $\mathcal{G}$，Brauer--Severi 簇为 $Y$。记 $Y\times_{S_b}\mathcal{G}$ 的两个投影为 $p_1,p_2$，万有分裂丛使 $p_2$ 成为射影丛。由层的等价 \cite[\S 2.2]{BGJK}，相应的族满足}
+\begin{equation*}
+    p_1^*F_Y\simeq p_2^*F_{\mathcal{G}}\otimes\OO_{p_2}(1).
+\end{equation*}
+\Bi{The line cancels in derived endomorphisms and $Rp_{i*}\OO=\OO$ for both projections, by exactness of invariants for $\mu_2$ and the projective bundle formula. Thus the trace-free complexes agree functorially. Scalars act trivially on them, so this comparison for local universal families descends to the coarse scheme. On the projective fibers both perfect obstruction theories admit global two-term vector bundle resolutions. Their virtual classes agree by \cite[Theorem 4.6]{Siebert}. Hence}
+{取导出自同态时线丛相消，且由 $\mu_2$ 取不变部分的正合性与射影丛公式，两个投影均满足 $Rp_{i*}\OO=\OO$。因此无迹复形函子性地一致。由于标量作用平凡，局部万有族上的这一比较下降到粗模概形。在射影纤维上，两种完美障碍理论都可用全局两项向量丛复形表示。故虚类由 \cite[Theorem 4.6]{Siebert} 也相同。因此}
+\begin{equation*}
+    p_*\bigl(c_v(T^{\vir}_{\mathcal{M}_U/U})\cap
+           [\mathcal{M}_U]^{\vir}\bigr)=m_U[U]
+\end{equation*}
+\Bi{with $m_U$ equal to each fiber's virtual Euler number by compatibility of proper pushforward with refined pullback.}
+{其中 $m_U$ 由固有推前与精细拉回的相容性等于每个纤维的虚 Euler 数。}
+
+\Bi{Any two such neighborhoods have overlapping open images because $B$ is irreducible. The overlap contains a point with nonalgebraic flux. Indeed, on the universal cover each integral lift of the marked flux has a proper closed analytic Hodge locus, as it fails to be Hodge over $o$. Countably many such loci cannot cover an open set. Comparing over this common point proves the lemma.}
+{由于 $B$ 不可约，任意两个这样的邻域的开像都有交点，且交集中必有一点的通量非代数。事实上，在万有覆盖上，标记通量的每个整提升在 $o$ 上方均非 Hodge 类，故其 Hodge 轨迹为真闭解析子集。可数个这样的子集不能覆盖开集。在这一公共点上比较即得引理。}
+\end{proof}
+
+\subsection{\Bi{Avoiding equal slopes}{排除等斜率分解}}
+
+\begin{lemma}
+\label{def:wall}
+\Bi{Take an analytic marking around $s$ as in Definition~\ref{def:access}. For fixed $\kappa$ and all $b$ sufficiently close to $s$, every algebraic lift $c$ of $w_b$ has the following property. Every rank-two torsion-free sheaf on $S_b$ with Chern classes $(c,N')$, where $N'=\kappa+c^2/4$, that is slope-semistable for $\mathcal{H}_b$ is slope-stable.}
+{在定义~\ref{def:access} 的 $s$ 附近取解析局部标记。固定 $\kappa$ 后，对一切充分靠近 $s$ 的 $b$，$w_b$ 的每个代数提升 $c$ 都有如下性质。$S_b$ 上对 $\mathcal{H}_b$ 斜率半稳定、秩为二且陈类为 $(c,N')$ 的无挠层均斜率稳定，其中 $N'=\kappa+c^2/4$。}
+\end{lemma}
+
+\begin{proof}
+\Bi{The residue of $\xi^2$ modulo four is preserved under transport and change of lift, so $N'$ is integral. If stability fails, take a saturated rank-one subsheaf of equal slope with first Chern class $d$. It and the quotient are line bundles tensored with ideals of finite subschemes of lengths $l_1,l_2$. Putting $\delta=2d-c$ gives}
+{平行移动及更换提升均保持 $\xi^2$ 模四的值，故 $N'$ 为整数。若斜率稳定性不成立，取等斜率的饱和秩一子层，记其第一陈类为 $d$。子层及商层都可写成线丛与有限子概形的理想层之张量积，记相应长度为 $l_1,l_2$。令 $\delta=2d-c$，则}
+\begin{equation*}
+    \delta\mathcal{H}_b=0,\qquad \delta\bmod 2=w_b,\qquad
+    4\kappa=4N'-c^2=4(l_1+l_2)-\delta^2 .
+\end{equation*}
+\Bi{On the real $(1,1)$ spaces perpendicular to $\mathcal{H}_b$ the negative intersection form is positive definite. By the Hodge index theorem and continuity on a small compact neighborhood there is a uniform $\epsilon>0$ for which}
+{在与 $\mathcal{H}_b$ 正交的实 $(1,1)$ 空间上，交形式的负值正定。由 Hodge 指标定理及某个紧邻域上的连续性，存在一致的 $\epsilon>0$ 使得}
+\begin{equation*}
+    \epsilon\|\delta\|^2\leq -\delta^2\leq 4\kappa
+\end{equation*}
+\Bi{for a fixed Euclidean norm in the marking. Only finitely many integral $\delta$ qualify, independently of the size of $c$. None is of type $(1,1)$ at $s$ by the congruence and the Lefschetz $(1,1)$ theorem. Avoid their closed Hodge loci by shrinking once more.}
+{其中使用标记下固定的欧氏范数。因此可能的整类 $\delta$ 只有有限个，与 $c$ 的大小无关。由同余条件与 Lefschetz $(1,1)$ 定理，它们在 $s$ 处均非 $(1,1)$ 型。再缩小一次邻域便避开了它们的闭 Hodge 轨迹。}
+\end{proof}
+
+\begin{proof}[\Bi{Proof of Theorem~\ref{def:twisted}}{定理~\ref{def:twisted} 的证明}]
+\Bi{For $v<0$ both sides vanish. Otherwise apply Lemma~\ref{def:relative} at $s$. Étale maps are local analytic isomorphisms, so accessibility gives a point $b$ in this chart satisfying Lemma~\ref{def:wall} and an algebraic lift $c$ of $w_b$. Let $C$ have first Chern class $c$. By the Kummer sequence the gerbe over $S_b$ is equivalent to the gerbe of square roots of $C$. Write $\pi$ for its projection and $L$ for its tautological line bundle, with $L^2=\pi^*C$.}
+{若 $v<0$，两边均为零。否则在 $s$ 处应用引理~\ref{def:relative}。平展映射局部为解析同构，故由可达性可在此邻域中选取满足引理~\ref{def:wall} 的点 $b$ 及 $w_b$ 的代数提升 $c$。取第一陈类为 $c$ 的线丛 $C$。由 Kummer 正合列，$S_b$ 上的 gerbe 等价于 $C$ 的平方根 gerbe。记其投影为 $\pi$，万有平方根线丛为 $L$，则 $L^2=\pi^*C$。}
+
+\Bi{For a weight-one sheaf $F$, the weight-zero sheaf $F\otimes L$ descends to an ordinary sheaf $E$. This exact equivalence works in families and gives}
+{对权一的层 $F$，权零的层 $F\otimes L$ 下降为通常的层 $E$。这一正合等价对族同样成立，且给出}
+\begin{equation*}
+    \det E=C,\qquad
+    \ch(E)=e^{c/2}(2,0,-\kappa)=(2,c,c^2/2-N').
+\end{equation*}
+\Bi{All slopes shift by the same amount. Both Gieseker tests lie between slope stability and slope semistability, as follows by comparing the linear terms of the reduced polynomials. Proper subsheaves of full rank satisfy the strict inequality by positivity of the quotient polynomial. By Lemma~\ref{def:wall} the two tests therefore pick out precisely the slope-stable objects at these charges.}
+{所有斜率平移相同的量。比较约化多项式的一次项可知，两种 Gieseker 稳定性判据都介于斜率稳定与斜率半稳定之间。对同秩真子层，商层多项式的正性保证严格不等式。由引理~\ref{def:wall}，在这些荷下，两种判据因而都恰好选出斜率稳定的对象。}
+
+\Bi{The resulting isomorphism of coarse schemes preserves trace-free derived endomorphisms, since $L$ cancels and weight-zero descent is exact. The identification is independent of tensoring local universal sheaves by lines from the moduli space. By \cite[Theorem 4.6]{Siebert} it preserves the virtual class as well. Lemma~\ref{def:relative} now gives}
+{所得粗模概形同构保持无迹导出自同态，因为 $L$ 相消且权零下降正合。局部万有层再张量来自模空间的线丛也不影响此识别。由 \cite[Theorem 4.6]{Siebert}，虚类也保持不变。引理~\ref{def:relative} 遂给出}
+\begin{equation*}
+    \evir(M_N)=\evir\bigl(M^{\mathcal{H}_b}_{S_b}(2,c,N')\bigr),
+    \qquad 4N'-c^2-3h=4\kappa-3h .
+\end{equation*}
+
+\Bi{Apply the stable case of Theorem~\ref{thm:horizontal}. Parallel transport preserves $h,k,K$, the intersection form and the basic classes with their values. Indeed $b_2^+=1+2p_g>1$, the complex homology orientation varies continuously and the divisor convention is the Seiberg--Witten invariant of $2a-K$ \cite[\S 2.3]{Kool}. Hence $(-1)^{ac}$ transports to $(-1)^{a\xi}$, giving \eqref{def:formula}.}
+{应用定理~\ref{thm:horizontal} 的稳定情形。平行移动保持 $h,k,K$、交形式、基本类及其不变量。事实上 $b_2^+=1+2p_g>1$，复结构给出的同调定向连续变化，而除子约定下的不变量就是 $2a-K$ 的 Seiberg--Witten 不变量 \cite[\S 2.3]{Kool}。从而 $(-1)^{ac}$ 移回后即为 $(-1)^{a\xi}$，得到 \eqref{def:formula}。}
+\end{proof}
+
+\Bi{The argument works for any finite list of charges by intersecting the neighborhoods. The comparison point and its lift may depend on that list. A nonzero Seiberg--Witten invariant forces $a$ to be algebraic on every fiber by the divisor description. Thus $a$ cannot represent $w_b$ at the comparison point, since transporting it back would make $w$ algebraic.}
+{对任一有限荷的集合，取上述邻域的交即可同时比较。比较点及其提升可以依赖于这个有限集。由除子描述，Seiberg--Witten 不变量非零迫使 $a$ 在每个纤维上都是代数类。故在比较点上 $a$ 不可能代表 $w_b$，否则移回后 $w$ 就是代数通量。}
+
+\subsection{\Bi{A period criterion and a family of examples}{周期判据与一族例子}}
+
+\begin{lemma}
+\label{def:period}
+\Bi{In a family as above, suppose that at some point $t$ a class $\beta\in H^{1,1}(S_t)$ makes the Kodaira--Spencer contraction}
+{在上述曲面族中，设在某点 $t$ 存在 $\beta\in H^{1,1}(S_t)$，使 Kodaira--Spencer 收缩映射}
+\begin{equation}
+\label{def:ks}
+    T_tB\longrightarrow H^1(S_t,T_{S_t})
+    \xrightarrow{\ \lrcorner\,\beta\ }H^2(S_t,\OO_{S_t})
+\end{equation}
+\Bi{surjective. Every nonalgebraic flux on every fiber is then accessible. The same holds after any finite sequence of point blowups of a fiber.}
+{满射。则每个纤维上的每个非代数通量均可达。对纤维作任意有限次点吹起后，结论仍成立。}
+\end{lemma}
+
+\begin{proof}
+\Bi{Existence of such a $\beta$ is Zariski open on the base. The contraction comes from the differential of the Hodge filtration. In algebraic frames for the Hodge bundles, surjectivity for some $\beta$ is detected by a maximal minor that is a nonzero polynomial in $\beta$. This open set meets every analytic neighborhood, also after marking a flux by a finite étale cover. At any point of the open set, \cite[Proposition 5.3]{BGJK} supplies algebraic lifts of the marked flux arbitrarily nearby. Indeed one can choose $\beta$ real, and the projection of the real $(1,1)$ bundle to marked real cohomology is then a submersion at $\beta$. Large dilates of its local open image meet any prescribed coset of twice the integral lattice. Thus one can take $s=o$ in Definition~\ref{def:access}.}
+{这样的 $\beta$ 存在是基底上的 Zariski 开条件。此收缩映射来自 Hodge 滤过的微分。在 Hodge 丛的局部代数标架下，存在使映射满射的 $\beta$，当且仅当某个最大阶子式作为 $\beta$ 的多项式不恒为零。这一开集与每个解析邻域相交，在有限平展覆盖上标记通量后亦然。由 \cite[Proposition 5.3]{BGJK}，在此开集的任一点附近都能任意接近地找到标记通量有代数提升的点。具体地，可取实的 $\beta$，此时实 $(1,1)$ 丛到标记后的实上同调的投影在 $\beta$ 处为浸没。其局部开像经充分大的伸缩后与整格的二倍的每个指定陪集相交。故定义~\ref{def:access} 中可取 $s=o$。}
+
+\Bi{After étale localization a chosen center extends to a section by smoothness. Blow up along it and take a relative polarization. The variation of $H^2$ gains a constant exceptional line of type $(1,1)$, so the pullback of $\beta$ gives the same contraction into $H^{0,2}$. The étale image is open and meets the surjectivity locus. Iteration allows infinitely near centers.}
+{由光滑性，平展局部化后可把选定的中心延拓为截面。沿此截面吹起并取相对极化。$H^2$ 的变分只增加一条恒定的 $(1,1)$ 型例外直线，故 $\beta$ 的拉回给出相同的到 $H^{0,2}$ 的收缩映射。平展映射的像是开集，与满射轨迹相交。迭代此过程也允许无穷近点。}
+\end{proof}
+
+\begin{lemma}
+\label{def:hypersurface}
+\Bi{Every smooth surface of degree $d\geq 4$ in $\Pj^3$ and every iterated point blowup of such a surface satisfy Theorem~\ref{def:twisted} for all nonalgebraic fluxes.}
+{$\Pj^3$ 中任一次数 $d\geq 4$ 的光滑曲面及其任意逐次点吹起，对所有非代数通量均满足定理~\ref{def:twisted}。}
+\end{lemma}
+
+\begin{proof}
+\Bi{Weak Lefschetz and adjunction give $H_1=0$ and $p_g>0$. For the connected family of smooth hypersurfaces we verify \eqref{def:ks} at the Fermat member $X$ directly, cf.~\cite[Example 5.1]{BGJK}. Since $K_X=\OO_X(d-4)$, the normal sequence tensored with $K_X$ gives a boundary map}
+{由弱 Lefschetz 定理及伴随公式得 $H_1=0$ 和 $p_g>0$。对光滑超曲面的连通族，以下直接在 Fermat 曲面 $X$ 处验证 \eqref{def:ks}，参见 \cite[Example 5.1]{BGJK}。因 $K_X=\OO_X(d-4)$，法丛正合列张量 $K_X$ 后给出连接映射}
+\begin{equation*}
+    \partial\colon H^0(X,\OO_X(2d-4))\longrightarrow H^1(X,\Omega_X^1).
+\end{equation*}
+\Bi{The Euler sequence restricted to $X$ and $H^1(X,K_X)=0$ identify its kernel with the degree $2d-4$ part of the Jacobian ideal on $X$. Indeed the ambient vector fields with this twist lift to four forms of degree $d-3$ and act by the four partial derivatives. The equation of $X$ itself belongs to the ideal. Thus $\partial$ induces an injection}
+{由限制到 $X$ 的 Euler 正合列及 $H^1(X,K_X)=0$，其核为 $X$ 上 Jacobian 理想的 $2d-4$ 次部分。事实上，作此扭曲后的环境向量场可提升为四个 $d-3$ 次齐次多项式，经四个偏导数作用。$X$ 的方程本身也在该理想中。因此 $\partial$ 诱导单射}
+\begin{equation*}
+    R_{2d-4}\hookrightarrow H^1(X,\Omega_X^1),
+    \qquad R=\C[x_0,\ldots,x_3]/(x_0^{d-1},\ldots,x_3^{d-1}).
+\end{equation*}
+
+\Bi{Let $\ell=\sum_i x_i$ and let $\lambda$ extract the coefficient of $\prod_i x_i^{d-2}$. By Serre duality choose $\beta$ pairing with $\partial P$ as $\lambda(\ell^{2d-4}P)$. A normal variation $Q\in H^0(X,\OO_X(d))$ has Kodaira--Spencer class given by the untwisted boundary. Thus its contraction with $\beta$, paired with $\omega\in H^0(X,K_X)=R_{d-4}$, is up to sign}
+{令 $\ell=\sum_i x_i$，用 $\lambda$ 提取 $\prod_i x_i^{d-2}$ 的系数。由 Serre 对偶，取 $\beta$ 使其与 $\partial P$ 的配对为 $\lambda(\ell^{2d-4}P)$。法向变分 $Q\in H^0(X,\OO_X(d))$ 的 Kodaira--Spencer 类由未扭曲的连接映射给出。故它与 $\beta$ 收缩后再同 $\omega\in H^0(X,K_X)=R_{d-4}$ 配对，所得值至多相差一个符号即为}
+\begin{equation*}
+    \langle\beta,\partial(Q\omega)\rangle
+        =\lambda(Q\,\ell^{2d-4}\omega).
+\end{equation*}
+\Bi{Here $Q$ ranges over all of $R_d$ after reduction. The monomial pairing between $R_d$ and $R_{3d-8}$ is perfect. Multiplication by $\ell^{2d-4}$ injects $R_{d-4}$ into $R_{3d-8}$. To see this, give each truncated one-variable factor the $\mathfrak{sl}_2$ action in which $x_i^j$ has weight $2j-(d-2)$ and multiplication by $x_i$ raises weight. On the tensor product $\ell$ is the raising operator and $R_{d-4}$ has weight $-2d$. In each irreducible summand even its $2d$-th power is injective on this weight. This proves surjectivity by duality, and Lemma~\ref{def:period} applies.}
+{这里 $Q$ 取商后遍历 $R_d$。$R_d$ 与 $R_{3d-8}$ 间的单项式配对完美。乘以 $\ell^{2d-4}$ 给出从 $R_{d-4}$ 到 $R_{3d-8}$ 的单射。为此在每个单变量截断因子上取 $\mathfrak{sl}_2$ 作用，使 $x_i^j$ 的权为 $2j-(d-2)$，乘以 $x_i$ 为升算子。张量积上的升算子为 $\ell$，而 $R_{d-4}$ 的权为 $-2d$。在每个不可约直和项上，升算子的 $2d$ 次幂在此权空间上仍为单射。由对偶即得满射性，应用引理~\ref{def:period} 即可。}
+\end{proof}
+
+\begin{remark}
+\Bi{For a flux outside Definition~\ref{def:access}, formula \eqref{def:formula} requires an additional geometric argument. For instance a family with locally constant Hodge structure cannot supply the required specialization. The period criterion is sufficient and the coefficient formula for accessible fluxes uses no identification of twisted Donaldson invariants with gauge-theoretic counts.}
+{对于定义~\ref{def:access} 未覆盖的通量，公式 \eqref{def:formula} 仍需额外的几何论证。例如，Hodge 结构局部恒定的族无法提供所需的特化。周期判据是充分条件，可达通量的系数公式无须将扭曲 Donaldson 不变量与规范理论计数等同。}
+\end{remark}

@@ -1,0 +1,67 @@
+\newcommand{\PaperTitle}{\Bi{Why the horizontal term matters in rank-two Vafa--Witten theory}{秩二 Vafa--Witten 水平公式的重要性}}
+\newcommand{\Subject}{\Bi{Significance of the virtual Euler formula and its semistable extension}{虚 Euler 公式及其半稳定推广的重要性说明}}
+\newcommand{\ShortTitle}{\Bi{Rank-two Vafa--Witten theory \enspace / \enspace Significance}{秩二 Vafa--Witten 理论\quad 重要性说明}}
+\input{style}
+\newcommand{\paperref}[2]{\href{https://arxiv.org/abs/#1}{#2}}
+\begin{document}
+\opening{\Bi{Why the horizontal term matters\\in rank-two Vafa--Witten theory}{秩二 Vafa--Witten 水平公式的重要性}}
+\begin{synopsis}
+\Bi{A partition function in gauge theory predicts infinitely many intersection numbers on moduli spaces of sheaves. The main result computes them in rank two. It also makes sense of the horizontal contribution when strictly semistable objects occur, as they must in the full magnetic sum.}
+{规范理论中的一个配分函数预言了层模空间上的无穷多个交数。论文的主要结果在秩二时算出这些交数，并在出现严格半稳定对象时给出水平贡献的求值。完整的磁通量求和无法绕开这种情形。}
+\end{synopsis}
+
+\section*{\Bi{Which number does the formula compute?}{公式计算什么量}}
+
+\Bi{Let $S$ be a smooth connected complex projective surface with $H_1(S,\Z)=0$ and $p_g>0$. Fix an ample class $H$, a line bundle of class $c$, and a second Chern number $N$. At a stable charge the number is the integral of the top virtual Chern class on the moduli space of rank-two torsion-free sheaves with this determinant. The virtual class retains the obstructions to moving a sheaf, even when the space is singular.}
+{设 $S$ 为光滑连通复射影曲面，$H_1(S,\Z)=0$ 且 $p_g>0$。固定充沛类 $H$、第一陈类为 $c$ 的行列式线丛及第二陈数 $N$。若半稳定层都是稳定层，所求的量就是相应秩二无挠层模空间上最高次虚陈类的积分。即使模空间奇异，虚类仍会计入层的形变障碍。}
+
+\Bi{In the counting theory of \paperref{1702.08488v4}{Tanaka and Thomas}, scaling the Higgs field separates two contributions. The one with zero field is called horizontal. With the flux sign included, the paper proves the following identity for that term $\mathsf{h}_{c,N}$ even at a strictly semistable charge. Write $K$ for the canonical class, $h=\chi(\OO_S)$, $k=K^2$, $v=4N-c^2-3h$.}
+{在 \paperref{1702.08488v4}{Tanaka 与 Thomas} 的计数理论中，缩放 Higgs 场将秩二贡献分为两类。场为零的一类称为水平贡献。记乘入通量符号后的水平系数为 $\mathsf{h}_{c,N}$。论文证明，即使给定荷存在严格半稳定层，下式也成立。记典范类为 $K$，$h=\chi(\OO_S)$，$k=K^2$，$v=4N-c^2-3h$。}
+\begin{equation*}
+    \begin{gathered}
+        \mathsf{h}_{c,N}=[u^v]\,2^{2+k-h}g^h
+        \sum_a\SW(a)(-1)^{ac}D_+^{aK-k}D_-^{-aK},\\
+        g=\prod_{j\geq1}(1-u^{2j})^{-12},\qquad
+        D_\pm=\frac{\sum_{m\in\Z}(\pm1)^m u^{m^2}}
+        {\prod_{j\geq1}(1-u^{4j})^2}.
+    \end{gathered}
+\end{equation*}
+\Bi{The sum uses divisor classes $a$ with nonzero Seiberg--Witten invariant. Thus a finite list of classes, intersection data and explicit products determine the entire answer. In the stable case this is the Euler specialization of \paperref{1703.07196v4}{Göttsche--Kool, Conjecture~5.7} on the stated surface class. The coefficients do not depend on the polarization.}
+{求和遍历 Seiberg--Witten 不变量非零的除子类 $a$。有限个基本类、交数及显式乘积就能确定全部系数。在稳定情形，这正是 \paperref{1703.07196v4}{Göttsche--Kool 猜想~5.7} 在上述曲面范围内的 Euler 特化。各系数均与极化无关。}
+
+\section*{\Bi{How the proof reaches every charge}{如何从取样走到全部荷}}
+
+\Bi{Mochizuki's formula reduces the intersection number to a residue involving Hilbert schemes. In the universal form of Göttsche and Kool there are seven unknown series. A change of coordinates turns $(c^2-cK)/2$ into a Laurent coefficient index. On a sectioned elliptic surface adding fibers to the determinant moves this index. Blowing up points generates moments with arbitrary integer indices. Yoshioka's calculation and the blowup theorem of \paperref{2205.12953v2}{Kuhn--Leigh--Tanaka} determine the resulting tail.}
+{Mochizuki 公式把交数化为涉及 Hilbert 概形的留数。Göttsche 与 Kool 的通用表达式中有七个未知级数。通过换元，$(c^2-cK)/2$ 进入 Laurent 系数的指标。在带截面的椭圆曲面上，给行列式加上纤维可以移动这个指标。再吹起若干点，便产生指标为任意整数的矩。Yoshioka 的计算和 \paperref{2205.12953v2}{Kuhn--Leigh--Tanaka} 的吹起定理确定了所得级数的尾部。}
+
+\Bi{A finite difference turns that tail into an evaluation on Laurent polynomials. Eliminating two formal roots symmetrically gives the precise degree bound at which this evaluation becomes the desired coefficient. It also proves the Euler specialization of Göttsche--Kool's numerical Conjecture~5.1 for all its integer parameters, including data that need not come from a surface.}
+{作有限差分后，尾部的系数可以通过 Laurent 多项式求值恢复。对称地消去两个形式根给出精确的次数界，使这个值恰为所求系数。由此还证明了 Göttsche--Kool 数值猜想~5.1 在全部整数参数范围内的 Euler 特化，其中包含未必能由曲面实现的数据。}
+
+\clearpage
+\section*{\Bi{Why strict semistability changes the problem}{严格半稳定为何改变问题}}
+
+\Bi{A sheaf can have a proper subsheaf with exactly the same reduced Hilbert polynomial. A section contained in that subsheaf is forbidden in the stable-pair construction. Consequently the space of allowed section lines can be a proper open part of a projective space. Integration as though all lines were allowed would leave a gap.}
+{层可以有约化 Hilbert 多项式完全相同的真子层。稳定对的构造不允许截面落在这样的子层中，因此可取的截面直线可能只构成射影空间的真开子集。若把它当成整个射影空间来积分，论证就会留下缺口。}
+
+\Bi{The proof adds a second section line and varies the relative weights of the two lines. At each end the line of smaller weight moves freely. Mochizuki's wall-crossing theorem identifies the two integrals. In one direction the free projective fiber supplies the normalization. In the other direction, degree forces all the unwanted terms to vanish. A comparison of the obstruction theories explains why the resulting surface integral gives exactly the horizontal pair count.}
+{证明引入第二条截面直线，改变两条直线的相对权重。在两个端点，权重较小的直线均可自由变化。Mochizuki 换壁定理给出两个积分的相等性。在一端，自由的射影纤维给出归一化因子。在另一端，次数迫使全部多余项消失。比较障碍理论后，所得曲面积分恰好给出水平对计数。}
+
+\Bi{For example, on a smooth quintic in $\Pj^3$ take $c=0$, $N=4$. Two ideals of length-two subschemes give a strictly semistable direct sum. Since $K^2=h=5$ and $v=1$, the formula yields}
+{例如，在 $\Pj^3$ 中的光滑五次曲面上取 $c=0$、$N=4$。两个长度为二的子概形的理想层之直和就是严格半稳定层。此时 $K^2=h=5$，$v=1$，由公式得到}
+\begin{equation*}
+    \mathsf{h}_{0,4}=4[u]\,g^5(D_+^{-5}-D_-^{-5})=-80.
+\end{equation*}
+\Bi{The value is a signed contribution of the zero-field locus in the pair theory. There is no assumption of a perfect obstruction theory on the coarse space of strictly semistable sheaves.}
+{这个数是对理论中场为零的部分给出的带符号贡献。论证无须假定严格半稳定层的粗模空间自身带有完美障碍理论。}
+
+\section*{\Bi{What follows for duality}{对偶律的适用范围}}
+
+\Bi{Combining the horizontal formula with the vertical result of \paperref{2602.07898v2}{Arbesfeld--Kool--Laarakker} determines every algebraic flux and makes the choice of algebraic representative immaterial. The resulting $\SU(2)$ series converges absolutely throughout the upper half-plane. Its transform must be compared with the Fourier sum of geometric fluxes in the \paperref{2006.10368v2}{Jiang--Kool} normalization. A nonzero Brauer class contributes a twisted-sheaf count. Its identification requires a geometric argument of its own.}
+{结合 \paperref{2602.07898v2}{Arbesfeld--Kool--Laarakker} 的垂直公式，便得到每个代数通量的值，并证明它不依赖代数代表的选取。所得 $\SU(2)$ 级数在整个上半平面绝对收敛。其变换须与 \paperref{2006.10368v2}{Jiang--Kool} 归一化下几何通量的 Fourier 和比较。非零 Brauer 类贡献扭曲层计数，识别它需要独立的几何论证。}
+
+\Bi{When each nonalgebraic flux can approach an algebraic specialization in a marked family, the paper excludes slope walls one charge at a time. This proves the full rank-two transformation in that case, including all smooth hypersurfaces of degree at least four in $\Pj^3$ and their iterated point blowups.}
+{若每个非代数通量都能在带标记的族中于非代数点附近任意逼近代数特化，论文可逐个荷排除斜率墙，从而证明这种情形下完整的秩二变换律。例子包括 $\Pj^3$ 中次数至少为四的全部光滑曲面及其逐次点吹起。}
+
+\Bi{For other fluxes the paper gives an exact condition on sums over cosets. A separate appendix reduces the extension to twisted Donaldson data and supplies an argument for the additional large-charge comparison with gauge theory. The unrestricted application depends on this comparison. The main horizontal result and the deformation argument are independent of it. The paper treats the Euler specialization at rank two and makes no claim of a solution at all prime ranks.}
+{对其他通量，论文给出陪集和所须满足的精确条件。独立附篇将推广约化到扭曲 Donaldson 数据，并给出额外的大荷规范理论比较论证。无形变限制的应用依赖这项比较。水平主结果与形变论证都可独立成立。本文研究的是秩二 Euler 特化，不主张解决了所有素数秩的问题。}
+\end{document}

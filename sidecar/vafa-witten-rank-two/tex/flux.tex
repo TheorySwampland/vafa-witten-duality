@@ -1,0 +1,99 @@
+\section{\Bi{Algebraic fluxes and their partition functions}{代数通量及其配分函数}}\label{sec:flux}
+
+\subsection{\Bi{Geometric normalization}{几何归一化}}
+
+\Bi{Let $L=H^2(S,\Z)$, a unimodular lattice of rank $b_2=e-2$. The assumption on $H_1$ and Poincaré duality give $H^3(S,\Z)=0$ and $L$ torsion free. Thus the group of magnetic fluxes is $G=L/2L=H^2(S,\mu_2)$. From now on $w$ denotes a flux. Let $B\subset G$ be the image of $\NS(S)$, equivalently the kernel of the map to the Brauer group. For any lift $\xi$ of $w$, the value $w^2=\xi^2\bmod 4$ is well defined, and $aw$ in a sign means $a\xi\bmod 2$. Write}
+{令 $L=H^2(S,\Z)$，这是秩为 $b_2=e-2$ 的幺模格。由 $H_1$ 的假设和 Poincaré 对偶，$H^3(S,\Z)=0$ 且 $L$ 无挠。因此磁通量群为 $G=L/2L=H^2(S,\mu_2)$。从本节起，$w$ 表示通量。记 $\NS(S)$ 的像为 $B\subset G$，等价地，它是到 Brauer 群之映射的核。任取 $w$ 的提升 $\xi$，则 $w^2=\xi^2\bmod 4$ 良定义，符号中的 $aw$ 表示 $a\xi\bmod 2$。记}
+\begin{equation}\label{eq:vacuum}
+    q^\lambda=\exp(2\pi\ii\lambda\tau),\quad u=q^{1/4},\quad
+    \alpha=-\frac{h}{4}+\frac{k}{12},\quad
+    \alpha+\frac{4N-\xi^2-3h}{4}=N-\frac{\xi^2}{4}-\frac{e}{12}.
+\end{equation}
+\Bi{For an algebraic class $c$, define the electric series $U_c$ and, for $w\in B$, choose any algebraic lift $\xi_w$ to define $z_w$ by}
+{对代数类 $c$ 定义电配分函数 $U_c$。对每个 $w\in B$，任选一个代数提升 $\xi_w$ 定义 $z_w$}
+\begin{equation}\label{eq:su}
+    U_c=\frac{q^\alpha}{2}\sum_{N\in\Z}(-1)^v\VW(c,N)q^{v/4},
+    \qquad z_w=2U_{\xi_w}\quad(w\in B).
+\end{equation}
+
+\Bi{For $w\notin B$ use Jiang--Kool's twisted moduli space \cite[\S2, (14)]{JK}, with the same vacuum factor $q^\alpha$ as in \eqref{eq:su}. In detail, take a degree-two Brauer--Severi variety $\pi\colon Y\to S$ of flux $w$ and its nonsplit extension $0\to\OO_Y\to G_Y\to T_{Y/S}\to0$. The convention sends the projective bundle of lines in $E$ to $c_1(E)\bmod 2$. Existence for each $w$ follows from \cite[Theorem~2.16]{BGJK}. A $Y$-sheaf $F$ is one for which $\pi^*\pi_*(F\otimes G_Y^\vee)\to F\otimes G_Y^\vee$ is an isomorphism. Let $M_N$ parametrize torsion-free rank-two $Y$-sheaves with}
+{当 $w\notin B$ 时，采用 Jiang--Kool 的扭曲模空间 \cite[第~2 节及式~(14)]{JK}，保留与 \eqref{eq:su} 相同的真空因子 $q^\alpha$。具体地，取通量为 $w$ 的二次 Brauer--Severi 簇 $\pi\colon Y\to S$ 及其非分裂扩张 $0\to\OO_Y\to G_Y\to T_{Y/S}\to0$。此约定下 $E$ 的直线子空间丛对应于 $c_1(E)\bmod 2$。对每个 $w$，存在性由 \cite[定理~2.16]{BGJK} 保证。称 $F$ 为 $Y$-层，若 $\pi^*\pi_*(F\otimes G_Y^\vee)\to F\otimes G_Y^\vee$ 是同构。令 $M_N$ 参数化满足下式的无挠秩二 $Y$-层}
+\begin{equation}\label{eq:twistedcharacter}
+    \ch^\xi_{G_Y}(F)
+    =e^{\xi/2}\,
+    \frac{\ch(R\pi_*(F\otimes G_Y^\vee))}
+         {\sqrt{\ch(R\pi_*(G_Y\otimes G_Y^\vee))}}
+    =(2,\xi,\xi^2/2-N).
+\end{equation}
+\Bi{The square root has degree-zero part $2$. Nontrivial Brauer image excludes rank-one subsheaves. Thus the moduli scheme is stable and projective with the trace-free theory of virtual dimension $v_N=4N-\xi^2-3h$. Define}
+{平方根的零次部分为 $2$。非平凡 Brauer 像排除了秩一子层。因此模概形只含稳定对象，具有射影性，并带有虚维数为 $v_N=4N-\xi^2-3h$ 的无迹理论。定义}
+\begin{equation}\label{eq:psu}
+    z_w=q^\alpha\sum_{N\in\Z}\evir(M_N)q^{v_N/4}
+    \quad(w\notin B),\qquad
+    P_c=\sum_{w\in G}(-1)^{cw}z_w .
+\end{equation}
+\Bi{For $w\notin B$, independence of $\xi$, $Y$ and $H$ holds by \cite[Theorem~2.10 and Proposition~3.1]{JK}. The common shift in \eqref{eq:vacuum} matters here. The display of the nonalgebraic series in \cite[\S5.2]{BGJK} omits $q^\alpha$ relative to \cite[(14)]{JK}. We use the latter convention throughout. In particular $P_c$ is a sum of actual virtual counts.}
+{对 $w\notin B$，由 \cite[定理~2.10 及命题~3.1]{JK} 知该级数与 $\xi$、$Y$ 及 $H$ 无关。这里 \eqref{eq:vacuum} 的共同平移不可省略。\cite[第~5.2 节]{BGJK} 所列的非代数级数比 \cite[式~(14)]{JK} 少了 $q^\alpha$。本文始终采用后者的约定。特别地，$P_c$ 是实际虚计数的和。}
+
+\subsection{\Bi{Three explicit terms}{三个显式项}}
+
+\Bi{For $\tau\in\HH$ put}
+{对 $\tau\in\HH$，令}
+\begin{equation}\label{eq:theta}
+    \begin{gathered}
+        \eta(\tau)=q^{1/24}\prod_{j\geq 1}(1-q^j),\qquad
+        \Theta_j(\tau)=\sum_{m\equiv j\bmod 2}q^{m^2/4},\\
+        B_j=\Theta_j/\eta^2\quad(j=0,1),\qquad B_\pm=B_0\pm B_1 .
+    \end{gathered}
+\end{equation}
+\Bi{Use the diagonal matrix $\mathcal{D}$ with entries $\mathcal{D}_w=\exp(2\pi\ii\lambda_w)$, $\lambda_w=-e/12-w^2/4\bmod\Z$. Define vectors on all of $G$ by}
+{取对角矩阵 $\mathcal{D}$，对角元为 $\mathcal{D}_w=\exp(2\pi\ii\lambda_w)$，其中 $\lambda_w=-e/12-w^2/4\bmod\Z$。在整个 $G$ 上定义向量}
+\begin{equation}\label{eq:vector}
+    \begin{aligned}
+        V_w(\tau)&=(-1)^h 2^{-h}\eta(2\tau)^{-12h}
+        \sum_{a\equiv w\bmod 2}\SW(a)B_0^{aK-k}B_1^{-aK},\\
+        A_w(\tau)&=2^{1+k-h}\eta(\tau/2)^{-12h}
+        \sum_a(-1)^{aw}\SW(a)B_+^{aK-k}B_-^{-aK},\\
+        C(\tau)&=\mathcal{D}^{-1}A(\tau+1),\qquad I=A+C,\qquad Z=V+I .
+    \end{aligned}
+\end{equation}
+\Bi{In particular $V_w=0$ for $w\notin B$. The capital $Z_w$ is defined by theta functions, while the lower-case $z_w$ is defined by geometry.}
+{特别地，若 $w\notin B$，则 $V_w=0$。大写 $Z_w$ 由 theta 函数定义，小写 $z_w$ 则由几何计数定义。}
+
+\begin{theorem}[\Bi{Algebraic flux formula}{代数通量公式}]\label{thm:algebraic}
+\Bi{For every $w\in B$ one has $z_w=Z_w$, for every choice of algebraic lift and every polarization. The horizontal term is $I_w$, and the vertical term is $V_w$. In particular $U_c=Z_{c\bmod 2}/2$. These series converge absolutely for $\operatorname{Im}\tau>0$ and are holomorphic there.}
+{对任意 $w\in B$，任取代数提升与极化，均有 $z_w=Z_w$。水平项为 $I_w$，垂直项为 $V_w$。特别地，$U_c=Z_{c\bmod 2}/2$。这些级数在 $\operatorname{Im}\tau>0$ 时绝对收敛，且在该区域全纯。}
+\end{theorem}
+
+\begin{proof}
+\Bi{In rank two the two types of fixed component are a single weight of rank two and two weights of rank one. For the latter use Arbesfeld--Kool--Laarakker \cite[Theorem~1.1, Remark~1.2 and Corollary~1.7]{AKL}, including strictly semistable pairs. Their partition function has prefactor $2^{b_1-1}=1/2$ outside the sum of the two types. Each type therefore has our flux normalization. In the cohomological limit the height factor for one power of $h$ is}
+{在秩二时，不动分支的类型只有单个秩二权空间和两个秩一权空间。对后一类型，使用 Arbesfeld--Kool--Laarakker 的结果 \cite[定理~1.1、注~1.2 及推论~1.7]{AKL}，其中包含严格半稳定情形。该文的配分函数在两类贡献之和外乘以 $2^{b_1-1}=1/2$，故每一类采用的都是本文的通量归一化。在上同调极限中，取 $h$ 次幂前的因子为}
+\begin{equation*}
+    -\lim_{\rho\to1}
+    \frac{\rho^{1/2}-\rho^{-1/2}}
+    {\phi_{-2,1}(q^2,\rho^2)^{1/2}\Delta(q^2)^{1/2}}
+    =-\frac{1}{2\eta(2\tau)^{12}} .
+\end{equation*}
+\Bi{Indeed the first square root starts with $\rho-\rho^{-1}$ and its remaining product tends to one, while $\Delta(q^2)=\eta(2\tau)^{24}$. The other factors give $B_0^{-k}(B_0/B_1)^{a^2}$, and $a^2=aK$. The congruence on $a$ is exactly $a\equiv w$. This proves the formula for $V_w$.}
+{事实上，第一个平方根的首项为 $\rho-\rho^{-1}$，其余乘积趋于一，且 $\Delta(q^2)=\eta(2\tau)^{24}$。其他因子为 $B_0^{-k}(B_0/B_1)^{a^2}$，又有 $a^2=aK$。对 $a$ 的同余条件恰为 $a\equiv w$。这就得到 $V_w$。}
+
+\Bi{For the horizontal term we have $\eta(\tau/2)^{-12}=q^{-1/4}g(u)$ and $B_\pm=q^{-1/12}D_\pm(u)$. Thus $2A_w$ is $q^\alpha$ times the unextracted series in \eqref{eq:horizontal}. By \Theorem{thm:horizontal} the horizontal term is the projection of $2A_w$ onto exponents in $\lambda_w+\Z$. To compute this projection, observe that}
+{对水平项，有 $\eta(\tau/2)^{-12}=q^{-1/4}g(u)$ 及 $B_\pm=q^{-1/12}D_\pm(u)$。故 $2A_w$ 等于 \eqref{eq:horizontal} 中提取系数前的级数乘以 $q^\alpha$。由 \Theorem{thm:horizontal}，水平项是 $2A_w$ 到指数集 $\lambda_w+\Z$ 的投影。为计算此投影，注意}
+\begin{equation}\label{eq:period}
+    V(\tau+1)=\mathcal{D} V(\tau),\qquad
+    A(\tau+2)=\mathcal{D}^2 A(\tau).
+\end{equation}
+\Bi{For the first identity, $B_0,B_1$ have multipliers $e^{-\pi\ii/6}$ and $\ii e^{-\pi\ii/6}$ under translation by one. Use $aK=a^2\equiv w^2\bmod4$. For the second, translation by two exchanges $B_+,B_-$ with common factor $e^{-\pi\ii/3}$, and the eta factor contributes $(-1)^h$. Replacing $a$ by $K-a$ contributes $(-1)^{h+Kw}$ by \eqref{eq:sw}. The total multiplier is $e^{\pi\ii k/3}(-1)^{w^2}=\mathcal{D}_w^2$ by the characteristic property of $K$. Only two exponent classes modulo $\Z$ remain, so the projection is $A_w+\mathcal{D}_w^{-1}A_w(\tau+1)=I_w$. These calculations also apply to the formal theta expressions for nonalgebraic $w$.}
+{第一个等式用到 $B_0,B_1$ 在平移一时的乘子分别为 $e^{-\pi\ii/6}$ 和 $\ii e^{-\pi\ii/6}$，并用到 $aK=a^2\equiv w^2\bmod4$。对第二个等式，平移二使 $B_+,B_-$ 交换并带来共同因子 $e^{-\pi\ii/3}$，而 eta 因子的乘子为 $(-1)^h$。据 \eqref{eq:sw} 将 $a$ 换成 $K-a$ 又引入 $(-1)^{h+Kw}$。由 $K$ 是特征元，总乘子为 $e^{\pi\ii k/3}(-1)^{w^2}=\mathcal{D}_w^2$。指数模 $\Z$ 只余两类，故投影为 $A_w+\mathcal{D}_w^{-1}A_w(\tau+1)=I_w$。对非代数 $w$ 的形式 theta 表达式，上述计算同样成立。}
+
+\Bi{Finally, using the convention $\vartheta_3(z)=\sum_m e^{\pi\ii m^2z}$ for the classical theta constants, we have}
+{最后，采用经典 theta 常数的约定 $\vartheta_3(z)=\sum_m e^{\pi\ii m^2z}$，则有}
+\begin{equation*}
+    \begin{aligned}
+        \Theta_0&=\vartheta_3(2\tau),&\quad \Theta_0+\Theta_1&=\vartheta_3(\tau/2),\\
+        \Theta_1&=\vartheta_2(2\tau),& \Theta_0-\Theta_1&=\vartheta_4(\tau/2).
+    \end{aligned}
+\end{equation*}
+\Bi{By the Jacobi triple product each is a nonzero monomial times a product of factors $1\pm q^\delta$ with $\delta>0$, normally convergent and nonzero throughout $\HH$. The same holds for eta. Removing the leading monomials, the products and their reciprocals have power series in $q^{1/4}$ converging absolutely for $|q|<1$. Finite sums, translates and the projections used above preserve that property. This proves the analytic assertions also for the entire vector $Z$.}
+{由 Jacobi 三重积公式，每一个都等于非零首单项式乘以若干 $1\pm q^\delta$（$\delta>0$）的无穷乘积，在整个 $\HH$ 上正规收敛且无零点。eta 函数亦然。去掉首单项式后，这些乘积及其倒数都有关于 $q^{1/4}$ 的幂级数，在 $|q|<1$ 内绝对收敛。有限求和、平移和上述投影保持此性质。这也为整个向量 $Z$ 证明了解析断言。}
+\end{proof}

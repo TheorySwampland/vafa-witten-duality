@@ -1,0 +1,38 @@
+\section{\Bi{Two surfaces}{两个曲面实例}}\label{sec:example}
+
+\subsection{\Bi{A K3 surface}{K3 曲面}}
+
+\Bi{Let $S$ be any projective K3 surface. We spell out why the period criterion works also for a given polarization on a special member. Embed $S$ by a sufficiently high power of an ample line bundle and write $\mathcal{N}$ for its normal bundle. The restricted Euler sequence and Kodaira vanishing give $H^1(T_{\Pj^n}|_S)\simeq H^2(\OO_S)$. In the normal sequence the composite}
+{取任意射影 K3 曲面 $S$。下面说明，即使在特殊纤维上指定了极化，周期判据仍然适用。用充沛线丛的充分高次幂嵌入 $S$，记法丛为 $\mathcal{N}$。由限制后的 Euler 正合列和 Kodaira 消失定理，有 $H^1(T_{\Pj^n}|_S)\simeq H^2(\OO_S)$。在法丛正合列中，复合映射}
+\begin{equation*}
+    H^1(T_S)\longrightarrow H^1(T_{\Pj^n}|_S)
+    \longrightarrow H^2(\OO_S)
+\end{equation*}
+\Bi{is contraction with $c_1(\OO_S(1))$ up to sign, by the extension class of the Euler sequence. This is surjective by Serre duality and $\omega_S\simeq\OO_S$. Since $H^2(T_S)=0$, we get $H^1(\mathcal{N})=0$. Hence the Hilbert scheme is smooth here and the embedded family has Kodaira--Spencer image of dimension $20-1=19$ \cite[Chapter~5, \S3]{Huy}. Choose a class in $H^1(\Omega^1_S)$ pairing nontrivially with that image. The target in \eqref{def:ks} is one-dimensional, so every nonalgebraic flux is accessible by Lemma~\ref{def:period}.}
+{由 Euler 正合列的扩张类知，在相差一个符号的意义下，这是与 $c_1(\OO_S(1))$ 的收缩。由 Serre 对偶及 $\omega_S\simeq\OO_S$ 可知它是满射。因 $H^2(T_S)=0$，便有 $H^1(\mathcal{N})=0$。故 Hilbert 概形在此处光滑，嵌入族的 Kodaira--Spencer 像维数为 $20-1=19$ \cite[第~5 章第~3 节]{Huy}。在 $H^1(\Omega^1_S)$ 中选取同该像配对非零的类。因 \eqref{def:ks} 的目标为一维，由引理~\ref{def:period} 知每个非代数通量都可达。}
+
+\Bi{Here $h=2$, $k=0$, $e=24$ and the only basic class is $0$. Theorems~\ref{thm:algebraic} and~\ref{def:twisted} therefore give, for every flux,}
+{此时 $h=2$，$k=0$，$e=24$，唯一的基本类是 $0$。因此由定理~\ref{thm:algebraic} 和~\ref{def:twisted}，对每个通量都有}
+\begin{equation*}
+    z_w=\frac{\mathbf{1}_{\{w=0\}}}{4\eta(2\tau)^{24}}
+      +\frac{1}{2\eta(\tau/2)^{24}}
+      +\frac{(-1)^{w^2/2}}{2\eta((\tau+1)/2)^{24}}.
+\end{equation*}
+\Bi{This agrees with the rank-two case of the K3 calculation of Jiang--Kool \cite[Theorems~1.4--1.5]{JK}. Their K3 result treats every prime rank with the stated genericity assumption. For a gerbe formulation see Jiang--Tseng \cite{JT}. Here the first term for $w=0$ contributes $q^{-2}/8$ to $U_0$. The second and third terms come from the projection of $q^{-1/2}g(u)^2$. In particular a flux of square $2\bmod4$ has horizontal coefficients $1$ and $324$ in virtual dimensions zero and four, respectively. The common vacuum shift and the outer factor in \eqref{eq:su} play different roles.}
+{这与 Jiang--Kool 的 K3 计算在秩二时一致 \cite[定理~1.4--1.5]{JK}。他们的 K3 结果在相应的一般性假设下处理了所有素数秩。采用 gerbe 的表述见 Jiang--Tseng \cite{JT}。这里当 $w=0$ 时，第一项给 $U_0$ 贡献首项 $q^{-2}/8$。第二、三项来自 $q^{-1/2}g(u)^2$ 的投影。特别地，平方属于 $2\bmod4$ 的通量，其虚维数零和四的水平系数分别为 $1$ 和 $324$。共同的真空平移与 \eqref{eq:su} 外面的因子起着不同的作用。}
+
+\subsection{\Bi{A smooth quintic in projective three-space}{三维射影空间内的光滑五次曲面}}
+
+\Bi{Let $H$ be the hyperplane class. Then $K=H$, $k=h=5$, $e=55$ and the two basic classes are $0,K$ with multiplicities $1,-1$. First take $c=H$ and $N=5$. Since $cH=5$, there are no strictly semistable sheaves, and $v=0$. The two terms in \eqref{eq:horizontal} add at $u=0$, giving}
+{取 $H$ 为超平面类，则 $K=H$，$k=h=5$，$e=55$，两个基本类 $0,K$ 的重数分别是 $1,-1$。先取 $c=H$ 和 $N=5$。因 $cH=5$，没有严格半稳定层，且 $v=0$。\eqref{eq:horizontal} 中两项在 $u=0$ 处相加，得到}
+\begin{equation*}
+    \int_{[M_S^H(2,H,5)]^{\vir}}1=8 .
+\end{equation*}
+\Bi{Now take $c=0$ and $N=4$. A direct sum of two ideals of length-two subschemes is strictly semistable. Here $v=1$, and $D_\pm=1\pm 2u+O(u^2)$ gives}
+{再取 $c=0$ 和 $N=4$。两个长度为二的子概形的理想层之直和是严格半稳定层。此时 $v=1$，由 $D_\pm=1\pm 2u+O(u^2)$ 得到}
+\begin{equation*}
+    \mathsf{h}_{0,4}
+    =4[u]\,g^5(D_+^{-5}-D_-^{-5})=-80 .
+\end{equation*}
+\Bi{This is the signed zero-Higgs contribution defined by pairs. Both calculations are independent of polarization as statements about that contribution. By Lemma~\ref{def:hypersurface}, the duality law on this surface also holds for every algebraic electric charge, including zero.}
+{这个数是通过稳定对定义的零 Higgs 场部分的带符号贡献。就水平贡献而言，两项计算都与极化无关。由引理~\ref{def:hypersurface}，该曲面上的对偶律也适用于每个代数电荷，包括零电荷。}

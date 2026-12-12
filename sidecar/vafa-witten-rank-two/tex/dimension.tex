@@ -1,0 +1,73 @@
+\section{\Bi{A dimension estimate uniform in the number of blowups}{对吹起次数一致的维数估计}}\label{sec:dimension}
+
+\Bi{In \S\ref{sec:descent} we will raise a fixed small charge by making many blowups. A large-charge theorem with a separate threshold on each new surface would give no conclusion in this situation. We keep a fixed surface $Z$ with a rank-two twisted problem of nonzero Brauer class, fixed determinant and lift. For $m\geq0$ let $p\colon Z_m\to Z$ blow up $m$ distinct points with zero exceptional determinant coefficients. Pull back the gerbe and determinant. Put $h=\chi(\OO_Z)$ and write $b$ for the discriminant divided by four. Thus $b$ lies in a fixed translate of $\Z$ and $d(b)=4b-3h$. Denote the proper moduli scheme on $Z_m$ by $M_m(b)$, its locally free locus by $M_m^{\mathrm{lf}}(b)$, and the open part of the latter with $\Ext^2(F,F)_0=0$ by $M_m^\circ(b)$.}
+{第~\ref{sec:descent} 节将通过多次吹起来提高给定的小荷。如果大荷定理在每个新曲面上各有一个阈值，就无法直接用于这种情形。固定曲面 $Z$ 上一个秩二扭曲模问题，其 Brauer 类非零，行列式及提升已固定。对 $m\geq0$，令 $p\colon Z_m\to Z$ 为 $m$ 个不同点处的吹起，例外行列式系数均为零。将 gerbe 及行列式拉回。记 $h=\chi(\OO_Z)$，$b$ 为判别式的四分之一。于是 $b$ 落在 $\Z$ 的某个固定平移中，且 $d(b)=4b-3h$。记 $Z_m$ 上的固有模概形为 $M_m(b)$，局部自由轨迹为 $M_m^{\mathrm{lf}}(b)$，其中满足 $\Ext^2(F,F)_0=0$ 的开集为 $M_m^\circ(b)$。}
+
+\begin{lemma}\label{dim:uniform}
+\Bi{There are constants $B\geq0$ and $b_*$ independent of $m$ and of the centers such that}
+{存在与 $m$ 及吹起中心无关的常数 $B\geq0$ 和 $b_*$，使得}
+\begin{equation}\label{dim:bound}
+    \begin{aligned}
+        \dim M_m(b)&\leq d(b)+B &&\text{\Bi{for all }{对所有 }} b,\\
+        \dim\bigl(M_m(b)\setminus M_m^\circ(b)\bigr)&< d(b)
+            &&\text{\Bi{for }{当 }} b\geq b_* .
+    \end{aligned}
+\end{equation}
+\Bi{For $b\geq b_*+\lfloor B/2\rfloor$ one also has}
+{若 $b\geq b_*+\lfloor B/2\rfloor$，还有}
+\begin{equation}\label{dim:lower}
+    \dim M_m^{\mathrm{lf}}(b-j)<d(b)-2j
+    \qquad (1\leq j\leq b,\ j\in\Z).
+\end{equation}
+\Bi{All dimensions are complex and $\dim\varnothing=-\infty$.}
+{维数均为复维数，约定 $\dim\varnothing=-\infty$。}
+\end{lemma}
+
+\begin{proof}
+\Bi{For the fixed surface and the optimal gerbe we apply Lieblich’s dimension estimates \cite[Lemma~3.2.1.6, Definition~3.2.4.3, Propositions~3.2.4.6--7]{Lieb}. Its generic index is two, so slope stability holds automatically. In that notation $\Delta=4b$ and the bad locus has dimension at most $3b+O(\sqrt{b}+1)$ for sufficiently large $b$. Thus for $b\geq b_0$ with a sufficiently large threshold, the dimension is at most $d(b)$ and the complement of the regular bundle locus has dimension strictly less than $d(b)$. The bounds hold on the coarse space since the oriented stack is a finite gerbe. Nonnegative discriminant \cite[Proposition~3.2.3.13(iii)]{Lieb} leaves only finitely many smaller charges, so their excess over expected dimension is bounded above by some integer $B\geq0$.}
+{在固定曲面上，对最优 gerbe 应用 Lieblich 的结果 \cite[引理~3.2.1.6、定义~3.2.4.3、命题~3.2.4.6--7]{Lieb}。其泛点指数为二，故自动满足斜率稳定性。按该文记号 $\Delta=4b$，而当 $b$ 充分大时，坏轨迹的维数至多为 $3b+O(\sqrt{b}+1)$。因此当 $b\geq b_0$ 且阈值选得充分大时维数至多为 $d(b)$，正则向量丛轨迹的补集维数严格小于 $d(b)$。因定向栈是有限 gerbe，这些界也适用于粗模空间。判别式非负 \cite[命题~3.2.3.13(iii)]{Lieb}，故较小的荷只余有限多个。取整数 $B\geq0$ 作其维数超过预期维数部分的上界。}
+
+\Bi{Let $\mathcal{E}$ represent a point upstairs. On $Z$ set $F=(p_*\mathcal{E})^{**}$, a stable bundle by minimal twisted rank. At each center $x_i$ put}
+{设 $\mathcal{E}$ 代表吹起后模空间中的一点。在 $Z$ 上令 $F=(p_*\mathcal{E})^{**}$，由最小扭曲秩知它是稳定向量丛。在各中心 $x_i$ 处令}
+\begin{equation*}
+    k_i=\operatorname{length}_{x_i}(F/p_*\mathcal{E})
+         +\operatorname{length}_{x_i}(R^1p_*\mathcal{E}).
+\end{equation*}
+\Bi{Away from the centers let the positive defect lengths of $F/p_*\mathcal{E}$ be $\lambda_j$. Lengths are taken in local splittings. Write $l=\sum_i k_i+\sum_j\lambda_j$. Then $F$ has the same downstairs determinant, and charge $b-l$ by Riemann--Roch applied to $Rp_*\mathcal{E}$. More explicitly $\mathcal{E}$ and $p^*F$ have the same rank and first Chern class. Their pushforward difference is a negative zero-cycle of length $l$, so the degree-two Chern character differs by $-l$. For the twisted statement one can tensor by the dual of a reference bundle from $Z$ and divide the resulting degree difference by its rank. Thus $l\leq b$.}
+{在中心之外，记 $F/p_*\mathcal{E}$ 的正缺陷长度为 $\lambda_j$。长度在局部分裂下计算。记 $l=\sum_i k_i+\sum_j\lambda_j$。则 $F$ 的行列式是原曲面上指定的行列式，对 $Rp_*\mathcal{E}$ 使用 Riemann--Roch 公式可知其荷为 $b-l$。具体地，$\mathcal{E}$ 与 $p^*F$ 的秩及第一陈类相同。两者推前之差是长度 $l$ 的零循环的负值，故第二陈特征的次数相差 $-l$。对扭曲层，可先张量乘上来自 $Z$ 的参考向量丛之对偶，再将所得次数差除以其秩。因此 $l\leq b$。}
+
+\paragraph{\Bi{The local parameters.}{局部参数。}}
+\Bi{We explain the dimension estimate in families, adapting the ordinary argument of \cite[Appendix~A]{GNYB}. Work on reduced finite-type charts of the oriented moduli. Stratify by the charges, the lengths and their support cycles so that the pushforward, duals and finite quotients commute with base change. For instance on a dense open of each integral chart use generic flatness for the cohomology sheaves of the derived pushforward and derived duals, then repeat on the complement. After a finite cover order the distinct ordinary defect points. This gives maps on the strata to the bundle moduli of $F$ and to the configuration spaces of those points.}
+{下面把 \cite[附录~A]{GNYB} 中普通层的论证用于族的维数估计。在定向模栈的有限型约化局部图上，按荷、长度及支集循环分层，使推前、取对偶及有限商与基变换相容。例如，在每个整局部图的稠密开集上，对导出推前和导出对偶的上同调层应用泛平坦性，再对补集重复。经有限覆盖可将不同的普通缺陷点排序。这样便在各层上得到到 $F$ 的向量丛模空间及这些点的构型空间的映射。}
+
+\Bi{Fix $F$ and the point positions in a geometric fiber of these maps. A family with this fixed $F$ becomes identified with the constant bundle after an étale cover of the oriented fiber. Indeed determinant-preserving identifications form a $\mu_2$-torsor. At an ordinary point one has the punctual Quot scheme of a trivial rank-two bundle. At a center choose a splitting of the gerbe over the completed local ring and a frame for $F$ there. On the punctured neighborhood the identification of $\mathcal{E}$ with $p^*F$ is prescribed. Near the exceptional curve $C_i$ there are inclusions}
+{在这些映射的一个几何纤维上固定 $F$ 和各点的位置。经定向纤维的平展覆盖，具有这一固定 $F$ 的族可与常值向量丛族等同，因为保持行列式的同构构成 $\mu_2$-挠子。在普通点处，参数空间是平凡秩二向量丛的定点 Quot 概形。在一个中心处，选定 gerbe 在完备局部环上的分裂及 $F$ 在其上的标架。在去心邻域上，$\mathcal{E}$ 与 $p^*F$ 的同构是指定的。在例外曲线 $C_i$ 附近有包含关系}
+\begin{equation*}
+    p^*F(-aC_i)\ \subseteq\ \mathcal{E}\ \subseteq\ p^*F(aC_i)
+\end{equation*}
+\Bi{for some $a\gg0$. Indeed one can clear denominators of the specified isomorphism and its inverse along a Cartier divisor. Torsion-freeness makes the resulting maps injective. For a dimension bound choose $a$ at the generic point of each component of the fiber and spread the inclusions out on a dense open, with flat cokernels. This is possible before completion, using the fixed isomorphism off the exceptional divisor and coherence. The inclusions leave only a submodule of a fixed sheaf on a finite thickening of $C_i$.}
+{其中 $a\gg0$。事实上，沿 Cartier 除子可消去指定同构及其逆的分母，无挠性保证所得映射为单射。为估计维数，可先在纤维每个分支的泛点取 $a$，再将包含关系延拓到余核平坦的稠密开集。利用例外除子外指定的同构及凝聚性，在完备化之前即可作此操作。于是只需确定 $C_i$ 的某个有限增厚上固定层的一个子模。}
+
+\Bi{Identify the thickening in the chosen coordinates with the same one in the blowup of $\Pj^2$ at the origin. Taking the inverse image of this submodule between the two standard lattices gives a flat family of framed sheaves, trivial off $C_i$, with zero first Chern class and local defect $k_i$. It lies in the projective central fiber of \cite[Theorem~3.4]{NY}. No gluing parameter is lost. An isomorphism of the framed models restricts off the origin to a matrix on $\Pj^2\setminus\{0\}$, which extends across the point and is constant, hence is the identity by the framing at infinity. Thus it preserves the given identification off the curve. The submodule and the fixed data off the defects recover $\mathcal{E}$ by taking the inverse image and gluing. These constructions give maps with zero-dimensional geometric fibers on the dense opens above. In particular the sum of local dimensions bounds the dimension of the geometric fiber.}
+{用所选坐标将此增厚等同于 $\Pj^2$ 在原点吹起中的相应增厚。在两个标准层之间取子模的逆像，得到带标架的平坦层族。它在 $C_i$ 外平凡，第一陈类为零，局部缺陷为 $k_i$，因而属于 \cite[定理~3.4]{NY} 的射影中心纤维。此处没有丢失粘合参数。带标架模型的同构在原点之外限制成 $\Pj^2\setminus\{0\}$ 上的矩阵，其元素延拓过原点后均为常数，故由无穷远处的标架知矩阵为恒等。这就保持了曲线之外指定的同构。从子模和缺陷之外的固定数据，经取逆像与粘合可以恢复 $\mathcal{E}$。上述构造在所取的稠密开集上给出的映射具有零维几何纤维。因此各处局部维数之和是该几何纤维维数的上界。}
+
+\paragraph{\Bi{Counting dimensions.}{维数计算。}}
+\Bi{By \cite[Theorems~3.7--3.8 and 3.13--3.14]{NY} these fibers admit affine partitions and their dimensions are half the highest degrees of their Poincaré polynomials. At an ordinary point the bound is $2\lambda_j-1$ by (3.9) there. At a blowup center the splitting integers are $(s,-s)$ and the total partition size is $k_i-s^2$ by (3.5) there. Half the degree of the corresponding summand is at most}
+{据 \cite[定理~3.7--3.8、3.13--3.14]{NY}，这些纤维都有仿射分拆，维数等于 Poincaré 多项式的最高次数之半。由该文式~(3.9)，普通点处的界为 $2\lambda_j-1$。在吹起中心处，分裂整数为 $(s,-s)$，由该文式~(3.5) 知分拆的总大小是 $k_i-s^2$。相应求和项的次数之半至多为}
+\begin{equation*}
+    2(k_i-s^2)+\frac{2s(2s+1)}{2}
+        \leq 2k_i+\lfloor\sqrt{k_i}\rfloor\leq 3k_i .
+\end{equation*}
+\Bi{Each ordinary point also varies in two dimensions, and $2\lambda_j+1\leq 3\lambda_j$. The centers are fixed. Thus the dimension of the stratum is at most}
+{每个普通点还可在二维空间中变化，且 $2\lambda_j+1\leq 3\lambda_j$。吹起中心固定不动。因此该层的维数至多为}
+\begin{equation*}
+    d(b-l)+B+3l=d(b)+B-l .
+\end{equation*}
+\Bi{This proves the first bound and gives strict inequality relative to $d(b)$ if $l>B$. For $l\leq B$ and $b\geq b_*=b_0+B$ use zero excess on $Z$ at $b-l$. Then every $l>0$ gives strict inequality. If $l=0$ the center fibers are single points by the same affine partitions, so $\mathcal{E}=p^*F$. This preserves $\Ext^2_0$ by adjunction and $Rp_*\OO_{Z_m}=\OO_Z$. The downstairs bound on irregular bundles finishes \eqref{dim:bound}. Finally for $2j>B$ use $d(b-j)+B<d(b)-2j$. For $2j\leq B$ one has $b-j\geq b_*$, so the upper bound is $d(b-j)$ by \eqref{dim:bound} and regularity on $M_m^\circ$. This proves \eqref{dim:lower}.}
+{这证明了第一条界，且在 $l>B$ 时给出严格小于 $d(b)$ 的界。若 $l\leq B$ 且 $b\geq b_*=b_0+B$，则在 $Z$ 上荷为 $b-l$ 时无超出预期维数的部分。因此只要 $l>0$ 就有严格不等式。若 $l=0$，由同一仿射分拆可知各中心纤维都是单点，故 $\mathcal{E}=p^*F$。由伴随及 $Rp_*\OO_{Z_m}=\OO_Z$ 知拉回保持 $\Ext^2_0$。对原曲面上的非正则向量丛应用维数界即得 \eqref{dim:bound}。最后，若 $2j>B$ 则用 $d(b-j)+B<d(b)-2j$。若 $2j\leq B$，则 $b-j\geq b_*$，由 \eqref{dim:bound} 和 $M_m^\circ$ 的正则性可取上界 $d(b-j)$。这就证明了 \eqref{dim:lower}。}
+\end{proof}
+
+\begin{remark}
+\Bi{For an ordinary determinant pairing oddly with the polarization we only need these bounds on a single fixed surface. Replace the polarization by a sufficiently large odd multiple so that \cite[(0.2)--(0.4) and Corollary~B$'$]{OG} applies. In that notation the discriminant is $b$. At large charge every component has the expected dimension, and the locus with $\Hom(F,F\otimes\omega_Z)_0=0$ and the locally free locus are both dense in each component. The same finite-excess argument then proves the two strict bounds. No uniformity in the number of ordinary blowups is needed.}
+{对同极化交数为奇数的普通行列式，我们只在单个固定曲面上需要这些界。将极化换成充分大的奇数倍，即可应用 \cite[式~(0.2)--(0.4) 及推论~B$'$]{OG}。按该文记号，判别式为 $b$。在大荷下，每个分支都有预期维数，且其中满足 $\Hom(F,F\otimes\omega_Z)_0=0$ 的轨迹和局部自由轨迹都稠密。同样利用有界的维数超额即可得到两条严格界。这里不要求对普通吹起的次数一致。}
+\end{remark}

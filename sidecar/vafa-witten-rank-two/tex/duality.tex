@@ -1,0 +1,92 @@
+\section{\Bi{The Fourier transform and the remaining geometric condition}{Fourier 变换与余下的几何条件}}\label{sec:duality}
+
+\Bi{Write $B^\perp=\{w\in G\mid cw=0\bmod2\text{ for all }c\in B\}$, where the pairing is that of $L$. Put $\Delta_w=z_w-Z_w$ coefficientwise. By Theorems~\ref{thm:algebraic} and \ref{def:twisted}, $\Delta_w=0$ for every algebraic or accessible flux.}
+{相对于格 $L$ 的配对，记 $B^\perp=\{w\in G\mid cw=0\bmod2\ \text{对所有}\ c\in B\}$。逐系数置 $\Delta_w=z_w-Z_w$。由定理~\ref{thm:algebraic} 和~\ref{def:twisted}，对每个代数通量或可达通量都有 $\Delta_w=0$。}
+
+\begin{theorem}[\Bi{Rank-two S-duality}{秩二 S 对偶}]\label{thm:duality}
+\Bi{Suppose every nonalgebraic flux is accessible in the sense of Definition~\ref{def:access}. For every polarization, every algebraic $c$ and every choice of algebraic lifts, $U_c$ and $P_c$ converge absolutely on $\HH$, are holomorphic there and satisfy}
+{设每个非代数通量按定义~\ref{def:access} 都可达。则对任意极化、任意代数类 $c$ 以及代数提升的任意选取，$U_c$ 和 $P_c$ 在 $\HH$ 上绝对收敛且全纯，并满足}
+\begin{equation}\label{eq:duality}
+    U_c(-1/\tau)=(-1)^h
+    \exp\!\left(-\frac{e}{2}\Log\frac{2\tau}{\ii}\right)P_c(\tau).
+\end{equation}
+\Bi{Here $\Log$ is the holomorphic logarithm on the right half-plane real on the positive real axis. For arbitrary $S$ as in \S\ref{sec:main}, the three requirements of absolute convergence near the cusp, meromorphic continuation to $\HH$ and \eqref{eq:duality} for all algebraic $c$ together are equivalent to}
+{这里 $\Log$ 是右半平面上在正实轴取实值的全纯对数。对第~\ref{sec:main} 节所述的任意 $S$，尖点附近绝对收敛、亚纯延拓至 $\HH$ 以及对所有代数类 $c$ 成立的 \eqref{eq:duality} 这三项要求合在一起，等价于}
+\begin{equation}\label{eq:coset}
+    \sum_{w\in u_0+B^\perp}\Delta_w=0
+    \quad\Bi{\text{coefficientwise for every }}{\text{逐系数成立，对任意 }}
+    u_0\in G .
+\end{equation}
+\end{theorem}
+
+\subsection{\Bi{The action on the three terms}{三个分项上的作用}}
+
+\Bi{We first prove a statement about $Z$ alone. Use the matrix $F=2^{-b_2/2}((-1)^{cw})_{c,w\in G}$ and put $R=(-1)^hF$. On vectors of functions use the operators}
+{先证明只涉及 $Z$ 的结论。记 $F=2^{-b_2/2}((-1)^{cw})_{c,w\in G}$，置 $R=(-1)^hF$。在函数向量上定义算子}
+\begin{equation*}
+    (\mathcal{S} f)(\tau)=(\tau/\ii)^{e/2} f(-1/\tau),
+    \qquad (\mathcal{T} f)(\tau)=f(\tau+1).
+\end{equation*}
+\Bi{The pairing on $G$ is perfect, whence $R^2=1$. The two factors in $\mathcal{S}^2$ are inverse with the stated logarithm, so $\mathcal{S}^2=1$. Poisson summation gives}
+{由于 $G$ 上的配对完美，$R^2=1$。在指定的对数分支下，$\mathcal{S}^2$ 的两个因子互逆，故 $\mathcal{S}^2=1$。Poisson 求和给出}
+\begin{equation*}
+    B_0(-1/\tau)=(2\tau/\ii)^{-1/2}B_+,\qquad
+    B_1(-1/\tau)=(2\tau/\ii)^{-1/2}B_- .
+\end{equation*}
+\Bi{Indeed in the two cosets $2\Z+j$ the dual sum acquires the sign $(-1)^{jm}$ and the common factor $(\tau/(2\ii))^{1/2}$ before division by $\eta(-1/\tau)^2$. The eta transformation $\eta(-1/\tau)=(\tau/\ii)^{1/2}\eta(\tau)$ also follows by multiplying the three theta transformations, using $2\eta^3=\vartheta_2\vartheta_3\vartheta_4$ and fixing the cube root at $\tau=\ii$. It gives $\eta(-2/\tau)=(\tau/(2\ii))^{1/2}\eta(\tau/2)$. Therefore}
+{事实上，对两个陪集 $2\Z+j$，除以 $\eta(-1/\tau)^2$ 前，对偶和带有符号 $(-1)^{jm}$ 及共同因子 $(\tau/(2\ii))^{1/2}$。将三个 theta 变换相乘，利用 $2\eta^3=\vartheta_2\vartheta_3\vartheta_4$，再在 $\tau=\ii$ 处确定立方根，亦可得 eta 变换 $\eta(-1/\tau)=(\tau/\ii)^{1/2}\eta(\tau)$。因而 $\eta(-2/\tau)=(\tau/(2\ii))^{1/2}\eta(\tau/2)$。于是}
+\begin{equation}\label{eq:exchange}
+    A=R\mathcal{S} V,\qquad \mathcal{S} A=RV.
+\end{equation}
+\Bi{In fact the weight cancels by $e/2=6h-k/2$. The congruence on the vertical class becomes the character $(-1)^{ac}$, and the exponent of two is $-h+6h+k/2-b_2/2=1+k-h$.}
+{这里权因子由 $e/2=6h-k/2$ 抵消。垂直基本类的同余条件变成特征标 $(-1)^{ac}$，二的指数为 $-h+6h+k/2-b_2/2=1+k-h$。}
+
+\Bi{For the third term, the half-integral weight requires care. The two sides of}
+{处理第三项时，须注意半整数权带来的相位。下式两边}
+\begin{equation}\label{eq:sts}
+    \mathcal{S}\mathcal{T}\mathcal{S}
+    =e^{-\pi\ii e/4}\mathcal{T}^{-1}\mathcal{S}\mathcal{T}^{-1}
+\end{equation}
+\Bi{evaluate a function at $\tau/(1-\tau)$. Before raising to $e/2$ the ratio of factors is $-\ii$. The difference of the corresponding logarithms is constant by continuity and equals $-\pi\ii/2$ at $\tau=\ii$, proving the identity. Since $\mathcal{T}^{-1}A=\mathcal{D}^{-1}C$ by \eqref{eq:period}, we find}
+{都在 $\tau/(1-\tau)$ 处取函数值。取 $e/2$ 次幂前，因子之比为 $-\ii$。由连续性，相应的对数差为常数，在 $\tau=\ii$ 处等于 $-\pi\ii/2$，故上式成立。又由 \eqref{eq:period} 有 $\mathcal{T}^{-1}A=\mathcal{D}^{-1}C$，得到}
+\begin{equation*}
+    \begin{aligned}
+        \mathcal{S} C
+        &=\mathcal{D}^{-1}R\mathcal{S}\mathcal{T}\mathcal{S} V\\
+        &=e^{-\pi\ii e/4}\mathcal{D}^{-1}R
+            \mathcal{T}^{-1}\mathcal{S}\mathcal{D}^{-1}V\\
+        &=e^{-\pi\ii e/4}\mathcal{D}^{-1}R\mathcal{D}^{-1}R\mathcal{D}^{-1}C .
+    \end{aligned}
+\end{equation*}
+
+\Bi{Let $J=\operatorname{diag}(\ii^{w^2})$, so $\mathcal{D}^{-1}=e^{\pi\ii e/6}J$. Completing the square in the middle summation variable gives}
+{令 $J=\operatorname{diag}(\ii^{w^2})$，则 $\mathcal{D}^{-1}=e^{\pi\ii e/6}J$。对中间的求和变量配方，得到}
+\begin{equation}\label{eq:gauss}
+    JFJFJ=\gamma F,\qquad
+    \gamma=2^{-b_2/2}\sum_{w\in G}\ii^{w^2}
+           =e^{\pi\ii\sigma(S)/4}.
+\end{equation}
+\Bi{For completeness, let $M$ be a Gram matrix of $L$, $b=b_2$, and $A_\epsilon=\epsilon\,\mathrm{Id}-\ii M/2$. Multiply the Gaussian sum $\sum_{n\in\Z^b}e^{-\pi n^\top A_\epsilon n}$ by $\epsilon^{b/2}$. Splitting into parity classes and letting $\epsilon\downarrow0$ gives $2^{-b}\sum_w\ii^{w^2}$. Poisson summation gives instead the sum for $A_\epsilon^{-1}$ multiplied by $\det(A_\epsilon)^{-1/2}$, taking the square root separately on each eigenvalue. This multiplier tends to $2^{b/2}e^{\pi\ii\sigma(S)/4}$. In the expansion}
+{为完整起见，取 $L$ 的 Gram 矩阵 $M$，令 $b=b_2$，$A_\epsilon=\epsilon\,\mathrm{Id}-\ii M/2$。将 Gauss 和 $\sum_{n\in\Z^b}e^{-\pi n^\top A_\epsilon n}$ 乘以 $\epsilon^{b/2}$。按奇偶类拆分并令 $\epsilon\downarrow0$，得到 $2^{-b}\sum_w\ii^{w^2}$。另一方面，Poisson 求和将其变为 $A_\epsilon^{-1}$ 的和再乘以 $\det(A_\epsilon)^{-1/2}$，其中对各特征值分别取平方根。此乘子趋于 $2^{b/2}e^{\pi\ii\sigma(S)/4}$。在展开式}
+\begin{equation*}
+    A_\epsilon^{-1}=2\ii M^{-1}+4\epsilon M^{-2}+O(\epsilon^2)
+\end{equation*}
+\Bi{the first term contributes phase one since $M^{-1}$ is integral. The rescaled sum consequently tends to $\int_{\mathbb{R}^b}e^{-4\pi x^\top M^{-2}x}\,dx=2^{-b}$. Indeed the real part after rescaling is bounded below by a positive definite form uniformly for small $\epsilon$, which controls the tails of the Riemann sums. Equating the two limits proves \eqref{eq:gauss} even for odd lattices.}
+{中，因 $M^{-1}$ 为整矩阵，首项的相位为一。故重新缩放后的和趋于 $\int_{\mathbb{R}^b}e^{-4\pi x^\top M^{-2}x}\,dx=2^{-b}$。事实上，对充分小的 $\epsilon$，缩放后的实部有统一正定二次型下界，可控制 Riemann 和的尾项。比较两个极限即得 \eqref{eq:gauss}，对奇格也成立。}
+
+\Bi{The scalar multiplying $F$ in the expression for $\mathcal{S} C$ is $e^{\pi\ii(e+\sigma(S))/4}=(-1)^h$, since $e+\sigma(S)=4h$. Hence $\mathcal{S} C=RC$. Together with \eqref{eq:exchange} this proves $\mathcal{S} Z=RZ$, or equivalently}
+{在 $\mathcal{S} C$ 的表达式中，$F$ 的系数是 $e^{\pi\ii(e+\sigma(S))/4}=(-1)^h$，因为 $e+\sigma(S)=4h$。所以 $\mathcal{S} C=RC$。结合 \eqref{eq:exchange} 即得 $\mathcal{S} Z=RZ$，等价地}
+\begin{equation}\label{eq:analytic}
+    \frac{Z_c(-1/\tau)}{2}
+    =(-1)^h (2\tau/\ii)^{-e/2}\sum_{w\in G}(-1)^{cw}Z_w(\tau).
+\end{equation}
+\Bi{Here $2^{-1-b_2/2}=2^{-e/2}$.}
+{这里用到 $2^{-1-b_2/2}=2^{-e/2}$。}
+
+\begin{proof}[\Bi{Proof of Theorem~\ref{thm:duality}}{定理~\ref{thm:duality} 的证明}]
+\Bi{For $c$ algebraic, the left side of \eqref{eq:analytic} is $U_c(-1/\tau)$ by \Theorem{thm:algebraic}. If every nonalgebraic $w$ is accessible, \eqref{def:formula} and the projection following \eqref{eq:period} give $z_w=I_w=Z_w$ also in these sectors. This proves \eqref{eq:duality} and the convergence and continuation assertions.}
+{当 $c$ 代数时，由 \Theorem{thm:algebraic}，\eqref{eq:analytic} 左边就是 $U_c(-1/\tau)$。若每个非代数通量 $w$ 都可达，则由 \eqref{def:formula} 及 \eqref{eq:period} 后的投影，在这些扇区也有 $z_w=I_w=Z_w$。这就证明了 \eqref{eq:duality} 及收敛和延拓断言。}
+
+\Bi{In general, \eqref{eq:coset} makes the Fourier sums of $z$ and $Z$ identical coefficientwise for $c\in B$, hence it suffices. Conversely, if the three requirements hold, comparison with \eqref{eq:analytic} gives equality of those Fourier sums near the cusp. Their expansions are Laurent series in $q^{1/12}$ with finite polar support, since negative virtual dimensions of twisted sheaves give zero. Uniqueness implies $\sum_w(-1)^{cw}\Delta_w=0$ coefficientwise for all $c\in B$. The pairing identifies $G/B^\perp$ with the character group of $B$, even when the pairing restricted to $B$ is degenerate. Fourier inversion on this quotient gives \eqref{eq:coset}. No separate convergence of the unknown individual $z_w$ was used.}
+{一般地，\eqref{eq:coset} 使 $z$ 和 $Z$ 对所有 $c\in B$ 的 Fourier 和逐系数相同，故该条件充分。反过来，若三项要求成立，与 \eqref{eq:analytic} 比较便知这些 Fourier 和在尖点附近相等。由于扭曲层负虚维数时贡献为零，这些展开都是 $q^{1/12}$ 的 Laurent 级数，仅有有限项负幂。由唯一性，对每个 $c\in B$ 逐系数有 $\sum_w(-1)^{cw}\Delta_w=0$。配对将 $G/B^\perp$ 与 $B$ 的特征标群等同，即使配对在 $B$ 上的限制退化也如此。在该商群上作 Fourier 反演就得到 \eqref{eq:coset}。这里未用到未知的各个 $z_w$ 单独收敛。}
+\end{proof}

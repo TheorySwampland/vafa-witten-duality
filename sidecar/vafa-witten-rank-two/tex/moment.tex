@@ -1,0 +1,328 @@
+\section{\Bi{Laurent polynomial extraction}{Laurent 多项式与系数提取}}
+\label{mom:section}
+
+\Bi{For each power of $u$, the elliptic calculation determines a tail of the Laurent expansion in $w$. Taking differences four exponents apart removes the tail. Evaluating the resulting Laurent polynomial at $w=1$ recovers the common coefficient along the relevant progression.}
+{对每个 $u$ 的次数，椭圆曲面上的计算确定了关于 $w$ 的 Laurent 展开的尾部。作步长为四的差分就能消去这段尾部，再将所得 Laurent 多项式在 $w=1$ 处求值，就能恢复尾部的系数。}
+
+\subsection{\Bi{A degree bound and an evaluation homomorphism}{次数上界与求值同态}}
+
+\Bi{For $Z\in\C((w))[[u]]$ put}
+{对 $Z\in\C((w))[[u]]$，令}
+\begin{equation*}
+  \mathcal{R}(Z)
+  =(1-w^4)\frac{(WZ)(w,u)+(WZ)(-w,u)}{2}.
+\end{equation*}
+
+\begin{lemma}\label{mom:tail}
+\Bi{Let $Z=G^n\prod_i m_{\ell_i}$, where $n\geq 0$ and the $\ell_i$ form any finite list of integers. For every $v\geq 0$ we have}
+{设 $Z=G^n\prod_i m_{\ell_i}$，其中 $n\geq 0$，各 $\ell_i$ 构成任意有限整数列。对每个 $v\geq 0$，有}
+\begin{equation}\label{mom:bound}
+  \begin{aligned}
+    {}[u^v]\mathcal{R}(Z)&\in\C[w^2,w^{-2}],\\
+    \deg_w [u^v]\mathcal{R}(Z)&\leq v-6-4n-\sum_i\ell_i,\\
+    \left.\mathcal{R}(Z)\right|_{w=1}
+      &=-\tfrac{1}{2} g^{n+2}\prod_i D_{\ell_i\bmod 2}.
+  \end{aligned}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+\Bi{Set $d_0=\sum_i\ell_i(\ell_i-1)$, which is even, and write}
+{记 $d_0=\sum_i\ell_i(\ell_i-1)$，这是一个偶数。令}
+\begin{equation*}
+  \begin{aligned}
+    F_v&=[u^v]\,W G^n\prod_i L_{\ell_i}
+       =w^{d_0} [u^v]\,WZ,\\
+    C_v&=-\tfrac{1}{2} [u^v]\,g^{n+2}\prod_i D_{\ell_i\bmod 2}.
+  \end{aligned}
+\end{equation*}
+\Bi{By the grading of \eqref{res:moment}, every exponent of $F_v$ is congruent to $\rho=-6+\sum_i\ell_i^2-v$ modulo four. If $\rho$ is odd the even part vanishes, and $C_v=0$ since $g,D_0$ are even and $D_1$ is odd.}
+{由 \eqref{res:moment} 的分次，$F_v$ 的所有指数模四都同余于 $\rho=-6+\sum_i\ell_i^2-v$。若 $\rho$ 为奇数，偶次部分为零。由于 $g,D_0$ 为偶级数而 $D_1$ 为奇级数，此时也有 $C_v=0$。}
+
+\Bi{Suppose $\rho$ is even. For $r\equiv\rho\pmod{4}$ take $p_0=r/2$ in \eqref{cal:sample} and \eqref{cal:range}. This gives}
+{设 $\rho$ 为偶数。对每个 $r\equiv\rho\pmod{4}$，在 \eqref{cal:sample} 和 \eqref{cal:range} 中取 $p_0=r/2$，得到}
+\begin{equation*}
+  r>B_v:=v-4n-10+\sum_i(\ell_i^2-2\ell_i)
+  \quad\Longrightarrow\quad [w^r]F_v=C_v.
+\end{equation*}
+\Bi{The coefficient $[w^r]\bigl((1-w^4)F_v\bigr)$ is the difference of the coefficients of $F_v$ at $r$ and $r-4$. It vanishes for $r>B_v+4$ and also for $r$ sufficiently negative since $F_v$ is Laurent. Summing these differences along the progression gives $C_v$ by telescoping. Multiplication by $w^{-d_0}$ preserves the value at $1$ and shifts the degree bound to $B_v+4-d_0$, as asserted.}
+{系数 $[w^r]\bigl((1-w^4)F_v\bigr)$ 等于 $F_v$ 在 $r$ 和 $r-4$ 处的系数之差。它在 $r>B_v+4$ 时为零，而由于 $F_v$ 是 Laurent 级数，$r$ 充分小时它也为零。沿该等差数列求和，各项相消后只剩 $C_v$。乘上 $w^{-d_0}$ 保持在 $1$ 处的值，同时将次数上界平移到 $B_v+4-d_0$，即得所述结论。}
+\end{proof}
+
+\Bi{Write $Z_0=[u^0]Z$. We will use the following initial values.}
+{记 $Z_0=[u^0]Z$。下文将用到以下初值。}
+\begin{equation}\label{mom:initial}
+  \begin{gathered}
+    W_0=-\frac{w^{-6}}{2(1-w^4)},\qquad G_0=w^{-4},\\
+    (m_0)_0=1,\qquad (m_1)_0=0,\qquad (m_2)_0=w^{-2}.
+  \end{gathered}
+\end{equation}
+\Bi{Indeed $J(w,0)$ has order zero, so the leading terms in \eqref{res:lead} give orders $-6,-3,0,4,1,-3$ in $w$ for $W_0,(A_*)_0,P_0,R_0,X_0,Y_0$, respectively. For $Z=1,G,m_0,m_2,m_1^2$ the products $W_0 Z_0$ are even by the grading. Their orders are at least $-6,-10,-6,-8,-4$, respectively. On the other hand, \eqref{mom:bound} bounds the degrees of $(1-w^4)W_0 Z_0$ by $-6,-10,-6,-8,-8$. The first four are single monomials with coefficient $-1/2$ by evaluation at $1$, and the fifth vanishes. This proves \eqref{mom:initial}.}
+{事实上，$J(w,0)$ 的阶为零，结合 \eqref{res:lead} 所给的首项可知，$W_0,(A_*)_0,P_0,R_0,X_0,Y_0$ 关于 $w$ 的阶依次为 $-6,-3,0,4,1,-3$。对 $Z=1,G,m_0,m_2,m_1^2$，分次表明 $W_0 Z_0$ 均为偶级数，其阶依次至少为 $-6,-10,-6,-8,-4$。另一方面，\eqref{mom:bound} 给出 $(1-w^4)W_0 Z_0$ 的次数上界依次为 $-6,-10,-6,-8,-8$。前四者均为单项式，在 $1$ 处求值得知系数为 $-1/2$，第五个为零。由此得到 \eqref{mom:initial}。}
+
+\Bi{Assign weights to the generators by}
+{给生成元赋权如下}
+\begin{equation*}
+  \mathrm{wt}(w^{2j})=2j,\qquad
+  \mathrm{wt}(G)=-4,\qquad
+  \mathrm{wt}(m_\ell)=-\ell.
+\end{equation*}
+\Bi{For $d\in\Z$ let $\mathcal{B}_d$ be the $u$-adic closure in $\C((w))[[u]]$ of the complex span of the monomials $w^{2j}G^n\prod_i m_{\ell_i}$ of weight at most $d$, with $j,\ell_i\in\Z$ and $n\geq 0$. Thus a series belongs to $\mathcal{B}_d$ if for every $M>0$ it agrees modulo $u^M$ with such a finite linear combination. The spaces are increasing and satisfy $\mathcal{B}_d\mathcal{B}_{d'}\subseteq\mathcal{B}_{d+d'}$, by multiplying the approximations modulo $u^M$. Write $\mathcal{B}=\bigcup_d\mathcal{B}_d$.}
+{对 $d\in\Z$，取所有权至多为 $d$ 的单项式 $w^{2j}G^n\prod_i m_{\ell_i}$，其中 $j,\ell_i\in\Z$ 且 $n\geq 0$。记其复线性张成空间在 $\C((w))[[u]]$ 中的 $u$ 进闭包为 $\mathcal{B}_d$。换言之，级数属于 $\mathcal{B}_d$ 当且仅当对每个 $M>0$，它模 $u^M$ 等于这类单项式的某个有限线性组合。这些空间递增，将模 $u^M$ 的近似式相乘可得 $\mathcal{B}_d\mathcal{B}_{d'}\subseteq\mathcal{B}_{d+d'}$。记 $\mathcal{B}=\bigcup_d\mathcal{B}_d$。}
+
+\begin{lemma}\label{mom:evaluation}
+\Bi{For $Z\in\mathcal{B}_d$ and $v\geq 0$,}
+{对 $Z\in\mathcal{B}_d$ 和 $v\geq 0$，有}
+\begin{equation}\label{mom:filtered}
+  [u^v]\mathcal{R}(Z)\in\C[w^2,w^{-2}],\qquad
+  \deg_w [u^v]\mathcal{R}(Z)\leq v-6+d.
+\end{equation}
+\Bi{The map $\varepsilon(Z)=-2g^{-2}\left.\mathcal{R}(Z)\right|_{w=1}$ is a unital algebra homomorphism $\mathcal{B}\to\C[[u]]$ with}
+{映射 $\varepsilon(Z)=-2g^{-2}\left.\mathcal{R}(Z)\right|_{w=1}$ 是保幺代数同态 $\mathcal{B}\to\C[[u]]$，满足}
+\begin{equation}\label{mom:values}
+  \varepsilon(w^{2j})=1,\qquad \varepsilon(G)=g,\qquad
+  \varepsilon(m_\ell)=D_{\ell\bmod 2}.
+\end{equation}
+\Bi{If $d$ is even and $Z_0=c_*w^d$ for $c_*\in\C^\times$, then $Z^{-1}\in\mathcal{B}_{-d}$.}
+{若 $d$ 为偶数且 $Z_0=c_*w^d$，其中 $c_*\in\C^\times$，则 $Z^{-1}\in\mathcal{B}_{-d}$。}
+\end{lemma}
+
+\begin{proof}
+\Bi{An even power of $w$ commutes with taking the even part. Hence \eqref{mom:bound} gives \eqref{mom:filtered} on monomials, and the value of $\varepsilon$ on every monomial is the product prescribed by \eqref{mom:values}. Linearity proves multiplicativity on finite linear combinations. All these statements pass to the closure since reduction modulo $u^M$ determines $\mathcal{R}$ modulo $u^M$, and evaluation at $1$ acts separately on the resulting Laurent polynomials. Multiplicativity comes from the full family of test values.}
+{乘以 $w$ 的偶次幂与取偶次部分可交换。因此 \eqref{mom:bound} 在单项式上给出 \eqref{mom:filtered}，且每个单项式的 $\varepsilon$ 值恰为 \eqref{mom:values} 所给各因子之积。由线性可得有限线性组合上的乘性。模 $u^M$ 的输入决定模 $u^M$ 的 $\mathcal{R}$ 值，而在 $1$ 处的求值逐个作用于所得 Laurent 多项式，故上述结论延伸至闭包。乘性来自全体测试值。}
+
+\Bi{For the last assertion, $1-Z/(c_*w^d)$ belongs to $\mathcal{B}_0$ and is divisible by $u$. Its geometric series converges in $\mathcal{B}_0$. Multiplying the sum by $c_*^{-1}w^{-d}$ gives the required inverse. In particular, \eqref{mom:initial} gives $G^{-1}\in\mathcal{B}_4$.}
+{为证最后一项，注意 $1-Z/(c_*w^d)$ 属于 $\mathcal{B}_0$ 且可被 $u$ 整除。其几何级数在 $\mathcal{B}_0$ 中收敛，将和乘以 $c_*^{-1}w^{-d}$ 即得所需逆元。特别地，由 \eqref{mom:initial} 可知 $G^{-1}\in\mathcal{B}_4$。}
+\end{proof}
+
+\subsection{\Bi{Eliminating the two roots}{消去两根}}
+
+\Bi{The moments satisfy $m_{\ell+2}=(X+Y)m_{\ell+1}-XYm_\ell$. Solving at $\ell=0,1$ gives}
+{矩满足 $m_{\ell+2}=(X+Y)m_{\ell+1}-XYm_\ell$。取 $\ell=0,1$ 并求解，得到}
+\begin{equation}\label{mom:root}
+  \begin{aligned}
+    \Delta_m&=m_0m_2-m_1^2=PR(X-Y)^2,\\
+    s_1&=\frac{m_0m_3-m_1m_2}{\Delta_m}=X+Y,\\
+    s_2&=\frac{m_1m_3-m_2^2}{\Delta_m}=XY.
+  \end{aligned}
+\end{equation}
+\Bi{Indeed \eqref{mom:initial} gives $(\Delta_m)_0=w^{-2}$, so $\Delta_m$ and $X-Y$ are units in $\C((w))[[u]]$. Also $(s_2)_0=-w^{-2}$. Applying Lemma~\ref{mom:evaluation} first to $\Delta_m$ and then to $s_2$ gives}
+{由 \eqref{mom:initial} 可知 $(\Delta_m)_0=w^{-2}$，故 $\Delta_m$ 与 $X-Y$ 均为 $\C((w))[[u]]$ 的单位。又有 $(s_2)_0=-w^{-2}$。先后对 $\Delta_m$ 和 $s_2$ 应用引理~\ref{mom:evaluation}，得到}
+\begin{equation*}
+  \Delta_m,s_2\in\mathcal{B}_{-2},\qquad
+  \Delta_m^{-1},s_2^{-1}\in\mathcal{B}_2,\qquad
+  s_1\in\mathcal{B}_{-1}.
+\end{equation*}
+
+\Bi{It follows that a symmetric homogeneous Laurent polynomial of total degree $a$ in two indeterminates gives an element of $\mathcal{B}_{-a}$ upon substitution of $X,Y$. Indeed one may multiply by a power of the product of the indeterminates to clear negative exponents, apply the homogeneous fundamental theorem of symmetric polynomials and then divide by the corresponding power of $s_2$. For coefficients in $\mathcal{B}$, apply this argument to each symmetric monomial sum separately. One can therefore assign weight $-1$ to each indeterminate and add the filtration bound of the coefficient.}
+{因此，将 $X,Y$ 代入两个不定元的总次数为 $a$ 的齐次对称 Laurent 多项式，所得元素属于 $\mathcal{B}_{-a}$。只需先乘以两个不定元之积的适当次幂以消去负指数，再应用齐次形式的对称多项式基本定理，最后除以 $s_2$ 的相应次幂。若系数属于 $\mathcal{B}$，可对每组互换后相同的单项式之和分别使用上述论证。因此两个不定元的权均可计为 $-1$，再加上相应系数的滤过上界。}
+
+\Bi{For integers $h,k,y,t,b$ write}
+{对整数 $h,k,y,t,b$，记}
+\begin{equation*}
+  \begin{aligned}
+    T(t,b)&=A_*^{h-2}P^{t-k}R^{-t}X^{b-y}Y^{-b},\\
+    T_{\mathrm{pair}}&=T(t,b)+(-1)^hT(k-t,y-b).
+  \end{aligned}
+\end{equation*}
+\Bi{For distinct complementary basic classes $a,K-a$ these are their contributions after factoring out $\SW(a)$. The following estimate also holds for numerical data with no surface realization.}
+{当互补基本类 $a,K-a$ 互异时，这两项恰是其贡献提取公因子 $\SW(a)$ 后的结果。下面的估计也适用于无法由曲面实现的数值。}
+
+\begin{lemma}\label{mom:pair}
+\Bi{For all integers $h,k,y,t,b$ with $k\geq h-3$, one has $T_{\mathrm{pair}}\in\mathcal{B}_{y-5(h-2)}$.}
+{对所有满足 $k\geq h-3$ 的整数 $h,k,y,t,b$，均有 $T_{\mathrm{pair}}\in\mathcal{B}_{y-5(h-2)}$。}
+\end{lemma}
+
+\begin{proof}
+\Bi{Put $\delta=X-Y$ and $L(\xi)=m_0\xi-m_1$. Then}
+{令 $\delta=X-Y$，$L(\xi)=m_0\xi-m_1$。于是}
+\begin{equation*}
+  L(X)=R\delta,\qquad L(Y)=-P\delta,\qquad
+  L(X)L(Y)=-\Delta_m,\qquad A_*=-s_2G/\delta.
+\end{equation*}
+\Bi{In particular}
+{特别地，}
+\begin{equation*}
+  P^{t-k}R^{-t}
+   =\frac{(-1)^t\delta^k}{\Delta_m^k}\,L(X)^{k-t}L(Y)^t.
+\end{equation*}
+\Bi{Let $j=k-h+2\geq-1$. To clear any negative exponents, set}
+{令 $j=k-h+2\geq-1$。为消去可能出现的负指数，取}
+\begin{equation*}
+  \lambda=\max\{0,t-k,-t\},\qquad
+  \mu=\max\{0,y-b,b\}.
+\end{equation*}
+\Bi{With indeterminates $\xi,\zeta$ define}
+{对不定元 $\xi,\zeta$，定义}
+\begin{equation*}
+  \begin{aligned}
+    \mathcal{H}(\xi,\zeta)&=L(\xi)^{k-t+\lambda} L(\zeta)^{t+\lambda}
+                  \xi^{b-y+\mu}\zeta^{-b+\mu},\\
+    \mathcal{H}_j(\xi,\zeta)&=(\xi-\zeta)^j
+       \bigl(\mathcal{H}(\xi,\zeta)+(-1)^j \mathcal{H}(\zeta,\xi)\bigr).
+  \end{aligned}
+\end{equation*}
+\Bi{The first expression is a polynomial by construction. For $j\geq 0$ the second is a symmetric polynomial. For $j=-1$ the difference in parentheses vanishes on the diagonal, hence is divisible by $\xi-\zeta$ over the polynomial ring in $m_0,m_1$. Its quotient is again symmetric. Since $(-1)^{h+k}=(-1)^j$, the preceding identities yield}
+{由构造，第一式是多项式。若 $j\geq 0$，第二式是对称多项式。若 $j=-1$，括号中的差在对角线上消失，因而在以 $m_0,m_1$ 的多项式环为系数环时也可被 $\xi-\zeta$ 整除，商仍然对称。由 $(-1)^{h+k}=(-1)^j$ 以及前述恒等式可得}
+\begin{equation}\label{mom:symmetric}
+  T_{\mathrm{pair}}
+    =\frac{(-1)^t(-s_2G)^{h-2}}
+           {\Delta_m^k(-\Delta_m)^\lambda s_2^\mu}\,\mathcal{H}_j(X,Y).
+\end{equation}
+
+\Bi{Both terms of $L(\xi)$ have weight $-1$. The polynomial $\mathcal{H}$ has weight $y-k-2\lambda-2\mu$, and $\mathcal{H}_j$ has weight $y-k-2\lambda-2\mu-j$. This includes $j=-1$ since division by the homogeneous factor $\xi-\zeta$ raises the weight by one. The symmetry argument above now applies. Lemma~\ref{mom:evaluation} controls positive and negative powers of $s_2,\Delta_m,G$. The filtration bound in \eqref{mom:symmetric} is therefore}
+{$L(\xi)$ 的两项权均为 $-1$。多项式 $\mathcal{H}$ 的权为 $y-k-2\lambda-2\mu$，而 $\mathcal{H}_j$ 的权为 $y-k-2\lambda-2\mu-j$。这也包括 $j=-1$，因为除以齐次因子 $\xi-\zeta$ 使权增加一。现在可以应用上面的对称性论证。由引理~\ref{mom:evaluation}，$s_2,\Delta_m,G$ 的幂次可正可负。因此 \eqref{mom:symmetric} 的滤过上界为}
+\begin{equation*}
+  -6(h-2)+2k+2\lambda+2\mu
+    +y-k-2\lambda-2\mu-j=y-5(h-2).
+  \qedhere
+\end{equation*}
+\end{proof}
+
+\subsection{\Bi{The bound for a surface}{曲面的滤过上界}}
+
+\begin{lemma}\label{mom:surface}
+\Bi{For every surface and determinant in Theorem~\ref{thm:horizontal}, the sum in \eqref{res:extract} satisfies}
+{对定理~\ref{thm:horizontal} 中的任意曲面与行列式，\eqref{res:extract} 中的和满足}
+\begin{equation}\label{mom:surfacebound}
+  T_S=\sum_a\SW(a)\,T(aK,ac)\in\mathcal{B}_{y-5(h-2)}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+\Bi{First suppose $S$ is minimal. Since $H_1(S,\Z)=0$ and $p_g=h-1>0$, the classification of projective surfaces leaves the K3, properly elliptic and general type cases. We use the description of basic classes in the proof of \cite[Proposition~4.20]{DKO} and the identification of the divisor invariants in \cite[Section~2.3]{Kool}.}
+{先设 $S$ 极小。由 $H_1(S,\Z)=0$ 及 $p_g=h-1>0$，射影曲面的分类只留下 K3、Kodaira 维数为一的椭圆曲面和一般型曲面三种情形。这里使用 \cite[命题~4.20 的证明]{DKO} 对基本类的描述及 \cite[第~2.3 节]{Kool} 对除子不变量的识别。}
+
+\Bi{For a K3 surface the sole basic class is $0$, and $h=2$, $k=y=0$, so $T_S=1$. In general type the basic classes are $0,K$, with values $1,(-1)^h$ \cite[p.~2]{GK}. Thus $T_S=T_{\mathrm{pair}}$ with $t=b=0$. For $h\geq 3$ Noether's inequality gives $k\geq 2p_g-4=2h-6\geq h-3$, and for $h=2$ we have $k>0$. Lemma~\ref{mom:pair} applies.}
+{对 K3 曲面，唯一的基本类是 $0$，又有 $h=2$，$k=y=0$，故 $T_S=1$。一般型情形的基本类为 $0,K$，不变量分别为 $1,(-1)^h$ \cite[第~2 页]{GK}。取 $t=b=0$，则 $T_S=T_{\mathrm{pair}}$。若 $h\geq 3$，Noether 不等式给出 $k\geq 2p_g-4=2h-6\geq h-3$，若 $h=2$ 则有 $k>0$。于是可用引理~\ref{mom:pair}。}
+
+\Bi{In the properly elliptic case the base is $\Pj^1$, since pullback of holomorphic one-forms is injective and $H^1(\OO_S)=0$. Denote the general fiber by $f$ and the multiple fibers by $r_i f_i$, with the common multiplicity removed in $f_i$. The canonical bundle formula \cite[(26)]{Kool} gives}
+{在 Kodaira 维数为一的椭圆曲面情形，底曲线的全纯一形式经拉回给出单射，而 $H^1(\OO_S)=0$，故底曲线是 $\Pj^1$。记一般纤维为 $f$，多重纤维为 $r_i f_i$，其中 $f_i$ 是除去公共重数后的纤维除子。由典范丛公式 \cite[(26)]{Kool} 有}
+\begin{equation*}
+  K=(h-2)f+\sum_i(r_i-1)f_i,\qquad k=0.
+\end{equation*}
+\Bi{For any basic class $a$, both $a$ and $K-a$ are effective. As $f$ is nef and $Kf=0$, we have $af=0$, hence $aK=0$ since $r_i f_i=f$ in cohomology. Thus $a^2=aK=0$ and the hypotheses of \cite[Proposition~5.8]{DKO} hold. This gives the following identity in the group ring of $H^2(S,\Z)$}
+{对每个基本类 $a$，$a$ 与 $K-a$ 均有效。由于 $f$ 为 nef 类且 $Kf=0$，有 $af=0$。又因上同调中 $r_i f_i=f$，故 $aK=0$。于是 $a^2=aK=0$，满足 \cite[命题~5.8]{DKO} 的假设。在 $H^2(S,\Z)$ 的群环中得到}
+\begin{equation*}
+  \sum_a\SW(a) Z^a
+    =(1-Z^f)^{h-2}\prod_i\left(\sum_{j=0}^{r_i-1} Z^{jf_i}\right).
+\end{equation*}
+\Bi{Coincident exponents are combined in this product, as in \cite[Proposition~B.2]{Kool}. Put $d=cf$ and $d_i=cf_i$. Using $y=(h-2)d+\sum_i(r_i-1)d_i$ in \eqref{res:extract} now gives}
+{此积中相同的指数合并计数，正如 \cite[命题~B.2]{Kool} 所述。令 $d=cf$，$d_i=cf_i$。将 $y=(h-2)d+\sum_i(r_i-1)d_i$ 代入 \eqref{res:extract}，得到}
+\begin{equation}\label{mom:elliptic}
+  \begin{aligned}
+    T_S&=G^{h-2}Q_d(X,Y)^{h-2}
+          \prod_i\left(\sum_{j=0}^{r_i-1}
+          X^{-(r_i-1-j)d_i}Y^{-jd_i}\right),\\
+    Q_d(X,Y)&=\frac{X^{-d}-Y^{-d}}{X^{-1}-Y^{-1}}.
+  \end{aligned}
+\end{equation}
+\Bi{For $d>0$ the quotient is the sum of all monomials of degree $d-1$ in $X^{-1},Y^{-1}$. We have $Q_{-d}=-(XY)^d Q_d$ and $Q_0=0$, with the factor $Q_d^{h-2}$ omitted for $h=2$. Hence $Q_d$ is a symmetric Laurent polynomial of weight $d-1$ whenever nonzero. Each sum over $j$ is symmetric of weight $(r_i-1)d_i$. This gives the required bound}
+{当 $d>0$ 时，该商是 $X^{-1},Y^{-1}$ 的全部 $d-1$ 次单项式之和。又有 $Q_{-d}=-(XY)^d Q_d$ 和 $Q_0=0$，在 $h=2$ 时略去因子 $Q_d^{h-2}$。因此 $Q_d$ 为对称 Laurent 多项式，非零时权为 $d-1$。每个关于 $j$ 的和均对称，权为 $(r_i-1)d_i$。于是得到所需上界}
+\begin{equation*}
+  (-4+d-1)(h-2)+\sum_i(r_i-1)d_i=y-5(h-2).
+\end{equation*}
+
+\Bi{Finally, for a point blowup with exceptional class $E$, every determinant has the form $c+\ell E$, with pullbacks suppressed. We have $k'=k-1$, $y'=y-\ell$, $h'=h$. By \cite[Theorem~4.12]{DKO} each basic class contributes the two choices $(t,b)$ and $(t-1,b-\ell)$ with equal invariant. The sum is multiplied by $m_\ell=PX^\ell+RY^\ell$, whose weight is $-\ell$. This preserves the asserted bound at each step, including blowups at infinitely near points.}
+{最后，对例外类为 $E$ 的点吹起，略去拉回记号后，任一行列式都形如 $c+\ell E$。有 $k'=k-1$，$y'=y-\ell$，$h'=h$。由 \cite[定理~4.12]{DKO}，每个基本类给出 $(t,b)$ 和 $(t-1,b-\ell)$ 两种选择，不变量相同。总和因而乘以 $m_\ell=PX^\ell+RY^\ell$，其权为 $-\ell$。故所述上界在每一步都成立，也包括在无穷近点处的吹起。}
+\end{proof}
+
+\subsection{\Bi{Extraction of the horizontal coefficient}{水平系数的提取}}
+
+\Bi{Let $x=2p+y$ with $p\in\Z$ and $v=4N-x-3h$. Take $T=T_S$ or $T=T_{\mathrm{pair}}$, in the latter case assuming $k\geq h-3$. If $N<2h+p$, we claim that}
+{设 $x=2p+y$，其中 $p\in\Z$，并令 $v=4N-x-3h$。取 $T=T_S$ 或 $T=T_{\mathrm{pair}}$，在后一种情形假设 $k\geq h-3$。当 $N<2h+p$ 时，有}
+\begin{equation}\label{mom:extract}
+  -2[u^v w^{2p}]\,WT
+   =-2[u^v]\left.\mathcal{R}(T)\right|_{w=1}
+   =[u^v]\,g^2\varepsilon(T).
+\end{equation}
+\Bi{For $v<0$ all terms vanish since the series belong to the respective power series rings in $u$. For $v\geq 0$, Lemmas~\ref{mom:pair} and \ref{mom:surface} together with \eqref{mom:filtered} give}
+{若 $v<0$，各级数都属于相应的 $u$ 的幂级数环，故各项均为零。若 $v\geq 0$，由引理~\ref{mom:pair}、\ref{mom:surface} 和 \eqref{mom:filtered} 得}
+\begin{equation*}
+  \deg_w [u^v]\mathcal{R}(T)
+   \leq v-5h+y+4=2p+4-4(2h+p-N)<2p+4.
+\end{equation*}
+\Bi{Under $(w,u)\mapsto(\ii w,\ii u)$ every $WT(t,b)$ acquires the factor $\ii^{-6+h-2-y}=\ii^{-3h-y}$. Thus every exponent of $w$ in the coefficient of $u^v$ in $WT$ and in $\mathcal{R}(T)$ is congruent to $-3h-y-v\equiv 2p\pmod{4}$. In particular the even projection keeps the desired coefficient. All exponents in $[u^v]\mathcal{R}(T)$ are at most $2p$. Multiplying by $\sum_{j\geq 0}w^{4j}$ and extracting $w^{2p}$ sums every coefficient of this Laurent polynomial exactly once, proving \eqref{mom:extract}.}
+{在 $(w,u)\mapsto(\ii w,\ii u)$ 下，每个 $WT(t,b)$ 都乘上 $\ii^{-6+h-2-y}=\ii^{-3h-y}$。因此在 $WT$ 和 $\mathcal{R}(T)$ 的 $u^v$ 项中，$w$ 的指数模四均同余于 $-3h-y-v\equiv 2p\pmod{4}$。特别地，取偶次部分保留了所求系数。于是在 $[u^v]\mathcal{R}(T)$ 中，所有指数均至多为 $2p$。乘以 $\sum_{j\geq 0}w^{4j}$ 后提取 $w^{2p}$ 的系数，恰将这个 Laurent 多项式的每个系数加一次，故得 \eqref{mom:extract}。}
+
+\Bi{To evaluate the right-hand side, \eqref{mom:values} and \eqref{mom:root} give}
+{为求右边的值，由 \eqref{mom:values} 与 \eqref{mom:root} 得}
+\begin{equation*}
+  \varepsilon(\Delta_m)=D_0^2-D_1^2=D_+D_-,\qquad
+  \varepsilon(s_1)=0,\qquad \varepsilon(s_2)=-1.
+\end{equation*}
+\Bi{The specialized roots are distinct. Ordering them as $1,-1$ and solving the equations for $m_0,m_1,G$ gives}
+{特化后的两根不同。按 $1,-1$ 的次序排列，由 $m_0,m_1,G$ 的方程解得}
+\begin{equation}\label{mom:substitution}
+  X=1,\qquad Y=-1,\qquad
+  P=\frac{D_+}{2},\qquad R=\frac{D_-}{2},\qquad
+  A_*=\frac{g}{2}.
+\end{equation}
+\Bi{Indeed these choices give $m_\ell=D_{\ell\bmod 2}$ for every integer $\ell$ and $G=g$. Every denominator in \eqref{mom:symmetric} remains a unit. Thus one can use \eqref{mom:substitution} in the original expressions for the pair, the elliptic sum \eqref{mom:elliptic} and the blowup factors, since each has been rewritten in the generators of $\mathcal{B}$ by identities valid also at these roots. This argument evaluates only the entire sum and requires no extension of $\varepsilon$ to its individual summands.}
+{事实上，这些取值对每个整数 $\ell$ 都给出 $m_\ell=D_{\ell\bmod 2}$，并给出 $G=g$。\eqref{mom:symmetric} 的各个分母仍为单位。互补配对、椭圆曲面上的和 \eqref{mom:elliptic} 以及吹起因子均已通过在这两根处依然成立的恒等式改写为 $\mathcal{B}$ 的生成元及相应逆元的表达式，故可在各自的原式中使用 \eqref{mom:substitution}。这只对和式整体求值，无须将 $\varepsilon$ 延拓到单个求和项。}
+
+\Bi{Define}
+{定义}
+\begin{equation*}
+  \Psi_{h,k}(t,b;u)=
+    2^{2+k-h}g^h(-1)^b D_+^{t-k}D_-^{-t}.
+\end{equation*}
+\Bi{Substituting in the two sums gives}
+{分别在两个和式中代入，得到}
+\begin{equation}\label{mom:evaluated}
+  \begin{aligned}
+    g^2\varepsilon(T_S)&=\sum_a\SW(a)\,\Psi_{h,k}(aK,ac;u),\\
+    g^2\varepsilon(T_{\mathrm{pair}})
+      &=\Psi_{h,k}(t,b;u)+(-1)^h\Psi_{h,k}(k-t,y-b;u).
+  \end{aligned}
+\end{equation}
+
+\begin{proof}[\Bi{Proof of Theorem~\ref{thm:horizontal}}{定理~\ref{thm:horizontal} 的证明}]
+\Bi{In the chamber \eqref{res:chamber}, combine \eqref{res:extract} with \eqref{mom:extract} and the first line of \eqref{mom:evaluated} to obtain \eqref{eq:horizontal}. For each fixed charge one can enter this chamber by tensoring with $\OO_S(jH)$ for $j$ sufficiently large. This changes $(c,N)$ to $(c+2jH,N+jcH+j^2H^2)$, preserving $v$ and every sign $(-1)^{ac}$. It also preserves the signed horizontal coefficient, with the section twist shifted accordingly in the semistable case. Thus \eqref{eq:horizontal} holds for $\mathsf{h}_{c,N}$ at the original charge. When all semistable sheaves are stable, this coefficient is $\evir(M)$ by the oriented pair comparison.}
+{在腔室 \eqref{res:chamber} 中，结合 \eqref{res:extract}、\eqref{mom:extract} 及 \eqref{mom:evaluated} 第一行即得 \eqref{eq:horizontal}。对每个固定的荷，取充分大的 $j$，张量乘上 $\OO_S(jH)$ 即可进入该腔室。此时 $(c,N)$ 变为 $(c+2jH,N+jcH+j^2H^2)$，而 $v$ 和每个符号 $(-1)^{ac}$ 均不变。带符号的水平系数也保持不变，半稳定情形只需相应平移截面扭曲的次数。故原始荷的 $\mathsf{h}_{c,N}$ 也满足 \eqref{eq:horizontal}。若所有半稳定层均稳定，则由定向对的比较可知该系数等于 $\evir(M)$。}
+\end{proof}
+
+\subsection{\Bi{The numerical conjecture at the Euler specialization}{数值猜想的 Euler 特化}}
+
+\begin{theorem}\label{mom:numerical}
+\Bi{The Euler specialization of \cite[Conjecture~5.1]{GK} holds for all its integral parameters. More precisely, take integers $x,y,k,h,t,b,N$ with}
+{\cite[猜想~5.1]{GK} 的 Euler 特化对其全部整数参数成立。具体地，取整数 $x,y,k,h,t,b,N$ 满足}
+\begin{equation*}
+  x\equiv y\pmod{2},\qquad k\geq h-3,\qquad
+  N<\frac{x-y}{2}+2h.
+\end{equation*}
+\Bi{For $v=4N-x-3h$ and the individual residue of \eqref{res:ct}, one has}
+{令 $v=4N-x-3h$，则 \eqref{res:ct} 的单项留数满足}
+\begin{equation}\label{mom:numericalidentity}
+  \begin{aligned}
+    &\mathcal{M}_{h,k,x,y}(t,b;N)
+      +(-1)^h\mathcal{M}_{h,k,x,y}(k-t,y-b;N)\\
+    &\qquad =[u^v]\,
+       8(-1)^b\left(\frac{g}{2}\right)^h
+       \left(\frac{2}{D_+}\right)^k\left(\frac{D_+}{D_-}\right)^t .
+  \end{aligned}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+\Bi{In the notation of \cite[(22), Conjecture~5.1]{GK} take $\beta=(x,y,k,h)$, $\gamma=(t,b)$ and $n=N$. Their refinement variable specializes to $\mathsf{y}=1$, independently of the integer $y=\beta_2$ here. At this specialization $\phi(u,1)=g(u)$ and $\theta_3(\pm u,1)=D_\pm(u)\prod_{m\geq 1}(1-u^{4m})^2$. Their two seven-tuples are $(t,b,x,t,y,k,h)$ and $(k-t,y-b,x,k-t,y,k,h)$, which give precisely the residues on the left of \eqref{mom:numericalidentity}.}
+{在 \cite[(22) 及猜想~5.1]{GK} 的记号中取 $\beta=(x,y,k,h)$，$\gamma=(t,b)$，$n=N$。原文的精化变量取 $\mathsf{y}=1$，与此处的整数 $y=\beta_2$ 无关。此时 $\phi(u,1)=g(u)$，$\theta_3(\pm u,1)=D_\pm(u)\prod_{m\geq 1}(1-u^{4m})^2$。原文中的两个七元组为 $(t,b,x,t,y,k,h)$ 与 $(k-t,y-b,x,k-t,y,k,h)$，恰好给出 \eqref{mom:numericalidentity} 左边的两个留数。}
+
+\Bi{Put $p=(x-y)/2$. The change of variables leading to \eqref{res:extract} gives, for every integral $h$,}
+{令 $p=(x-y)/2$。导出 \eqref{res:extract} 的换元对每个整数 $h$ 都给出}
+\begin{equation*}
+  \mathcal{M}_{h,k,x,y}(t,b;N)
+   =-2[u^v w^{2p}]\,W T(t,b).
+\end{equation*}
+\Bi{Indeed the integrand after the change has the factor $u^{3h+2p+y}w^{-2p}$, and the remaining factors, including $A_*^{h-2}$, are units in $\C((w))[[u]]$. Thus each residue vanishes for $v<0$, as does the right-hand side of \eqref{mom:numericalidentity}. For $h<2$ the inverse of $G$ used in \eqref{mom:symmetric} belongs to $\mathcal{B}_4$ by \eqref{mom:initial}, and the exponent $k-h+2$ of the root difference is still at least $-1$. Hence \eqref{mom:extract} applies to the pair throughout the stated range.}
+{事实上，换元后的被积式含有因子 $u^{3h+2p+y}w^{-2p}$，余下的因子包括 $A_*^{h-2}$ 在内都是 $\C((w))[[u]]$ 的单位。因此当 $v<0$ 时，每个留数都为零，\eqref{mom:numericalidentity} 的右边也为零。若 $h<2$，由 \eqref{mom:initial} 可知 \eqref{mom:symmetric} 所用的 $G$ 的逆元属于 $\mathcal{B}_4$，而两根之差的指数 $k-h+2$ 仍至少为 $-1$。所以 \eqref{mom:extract} 对所述范围内的互补配对全部适用。}
+
+\Bi{Finally $g$ is even and $D_\pm(-u)=D_\mp(u)$, so}
+{最后，$g$ 为偶级数且 $D_\pm(-u)=D_\mp(u)$，故}
+\begin{equation*}
+  (-1)^h\Psi_{h,k}(k-t,y-b;u)
+    =(-1)^{h+y}\Psi_{h,k}(t,b;-u).
+\end{equation*}
+\Bi{Since $v\equiv h+y\pmod{2}$, the two terms in the second line of \eqref{mom:evaluated} have equal coefficients of $u^v$. Doubling the first gives \eqref{mom:numericalidentity}.}
+{由于 $v\equiv h+y\pmod{2}$，\eqref{mom:evaluated} 第二行的两项在 $u^v$ 处系数相同。将第一项的系数加倍即得 \eqref{mom:numericalidentity}。}
+\end{proof}

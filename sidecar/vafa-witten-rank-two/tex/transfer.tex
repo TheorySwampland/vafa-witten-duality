@@ -1,0 +1,65 @@
+\section{\Bi{Polynomial transfer from an ordinary determinant}{从普通行列式作多项式转移}}\label{sec:transfer}
+
+\begin{proof}[\Bi{Proof of Theorem~\ref{app:transfer}}{定理~\ref{app:transfer} 的证明}]
+\Bi{Fix a nonnegative virtual dimension $v$. We will use the ordinary case with odd determinant pairing to identify the output of Lemma~\ref{hec:recursion} when its terminal integrals are given by \eqref{app:donaldson}. The source surface will vary. This variation is necessary because a single surface need not provide enough algebraic determinants.}
+{固定非负虚维数 $v$。在引理~\ref{hec:recursion} 中用 \eqref{app:donaldson} 计算末端积分后，我们要用普通行列式与极化交数为奇数的情形来确定递降结果。为此需要改变曲面，因为单个曲面未必提供足够多的代数行列式。}
+
+\paragraph{\Bi{Dependence on the basic class.}{对基本类的依赖。}}
+\Bi{There is a polynomial $P_v\in\Q[h,k,t]$, independent of the surface and of the determinant, such that the resulting answer is}
+{存在与曲面及行列式无关的多项式 $P_v\in\Q[h,k,t]$，使所得结果为}
+\begin{equation}\label{tra:output}
+    2^{2-h+k}\sum_a(-1)^{a\xi}\SW(a) P_v(h,k,aK).
+\end{equation}
+\Bi{To see this, run the recursion with independent marked surface variables for the Chern factors, using diagonal classes to identify variables when needed. Fix the order of the reductions before evaluating any slants. All universal operations truncate at fixed $v$. At the $j$-th step the virtual dimension is $v-4j$ and the charge is $(v+3h)/4-j$. No other dependence on $\xi$ occurs in these operations. Each term ends in a single linear evaluation of \eqref{app:donaldson}, so its common factor $2^{2-h+k}$ occurs once.}
+{在递降中，给每个陈类因子引入独立的曲面标记变量，必要时用对角类等同变量。在计算任何斜积之前固定递降顺序。固定 $v$ 后，所有通用运算都只需有限次截断。经过 $j$ 步，虚维数是 $v-4j$，荷为 $(v+3h)/4-j$。这些操作不再另行依赖 $\xi$。每项最终只作一次 \eqref{app:donaldson} 的线性求值，所以公因子 $2^{2-h+k}$ 只出现一次。}
+
+\Bi{More explicitly, expand each diagonal in dual bases of $H^0,H^2,H^4$. Odd cohomology vanishes. At each surface integral the degree-two slots can occur in pairs, giving the intersection matrix, or singly paired with $K$. The degree-four characteristic numbers are $k$ and $12h-k$. Polarizing \eqref{app:donaldson} contributes pairings and the linear functional $K-2a$. The inverse intersection matrices from the diagonals now contract all indices in degree two. A closed chain gives $\dim H^2=12h-k-2$. A chain with ends pairs elements of $\{K,K-2a\}$, giving $k$ or $k-2aK$, since $a^2=aK$. All coefficients are therefore polynomial in the displayed variables. The argument uses the full diagonal, including its transcendental part.}
+{具体地，用 $H^0,H^2,H^4$ 的对偶基展开每个对角类。奇次上同调为零。在每个曲面积分中，二次上同调因子可以成对出现而给出交矩阵，也可单独出现并与 $K$ 配对。四次特征数是 $k$ 和 $12h-k$。对 \eqref{app:donaldson} 极化得到配对及线性泛函 $K-2a$。对角类中的逆交矩阵收缩全部二次指标。闭链给出 $\dim H^2=12h-k-2$。有端点的链将 $\{K,K-2a\}$ 中的元素配对，由 $a^2=aK$ 得 $k$ 或 $k-2aK$。因此所有系数都是所列变量的多项式。此处使用完整的对角类，包括其超越部分。}
+
+\Bi{Set}
+{令}
+\begin{equation*}
+    Q_v(h,k,t)=[u^v]\,g^hD_+^{t-k}D_-^{-t},\qquad R_v=P_v-Q_v.
+\end{equation*}
+\Bi{All three power series have constant term one, so the binomial theorem makes $Q_v$ polynomial as well. We claim only the symmetrized identity}
+{三个幂级数的常数项都为一，故由二项式定理，$Q_v$ 也是多项式。所需结论只是对称化后的恒等式}
+\begin{equation}\label{tra:symmetric}
+    R_v(h,k,t)+(-1)^v R_v(h,k,k-t)=0 .
+\end{equation}
+
+\paragraph{\Bi{A dense family with four lines.}{含四条直线的稠密参数族。}}
+\Bi{Fix four pairwise disjoint lines in $\Pj^4$. For all sufficiently large odd integers $A,B$ there exists a smooth complete intersection $S_0$ of degrees $A,B$ containing them. Indeed, away from their union $D$ apply Bertini. Along $D$, Serre vanishing for the square of its ideal makes restriction onto the twisted conormal surjective on global sections. The twisted conormal is globally generated. Dependence of the two gradients at a fixed point in this three-dimensional conormal space has codimension two. The point varies in dimension one, so a general pair of equations works simultaneously on $D$. One can likewise take the first hypersurface smooth.}
+{固定 $\Pj^4$ 内四条两两不相交的直线。对一切充分大的奇数 $A,B$，存在包含它们的光滑完全交曲面 $S_0$，两方程的次数分别为 $A,B$。事实上，在直线的并 $D$ 之外应用 Bertini 定理。沿 $D$，对其理想的平方应用 Serre 消失定理，得到到扭转后的余法丛的全局截面的满射。扭转后的余法丛由全局截面生成。在固定点的三维余法空间内，两梯度线性相关的条件余维为二。点只在一维空间中变化，故一般的一对方程沿整个 $D$ 都满足要求。同理也可令第一个超曲面光滑。}
+
+\Bi{Lefschetz gives $H_1(S_0,\Z)=0$, and $K_0=(A+B-5)H$ is ample, with $H$ the hyperplane class. In particular $S_0$ is minimal of general type. Put $k_0=K_0^2$. From $c(T_{S_0})=(1+H)^5/((1+AH)(1+BH))$ one obtains}
+{由 Lefschetz 定理，$H_1(S_0,\Z)=0$。记超平面类为 $H$，则 $K_0=(A+B-5)H$ 充沛，故 $S_0$ 为极小一般型曲面。记 $k_0=K_0^2$。由 $c(T_{S_0})=(1+H)^5/((1+AH)(1+BH))$ 得到}
+\begin{equation*}
+    \begin{aligned}
+        k_0&=AB(A+B-5)^2,\\
+        12h&=AB(2A^2+3AB+2B^2-15A-15B+35).
+    \end{aligned}
+\end{equation*}
+\Bi{These pairs $(h,k_0)$ are Zariski dense. Indeed in coordinates $s=A+B$, $p=AB$ the functions $k_0=p(s-5)^2$ and $12h=p(2s^2-p-15s+35)$ have nonzero Jacobian polynomial. The grid of sufficiently large odd degrees is dense in the affine plane.}
+{这些数对 $(h,k_0)$ 在 Zariski 拓扑下稠密。事实上，在坐标 $s=A+B$、$p=AB$ 下，函数 $k_0=p(s-5)^2$ 与 $12h=p(2s^2-p-15s+35)$ 的 Jacobian 行列式不恒为零。而充分大奇数构成的网格在仿射平面中稠密。}
+
+\paragraph{\Bi{Separating the exceptional classes.}{分离例外类。}}
+\Bi{Blow up $m$ distinct points off the lines, with exceptional classes $E_i$. Thus $k=k_0-m$. For every $\epsilon\in\{0,1\}^m$ choose a determinant}
+{在四条直线之外吹起 $m$ 个不同的点，例外类记为 $E_i$。于是 $k=k_0-m$。对每个 $\epsilon\in\{0,1\}^m$，选取行列式}
+\begin{equation*}
+    c=L_1+\cdots+L_j+\sum_{i=1}^m\epsilon_i E_i,\qquad 1\leq j\leq 4 ,
+\end{equation*}
+\Bi{where $L_i$ are the lines. Each has square $3-A-B$ by adjunction. This number is odd, so the four choices of $j$ allow $v+c^2+3h\equiv0\bmod4$. In addition $cL_1$ is odd. Adding a sufficiently large even ample multiple to $L_1$ gives an ample class pairing oddly with $c$. Thus the ordinary Donaldson theorem applies to this determinant at all charges, and \Theorem{thm:horizontal} computes the very same Euler integral. Replacing $P_v$ by $R_v$ in \eqref{tra:output} consequently gives zero.}
+{其中 $L_i$ 为上述直线。由伴随公式，每条直线的自交数为 $3-A-B$，是奇数。因此四种 $j$ 的选取可使 $v+c^2+3h\equiv0\bmod4$。此外 $cL_1$ 为奇数。给 $L_1$ 加上某个充沛类的充分大偶数倍，就得到与 $c$ 交数为奇数的充沛类。故普通 Donaldson 定理在该行列式的每一个荷上都适用，而 \Theorem{thm:horizontal} 计算的是同一个 Euler 积分。因此将 \eqref{tra:output} 中的 $P_v$ 换成 $R_v$ 后，带符号的和为零。}
+
+\Bi{Write $a_J=\sum_{i\in J}E_i$ and let $K$ denote the canonical class after blowup. The basic classes are $a_J$ and $K-a_J$. Their pairings with $K$ are $-|J|$ and $k+|J|$. The ratio of signed multiplicities is $(-1)^{h+Kc}=(-1)^v$. Thus for every $\epsilon$ we have}
+{记 $a_J=\sum_{i\in J}E_i$，用 $K$ 表示吹起后的典范类。基本类为 $a_J$ 和 $K-a_J$，与 $K$ 的交数分别为 $-|J|$ 和 $k+|J|$。带符号重数之比为 $(-1)^{h+Kc}=(-1)^v$。故对每个 $\epsilon$ 都有}
+\begin{equation*}
+    \sum_{J\subseteq\{1,\ldots,m\}}(-1)^{\sum_{i\in J}\epsilon_i}
+    \bigl(R_v(h,k,-|J|)+(-1)^vR_v(h,k,k+|J|)\bigr)=0 .
+\end{equation*}
+\Bi{The choice of $j$ can vary with $\epsilon$, but the bracket is independent of it. Fourier inversion isolates each bracket. Taking the full subset and using density after translation by $-m$ in $k_0$ proves \eqref{tra:symmetric} identically in $h,k$ at $t=-m$. Letting $m$ range over all nonnegative integers proves the polynomial identity.}
+{虽然 $j$ 的选取可以依赖 $\epsilon$，括号中的表达式却与该选取无关。Fourier 反演分离出每个括号。取全集并利用 $k_0$ 平移 $-m$ 后的稠密性，便在 $t=-m$ 上得到关于 $h,k$ 的恒等式 \eqref{tra:symmetric}。令 $m$ 遍历所有非负整数，即证多项式恒等式。}
+
+\Bi{On the original surface, $a\mapsto K-a$ changes the signed multiplicity by $(-1)^{h+K\xi}=(-1)^v$. Average the sum with its reindexing. By \eqref{tra:symmetric} the total contribution of $R_v$ vanishes, including at any self-complementary class. The value obtained from \eqref{app:donaldson} is therefore \eqref{def:formula}. Negative virtual dimensions vanish on both sides. The projection of \S\ref{sec:flux} and \Theorem{thm:duality} finish the proof.}
+{回到原曲面，$a\mapsto K-a$ 使带符号重数乘以 $(-1)^{h+K\xi}=(-1)^v$。把和式与重新编号后的和式平均，据 \eqref{tra:symmetric}，$R_v$ 的总贡献消失，也包括自互补基本类。因此由 \eqref{app:donaldson} 得到的值就是 \eqref{def:formula}。负虚维数时两边均为零。结合第~\ref{sec:flux} 节的投影和 \Theorem{thm:duality} 即证。}
+\end{proof}

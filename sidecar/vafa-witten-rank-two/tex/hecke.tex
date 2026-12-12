@@ -1,0 +1,241 @@
+\section{\Bi{Reduction by a point modification}{用点修改递降}}
+\label{hec:section}
+
+\Bi{Let $S$ be a smooth connected projective complex surface with $H_1(S,\Z)=0$ and $p_g(S)>0$. Let $H$ be an ample line bundle on $S$. Write $K=c_1(\omega_S)$, $h=\chi(\OO_S)$ and $\mathrm{pt}\in H^4(S,\Q)$ for the class of a point. Fix a flux $w\in H^2(S,\mu_2)$ and an integral lift $\xi$. For $N\in\Z$ we consider two rank-two moduli problems, writing $M_N$ for the coarse space in either case.}
+{设 $S$ 为光滑连通复射影曲面，满足 $H_1(S,\Z)=0$ 及 $p_g(S)>0$。取 $S$ 上的充沛线丛 $H$。记 $K=c_1(\omega_S)$，$h=\chi(\OO_S)$，点类记为 $\mathrm{pt}\in H^4(S,\Q)$。固定通量 $w\in H^2(S,\mu_2)$ 及其整提升 $\xi$。对 $N\in\Z$，考虑两种秩二模问题，粗模空间均记为 $M_N$。}
+\begin{itemize}
+    \item \Bi{For algebraic $\xi$ with $\xi H$ odd, take the ordinary moduli of $H$-stable torsion-free sheaves with Chern classes $\xi,N$.}
+    {当 $\xi$ 代数且 $\xi H$ 为奇数时，取陈类为 $\xi,N$ 的普通 $H$-稳定无挠层模空间。}
+    \item \Bi{For $w$ with nonzero Brauer image, choose a degree-two Brauer--Severi variety $\pi\colon Y\to S$ of class $w$. Take the moduli of torsion-free $Y$-sheaves $F$ with $\ch_G^\xi(F)=(2,\xi,\xi^2/2-N)$ in the convention of \cite[\S 2]{JK}. There is no restriction on $\xi H$.}
+    {当 $w$ 的 Brauer 像非零时，选取类为 $w$ 的二次 Brauer--Severi 簇 $\pi\colon Y\to S$。按 \cite[第~2 节]{JK} 的约定，取满足 $\ch_G^\xi(F)=(2,\xi,\xi^2/2-N)$ 的无挠 $Y$-层 $F$ 的模空间。此时对 $\xi H$ 无限制。}
+\end{itemize}
+\Bi{Here $G$ is defined by the nonsplit sequence $0\to\OO_Y\to G\to T_{Y/S}\to0$. A $Y$-sheaf satisfies $\pi^*\pi_*(F\otimes G^\vee)\simeq F\otimes G^\vee$ via the adjunction map, and}
+{这里 $G$ 由非分裂正合列 $0\to\OO_Y\to G\to T_{Y/S}\to0$ 给出。$Y$-层的条件是伴随映射给出同构 $\pi^*\pi_*(F\otimes G^\vee)\simeq F\otimes G^\vee$，其扭曲陈特征为}
+\[
+    \ch_G^\xi(F)=e^{\xi/2}\,
+    \frac{\ch(R\pi_*(F\otimes G^\vee))}
+         {\sqrt{\ch(R\pi_*(G\otimes G^\vee))}} .
+\]
+\Bi{In the first case slope stability and Gieseker semistability coincide by parity. In the second case the twisted category has no sheaf of rank one. In particular both spaces are projective with the trace-free obstruction theory \cite[Proposition~2.7 and Theorem~2.10]{JK}, \cite[Proposition~4.1]{BGJK}. Put}
+{第一种情形由奇偶性知斜率稳定与 Gieseker 半稳定等价。第二种情形的扭曲范畴中没有秩一层。两种模空间均为射影概形，带有无迹障碍理论 \cite[命题~2.7 及定理~2.10]{JK}，\cite[命题~4.1]{BGJK}。令}
+\[
+    \kappa_N=N-\frac{\xi^2}{4},\qquad
+    v_N=4\kappa_N-3h=\dim^{\vir} M_N .
+\]
+\Bi{Let $U_N$ be the determinant-normalized universal sheaf specified below. Its rational Chern classes live on $M_N\times S$. For the projections $p,q$ to the two factors set}
+{用 $U_N$ 表示下文给出的行列式归一化万有层。其有理陈类定义在 $M_N\times S$ 上。记两个投影为 $p,q$，令}
+\begin{equation}\label{hec:mu}
+    \mu_N(\beta)=p_*\bigl(c_2(U_N)\,q^*\beta\bigr),
+    \qquad \beta\in H^*(S,\Q).
+\end{equation}
+\Bi{The slant uses the Poincaré dual of $\beta$. In particular $\mu_N(1)=\kappa_N$. All integrals use rational cohomology paired with the cycle class of the indicated virtual cycle. We count degrees in complex codimension.}
+{取斜积时使用的是 $\beta$ 的 Poincaré 对偶，特别地 $\mu_N(1)=\kappa_N$。积分均用有理上同调与所示虚循环的同调类配对。次数按复余维计算。}
+
+\begin{lemma}\label{hec:recursion}
+\Bi{For $v_N\geq 0$, the virtual Euler number $\evir(M_N)$ is a finite linear combination of the Donaldson numbers}
+{当 $v_N\geq 0$ 时，虚 Euler 数 $\evir(M_N)$ 是下列 Donaldson 数的有限线性组合}
+\[
+    \int_{[M_m]^{\vir}}\mu_m(\mathrm{pt})^b
+    \prod_{j=1}^{d}\mu_m(\beta_j),
+    \qquad
+    \beta_j\in H^2(S,\Q),\quad d+2b=v_m ,
+\]
+\Bi{where $m=N-i$ and $0\leq i\leq\lfloor v_N/4\rfloor$. This includes the empty product. The rule is the same in both cases and uses only $v_N,\kappa_N$, the cohomology ring with integration, $K$ and $c_2(T_S)$. It uses the full $H^2(S,\Q)$, including classes outside $\NS(S)_{\Q}$. For $v_N<0$ the Euler number is zero.}
+{其中 $m=N-i$，$0\leq i\leq\lfloor v_N/4\rfloor$，允许空积。两种情形的递降规则相同，只用到 $v_N,\kappa_N$、带积分的上同调环、$K$ 和 $c_2(T_S)$。规则用到整个 $H^2(S,\Q)$，包括 $\NS(S)_{\Q}$ 以外的类。当 $v_N<0$ 时，虚 Euler 数为零。}
+\end{lemma}
+
+\subsection{\Bi{The universal sheaf and its virtual class}{万有层与虚类}}
+
+\Bi{For a uniform description in the ordinary case choose a line bundle $D$ with $c_1(D)=\xi$ and take $Y$ to be the bundle of lines in $\OO_S\oplus D$. The corresponding $Y$-sheaf is $\pi^*E\otimes\OO_Y(1)$ for the ordinary sheaf $E$. This identification preserves the normalized universal classes and virtual cycle by \cite[Proposition~4.10]{BGJK}.}
+{为统一记号，普通情形取线丛 $D$ 使 $c_1(D)=\xi$，令 $Y$ 为 $\OO_S\oplus D$ 的直线子空间丛。普通层 $E$ 对应的 $Y$-层为 $\pi^*E\otimes\OO_Y(1)$。由 \cite[命题~4.10]{BGJK}，此对应保持归一化万有层的陈类和虚循环。}
+
+\Bi{Let $\mathcal{G}\to S$ be the $\mu_2$-gerbe of lifts of the projective frame bundle to $\mathrm{SL}_2$, with tautological rank-two bundle $R$ of determinant one. Over $\mathcal{G}$, the space $Y$ becomes the bundle of lines in $R$. Write $\widetilde{\pi}$ for its projection. The relative Euler sequence identifies the pullback of $G$ with $\widetilde{\pi}^*R\otimes\OO(1)$. A $Y$-sheaf pulls back to $\widetilde{\pi}^*U\otimes\OO(1)$ for a weight-one sheaf $U$ on $\mathcal{G}$. Conversely the two signs cancel in this tensor product, so it descends. In the ordinary case $\mathcal{G}$ is the square-root gerbe of $D$ and $U=E\otimes D^{-1/2}$ using its tautological root.}
+{令 $\mathcal{G}\to S$ 为将射影标架丛提升到 $\mathrm{SL}_2$ 的 $\mu_2$-gerbe，$R$ 为其行列式平凡的秩二万有丛。在 $\mathcal{G}$ 上，$Y$ 变成 $R$ 的直线子空间丛，记其投影为 $\widetilde{\pi}$。由相对 Euler 列，$G$ 的拉回为 $\widetilde{\pi}^*R\otimes\OO(1)$。每个 $Y$-层的拉回形如 $\widetilde{\pi}^*U\otimes\OO(1)$，其中 $U$ 是 $\mathcal{G}$ 上权一的层。反过来，该张量积的两个符号相消，故可下降。普通情形的 $\mathcal{G}$ 是 $D$ 的平方根 gerbe，此时用万有平方根得到 $U=E\otimes D^{-1/2}$。}
+
+\Bi{Rational cohomology on a finite gerbe is identified by pullback with that on its base. The two factors $\OO(1)$ cancel in the definition of $\ch_G^\xi$, and $\ch(R^\vee)=\ch(R)$ since $\det R=\OO$. Hence in families}
+{有限 gerbe 的有理上同调经拉回与底空间的有理上同调等同。在 $\ch_G^\xi$ 的定义中两个 $\OO(1)$ 因子相消，且 $\det R=\OO$ 给出 $\ch(R^\vee)=\ch(R)$。故在族上有}
+\[
+    e^{-\xi/2}\ch_G^\xi(F)
+    =\ch(U)\,\frac{\ch(R^\vee)}
+      {\sqrt{\ch(\End R)}}
+    =\ch(U).
+\]
+\Bi{The root has constant term two. On each surface fiber this character is $(2,0,-\kappa_N)$. The line $\det U$ descends to $S$ by weight zero and is trivial there since $H^2(S,\Z)$ is torsion free and $\Pic^0(S)=0$. Equivalently, $\det F\simeq\det G=\omega_{Y/S}^{-1}$.}
+{平方根的常数项为二。该陈特征在每个曲面纤维上为 $(2,0,-\kappa_N)$。线丛 $\det U$ 权为零，故下降到 $S$。因 $H^2(S,\Z)$ 无挠且 $\Pic^0(S)=0$，下降所得线丛平凡。等价地，$\det F\simeq\det G=\omega_{Y/S}^{-1}$。}
+
+\Bi{Choose an isomorphism $\det U\simeq\OO$, equivalently $\det F\simeq\det G$. These choices give the oriented stack $\mathcal{M}_N\to M_N$. Indeed a universal family exists étale locally, and the determinant discrepancy in a family comes from the base since the Picard scheme of $S$ is discrete. Isomorphisms respecting the choice are locally obtained by extracting a square root of a scalar. Thus $\mathcal{M}_N$ is a $\mu_2$-gerbe. We now have an actual universal $U_N$ on $\mathcal{M}_N\times\mathcal{G}$, with $c_1(U_N)=0$. Its derived tensor square has weight zero on both gerbes, recovering the normalization of \cite[Remark~4.7]{BGJK}.}
+{选择同构 $\det U\simeq\OO$，等价于选择 $\det F\simeq\det G$。这给出定向栈 $\mathcal{M}_N\to M_N$。事实上，万有族平展局部存在，且因 $S$ 的 Picard 概形离散，族的行列式与指定行列式之差来自基底。对标量开平方即可在局部将层的同构调整为保持定向的同构。因此 $\mathcal{M}_N$ 是 $\mu_2$-gerbe。现在 $\mathcal{M}_N\times\mathcal{G}$ 上有实际的万有层 $U_N$，且 $c_1(U_N)=0$。其导出张量平方在两个 gerbe 上的权均为零，与 \cite[注~4.7]{BGJK} 的归一化一致。}
+
+\Bi{In the derived moduli stack of perfect complexes on $Y$ take the derived fiber of the determinant map over $\det G$ in the derived Picard stack. Restrict to the open of the indicated stable $Y$-sheaves, obtaining $\mathbf{M}_N$ with truncation $\mathcal{M}_N$ \cite[\S 2.1]{JK}, \cite[Remark~4.2]{BGJK}. Here the determinant isomorphism is part of the fiber. The description by $U$ works over derived test schemes as well. Indeed on the projective bundle over $\mathcal{G}$ the inverse functor is $R\widetilde{\pi}_*(-\otimes\OO(-1))$. The evaluation map is an equivalence on geometric fibers, hence on the perfect family by base change and derived Nakayama. The identity $R\widetilde{\pi}_*\OO=\OO$ identifies derived Hom complexes and traces. It also identifies determinant trivializations by full faithfulness of pullback.}
+{在 $Y$ 上完美复形的导出模栈中，取行列式映射在导出 Picard 栈的点 $\det G$ 处的导出纤维，再限制到上述稳定 $Y$-层的开子栈，得到截断为 $\mathcal{M}_N$ 的 $\mathbf{M}_N$ \cite[第~2.1 节]{JK}，\cite[注~4.2]{BGJK}。这里行列式同构是纤维数据的一部分。用 $U$ 描述的方法对导出检验概形仍然成立。事实上，在 $\mathcal{G}$ 上的射影丛上，逆函子为 $R\widetilde{\pi}_*(-\otimes\OO(-1))$。求值映射在几何纤维上为等价，故由换基和导出 Nakayama 引理，在整个完美族上也是等价。恒等式 $R\widetilde{\pi}_*\OO=\OO$ 给出导出 Hom 复形及迹的对应，且因拉回全忠实，也给出行列式平凡化的对应。}
+
+\Bi{Let $\mathcal{F}$ be the universal $Y$-sheaf and $\rho$ the projection to $\mathcal{M}_N$. The tangent triangle of the derived fiber restricts to}
+{记 $\mathcal{F}$ 为泛 $Y$-层，$\rho$ 为到 $\mathcal{M}_N$ 的投影。导出纤维的切三角限制为}
+\[
+    T_{\mathbf{M}_N}|_{\mathcal{M}_N}
+    \longrightarrow \mathbf{R}\mathcal{H}\mathit{om}_{\rho}(\mathcal{F},\mathcal{F})[1]
+    \longrightarrow R\Gamma(Y,\OO_Y)[1]\otimes\OO_{\mathcal{M}_N}.
+\]
+\Bi{The last arrow on each fiber is the shifted trace \cite[Propositions~3.2 and~5.2]{STV}. Scalar endomorphisms split it after division by two. Simplicity and the surface Ext range give tangent amplitude $[0,1]$. Thus $\mathbf{M}_N$ is quasi-smooth and induces a perfect obstruction theory on $\mathcal{M}_N$ \cite[Corollary~1.3]{STV}. Both terms on the right have trivial inertia. The same holds for the first term and its dual since the weight decomposition is exact. The cotangent complex on the truncation pulls back from $M_N$ because the band is finite étale. Therefore the obstruction theory, including its map, descends to $M_N$.}
+{末箭头在各纤维上是平移后的迹 \cite[命题~3.2、5.2]{STV}，将标量自同态映射除以二就得到分裂。由单纯性和曲面上的 Ext 范围，切复形振幅在 $[0,1]$ 中。因此 $\mathbf{M}_N$ 拟光滑，并在 $\mathcal{M}_N$ 上诱导完美障碍理论 \cite[推论~1.3]{STV}。惯性群在右边两项上的作用均平凡。由权分解的正合性，首项及其对偶也是如此。由于带群有限平展，截断上的余切复形从 $M_N$ 拉回。因此障碍理论连同其态射一起下降到 $M_N$。}
+
+\Bi{Projection to weight zero is an exact left inverse to pullback. The triangle therefore gives the same virtual tangent class in $K^0(M_N)$ as the trace-free theory of \cite[Proposition~2.7]{JK}. On this projective scheme both theories admit global two-term vector bundle presentations. Their virtual cycles agree by \cite[Theorem~4.6]{Siebert}. Formation of the intrinsic normal cone commutes with the flat gerbe pullback, so the derived virtual cycle on $\mathcal{M}_N$ is the pullback of $[M_N]^{\vir}$.}
+{投影到权零部分是拉回的正合左逆。由该三角，下降所得虚切类在 $K^0(M_N)$ 中等于 \cite[命题~2.7]{JK} 的无迹理论的虚切类。此射影概形上的两种理论均有整体两项向量丛表示，故由 \cite[定理~4.6]{Siebert}，二者的虚循环相等。内在法锥的构造与平坦的 gerbe 拉回相容，因此 $\mathcal{M}_N$ 上导出结构所给的虚循环就是 $[M_N]^{\vir}$ 的拉回。}
+
+\subsection{\Bi{One derived correspondence}{同一个导出对应}}
+
+\Bi{Mark a point with a lift $\widetilde{x}\colon T\to\mathcal{G}$ over its coarse point $x\colon T\to S$. Let $i_x$ be the closed immersion of the inverse image of the graph of $x$ in $T\times\mathcal{G}$. Its source is $T\times B\mu_2$ via $\widetilde{x}$. For a line $L$ on $T$ define $Q_x(L)=i_{x*}(L\otimes\varepsilon)$, where $\varepsilon$ is the sign line on $B\mu_2$. The point modification is the derived stack of exact triangles}
+{标记一个点 $x\colon T\to S$ 及其提升 $\widetilde{x}\colon T\to\mathcal{G}$。用 $i_x$ 表示 $x$ 的图在 $T\times\mathcal{G}$ 中的逆像的闭浸入。借助 $\widetilde{x}$，其源等同于 $T\times B\mu_2$。对 $T$ 上的线丛 $L$，令 $Q_x(L)=i_{x*}(L\otimes\varepsilon)$，其中 $\varepsilon$ 为 $B\mu_2$ 上的符号线丛。点修改由下列正合三角的导出栈给出}
+\begin{equation}\label{hec:triangle}
+    U_N\longrightarrow U_{N-1}\longrightarrow Q_x(L)
+          \longrightarrow U_N[1].
+\end{equation}
+\Bi{Here and below universal objects are pulled back along the indicated maps. Impose the stable sheaf conditions on the geometric fibers and choose one determinant trivialization. Indeed the universal quotient on the product of the two surface gerbes and the line stack has a canonical determinant trivialization off the inverse image of the coarse diagonal. This extends uniquely across that codimension-two locus by smoothness, as one sees on smooth charts. Pull it back to every derived test family. Additivity of the determinant on exact triangles \cite[\S 3.1]{STV} then identifies the spaces of trivializations on the two sheaves.}
+{此处及下文均沿相应的映射拉回泛对象。在几何纤维上要求两端的层满足上述稳定条件，并选择一次行列式平凡化。事实上，在两个曲面 gerbe 与线丛栈的乘积上，泛商层在粗对角线逆像之外有典范的行列式平凡化。取光滑图可见，由光滑性，该平凡化唯一延拓过这一余维二的子空间。将它拉回到每个导出检验族，由行列式对正合三角的可加性 \cite[第~3.1 节]{STV}，两个层的平凡化空间便等同。}
+
+\Bi{On a geometric fiber a nonzero map to $Q_x(L)$ is surjective with torsion-free kernel. In the other direction a nonsplit extension has torsion-free middle term, since any torsion subsheaf would inject into the simple quotient and split the extension. In the ordinary case a destabilizing subsheaf of the larger sheaf intersects the smaller in a subsheaf of the same rank and first Chern class. The converse follows by inclusion. In the twisted case a rank-one subsheaf is impossible. Thus both constructions preserve the required stability at every charge.}
+{在几何纤维上，到 $Q_x(L)$ 的非零映射为满射，核无挠。反过来，非分裂扩张的中项无挠，因为非零挠子层会嵌入单商层，从而使扩张分裂。普通情形中，大层的破坏稳定性的子层与小层相交，所得子层的秩和第一陈类不变。反向直接由包含关系得出。扭曲情形没有秩一子层。因此两个构造在每个电荷上都保持所需的稳定性。}
+
+\Bi{Write $\mathbf{B}_m=\mathbf{M}_m\times\mathcal{G}$ and $B_m=\mathcal{M}_m\times\mathcal{G}$. Put $V_m=\mathbf{L}\widetilde{x}^* U_m$ for the derived restriction at the varying point and $\omega_x=x^*\omega_S$. On $\mathbf{B}_{N-1}$ the quotient map is given by $V_{N-1}\to L$. On $\mathbf{B}_N$ the connecting map is computed by regular immersion duality. The normal bundle of $i_x$ is pulled back from $x^*T_S$, so relative to $T$}
+{记 $\mathbf{B}_m=\mathbf{M}_m\times\mathcal{G}$，$B_m=\mathcal{M}_m\times\mathcal{G}$。令 $V_m=\mathbf{L}\widetilde{x}^* U_m$ 为在动点处的导出限制，$\omega_x=x^*\omega_S$。在 $\mathbf{B}_{N-1}$ 上，商映射由 $V_{N-1}\to L$ 给出。在 $\mathbf{B}_N$ 上，用正则浸入对偶计算连接映射。由于 $i_x$ 的法丛由 $x^*T_S$ 拉回，相对于 $T$ 有}
+\[
+    \mathbf{R}\mathcal{H}\mathit{om}_T(Q_x(L),U_N)[1]
+        \simeq L^\vee\otimes V_N\otimes\omega_x^{-1}[-1].
+\]
+\Bi{In both adjunctions the sign lines cancel before taking invariants on $B\mu_2$. Dualizing the source and target of the resulting map gives a natural equivalence of mapping spaces}
+{两次伴随中符号线丛都在取 $B\mu_2$ 的不变量之前相消。将所得映射的源与靶对偶化，得到映射空间的自然等价}
+\[
+    \operatorname{Map}_{T\times\mathcal{G}}\bigl(Q_x(L),U_N[1]\bigr)
+      \simeq\operatorname{Map}_T\bigl(V_N^\vee[1]\otimes\omega_x,L^\vee\bigr).
+\]
+\Bi{Taking the fiber of the quotient or of the connecting map recovers the missing vertex functorially on derived tests. The nonzero condition on each geometric fiber is precisely surjectivity on degree-zero cohomology of the corresponding line quotient. Thus the same derived stack $\mathbf{H}$ has the two presentations}
+{在导出检验族上，取商映射或连接映射的纤维都函子性地恢复缺少的顶点。几何纤维上的非零条件恰好是相应的线商映射在零次上同调上为满射。由此，同一导出栈 $\mathbf{H}$ 有两个表示}
+\[
+    \mathbf{P}_{\mathbf{B}_{N-1}}(V_{N-1})
+       \simeq\mathbf{H}\simeq
+    \mathbf{P}_{\mathbf{B}_N}\bigl(V_N^\vee[1]\otimes\omega_x\bigr),
+\]
+\Bi{where $\mathbf{P}$ parametrizes derived line quotients, here $L$ and $L^\vee$, respectively. This is the one-step construction of \cite[Proposition~8.7]{Jiang} with the weight and determinant conditions just verified.}
+{其中 $\mathbf{P}$ 参数化导出线商，这里依次为 $L$ 与 $L^\vee$。这就是 \cite[命题~8.7]{Jiang} 的单步构造，附加了以上验证的权与行列式条件。}
+
+\subsection{\Bi{Compatibility and pushforward}{相容性与推前}}
+
+\Bi{The complexes $V_m$ have Tor amplitude in $[-1,0]$ by the fiber criterion, since a torsion-free sheaf on a smooth surface has projective dimension at most one. On $B_m$ choose a resolution $[A_m\to W_m]$ in these degrees. For existence, use $R$ as a weight-one generator. Apply relative Serre generation to $U_m\otimes R^\vee$ descended to $\mathcal{M}_m\times S$, then tensor the resulting evaluation with $R$ and contract. This gives a vector bundle surjecting onto $U_m$. Its kernel is flat over $\mathcal{M}_m$ and locally free on each surface fiber, hence locally free.}
+{由纤维判据，复形 $V_m$ 的 Tor 振幅在 $[-1,0]$ 中，因为光滑曲面上的无挠层的射影维数至多为一。在 $B_m$ 上取相应次数的解消 $[A_m\to W_m]$。为说明其存在，用 $R$ 作权一生成元。将 $U_m\otimes R^\vee$ 下降到 $\mathcal{M}_m\times S$，应用相对 Serre 生成定理，再把所得求值映射与 $R$ 张量并缩并，便得到向量丛到 $U_m$ 的满射。核在 $\mathcal{M}_m$ 上平坦，且在每个曲面纤维上局部自由，故局部自由。}
+
+\Bi{Both projections are proper and quasi-smooth by \cite[Theorem~5.6]{Jiang}. Their relative virtual dimensions over $\mathbf{B}_{N-1},\mathbf{B}_N$ are $1,-3$, respectively. Thus $\mathbf{H}$ is quasi-smooth of virtual dimension $v_{N-1}+3=v_N-1$. Denote its truncation by $\mathcal{H}$ and the projections by $p_m\colon\mathcal{H}\to B_m$ for $m=N-1,N$. Restrict the cotangent triangle to $\mathcal{H}$ to obtain}
+{由 \cite[定理~5.6]{Jiang}，两个投影均固有且拟光滑，在 $\mathbf{B}_{N-1},\mathbf{B}_N$ 上的相对虚维数依次为 $1,-3$。因此 $\mathbf{H}$ 拟光滑，虚维数为 $v_{N-1}+3=v_N-1$。记其截断为 $\mathcal{H}$，投影记为 $p_m\colon\mathcal{H}\to B_m$，其中 $m=N-1,N$。将余切三角限制到 $\mathcal{H}$ 得}
+\[
+    \mathbf{L}p_m^*(\mathbb{L}_{\mathbf{B}_m}|_{B_m})
+     \longrightarrow \mathbb{L}_{\mathbf{H}}|_{\mathcal{H}}
+     \longrightarrow \mathbb{L}_{\mathbf{H}/\mathbf{B}_m}|_{\mathcal{H}}
+     \xrightarrow{+1}.
+\]
+\Bi{Its natural map to the cotangent triangle of $p_m$ gives a compatible triple of obstruction theories. The stacks admit quotient stratifications. Indeed $\mathcal{G}$ has the faithful bundle $R$, and on $\mathcal{M}_m$ the bundle of sections of a sufficiently positive twist of the universal $Y$-sheaf has faithful scalar action. The projections of $\mathcal{H}$ are representable. Consequently virtual pullback gives, for both $m$,}
+{该三角到 $p_m$ 的余切三角的自然态射给出相容的障碍理论三元组。这里各栈均有商栈分层。事实上，$\mathcal{G}$ 有忠实丛 $R$，而 $\mathcal{M}_m$ 上泛 $Y$-层充分正扭转后的截面丛带有忠实的标量作用。$\mathcal{H}$ 的投影可表。因此对两个 $m$，虚拉回都给出}
+\begin{equation}\label{hec:compatible}
+    [\mathcal{H}]^{\vir}=p_m^![B_m]^{\vir},
+    \qquad
+    [B_m]^{\vir}=[\mathcal{M}_m]^{\vir}\times[\mathcal{G}]
+\end{equation}
+\Bi{by \cite[Proposition~1.5]{STV} and \cite[Definition~4.5 and Corollary~4.9]{Man}. In particular the absolute theory on the left comes from a single derived stack.}
+{见 \cite[命题~1.5]{STV} 及 \cite[定义~4.5 及推论~4.9]{Man}。特别地，左边的绝对障碍理论来自同一导出栈。}
+
+\Bi{Derived base change along $B_m\to\mathbf{B}_m$ leaves the truncation $\mathcal{H}$ unchanged. The base change isomorphism for the relative cotangent complex respects the map to $\mathbb{L}_{\mathcal{H}/B_m}$, so this operation preserves the relative obstruction theory. After this change the two presentations are derived zero loci \cite[Proposition~4.33]{Jiang}. They are cut out by the following maps on the indicated projective bundles, with tautological quotient $L$ and tautological subline $J$, respectively.}
+{沿 $B_m\to\mathbf{B}_m$ 作导出换基，截断仍为 $\mathcal{H}$。相对余切复形的换基同构与到 $\mathbb{L}_{\mathcal{H}/B_m}$ 的映射相容，因此相对障碍理论保持不变。换基后两个表示均为导出零点概形 \cite[命题~4.33]{Jiang}，分别由下列射影丛上的映射截出，其中 $L$ 为万有商线丛，$J$ 为万有子线丛。}
+\[
+\begin{array}{ccl}
+    B_{N-1} & \Pj_{\mathrm{quot}}(W_{N-1})
+        & A_{N-1}\longrightarrow W_{N-1}\longrightarrow L,\\
+    B_N & \Pj_{\mathrm{lines}}(A_N)
+        & J\longrightarrow A_N\longrightarrow W_N .
+\end{array}
+\]
+\Bi{In the second row the quotient $A_N^\vee\otimes\omega_x\to L^\vee$ gives $J=L\otimes\omega_x$ on $\mathcal{H}$. Put}
+{第二行中的商 $A_N^\vee\otimes\omega_x\to L^\vee$ 给出 $\mathcal{H}$ 上的等式 $J=L\otimes\omega_x$。令}
+\[
+    \ell=c_1(L),\qquad K_x=x^*K,\qquad
+    \lambda=c_1(J^\vee)=-\ell-K_x.
+\]
+\Bi{By virtual functoriality \cite[Theorem~4.8]{Man}, each relative pullback in \eqref{hec:compatible} is smooth pullback to the projective bundle followed by refined zero-section pullback. Pushing back to the bundle multiplies by the top Chern class of the bundle of equations. No transversality of the classical section is required.}
+{由虚拉回的函子性 \cite[定理~4.8]{Man}，\eqref{hec:compatible} 中每个相对拉回都是先光滑拉回到射影丛，再作零截面的精细拉回。推回射影丛即乘上方程所在向量丛的顶陈类，无须经典截面横截。}
+
+\Bi{Write $c_s(V)=\sum_{i\geq 0}c_i(V)s^i$, taking coefficients of negative powers to be zero. For $j,d\geq 0$ the resulting identities are}
+{记 $c_s(V)=\sum_{i\geq 0}c_i(V)s^i$，规定负次幂的系数为零。对 $j,d\geq 0$ 得到}
+\begin{equation}\label{hec:push}
+\begin{aligned}
+    (p_N)_*\bigl(\lambda^j\cap[\mathcal{H}]^{\vir}\bigr)
+      &=c_{3+j}(V_N)\cap[B_N]^{\vir},\\
+    (p_{N-1})_*\bigl(\ell^d\cap[\mathcal{H}]^{\vir}\bigr)
+      &=\left([s^{d-1}]\,c_s(V_{N-1}^\vee)^{-1}\right)
+          \cap[B_{N-1}]^{\vir}.
+\end{aligned}
+\end{equation}
+\Bi{Indeed write $a_m=\rk A_m$ and $b_m=\rk W_m=a_m+2$. For the first identity push $\lambda^j c_{b_N}(W_N\otimes J^\vee)$ along the bundle of lines in $A_N$. The projective bundle formula sends $\lambda^{a_N-1+i}$ to $[s^i]c_s(A_N)^{-1}$. Hence the result is $[s^{3+j}]c_s(W_N)/c_s(A_N)$. For the second, push $\ell^d c_{a_{N-1}}(A_{N-1}^\vee\otimes L)$ along the bundle of lines in $W_{N-1}^\vee$. This gives $[s^{d-1}]c_s(A_{N-1}^\vee)/c_s(W_{N-1}^\vee)$.}
+{事实上，记 $a_m=\rk A_m$，$b_m=\rk W_m=a_m+2$。第一式将 $\lambda^j c_{b_N}(W_N\otimes J^\vee)$ 沿 $A_N$ 的直线子空间丛推前。由射影丛公式，$\lambda^{a_N-1+i}$ 推为 $[s^i]c_s(A_N)^{-1}$，故结果是 $[s^{3+j}]c_s(W_N)/c_s(A_N)$。第二式将 $\ell^d c_{a_{N-1}}(A_{N-1}^\vee\otimes L)$ 沿 $W_{N-1}^\vee$ 的直线子空间丛推前，得到 $[s^{d-1}]c_s(A_{N-1}^\vee)/c_s(W_{N-1}^\vee)$。}
+
+\Bi{Each $B_m$ has degree $1/4$ over $M_m\times S$, one factor $1/2$ for the determinant orientation and one for the marked lift. Both groups act by scalars on the resolution and hence trivially on the projectivizations. The line in the triangle has no further automorphism fixing its nonzero map. Thus to use \eqref{hec:push} with coarse integrals we multiply the two stack integrals by the same factor four. Additional surface variables are ordinary copies of $S$.}
+{每个 $B_m$ 在 $M_m\times S$ 上的次数为 $1/4$，行列式定向和标记点提升各给出 $1/2$。两个群在解消上都按标量作用，故在射影化上作用平凡。三角中的线丛没有额外的保持非零映射的自同构。因此将 \eqref{hec:push} 用于粗空间积分时，两侧的栈积分同乘四。其余曲面变量均取普通的 $S$。}
+
+\subsection{\Bi{The recursive integral}{积分递降}}
+
+\begin{proof}[\Bi{Proof of Lemma~\ref{hec:recursion}}{引理~\ref{hec:recursion} 的证明}]
+\Bi{Start with $T=T_{M_N}^{\vir}$. The endomorphism complex has weight zero and descends to the ordinary product. Grothendieck--Riemann--Roch on the projection $p$ gives}
+{从 $T=T_{M_N}^{\vir}$ 出发。自同态复形的权为零，故下降到普通乘积。在投影 $p$ 上应用 Grothendieck--Riemann--Roch 公式得}
+\begin{equation}\label{hec:grr}
+\begin{aligned}
+    \ch(T)&=p_*\bigl((1-\ch(U_N^\vee)\ch(U_N))\,q^*\td(T_S)\bigr),\\
+    c_s(T)&=\exp\left(\sum_{j\geq1}(-1)^{j-1}(j-1)!\,\ch_j(T)s^j\right).
+\end{aligned}
+\end{equation}
+\Bi{The $1$ removes the trace after the shift. For use on a singular $M_N$, represent its virtual cycle by a rational sum of integral subvarieties and resolve each of these. Since $p$ is flat, derived pushforward of the perfect complex commutes with this base change. Ordinary Riemann--Roch on each smooth product therefore gives the displayed identity in all the required pairings.}
+{平移后去掉迹，便有第一式中的 $1$。若 $M_N$ 奇异，将其虚循环表示为整子簇的有理线性组合，再逐一解消。由于 $p$ 平坦，完美复形的导出推前与此换基交换。因此，在各个光滑乘积上应用普通的 Riemann--Roch 公式，即可验证上述等式对所需的配对成立。}
+
+\Bi{Extract $[s^{v_N}]$ in the second line and integrate over $[M_N]^{\vir}$. By the projection formula each product of surface pushforwards becomes an integral over $[M_N]^{\vir}\times[S^l]$ with one variable per factor. Use Newton identities to express each character in the Chern classes of $U_N$. A perfect complex of rank two may have nonzero Chern classes of higher index on the torsion-free boundary.}
+{在第二式取 $[s^{v_N}]$ 并在 $[M_N]^{\vir}$ 上积分。由投影公式，曲面推前类的每个乘积都变成 $[M_N]^{\vir}\times[S^l]$ 上的积分，每个因子配一个曲面变量。用 Newton 恒等式将各陈特征写成 $U_N$ 的陈类。秩二完美复形在无挠层模空间的边界上可以有非零的高阶陈类。}
+
+\Bi{If a monomial contains $c_{3+j}(U_N|_x)$, use the first line of \eqref{hec:push} at that variable. On $\mathcal{H}$ replace this factor by $(-\ell-K_x)^j$. For every remaining occurrence at a surface variable $y$, use \eqref{hec:triangle} in the form}
+{若单项式含有 $c_{3+j}(U_N|_x)$，在该变量上用 \eqref{hec:push} 第一式。到 $\mathcal{H}$ 上后，将这个因子替换为 $(-\ell-K_x)^j$。对其余各处的曲面变量 $y$，使用 \eqref{hec:triangle} 给出的关系}
+\begin{equation}\label{hec:graph}
+    \ch(U_N|_y)=\ch(U_{N-1}|_y)
+        -[\Delta_{xy}]\,e^\ell\,\td(T_S|_x)^{-1}.
+\end{equation}
+\Bi{Here restrictions are derived and $[\Delta_{xy}]$ is pulled back from the ordinary diagonal of $S$. To see why ordinary Riemann--Roch suffices, on $\mathcal{G}_x\times\mathcal{G}_y$ tensor $Q_x(\OO)$ with $R_y^\vee$. On the inverse image of the diagonal, $R_y^\vee=R_x^\vee\otimes\varepsilon$ under the splitting given by the first lift. Hence}
+{这里均取导出限制，$[\Delta_{xy}]$ 由 $S$ 的普通对角线类拉回。为说明只需普通的 Riemann--Roch 公式，在 $\mathcal{G}_x\times\mathcal{G}_y$ 上将 $Q_x(\OO)$ 与 $R_y^\vee$ 张量。在对角线的逆像上，借助第一个提升给出的分裂，有 $R_y^\vee=R_x^\vee\otimes\varepsilon$。故}
+\[
+    Q_x(\OO)\otimes R_y^\vee
+    \simeq \OO_{\Delta_{xy}}\otimes R_x^\vee,
+\]
+\Bi{where the structure sheaf is pulled back from $S\times S$. Apply the ordinary diagonal formula and cancel $\ch(R_y^\vee)$, invertible and equal to $\ch(R_x^\vee)$ along the diagonal. The quotient is flat over the marked parameter, so we can pull back to the correspondence and tensor by $L$. In particular $\ch_2(Q_x(L))=\mathrm{pt}$ on a surface fiber, as required by the charge labels. At $y=x$ self-intersection gives $[\Delta_{xx}]=c_2(T_S|_x)$ and the correction subtracted is $e^\ell c_2(T_S|_x)$.}
+{其中结构层由 $S\times S$ 拉回。应用普通的对角线公式，再约去可逆因子 $\ch(R_y^\vee)$，因为它沿对角线等于 $\ch(R_x^\vee)$。商层在标记参数上平坦，故可拉回到对应上，再与 $L$ 张量。特别地，在曲面纤维上 $\ch_2(Q_x(L))=\mathrm{pt}$，与电荷标号一致。当 $y=x$ 时，自交公式给出 $[\Delta_{xx}]=c_2(T_S|_x)$，所减的修正项为 $e^\ell c_2(T_S|_x)$。}
+
+\Bi{For example, taking the second Chern class, multiplying by $\beta_y$ and integrating over $y$ gives on $\mathcal{H}$}
+{例如，取第二陈类，乘以 $\beta_y$ 并对 $y$ 积分，在 $\mathcal{H}$ 上得到}
+\[
+    p_N^*\mu_N(\beta)=p_{N-1}^*\mu_{N-1}(\beta)+x^*\beta .
+\]
+\Bi{Expand in $\ell$ and use the second line of \eqref{hec:push}. Convert the resulting characters and inverse Chern series back to Chern classes, retaining only the finite degrees needed for the integral. Each such step decreases $N$ by one and $v_N$ by four. A negative-dimensional moduli cycle vanishes even after taking a product with free surface factors. This proves the asserted bound on the recursion.}
+{按 $\ell$ 展开后用 \eqref{hec:push} 第二式。将所得陈特征和陈级数的倒数重新写成陈类，只保留积分所需的有限次数。每步使 $N$ 减一，$v_N$ 减四。负虚维数的模空间虚循环为零，与自由的曲面因子相乘后仍为零。这就证明了所述递降步数上界。}
+
+\Bi{Once a monomial at label $m$ has no index above two, its reduction stops. Since $c_1(U_m)=0$, only $c_2$ matters. Let $(\gamma_i),(\gamma^i)$ be dual bases of $H^2(S,\Q)$ under intersection. There is no odd cohomology on $S$, so Künneth decomposition gives}
+{当电荷标号 $m$ 处的一个单项式不再含有大于二的指标时，它的递降便停止。由于 $c_1(U_m)=0$，只需考虑 $c_2$。取 $H^2(S,\Q)$ 关于交配对的对偶基 $(\gamma_i),(\gamma^i)$。因 $S$ 无奇次上同调，Künneth 分解给出}
+\[
+    c_2(U_m)=\mu_m(\mathrm{pt})\otimes 1
+        +\sum_i\mu_m(\gamma_i)\otimes\gamma^i
+        +\kappa_m\,1\otimes\mathrm{pt}.
+\]
+\Bi{Integrating out all surface variables leaves precisely the stated types of products. Each summand contains one virtual integral at one charge, so the reduction is linear in the Donaldson numbers.}
+{对所有曲面变量积分后，只剩引理所列类型的乘积。每一项只含某个电荷上的单个虚积分，故递降对 Donaldson 数是线性的。}
+\end{proof}
+
+\begin{remark}
+\Bi{For a fixed point $x_0$ put $u_{i,m}=c_i(U_m|_{x_0})$ and $C_m(s)=\sum_{i\geq0}u_{i,m}s^i$. Let $P_m$ be a fixed polynomial evaluated in the $u_{i,m}$ and in $\mu_m(\beta)$ with $\deg\beta>0$. For $i\geq3$ we have}
+{固定一点 $x_0$，记 $u_{i,m}=c_i(U_m|_{x_0})$ 及 $C_m(s)=\sum_{i\geq0}u_{i,m}s^i$。以 $u_{i,m}$ 和 $\deg\beta>0$ 的 $\mu_m(\beta)$ 为变量，对同一多项式求值得 $P_m$。对 $i\geq3$ 有}
+\begin{equation}\label{hec:fixed}
+    \int_{[M_N]^{\vir}} u_{i,N}P_N
+    =-\int_{[M_{N-1}]^{\vir}}
+         \left([s^{i-4}]\,C_{N-1}(s)^{-1}\right)P_{N-1}.
+\end{equation}
+\Bi{Indeed insert $\mathrm{pt}$ at the moving mark. Then $K_x$ and the self-intersection correction vanish, and every positive-degree $\beta$ restricts to zero there. Thus $P_N$ becomes $P_{N-1}$. The two signs come from $(-\ell)^{i-3}$ and coefficient extraction in $C_{N-1}(-s)^{-1}$. In particular $i=3$ gives zero, and $i=4$ gives the factor $-1$. This is an identity of integrals.}
+{事实上，在动点处插入 $\mathrm{pt}$ 后，$K_x$ 与自交修正项都消失，正次数的 $\beta$ 在该点的限制也为零。因此 $P_N$ 变为 $P_{N-1}$。符号分别来自 $(-\ell)^{i-3}$ 和在 $C_{N-1}(-s)^{-1}$ 中取系数。特别地，$i=3$ 时为零，$i=4$ 时因子为 $-1$。这是积分之间的恒等式。}
+\end{remark}

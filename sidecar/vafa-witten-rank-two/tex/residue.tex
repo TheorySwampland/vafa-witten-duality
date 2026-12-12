@@ -1,0 +1,135 @@
+\section{\Bi{Turning the residue into a Laurent coefficient}{把留数化为 Laurent 系数}}\label{res:section}
+
+\subsection{\Bi{The chamber and the universal integrals}{腔室与通用积分}}
+
+\Bi{We need the following sufficient conditions for the full sum in \eqref{pair:residue}.}
+{为在 \eqref{pair:residue} 中对全部基本类求和，采用以下充分条件。}
+\begin{equation}\label{res:chamber}
+    N<2h+p,\qquad cH>2KH,\qquad
+    cH>2\max_{\SW(a)\ne 0}aH .
+\end{equation}
+\Bi{The first is precisely $\chi(E)>0$. The second implies $p_E>p_{K_S}$ by the linear coefficient, and the third puts every basic class on the same strict side of the slope inequality. For a given charge tensor by $\OO_S(jH)$, $j\gg 0$. The new data are}
+{第一项恰为 $\chi(E)>0$。第二项由一次项系数保证 $p_E>p_{K_S}$，第三项使每一个基本类都处在斜率不等式的同一严格侧。固定荷后，取 $j\gg 0$ 并张量乘上 $\OO_S(jH)$。新数据为}
+\begin{equation*}
+    c'=c+2jH,\qquad N'=N+jcH+j^2H^2,\qquad
+    \chi(E')=\chi(E)+j(c-K)H+j^2H^2 .
+\end{equation*}
+\Bi{The reduced Hilbert polynomial is translated in its variable. Hence this tensor operation preserves stability and takes pairs to pairs on replacing the section twist $\nu$ by $\nu-j$. It preserves trace-free endomorphisms, the relative section bundle, $v$ and every $(-1)^{ac}$. Thus it suffices to compute under \eqref{res:chamber}. The twist can depend on $N$. In the reverse direction, any test surface already satisfying \eqref{res:chamber} is usable with just $\chi(E)\geq 1$. This last threshold will determine a degree bound.}
+{约化 Hilbert 多项式的变量只作平移，故此操作保持稳定性。把截面扭转 $\nu$ 改为 $\nu-j$ 就得到对之间的对应。无迹自同态、相对截面丛、$v$ 及所有 $(-1)^{ac}$ 均不变。因此只需在 \eqref{res:chamber} 下计算，扭转可依赖 $N$。反过来，在已满足 \eqref{res:chamber} 中两条斜率条件的测试曲面上，只需 $\chi(E)\geq 1$ 即可使用该式。这一阈值将决定次数上界。}
+
+\Bi{For stable sheaf moduli there is a direct starting point, independent of the two-section argument. Under \eqref{res:chamber} the right hand side of \eqref{pair:residue} computes $\evir(M)$ by \cite[Theorem~2.3 and Remarks~2.4, 2.7]{GK} at refinement parameter $1$. This applies without a global universal sheaf. For arbitrary semistable charges Lemma~\ref{pair:reduction} gives the same starting point for $\mathsf{h}_{c,N}$. In particular all test integrals in \S\ref{cal:section} below use only the stable formula.}
+{在稳定层模空间上，可直接从文献出发，独立于双截面论证。在 \eqref{res:chamber} 下，把 \cite[定理~2.3 及注~2.4、2.7]{GK} 的精细化参数取为 $1$，可知 \eqref{pair:residue} 右边计算的是 $\evir(M)$。这无须全局万有层。对任意半稳定荷，引理~\ref{pair:reduction} 为 $\mathsf{h}_{c,N}$ 给出相同的起点。特别地，下文第~\ref{cal:section} 节的测试积分全部只用稳定情形的公式。}
+
+\Bi{We specify the universal functions to fix their normalization. In the notation of \eqref{pair:residue} put $b=ac$, $t=aK=a^2$, and let $\chi(D)=\chi(\OO_S(D))$. Add the constant virtual representations}
+{为固定归一化，先给出通用函数的定义。沿用 \eqref{pair:residue} 的记号，令 $b=ac$，$t=aK=a^2$，并记 $\chi(D)=\chi(\OO_S(D))$。加入常值虚表示}
+\begin{equation*}
+    \mathcal{V}=\mathcal{A}(\mathcal{U})+h\OO+
+    \chi(c-2a)\mathfrak{s}^2+\chi(2a-c)\mathfrak{s}^{-2}.
+\end{equation*}
+\Bi{For arbitrary $\OO_S(a),\OO_S(c)$ one has the identity of \cite[Definition~3.2 and Proposition~3.3]{GK} at refinement parameter $1$, with an independent length variable $q_0$.}
+{取任意 $\OO_S(a),\OO_S(c)$，以 $q_0$ 为独立的长度变量。把 \cite[定义~3.2 及命题~3.3]{GK} 中的精细化参数取为 $1$，得到}
+\begin{equation}\label{res:seven}
+    \begin{aligned}
+        &\sum_{n_1,n_2\geq 0} q_0^{n_1+n_2}
+        \int_Y
+        \frac{c^{\C^*}(\mathcal{V})\operatorname{Eu}(\Xi_1)
+        \operatorname{Eu}(\Xi_2\otimes\mathfrak{s}^2)}
+        {\operatorname{Eu}(\mathcal{V}-T_Y)}\\
+        &\hspace{2em}=
+        A_1^{a^2}A_2^{ac}A_3^{c^2}A_4^{aK}A_5^{cK}A_6^{K^2}A_7^h,
+        \quad A_i=A_i(s,1,q_0)\in 1+q_0\Q((s))[[q_0]] .
+    \end{aligned}
+\end{equation}
+\Bi{The two fixed diagonal blocks contribute $T_Y-h\OO$ before this adjustment. The remaining moving part $\mathcal{V}-T_Y$ has virtual rank $2(n_1+n_2)$. We use the universal identity for arbitrary line classes when extracting the $A_i$, and use $a^2=t$ only when we return to the basic classes.}
+{修正以前，两个不动对角块贡献 $T_Y-h\OO$。修正后，剩下的移动部分 $\mathcal{V}-T_Y$ 虚秩为 $2(n_1+n_2)$。提取 $A_i$ 时用的是适用于任意线丛类的通用恒等式，回到基本类时才代入 $a^2=t$。}
+
+\Bi{Set $U=2s/(1+2s)$ and $V=-2s/(1-2s)$. Passing from \eqref{res:seven} back to the integrand in \eqref{pair:residue} contributes $U^{\chi(c-2a)}V^{\chi(2a-c)}$ from the two moving representations. The coefficient $-2^{1-\chi(E)}$ contains a factor $2^N$, so use $2Q$ as the charge variable in the sum of integrals. Since $N=n_1+n_2+b-t$, the length variable becomes $q_0=Q/s$. Before taking the constant term and extracting $Q^N$, the multiplier of the right hand side of \eqref{res:seven} is therefore}
+{令 $U=2s/(1+2s)$，$V=-2s/(1-2s)$。从 \eqref{res:seven} 恢复 \eqref{pair:residue} 的被积式时，两个移动表示产生因子 $U^{\chi(c-2a)}V^{\chi(2a-c)}$。系数 $-2^{1-\chi(E)}$ 含有 $2^N$，故在积分之和中以 $2Q$ 为荷变量。由 $N=n_1+n_2+b-t$，长度变量变为 $q_0=Q/s$。因此在取常数项并提取 $Q^N$ 前，\eqref{res:seven} 右端应乘以}
+\begin{equation*}
+    -2\cdot 2^{-2h-p}(2s)^h(2Q)^{b-t}
+    U^{h+p-2b+3t}V^{h+p+y-2b+t}.
+\end{equation*}
+\Bi{Here the exponents of $U,V$ are obtained by Riemann--Roch. Group the terms as follows, always at $q_0=Q/s$.}
+{这里 $U,V$ 的指数由 Riemann--Roch 公式得到。下式均取 $q_0=Q/s$，将各因子合并为}
+\begin{equation}\label{res:factor}
+    \begin{aligned}
+        A&=\frac{sUV}{2} A_7,& B&=A_6,&
+        C&=\frac{UV}{2} A_3^2,\\
+        D&=V A_3 A_5,&
+        E&=\frac{U^3 V}{2Q} A_1 A_4,&
+        F&=\frac{2Q}{U^2 V^2} A_2 .
+    \end{aligned}
+\end{equation}
+\Bi{In this local notation $E$ is a series. The contribution of one class before its Seiberg--Witten multiplicity is}
+{本节的局部记号 $E$ 表示级数。未乘 Seiberg--Witten 重数时，单个基本类的贡献为}
+\begin{equation}\label{res:ct}
+    \mathcal{M}_{h,k,x,y}(t,b;N)
+    =-2[Q^N]\CT_s\,
+    A^h B^k C^p D^y E^t F^b.
+\end{equation}
+\Bi{In particular $\mathsf{h}_{c,N}=\sum_a\SW(a)\mathcal{M}_{h,k,x,y}(aK,ac;N)$ under \eqref{res:chamber}. This derives the specialization of \cite[(22) and Corollary~3.4]{GK} with the normalization for semistable charges. The right hand side of \eqref{res:ct} also makes sense for any integral $h,k,x,y,t,b,N$ with $x\equiv y\bmod 2$.}
+{特别地，在 \eqref{res:chamber} 下有 $\mathsf{h}_{c,N}=\sum_a\SW(a)\mathcal{M}_{h,k,x,y}(aK,ac;N)$。这就给出了 \cite[式~(22) 及推论~3.4]{GK} 在半稳定荷归一化下的特化。对任意整数 $h,k,x,y,t,b,N$，只要 $x\equiv y\bmod 2$，\eqref{res:ct} 的右端都有意义。}
+
+\subsection{\Bi{Support and the residue coordinate}{支集与留数坐标}}
+
+\Bi{Substitute $Q=u^4$ and $s=u/z$. We first check that the substitution is legitimate. In \eqref{res:seven} a term of total length $j$ integrates over a space of dimension $2j$. The two tautological Euler classes have total degree $j$, the moving Euler denominator degree $2j$. Thus the part of Chern degree $m$ of the total class integrates to a scalar times $s^{m-3j}$. Including $(Q/s)^j$ gives}
+{代入 $Q=u^4$、$s=u/z$，先验证该操作有定义。在 \eqref{res:seven} 中，总长度为 $j$ 的项在 $2j$ 维空间上积分。两个重言丛的 Euler 类总次数为 $j$，分母中移动部分的 Euler 类次数为 $2j$。故总陈类中次数为 $m$ 的部分积分后是 $s^{m-3j}$ 的常数倍。乘入 $(Q/s)^j$ 后得到}
+\begin{equation*}
+    (Q/s)^j s^{m-3j}=u^m z^{4j-m},\qquad m\geq 0 .
+\end{equation*}
+\Bi{The support condition is closed under products. Take formal logarithms in the length variable and solve the seven independent linear equations supplied by the test triples of \cite[\S4]{GK}. Exponentiating preserves the bound as well. Hence each $A_i$ is in $\C((z))[[u]]$, and its coefficient at $u^0$ is $1+O(z^4)$. In particular the lower bound on $z$-exponents is finite at each fixed $u$-degree.}
+{这一支集条件在乘法下封闭。先对长度变量取形式对数，再用 \cite[第~4 节]{GK} 中的七个测试三元组解出七个独立线性方程。取指数也保持该界。故各 $A_i$ 均属于 $\C((z))[[u]]$，其 $u^0$ 项为 $1+O(z^4)$。特别地，固定 $u$ 的次数后，$z$ 的指数有有限下界。}
+
+\Bi{The exponent $p$ occurs only in $C^p$. To isolate it introduce a local variable $w$ by}
+{指数 $p$ 只出现在 $C^p$ 中。为将它分离出来，引入局部变量 $w$}
+\begin{equation*}
+    w^2=\frac{u^2}{C},\qquad
+    w(z,0)=\frac{z}{\sqrt{-2}}\bigl(1+O(z^4)\bigr).
+\end{equation*}
+\Bi{The sign of the square root is fixed once and for all. Indeed $C/u^2=-2A_3^2/(z^2-4u^2)$ is a unit in $\C((z))[[u]]$. At $u=0$ the change of coordinate has nonzero linear term. For $z=z(w,u)$ solve recursively in $u$ by dividing at each step by the derivative of this initial change of coordinate. Substitution in a Laurent series is legitimate by Taylor expansion about $z(w,0)$, because only finitely many derivatives occur at each $u$-degree and $z(w,0)$ has order one.}
+{平方根的符号固定不变。事实上，$C/u^2=-2A_3^2/(z^2-4u^2)$ 是 $\C((z))[[u]]$ 中的单位。在 $u=0$ 时，坐标变换的一次项非零。为求 $z=z(w,u)$，逐次比较 $u$ 的系数，每一步除以初始坐标变换的导数即可。将 Laurent 级数在 $z(w,0)$ 处作 Taylor 展开就能进行代入，因为每一固定的 $u$ 次数只涉及有限阶导数，且 $z(w,0)$ 的阶为一。}
+
+\Bi{Define the following units in $\C((w))[[u]]$.}
+{定义 $\C((w))[[u]]$ 中的以下单位。}
+\begin{equation*}
+    \begin{gathered}
+        J=\frac{w}{z}\frac{\partial z}{\partial w},\qquad
+        A_*=\frac{A}{u^3},\qquad W=JA_*^2,\\
+        P=B^{-1},\qquad R=(BE)^{-1},\qquad
+        X=\frac{u}{D},\qquad Y=\frac{u}{DF}.
+    \end{gathered}
+\end{equation*}
+\Bi{For later use the leading terms of $(A_*,P,R,X,Y)$ at $u=0$, expressed in the initial coordinate $z$, are}
+{后面要用到 $u=0$ 时 $(A_*,P,R,X,Y)$ 在初始坐标 $z$ 中的首项，它们依次为}
+\begin{equation}\label{res:lead}
+    -2z^{-3},\quad 1,\quad -z^4/8,\quad -z/2,\quad -4z^{-3}.
+\end{equation}
+\Bi{Also $J(w,0)=1+O(w^4)$. A monomial $Q^i s^j$ becomes $u^{4i+j}z^{-j}$, so $[Q^N]\CT_s$ becomes $[u^{4N}]\CT_z$. Changing coordinates in this last constant term introduces $J$. For $j\ne 0$ one has $\CT_w Jz^j=\CT_w(w\partial_w z^j)/j=0$. For $j=0$, factor $z=w\,a(w)(1+u\,b(w,u))$ with $a(w)\in\C[[w]]^\times$. The logarithmic derivatives of the last two factors have zero constant term after multiplication by $w$, so $\CT_w J=1$. The finite derivative argument extends the calculation from monomials to the required series.}
+{另有 $J(w,0)=1+O(w^4)$。单项式 $Q^i s^j$ 变成 $u^{4i+j}z^{-j}$，故 $[Q^N]\CT_s$ 变成 $[u^{4N}]\CT_z$。对这个常数项换坐标会引入 $J$。当 $j\ne 0$ 时，$\CT_w Jz^j=\CT_w(w\partial_w z^j)/j=0$。当 $j=0$ 时，写成 $z=w\,a(w)(1+u\,b(w,u))$，其中 $a(w)\in\C[[w]]^\times$。后两个因子的对数导数乘以 $w$ 后常数项为零，所以 $\CT_w J=1$。上述有限阶导数论证将单项式上的计算推广到所需的级数。}
+
+\Bi{Now $C^p=u^{2p}w^{-2p}$, $D^yF^b=u^yX^{b-y}Y^{-b}$ and $B^kE^t=P^{t-k}R^{-t}$. Collecting these factors inside the extraction, we rewrite \eqref{res:ct} as}
+{现在 $C^p=u^{2p}w^{-2p}$，$D^yF^b=u^yX^{b-y}Y^{-b}$，且 $B^kE^t=P^{t-k}R^{-t}$。故 \eqref{res:ct} 可改写为下列系数，所有剩余因子都在提取符号之内。}
+\begin{equation*}
+    \mathcal{M}_{h,k,x,y}(t,b;N)
+    =-2[u^v w^{2p}]\,
+    W A_*^{h-2} P^{t-k}R^{-t}X^{b-y}Y^{-b}.
+\end{equation*}
+\Bi{This identity holds for all the integral data specified above, in particular with zero on both sides when $v<0$. On a surface satisfying \eqref{res:chamber} it gives}
+{上式对前述所有整数数据均成立，尤其当 $v<0$ 时两边都为零。对满足 \eqref{res:chamber} 的曲面，它给出}
+\begin{equation}\label{res:extract}
+    \begin{aligned}
+        \mathsf{h}_{c,N}&=-2[u^v w^{2p}]\, W T_S,\\
+        T_S&=A_*^{h-2}\sum_a\SW(a)
+        P^{t-k}R^{-t}X^{b-y}Y^{-b}.
+    \end{aligned}
+\end{equation}
+
+\Bi{The following combinations reflect the two choices at an exceptional divisor and the two ends of a fiber contribution.}
+{下列组合分别反映例外除子上的两种选择和纤维贡献的两端。}
+\begin{equation}\label{res:moment}
+    m_\ell=PX^\ell+RY^\ell,\qquad
+    G=A_*(X^{-1}-Y^{-1}),\qquad
+    L_\ell=w^{\ell(\ell-1)}m_\ell\quad(\ell\in\Z).
+\end{equation}
+\Bi{Under $(w,u)\mapsto(\ii w,\ii u)$ the inverse coordinate $z$ goes to $\ii z$, by uniqueness. This fixes $s,Q,J,P,R$ and multiplies $A_*,X,Y$ by $\ii$. Consequently $W,G,m_\ell,L_\ell$ have multipliers $\ii^{-6},1,\ii^\ell,\ii^{\ell^2}$, respectively. This grading is essential because $2p$ is always even.}
+{由逆坐标的唯一性，$(w,u)\mapsto(\ii w,\ii u)$ 使 $z$ 变为 $\ii z$。于是 $s,Q,J,P,R$ 不变，$A_*,X,Y$ 各乘以 $\ii$。因此 $W,G,m_\ell,L_\ell$ 的乘子依次为 $\ii^{-6},1,\ii^\ell,\ii^{\ell^2}$。由于 $2p$ 恒为偶数，这一分次至关重要。}

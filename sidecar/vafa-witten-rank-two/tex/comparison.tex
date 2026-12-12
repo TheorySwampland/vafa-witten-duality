@@ -1,0 +1,166 @@
+\section{\Bi{Comparison by transverse intersection}{横截相交给出的比较}}
+\label{gau:section}
+
+\Bi{Let $p\colon Y\to T$ be the blowup of a point on a smooth connected complex projective surface $T$ with $H_1(T,\Z)=0$ and $p_g(T)>0$. Write $E$ for the exceptional curve with its complex orientation, and also for its Poincaré dual. Fix $\xi\in H^2(T,\Z)$ and a polarization $H$ on $Y$. Set}
+{设 $T$ 为满足 $H_1(T,\Z)=0$ 和 $p_g(T)>0$ 的光滑连通复射影曲面，$p\colon Y\to T$ 为一点处的吹起。用 $E$ 表示按复结构定向的例外曲线及其 Poincaré 对偶。固定 $\xi\in H^2(T,\Z)$ 和 $Y$ 上的极化 $H$，记}
+\begin{equation*}
+    \theta=p^*\xi+E,\qquad h=\chi(\OO_Y),\qquad
+    b\in\Z-\frac{\theta^2}{4},\qquad d=4b-3h .
+\end{equation*}
+\Bi{Work in rank two. For nonalgebraic $\theta\bmod 2$ take the twisted moduli. In the ordinary case assume that $\theta$ is algebraic and $\theta H$ is odd. Let $M(u)$ denote the proper coarse moduli space of sheaves with these fixed determinant data and charge $u$. Write $M^{\mathrm{lf}}(u)$ for its bundle locus and $M^\circ(u)$ for the open subset of that locus where $\Ext^2(F,F)_0=0$. All the sheaves in question are slope stable, by the index in the twisted case and by oddness in the ordinary case. Their double duals are slope stable as well, since intersecting a subsheaf with the original sheaf preserves its slope.}
+{以下取秩二。当 $\theta\bmod 2$ 非代数时，取扭曲模空间。在普通情形假设 $\theta$ 代数且 $\theta H$ 为奇数。记 $M(u)$ 为行列式数据如上、荷为 $u$ 的层的固有粗模空间，$M^{\mathrm{lf}}(u)$ 为其中的向量丛轨迹，$M^\circ(u)$ 为该轨迹中满足 $\Ext^2(F,F)_0=0$ 的开集。扭曲情形由指数条件，普通情形由奇偶性，所考虑的层都是斜率稳定的。其双对偶也斜率稳定，因为将双对偶的子层与原层取交不改变该子层的斜率。}
+
+\Bi{For a monomial $z$ of surface and point insertions on $T$ with rational coefficients, use complex degrees one and two, respectively. Allow the full $H_2(T,\Q)$, identified with $H^2(T,\Q)$. Denote by $D^{\mathrm{g}}_{T,\xi}(z)$ the Donaldson invariant of \cite[\S 2(ii), (2.7)--(2.8)]{KM}, with the Kähler homology orientation. In degree $d-1$ its definition counts anti-self-dual (ASD) connections on $Y$ for a generic metric, using the lift $\theta$, charge $b$ and insertions $zE$. Indeed the charge on $T$ is $b-1/4$. The insertion on configuration space is the slant product of $-p_1/4$ of the universal adjoint bundle. The invariant is zero in degrees outside the congruence $-\xi^2-3h\bmod 4$.}
+{设 $z$ 为 $T$ 上曲面与点插入的单项式，取有理系数，复次数分别为一与二。曲面插入允许整个 $H_2(T,\Q)$，经对偶视为 $H^2(T,\Q)$。用 $D^{\mathrm{g}}_{T,\xi}(z)$ 记按 Kähler 同调定向取的 Donaldson 不变量 \cite[\S 2(ii), (2.7)--(2.8)]{KM}。在次数 $d-1$，其定义是在 $Y$ 的一般度量下对反自对偶（ASD）联络作计数，所用提升为 $\theta$，荷为 $b$，插入为 $zE$。事实上 $T$ 上的荷为 $b-1/4$。构型空间上的插入由万有伴随丛的 $-p_1/4$ 作斜积给出。次数不属于剩余类 $-\xi^2-3h\bmod 4$ 时，不变量为零。}
+
+\Bi{For both moduli problems the algebraic notation in matching degree means}
+{对两种模问题，在次数匹配时，代数记号均表示}
+\begin{equation*}
+    D^{\mathrm{alg}}_{Y,\theta}(zE)
+    =\int_{[M(b)]^{\vir}} z(\mu)\,\mu(E),
+\end{equation*}
+\Bi{where $\mu=\mu_N$ for $N=b+\theta^2/4$ and the classes of $z$ are pulled back to $Y$.}
+{其中 $\mu=\mu_N$，$N=b+\theta^2/4$，而 $z$ 中的类均拉回到 $Y$。}
+
+\begin{theorem}
+\label{gau:comparison}
+\Bi{Suppose $\deg z=d-1$ and the following strict dimension bounds hold, with the empty set of dimension $-\infty$.}
+{设 $\deg z=d-1$，且下列严格维数界成立，其中空集的维数取作 $-\infty$。}
+\begin{equation}
+\label{gau:bounds}
+    \begin{aligned}
+        \dim_{\C}\bigl(M(b)\setminus M^\circ(b)\bigr)&<d,\\
+        \dim_{\C} M^{\mathrm{lf}}(b-j)&<d-2j
+        \quad (j\in\Z,\ 1\leq j\leq b).
+    \end{aligned}
+\end{equation}
+\Bi{Then the virtual integral and the gauge invariant satisfy}
+{则虚积分与规范理论不变量满足}
+\begin{equation}
+\label{gau:identity}
+    D^{\mathrm{alg}}_{Y,\theta}(zE)
+    =(-1)^{(\theta^2+K_Y\theta)/2}D^{\mathrm{g}}_{T,\xi}(z).
+\end{equation}
+\end{theorem}
+
+\subsection{\Bi{The bundle locus}{向量丛轨迹}}
+
+\Bi{Fix a Kähler metric of class $H$. At every charge the projective bundle has $w_2=\theta\bmod 2$, nonzero on the simply connected sphere $E$, so it admits no flat connection. A reducible ASD connection would give an integral lift of $w_2$ represented by an anti-self-dual harmonic form, by taking the difference of the Chern classes of the two line summands \cite[Proposition 3]{Kr}. Such a lift would be of type $(1,1)$ and orthogonal to $H$, impossible in either case. Also $H^1(Y,\Z/2)=0$ excludes twisted reducibles in the sense of \cite[\S 2(i)]{KM}.}
+{固定 Kähler 类为 $H$ 的度量。在各荷下，射影丛的 $w_2=\theta\bmod 2$ 限制到单连通球面 $E$ 非零，故不存在平坦联络。若有可约 ASD 联络，取两个线丛直和项的陈类之差，便得到 $w_2$ 的一个由反自对偶调和形式表示的整提升 \cite[Proposition 3]{Kr}。该提升必为 $(1,1)$ 型且与 $H$ 正交，在两种情形下均不可能。此外 $H^1(Y,\Z/2)=0$ 排除了 \cite[\S 2(i)]{KM} 意义下的扭曲可约联络。}
+
+\Bi{Represent the sheaf problem by a sign cocycle $\gamma$ and a holomorphic determinant $D$ with $\gamma+c_1(D)=\theta\bmod 2$ in cohomology. For example use $\gamma=0$ and $c_1(D)=\theta$ in the ordinary case, and $\gamma=\theta\bmod 2$ and $D=\OO_Y$ in the twisted case. Give $D$ a Hermite--Einstein metric. By the Kobayashi--Hitchin correspondence \cite[Theorem 1.1(1)]{Perego}, a stable bundle $F$ has a Hermite--Einstein metric. Scale it to induce the chosen metric on $D$. Uniqueness follows by applying \cite[Proposition 3.15(2)]{Perego} to the identity map between two such solutions and using simplicity. For the locally constant cocycle one can take the local $2$-forms and overlap $1$-forms of the connective data to be zero. On a Kähler surface the projective connection is ASD precisely when its trace-free curvature $F_A^0$ satisfies $(F_A^0)^{0,2}=0$ and $\Lambda F_A^0=0$. Its characteristic number is}
+{用符号上闭链 $\gamma$ 与全纯行列式 $D$ 表示层的模问题，要求在上同调中 $\gamma+c_1(D)=\theta\bmod 2$。例如，普通情形取 $\gamma=0$ 和 $c_1(D)=\theta$，扭曲情形取 $\gamma=\theta\bmod 2$ 和 $D=\OO_Y$。在 $D$ 上固定 Hermite--Einstein 度量。由 Kobayashi--Hitchin 对应 \cite[Theorem 1.1(1)]{Perego}，稳定向量丛 $F$ 上存在 Hermite--Einstein 度量，经常数缩放可使其在 $D$ 上诱导指定度量。对两个这样的解之间的恒等映射应用 \cite[Proposition 3.15(2)]{Perego}，再由单纯性得到唯一性。对局部常值的上闭链，联络数据中的局部 $2$-形式与交叠处的 $1$-形式都可取零。在 Kähler 曲面上，射影联络反自对偶当且仅当无迹曲率 $F_A^0$ 满足 $(F_A^0)^{0,2}=0$ 及 $\Lambda F_A^0=0$。其特征数为}
+\begin{equation*}
+    -\frac{1}{4}\int_Y p_1(\mathfrak{su}(F))
+    =\int_Y \left(c_2(F)-\frac{1}{4}c_1(F)^2\right).
+\end{equation*}
+
+\Bi{Conversely lift an ASD connection locally to $\mathrm{SU}(2)$ and add half the determinant connection. Combining the transition functions with local square roots of those of $D$ gives the sign class $w_2+c_1(D)$. Adjust signs to obtain $\gamma$. The $(0,2)$ equation gives a holomorphic twisted bundle, stable by polystability and irreducibility. GAGA applies through the equivalence with coherent modules over an Azumaya algebra. With the cocycle and determinant fixed, the ambiguity of lifting is in $H^1(Y,\mu_2)=0$. The same group obstructs lifting a projective gauge transformation to a determinant-one transformation. Thus the correspondence on isomorphism classes has multiplicity one.}
+{反过来，将 ASD 联络局部提升到 $\mathrm{SU}(2)$ 后加上行列式联络的一半。将转移函数与 $D$ 的转移函数的局部平方根相乘，所得符号类为 $w_2+c_1(D)$。调整符号可得到 $\gamma$。由 $(0,2)$ 方程得到全纯扭曲向量丛，多稳定性与不可约性保证其稳定。借助与 Azumaya 代数上凝聚模的等价可应用 GAGA。固定上闭链和行列式后，提升的歧义属于 $H^1(Y,\mu_2)=0$。将射影规范变换提升为行列式为一的变换，其障碍也属于此群。因此同构类之间的对应重数为一。}
+
+\Bi{On any smooth stratum of the bundle locus this correspondence gives a smooth map to configuration space. Indeed, work on local universal charts with a chosen determinant isomorphism. The linearization of the metric equation on trace-free Hermitian endomorphisms is a Laplacian up to a nonzero factor, invertible by simplicity. Apply the elliptic implicit function theorem. The Kähler identities for the ordinary trace-free endomorphism bundle identify the linearized ASD equation in Coulomb gauge with the Dolbeault harmonic equation via $a\mapsto a^{0,1}$. Thus its tangent space is the underlying real space of $\Ext^1(F,F)_0$. Its obstruction space vanishes on $M^\circ(u)$ by simplicity and $\Ext^2(F,F)_0=0$. There the correspondence is a local diffeomorphism.}
+{在向量丛轨迹的任一光滑分层上，此对应给出到构型空间的光滑映射。事实上，在选定行列式同构的局部万有族图上，度量方程在无迹 Hermite 自同态上的线性化是 Laplace 算子的非零倍，由单纯性知其可逆，故能应用椭圆隐函数定理。对普通的无迹自同态丛应用 Kähler 恒等式，可由 $a\mapsto a^{0,1}$ 将 Coulomb 规范下的线性化 ASD 方程识别为 Dolbeault 调和方程。因此切空间就是 $\Ext^1(F,F)_0$ 的底层实向量空间。在 $M^\circ(u)$ 上，由单纯性和 $\Ext^2(F,F)_0=0$ 知 ASD 障碍空间为零。此时对应为局部微分同胚。}
+
+\subsection{\Bi{Continuity near a cycle}{循环附近的连续性}}
+
+\Bi{Put $M=M(b)$. For a compact neighborhood $U\subset Y$ of an insertion cycle let $M(U)$ be the subset where the sheaf is locally free near $U$. This is open in the classical topology by compactness of $U$ and openness of local freeness in a flat family. The proof below uses the local generators of a flat family to control the normalization of maps near potential concentration points. For the corresponding issue for ordinary sheaves see \cite[\S 4.1 and Theorem 4.3]{BTT}.}
+{令 $M=M(b)$。对插入循环的紧邻域 $U\subset Y$，以 $M(U)$ 表示层在 $U$ 附近局部自由的点所成的子集。由 $U$ 的紧性及平坦族中局部自由性的开性，此集在经典拓扑中是开的。以下利用平坦族的局部生成元，在可能的集中点附近控制映射的归一化。普通层的相应问题见 \cite[\S 4.1 and Theorem 4.3]{BTT}。}
+
+\begin{lemma}
+\label{gau:continuity}
+\Bi{On $M(U)$, the determinant-normalized Hermite--Einstein metric and connection of $F^{**}$ restricted to $U$ depend continuously on $F$ in the $C^\infty$ topology in local family frames.}
+{在 $M(U)$ 上，$F^{**}$ 的行列式归一化 Hermite--Einstein 度量及联络限制到 $U$ 后，在局部族标架中按 $C^\infty$ 拓扑连续依赖于 $F$。}
+\end{lemma}
+
+\begin{proof}
+\Bi{Take $F_i\to F$ on a local universal chart with fixed determinant. By flatness the family is locally free near every point of the central fiber outside $\operatorname{Sing} F$. Thus $\operatorname{Sing} F_i$ eventually avoids every compact subset there. The charge of $F_i^{**}$ is $b$ minus the length of $F_i^{**}/F_i$, and is nonnegative by the ASD equation. Pass to a subsequence of constant bundle charge. Uhlenbeck compactness and removal of singularities give an ASD limit on $Y$ with a finite concentration set $Z$ \cite[\S 2(ii)]{Kr}. Removing finitely many points preserves $H^2(Y,\Z/2)$, so the limit has the same $w_2$ and gives a stable holomorphic bundle $V$ with the same twist and determinant as $F$.}
+{在固定行列式的局部万有族图上取 $F_i\to F$。由平坦性，族在中心纤维上 $\operatorname{Sing} F$ 之外的每一点附近局部自由。因此 $\operatorname{Sing} F_i$ 最终避开其中的任一紧集。$F_i^{**}$ 的荷为 $b$ 减去 $F_i^{**}/F_i$ 的长度，由 ASD 方程知其非负。取子列使向量丛的荷固定。由 Uhlenbeck 紧性与奇点可去性，得到 $Y$ 上的 ASD 极限及有限集中集 $Z$ \cite[\S 2(ii)]{Kr}。删去有限个点保持 $H^2(Y,\Z/2)$ 不变，故极限有相同的 $w_2$，并给出扭曲及行列式与 $F$ 相同的稳定全纯向量丛 $V$。}
+
+\Bi{On the complements of shrinking balls about $Z$, lift the unitary projective identifications in Uhlenbeck convergence to determinant-preserving unitary identifications with $V$. The obstruction vanishes since $H^1(-,\mu_2)$ is still zero on those complements. In these identifications the transported connections, including the fixed determinant part, converge smoothly on compact subsets off $Z$. Composing the inclusion $F_i\to F_i^{**}$ with the identifications gives maps $g_i$ holomorphic for the source family and the transported target structures.}
+{在 $Z$ 周围逐渐缩小的球的补集上，将 Uhlenbeck 收敛中的酉射影识别提升为与 $V$ 保持行列式的酉识别。这些补集上的 $H^1(-,\mu_2)$ 仍为零，故障碍消失。经此识别，搬移后的联络连同固定的行列式部分，在 $Z$ 之外的紧集上光滑收敛。把嵌入 $F_i\to F_i^{**}$ 与上述识别复合，得到关于源端的族与靶端搬移后的结构全纯的映射 $g_i$。}
+
+\Bi{Choose disjoint small closed coordinate balls about $B=Z\cup\operatorname{Sing} F$. Near each ball split the twist, take a local holomorphic square root of $D$ and choose finitely many holomorphic generators of the coherent family, shrinking the parameter neighborhood as needed. On a neighborhood of the complement $K_0$ of the open balls choose a smooth reference metric on the source family, continuous in the parameter with all surface derivatives. Choose constants $\lambda_i>0$ so that}
+{在 $B=Z\cup\operatorname{Sing} F$ 各点周围取互不相交的小闭坐标球。在每个球附近分裂扭曲，取 $D$ 的局部全纯平方根并选取凝聚族的有限组全纯生成元，必要时缩小参数邻域。在各开球的补集 $K_0$ 的邻域上为源端的族选取光滑参照度量，使其连同曲面方向的各阶导数连续依赖于参数。选取常数 $\lambda_i>0$ 使得}
+\begin{equation*}
+    \max_{K_0}|\lambda_i g_i|=1 .
+\end{equation*}
+
+\Bi{There is a uniform bound on each compact subset of $Y\setminus B$, in particular across the boundaries of the balls. Indeed multiply the image of each generator in $F_i^{**}$ by $\lambda_i$ and tensor with a holomorphic frame of $D^{-1/2}$. This section is defined on the whole ball. In the Hermite--Einstein metric tensored with the inverse square root metric its squared norm is subharmonic by the Bochner formula, since the mean curvature vanishes. On the boundary the bound follows from the normalization, unitarity of the comparison maps and boundedness of the generators in the reference metric. The maximum principle bounds the section throughout the ball. Away from $\operatorname{Sing} F$, invertible minors at the central parameter give locally uniformly bounded right inverses to the generator maps. This proves the claimed bounds for $\lambda_i g_i$ wherever the comparison maps are defined on these compact sets.}
+{在 $Y\setminus B$ 的每个紧集上都有一致界，特别是跨越各球边界时仍然如此。事实上，把每个生成元在 $F_i^{**}$ 中的像乘以 $\lambda_i$，再与 $D^{-1/2}$ 的全纯标架作张量积。这个截面在整个球上都有定义。对 Hermite--Einstein 度量与逆平方根度量的张量积，平均曲率为零，故由 Bochner 公式，截面的范数平方是次调和函数。归一化、比较映射的酉性以及生成元在参照度量下的有界性给出边界上的界。最大值原理遂在整个球内给出界。在 $\operatorname{Sing} F$ 外，取中心参数处可逆的子式，便得到生成元映射的局部一致有界右逆。由此得到在上述紧集上比较映射有定义时 $\lambda_i g_i$ 的所需估计。}
+
+\Bi{Interior elliptic estimates for the holomorphic map equation with smoothly convergent coefficients give a subsequential smooth limit on compact subsets of $Y\setminus B$. A subsequence of maximum points converges in $K_0$, so the limit is nonzero. Hartogs extension in the ordinary bundle $\mathcal{H}om(F^{**},V)$ gives a map $g\colon F^{**}\to V$. Stability and equality of determinants make it an isomorphism. Indeed both bundles have the same slope, so a nonzero map has full rank, and its determinant is a nonzero constant. In determinant frames $\det(\lambda_i g_i)=\lambda_i^2$, hence the scaling factors converge to a positive constant.}
+{全纯映射方程的系数光滑收敛，由椭圆内估计，某个子列在 $Y\setminus B$ 的紧集上光滑收敛。一列最大值点在 $K_0$ 内有收敛子列，故极限非零。在普通向量丛 $\mathcal{H}om(F^{**},V)$ 中作 Hartogs 延拓，得到映射 $g\colon F^{**}\to V$。由稳定性及行列式相同知它是同构。事实上，两丛斜率相同，故非零映射满秩，其行列式为非零常数。在行列式标架中 $\det(\lambda_i g_i)=\lambda_i^2$，故缩放因子收敛到正数。}
+
+\Bi{To exclude $q\in Z\setminus\operatorname{Sing} F$, use a ball at $q$ with a frame of the locally free family. In this frame the trace-free connection forms converge smoothly on the boundary, by convergence of the scaled maps to an isomorphism and constancy of the scaling on $Y$. The limiting form extends over the ball by $g$. The Chern--Simons boundary formula in these extending frames gives convergence of the integrals of $\tr(F_A^0\wedge F_A^0)$ over the ball to the integral for the limit. The trace polynomial works also in complex frames. This contradicts the positive loss of ASD energy at $q$.}
+{为排除 $q\in Z\setminus\operatorname{Sing} F$，在 $q$ 处取一球并选取局部自由族的标架。因缩放后的映射收敛到同构且缩放因子在 $Y$ 上为常数，无迹联络形式在此标架中沿球的边界光滑收敛。极限形式经 $g$ 延拓到球内。在这些可延拓的标架中应用 Chern--Simons 边界公式，知 $\tr(F_A^0\wedge F_A^0)$ 在球上的积分收敛到极限联络的相应积分。迹多项式在复标架中仍然适用。这与 $q$ 处正的 ASD 能量损失矛盾。}
+
+\Bi{Thus all concentration lies in $\operatorname{Sing} F$. The maps and connections converge smoothly in family frames off this set, and unitarity recovers convergence of the metrics there. The limit is the unique Hermite--Einstein solution with the prescribed determinant on $F^{**}$. Applying the argument to every subsequence proves continuity.}
+{故集中点均在 $\operatorname{Sing} F$ 中。在此集之外，映射和联络在族标架中光滑收敛，由酉性也得到度量的收敛。极限是 $F^{**}$ 上指定行列式的唯一 Hermite--Einstein 解。对任意子列应用该论证即得连续性。}
+\end{proof}
+
+\subsection{\Bi{A local representative}{局部代表}}
+
+\Bi{Use the determinant-one gauge quotient of \cite[\S 2(i)]{KM}. To realize it uniformly, choose a smooth weight-one line on the surface gerbe. The obstruction in smooth circle-sheaf cohomology vanishes by the exponential sequence and $H^3(Y,\Z)=0$. Tensoring with its inverse gives smooth bundles with a common determinant lifting $w_2$. Changing the chosen line by an ordinary smooth line makes that determinant a fixed smooth line of class $\theta$, since two lifts differ by twice an integral class. At charge $u$ this is the prescribed smooth bundle on $Y$, since $c_2=u+\theta^2/4$ classifies rank-two bundles with fixed determinant in real dimension four. Indeed the fiber $B\mathrm{SU}(2)$ of the determinant map is $3$-connected with $\pi_4=\Z$ detected by $c_2$. Fix a unitary connection on this determinant. Each projective connection then has a unique lift with the given determinant connection. These smooth choices impose no Hodge condition on $\theta$.}
+{采用 \cite[\S 2(i)]{KM} 中行列式为一的规范群所给的商。为统一实现这个商，在曲面的 gerbe 上选一条权一光滑线丛。由指数正合列及 $H^3(Y,\Z)=0$，光滑圆周值函数层上同调中的障碍消失。与其逆丛作张量积后，所得光滑向量丛有共同的行列式，其陈类提升 $w_2$。因任意两个提升之差为整类的两倍，可用普通光滑线丛调整所选线丛，使行列式为类 $\theta$ 的固定光滑线丛。在荷 $u$ 时，所得正是 $Y$ 上指定的光滑丛，因为在实四维上 $c_2=u+\theta^2/4$ 分类固定行列式的秩二丛。事实上，行列式映射的纤维 $B\mathrm{SU}(2)$ 是 $3$-连通的，且 $\pi_4=\Z$ 由 $c_2$ 检出。在该行列式上固定酉联络。每个射影联络便有唯一的提升具有给定的行列式联络。这些光滑选择对 $\theta$ 不加 Hodge 条件。}
+
+\Bi{Let $U$ be a closed tubular neighborhood of a connected embedded surface or a point. Write $\mathcal{B}^*(U)$ for the quotient of irreducible connections over $U$ with the fixed determinant. The local smooth bundle with this determinant is unique up to determinant-preserving isomorphism since $U$ retracts to a complex of real dimension at most two. By unique continuation the nonflat irreducible ASD connections have irreducible restrictions here \cite[\S 2(ii), Lemma 2.6 and the discussion following it]{KM}. The suitability condition on $H_1(U,\Z/2)$ is automatic. Lemma~\ref{gau:continuity} now gives a continuous map}
+{设 $U$ 为连通嵌入曲面或一点的闭管状邻域。以 $\mathcal{B}^*(U)$ 表示 $U$ 上固定行列式的不可约联络的商。因 $U$ 形变收缩到实维数至多为二的胞腔复形，具有此行列式的局部光滑向量丛在保持行列式的同构下唯一。由唯一延拓性，非平坦不可约 ASD 联络在这里的限制仍不可约 \cite[\S 2(ii), Lemma 2.6 and the discussion following it]{KM}。关于 $H_1(U,\Z/2)$ 的适宜性条件自动满足。由引理~\ref{gau:continuity} 得到连续映射}
+\begin{equation*}
+    r_U\colon M(U)\longrightarrow\mathcal{B}^*(U),
+    \qquad F\longmapsto [A(F^{**})|_U] .
+\end{equation*}
+\Bi{Indeed, over a local determinant-oriented chart use the continuous metrics to identify the family unitarily with the fixed smooth bundle over $U$, preserving the determinant. Changes of identification lie in the determinant-one group, and scalar stabilizers act trivially on adjoint bundles. Thus the maps glue on the coarse open set. The universal adjoint bundle pulls back to the adjoint of the family on $M(U)\times U$, by the very same identifications. Consequently the algebraic insertion restricted to $M(U)$ is the pullback of the gauge insertion there. This uses $c_2-c_1^2/4=-p_1/4$ for the family on the support of the cycle.}
+{事实上，在选定行列式同构的局部图上，借助连续变动的度量，将族与 $U$ 上的固定光滑向量丛作保持行列式的酉识别。识别的变换属于行列式为一的规范群，且标量稳定子在伴随丛上作用平凡。于是这些映射在粗模空间的开集上粘合。由同一组识别，万有伴随丛在 $M(U)\times U$ 上拉回为族的伴随丛。因此代数插入在 $M(U)$ 上的限制正是相应规范理论插入的拉回。这里用到循环支集上的族满足 $c_2-c_1^2/4=-p_1/4$。}
+
+\Bi{Represent the factors of $z$ away from the blowup point by distinct points and transverse embedded oriented surfaces. For surface classes clear denominators, take twice the integral class and divide the answer accordingly. Connected representatives can be obtained by joining components by tubes. Include the exceptional sphere itself as the last cycle. Denote the corresponding insertions by $\mu_i$. By general position choose small closed neighborhoods $U_i$ of these cycles so that at each $y\in Y$}
+{在吹起中心之外，用互异的点及横截相交的嵌入定向曲面代表 $z$ 的各个因子。对曲面类先清去分母，再取整类的两倍，最后除以相应系数。可用管道连接各分支以取得连通代表。最后一个循环取例外球面本身。记这些循环对应的插入为 $\mu_i$。由一般位置可为这些循环选取小闭邻域 $U_i$，使每个 $y\in Y$ 都满足}
+\begin{equation}
+\label{gau:loss}
+    \sum_{i\,:\,y\in U_i} q_i\leq 4,\qquad
+    q_i=\deg_{\mathbb{R}}\mu_i\in\{2,4\}.
+\end{equation}
+
+\Bi{On $\mathcal{B}^*(U_i)$ use the geometric representatives of \cite[\S 2(ii)]{KM}. For a surface factor of $z$ the doubled class ensures that $w_2|_{U_i}=0$, as required for the line construction there. For $E$ the restriction is nonzero. Use a complex line with first Chern class $-p_1/[E]$ and weight the zero set of a transverse section by $1/4$, as in \cite[\S 7(ii), (23)]{Kr}. This slant is integral for any restriction of $w_2$. For a point take the rank-drop locus of two sections of the complexified universal real three-plane bundle $V$ at the point, with weight $1/4$ and the complex normal orientation. It represents $c_2(V)/4=-p_1/4$.}
+{在 $\mathcal{B}^*(U_i)$ 上采用 \cite[\S 2(ii)]{KM} 的几何代表。对 $z$ 中的曲面因子，取双倍类保证 $w_2|_{U_i}=0$，符合该文的线丛构造。对 $E$，限制非零。按 \cite[\S 7(ii), (23)]{Kr}，取第一陈类为 $-p_1/[E]$ 的复线丛，其横截截面的零集赋予权重 $1/4$。无论 $w_2$ 的限制如何，这一斜积总是整类。对点插入，取该点处万有实三维向量丛的复化 $V$ 的两个截面的降秩轨迹，赋予权重 $1/4$ 及复法向定向。它代表 $c_2(V)/4=-p_1/4$。}
+
+\Bi{Each representative has a cohomology class supported on its closed locus $W_i$. For a line use the Thom class. For the point representative take the linear combination of the two sections parametrized by $\Pj^1$. The localized top Chern class of this section of $V\otimes\OO_{\Pj^1}(1)$ integrates along $\Pj^1$ to a class supported on the rank-drop locus, with absolute image $c_2(V)$. At rank one the kernel line is unique and the local class has the indicated orientation. In the space of maps $\C^2\to\C^3$ the rank-zero stratum has real codimension twelve.}
+{每个代表都有支承在其闭轨迹 $W_i$ 上的上同调类。对线丛使用 Thom 类。对点插入取由 $\Pj^1$ 参数化的两个截面的线性组合。此 $V\otimes\OO_{\Pj^1}(1)$ 截面的局部化最高陈类沿 $\Pj^1$ 积分后，得到支承在降秩轨迹上的类，其在绝对上同调中的像是 $c_2(V)$。在秩一处核线唯一，局部类具有上述定向。在映射 $\C^2\to\C^3$ 的空间中，秩零层的实余维为十二。}
+
+\subsection{\Bi{The count and its orientation}{计数与定向}}
+
+\begin{proof}[\Bi{Proof of Theorem~\ref{gau:comparison}}{定理~\ref{gau:comparison} 的证明}]
+\Bi{Choose a sequence of generic metrics converging smoothly to the fixed Kähler metric. At all relevant charges $b-j\geq 0$, their ASD moduli are regular of real dimension $2d-8j$ when nonempty. Indeed $b^+=1+2p_g>1$, reducible walls can be avoided, and flat and twisted reducible connections are excluded \cite[Corollary 2.5]{KM}, \cite[\S 2(iii)]{Kr}.}
+{取一列光滑收敛于所定 Kähler 度量的一般度量。在所有相关的荷 $b-j\geq 0$ 下，它们的 ASD 模空间若非空则正则，实维数为 $2d-8j$。事实上 $b^+=1+2p_g>1$，可以避开可约墙，且已排除平坦及扭曲可约联络 \cite[Corollary 2.5]{KM}，\cite[\S 2(iii)]{Kr}。}
+
+\Bi{Choose the sections simultaneously for these metrics and for smooth stratifications of all the Kähler bundle loci separating the regular loci. Require transversality for every subset of the conditions, including the individual rank strata. To see this, take Sobolev completions of sufficiently high order in the restriction spaces. Use a countable locally finite family of smooth sections spanning each fiber, obtained by local frames and bump functions. Vary the coefficients independently for each insertion and each section of a pair. Locally on any of the finite-dimensional source strata only finitely many parameters occur and evaluation is submersive in the fiber directions. Parametric transversality on a countable compact exhaustion and Baire's theorem in the product of the parameter spaces give the choices. Smooth dependence on the Kähler strata was proved above.}
+{为这些度量以及各 Kähler 向量丛轨迹的光滑分层同时选取截面，分层须区分正则轨迹。要求对条件的每个子集都横截，包括对各个秩分层的横截。为此，在限制构型空间中取充分高阶的 Sobolev 完备化。用局部标架及光滑截断函数构造可数、局部有限且张成每根纤维的光滑截面族。对每个插入及每对截面中的各个截面独立改变系数。在任一有限维源分层上，局部只有有限个参数出现，且求值在纤维方向上为浸没。对可数紧穷竭应用带参数的横截性定理，再在参数空间的乘积上应用 Baire 定理，便得到所需选择。上文已证明在 Kähler 分层上的光滑依赖性。}
+
+\Bi{For each generic metric the conditions of $z$ alone cut out a compact oriented two-cycle, with the stated rational weights. Indeed an Uhlenbeck limit losing charge $j\geq 1$ can lose only conditions with neighborhoods meeting the concentration set, by closedness and smooth convergence elsewhere. There are at most $j$ such points. By \eqref{gau:loss} the remaining intersection has dimension at most}
+{对每个一般度量，单用 $z$ 的条件便截出紧的定向二维循环，带有上述有理权重。事实上，若 Uhlenbeck 极限损失荷 $j\geq 1$，由闭性与集中集外的光滑收敛，只有邻域遇到集中集的条件才可能丢失。集中点至多有 $j$ 个。由 \eqref{gau:loss}，剩余相交的维数至多为}
+\begin{equation*}
+    (2d-8j)-(2d-2-4j)=2-4j<0 .
+\end{equation*}
+\Bi{The higher codimension rank-zero strata are avoided. Pairing this cycle with $\mu(E)$ gives exactly the count with the last line section and weight $1/4$, by the pairing argument of \cite[(2.8)--(2.9)]{KM}. This verifies the convention for the odd exceptional restriction. We use this intermediate compact cycle only at generic metrics.}
+{更高余维的秩零层不会出现。由 \cite[(2.8)--(2.9)]{KM} 的配对论证，将此循环与 $\mu(E)$ 配对，恰得最后一个线丛截面赋权 $1/4$ 的计数。这就核实了例外曲线上奇数限制时的约定。上述中间的紧循环仅用于一般度量。}
+
+\Bi{At the Kähler metric impose all the conditions of $zE$ together. The first bound in \eqref{gau:bounds} excludes every irregular bundle. At charge $b-j$ with $j\geq 1$, even after omitting conditions of total real degree at most $4j$, the remaining codimension is at least $2d-4j$, strictly larger than the real dimension of any bundle stratum by the second bound.}
+{在 Kähler 度量下，同时施加 $zE$ 的全部条件。\eqref{gau:bounds} 的第一条界排除了所有非正则向量丛。在荷 $b-j$ 且 $j\geq 1$ 时，即使略去实次数之和至多为 $4j$ 的条件，剩余余维仍至少为 $2d-4j$，由第二条界知这严格大于任一向量丛分层的实维数。}
+
+\Bi{To compare with the virtual integral, set}
+{为与虚积分比较，令}
+\begin{equation*}
+    Z_i=M\setminus M(U_i),\qquad
+    A_i=Z_i\cup r_{U_i}^{-1}(W_i).
+\end{equation*}
+\Bi{These are closed. The algebraic class $\mu_i$ has a lift in $H^{q_i}(M,M\setminus A_i;\Q)$ restricting on $M(U_i)$ to the localized class of the chosen representative. Indeed the absolute classes agree there, so $\mu_i$ vanishes on $M\setminus A_i$ and admits a relative lift. On $M(U_i)$ the difference of this lift from the desired relative class lies in the connecting image of $H^{q_i-1}(M\setminus A_i;\Q)$. Subtract the connecting image of the same element for the pair on $M$, using naturality.}
+{这两个集合均闭。代数类 $\mu_i$ 在 $H^{q_i}(M,M\setminus A_i;\Q)$ 中有提升，限制到 $M(U_i)$ 后等于所选代表的局部化类。事实上，两者在该开集上的绝对类相同，故 $\mu_i$ 在 $M\setminus A_i$ 上为零，从而有相对提升。在 $M(U_i)$ 上，这个提升与目标相对类之差属于 $H^{q_i-1}(M\setminus A_i;\Q)$ 的连接同态的像。由自然性，在 $M$ 上的空间对中减去同一元素的连接像即可。}
+
+\Bi{The relative cup product is supported on $\bigcap_i A_i$, since the complements of the supports are open. If a sheaf there has defect of length $j>0$, its double dual at charge $b-j$ satisfies every condition whose neighborhood avoids the defect. By \eqref{gau:loss} at most $4j$ real degrees are lost, which was excluded above. The intersection is therefore a closed discrete subset of the compact space $M$, consisting of finitely many transverse points in $M^\circ(b)$. There the virtual class restricts to the complex fundamental class. Excision gives $D^{\mathrm{alg}}_{Y,\theta}(zE)$ as the weighted sum of the local intersection numbers with this orientation.}
+{由于各支集的补集均开，这些提升的相对杯积支承在 $\bigcap_i A_i$ 上。若其中某个层的缺陷长度为 $j>0$，则其荷为 $b-j$ 的双对偶满足邻域避开缺陷的所有条件。由 \eqref{gau:loss}，损失的实次数至多为 $4j$，这已由上文排除。因此交集是紧空间 $M$ 中的闭离散子集，由 $M^\circ(b)$ 中有限个横截交点组成。在该开集上虚类限制为复定向的基本类。由切除性，$D^{\mathrm{alg}}_{Y,\theta}(zE)$ 等于按此定向计算的局部交数的加权和。}
+
+\Bi{Each regular transverse point continues uniquely to nearby metrics by the implicit function theorem, preserving its gauge sign. Any sequence of additional points for the chosen metrics has an Uhlenbeck limit after passage to a subsequence. Smooth convergence of the metrics gives uniform local gauge-fixing and elliptic estimates away from concentration. The comparison gauges may again be lifted preserving the determinant on complements of small balls, so each condition passes to the limit on neighborhoods free of concentration. Loss of charge $j>0$ would again leave a Kähler solution satisfying all but at most $4j$ real degrees of conditions. Without loss of charge there is smooth convergence modulo gauge to one of the points already continued. Both alternatives exclude additional points.}
+{由隐函数定理，每个正则横截交点唯一延续到邻近度量，且规范理论符号不变。若所选度量序列上另有一列交点，取子列便有 Uhlenbeck 极限。度量光滑收敛保证在集中点以外有一致的局部规范固定及椭圆估计。在小球的补集上又可将比较规范变换提升为保持行列式的变换，故在没有集中点的邻域上，各条件传递到极限。若损失荷 $j>0$，则仍得到一个 Kähler 度量下的解，它所不满足的条件的实次数之和至多为 $4j$。若没有荷损失，则模去规范变换后光滑收敛到已延续的交点之一。两种情形均排除了额外交点。}
+
+\Bi{Finally the homology orientation inherited by $Y$ agrees with its Kähler orientation, since $H^{0,2}$ pulls back and $H$ pairs positively with a pulled-back ample class. With the lift $\theta$ on $Y$ the gauge orientation differs from the complex one by $(-1)^{(\theta^2+K_Y\theta)/2}$ \cite[end of \S 6]{KM}, \cite[\S 4(i)--(ii), Proposition 17]{Kr}. In the split-bundle calculation the relevant parity is the index of the even-to-odd Dolbeault symbol coupled to the smooth line of class $-\theta$ minus the untwisted index. By the index formula this difference is $(\theta^2+K_Y\theta)/2$. Addition of an instanton respects the complex orientation. This calculation uses only the smooth lift, so it applies equally to the twisted bundle locus. The sign gives \eqref{gau:identity}.}
+{最后，$Y$ 继承的同调定向与其 Kähler 定向相同，因为 $H^{0,2}$ 由拉回得到，且 $H$ 与拉回的充沛类交数为正。在 $Y$ 上取提升 $\theta$ 时，规范理论定向与复定向相差符号 $(-1)^{(\theta^2+K_Y\theta)/2}$ \cite[end of \S 6]{KM}，\cite[\S 4(i)--(ii), Proposition 17]{Kr}。在分裂丛的计算中，相应奇偶性由耦合于类 $-\theta$ 的光滑线丛的 Dolbeault 符号指标（由偶次到奇次）减去未耦合时的指标给出。由指标公式，此差为 $(\theta^2+K_Y\theta)/2$。添加瞬子保持复定向。此计算仅需光滑提升，故同样适用于扭曲向量丛轨迹。代入该符号即得 \eqref{gau:identity}。}
+\end{proof}

@@ -1,0 +1,290 @@
+\section{\Bi{The exceptional curve in a twisted sector}{扭曲扇区中的例外曲线}}
+\label{exc:section}
+
+\Bi{Suppose that the flux of $\xi$ is nonalgebraic. For a monomial $z$ in classes $\beta\in H^2(S,\Q)$ and $\mathrm{pt}$, give these factors complex degrees one and two respectively. Write $z(\mu_N)$ for the result of applying $\mu_N$ to each factor. Define}
+{设 $\xi$ 所代表的通量非代数。取由 $\beta\in H^2(S,\Q)$ 与 $\mathrm{pt}$ 构成的单项式 $z$，两种因子的复次数分别为一与二。在每个因子上施以 $\mu_N$，所得乘积记为 $z(\mu_N)$。定义}
+\[
+  D^{\mathrm{alg}}_{S,\xi}(z)=
+  \begin{cases}
+    \displaystyle\int_{[M_N]^{\vir}}z(\mu_N)
+      & \deg z=v_N \quad (N\in\Z),\\[4pt]
+    0 & \deg z\not\equiv -\xi^2-3h \pmod{4}.
+  \end{cases}
+\]
+\Bi{The superscript refers to the construction of the Donaldson integral on a sheaf moduli space. The lift $\xi$ cannot be the first Chern class of a holomorphic line bundle. The insertions may use all of $H^2(S,\Q)$.}
+{上标表示在层模空间上构造 Donaldson 积分。提升 $\xi$ 不可能是全纯线丛的第一陈类。插入允许使用整个 $H^2(S,\Q)$。}
+
+\begin{lemma}\label{exc:moment}
+\Bi{Let $p\colon Y\to S$ be the blowup at a point $x_0$, with exceptional curve $C$. Use the same letter $z$ for the monomial in the pulled-back classes, and write $C^d$ for $d$ insertions of the exceptional class. Then}
+{设 $p\colon Y\to S$ 为点 $x_0$ 处的吹起，$C$ 为例外曲线。仍用 $z$ 记各因子拉回后得到的单项式，以 $C^d$ 表示插入 $d$ 次例外类。则}
+\begin{equation}\label{exc:formula}
+  \begin{aligned}
+    D^{\mathrm{alg}}_{Y,p^*\xi}(z\,C^4)
+      &=-2D^{\mathrm{alg}}_{S,\xi}(z),\\
+    D^{\mathrm{alg}}_{Y,p^*\xi+C}(z\,C)
+      &=-D^{\mathrm{alg}}_{S,\xi}(z).
+  \end{aligned}
+\end{equation}
+\Bi{The shifts in $\kappa_N$ are $1$ and $1/4$, respectively.}
+{两式中的荷 $\kappa_N$ 分别增加 $1$ 与 $1/4$。}
+\end{lemma}
+
+\subsection{\Bi{A relative Grassmannian}{相对 Grassmann 簇}}
+
+\Bi{The congruences on the two sides of each identity agree since $C^2=-1$ and $\chi(\OO_Y)=h$. Fix $N$ with $\deg z=v_N$. For $\epsilon=0,1$ take the lift $p^*\xi+\epsilon C$ and the integral charge label $n=N+1-\epsilon$ on $Y$. Its virtual dimension is $v_n+\epsilon=v_N+4-3\epsilon$, where $v_n$ and $\kappa_n$ always refer to $S$. Both fluxes are nonalgebraic by the splitting of the Picard group of the blowup.}
+{由于 $C^2=-1$ 且 $\chi(\OO_Y)=h$，每个等式两边的同余条件一致。固定满足 $\deg z=v_N$ 的 $N$。对 $\epsilon=0,1$，在 $Y$ 上取提升 $p^*\xi+\epsilon C$ 和整数荷标号 $n=N+1-\epsilon$，相应的虚维数为 $v_n+\epsilon=v_N+4-3\epsilon$，其中 $v_n$ 与 $\kappa_n$ 始终指 $S$ 上的量。由吹起的 Picard 群分解，这两个通量都非代数。}
+
+\Bi{On the pullback of the $\mu_2$-gerbe on $S$, use weight-one sheaves $E$ with a chosen isomorphism $\det E\simeq\OO_Y(\epsilon C)$. To pass to trivial determinant, take the product over $Y$ with the square-root gerbe of $\OO_Y(\epsilon C)$ and tensor by the inverse tautological root. The diagonal $\mu_2$ now acts trivially. Descent along it gives the gerbe of class $p^*w+\epsilon C\bmod 2$. The reverse tensor operation is inverse, also on families, and preserves the trace-free deformation theory and the determinant-normalized character. Thus before removing the determinant the required character is}
+{在 $S$ 上 $\mu_2$-gerbe 的拉回上取权一层 $E$，并指定同构 $\det E\simeq\OO_Y(\epsilon C)$。为化到平凡行列式，在 $Y$ 上与 $\OO_Y(\epsilon C)$ 的平方根 gerbe 作纤维积，再张量万有平方根的逆。此时对角 $\mu_2$ 的作用平凡，沿它下降便得到类为 $p^*w+\epsilon C\bmod 2$ 的 gerbe。反向张量给出逆操作，对族亦然，并且保持无迹形变理论与去除行列式后的陈特征。因此在去除行列式之前，所需的陈特征为}
+\[
+  \ch(E)=(2,\epsilon C,-\kappa_n-\epsilon/2).
+\]
+\Bi{Indeed the normalized second character is $-\kappa_n-\epsilon/4$. The index is two throughout. All the torsion-free sheaves of this rank are stable, and their moduli at each fixed character are bounded and have projective coarse spaces by \cite[Theorem~2.16, Remark~3.5]{BGJK} and \cite[Theorem~2.10]{JK}.}
+{事实上，归一化后的第二陈特征为 $-\kappa_n-\epsilon/4$。这里的指数始终为二。由 \cite[定理~2.16、注~3.5]{BGJK} 和 \cite[定理~2.10]{JK}，此秩的无挠层均稳定，固定陈特征后构成有界族，粗模空间为射影概形。}
+
+\Bi{Write $p$ also for the induced map of gerbes. Choose a splitting over the completed local ring at $x_0$, which is strictly henselian. Denote by $\mathcal{T}$ the weight-one sheaf on the pullback gerbe corresponding to $\OO_C(-1)$, extended by zero. In the splitting $\OO_C(-1)=\OO_Y(C)|_C$, so $\ch(\mathcal{T})=(0,C,-1/2)$ and $Rp_*\mathcal{T}=0$. For any parameter bundle $V$ of rank $j$ one has}
+{仍以 $p$ 记诱导的 gerbe 之间的态射。由于 $x_0$ 的完备局部环是严格 Hensel 环，可在其上选取分裂。在此分裂下将 $\OO_C(-1)$ 作零延拓，所得拉回 gerbe 上的权一层记为 $\mathcal{T}$。由 $\OO_C(-1)=\OO_Y(C)|_C$ 得 $\ch(\mathcal{T})=(0,C,-1/2)$ 和 $Rp_*\mathcal{T}=0$。对参数空间上任意秩 $j$ 的向量丛 $V$，有}
+\[
+  \det(\mathcal{T}\otimes V)\simeq\OO_Y(jC).
+\]
+\Bi{The two terms resolving $\OO_C(-1)$ have the same rank, so the factors $\det V$ cancel. The isomorphism agrees with the acyclic trivialization away from $C$ and is functorial by pullback from the universal bundle on the classifying stack of $\mathrm{GL}_j$.}
+{解消 $\OO_C(-1)$ 的两项同秩，故 $\det V$ 的因子相消。这个同构在 $C$ 外与正合复形的平凡化一致，且可由 $\mathrm{GL}_j$ 的分类栈上的万有丛拉回，因而具有函子性。}
+
+\Bi{For $m$ sufficiently large put}
+{取充分大的 $m$，令}
+\[
+  j=2m-\epsilon,\qquad \ell_m=m(m+1)-m\epsilon,\qquad E'=E(-mC).
+\]
+\Bi{We will identify the moduli of $E$ with the data}
+{下面将 $E$ 的模问题等同于如下资料}
+\begin{equation}\label{exc:triangle}
+  0\longrightarrow \mathcal{T}\otimes V
+    \longrightarrow p^*F\longrightarrow E'\longrightarrow 0,
+  \qquad
+  V\subset\Hom(\mathcal{T},p^*F),\quad \dim V=j,
+\end{equation}
+\Bi{where $F$ has trivialized determinant and label $n+\ell_m$ on $S$. The ordinary quotient construction is treated in \cite[Lemma~3.15, Propositions~3.19, 3.25 and 3.34]{KT}. We give the twisted construction, including its obstruction theory.}
+{其中 $F$ 在 $S$ 上带有行列式平凡化，标号为 $n+\ell_m$。普通层的商构造见 \cite[引理~3.15、命题~3.19、3.25 和 3.34]{KT}。这里给出扭曲层的构造及其障碍理论。}
+
+\Bi{Since $\OO_Y(-C)$ is relatively ample, boundedness and relative Serre vanishing and generation give $R^1p_*E'=0$ and a surjection $p^*F\to E'$ with $F=p_*E'$, for one sufficiently large $m$ uniform in the chosen character. The sheaf $F$ is torsion-free. The first map of a length-one locally free resolution stays injective after pullback, by generic injectivity and torsion-freeness of its source. Hence $Lp^*F=p^*F$ and $Rp_*p^*F=F$. The kernel $J$ of the surjection has $Rp_*J=0$.}
+{由于 $\OO_Y(-C)$ 相对充沛，由有界性以及相对 Serre 消失与生成定理，对选定的陈特征可统一取 $m$ 使得 $R^1p_*E'=0$ 且 $p^*F\to E'$ 满射，其中 $F=p_*E'$ 无挠。将 $F$ 的长度一局部自由解消拉回，首个微分在泛点处单射，且源无挠，故仍为单射。因此 $Lp^*F=p^*F$ 且 $Rp_*p^*F=F$。满射的核 $J$ 满足 $Rp_*J=0$。}
+
+\Bi{Any such kernel is a direct sum of copies of $\mathcal{T}$. Indeed its support lies over $x_0$. In the splitting, write $I$ for the ideal of $C$. One has $H^1(J/IJ)=0$ since $IJ$ has support of dimension at most one. If the largest integer $a$ with $I^aJ\ne0$ satisfies $a\geq1$, this subsheaf is a quotient of $(J/IJ)(a)$, generated by global sections on $\Pj^1$ by the vanishing just proved. This contradicts $H^0(J)=0$. Hence $IJ=0$, and the only summands on $C$ with both cohomology groups zero are $\OO_C(-1)$. Comparing first Chern classes gives multiplicity $j$. Comparing second characters gives}
+{这样的核必为若干个 $\mathcal{T}$ 的直和。事实上，其支撑位于 $x_0$ 上方。在分裂下以 $I$ 记 $C$ 的理想。由于 $IJ$ 的支撑至多一维，有 $H^1(J/IJ)=0$。若使 $I^aJ\ne0$ 的最大整数 $a$ 满足 $a\geq1$，则这个子层是 $(J/IJ)(a)$ 的商。由刚才的消失，后者在 $\Pj^1$ 上由整体截面生成，这与 $H^0(J)=0$ 矛盾。故 $IJ=0$，而 $C$ 上两个上同调群都为零的层只能分解成 $\OO_C(-1)$ 的直和。比较第一陈类得到重数 $j$，比较第二陈特征得到}
+\[
+  \ch_2(F)=\ch_2(E)+m\epsilon-m^2-j/2=-\kappa_{n+\ell_m}.
+\]
+
+\Bi{Conversely take any such $F$ and $V$. The evaluation in \eqref{exc:triangle} is injective. Its image pushes to a subsheaf of $F$ supported at $x_0$, hence to zero. As $p$ has cohomological dimension one and $Rp_*\mathcal{T}=0$, the kernel has zero derived pushforward. A copy of $\mathcal{T}$ in the kernel would contradict the linear independence of the maps in a basis of $V$. Thus the cokernel $E'$ satisfies $Rp_*E'=F$.}
+{反过来，任取这样的 $F$ 和 $V$。式 \eqref{exc:triangle} 中的求值映射是单射。其像的推前是 $F$ 中支撑在 $x_0$ 的子层，故为零。由于 $p$ 的上同调维数为一且 $Rp_*\mathcal{T}=0$，核的导出推前也为零。若核中含有一份 $\mathcal{T}$，就与 $V$ 的一组基所给映射的线性无关性矛盾。因此余核 $E'$ 满足 $Rp_*E'=F$。}
+
+\Bi{It remains to exclude torsion in $E=E'(mC)$ uniformly as $F$ varies. The torsion subsheaf $T$ is supported on $C$. Since $p_*(T(-mC))$ injects into $F$, it vanishes, so $T$ has no zero-dimensional subsheaf. If its generic length along $C$ is $a>0$, Riemann--Roch in the splitting gives}
+{还须对变化的 $F$ 统一排除 $E=E'(mC)$ 中的挠性。挠子层 $T$ 支撑在 $C$ 上。由于 $p_*(T(-mC))$ 嵌入 $F$，它必为零，故 $T$ 不含零维子层。若其沿 $C$ 的泛长度为 $a>0$，在分裂下由 Riemann--Roch 公式得到}
+\[
+  0\geq\chi(T(-mC))=\ch_2(T)+a(m+1/2).
+\]
+\Bi{Here the Euler characteristic is that of the ordinary sheaf on the thickening of $C$ in the splitting, and $K_Y C=-1$. Put $\Delta=c_1^2-4\ch_2$. The twisted Bogomolov inequality at minimal rank \cite[Proposition~3.2.3.13(iii)]{Lieb} gives}
+{这里取分裂后 $C$ 的加厚上的普通层的 Euler 特征，且 $K_Y C=-1$。令 $\Delta=c_1^2-4\ch_2$。由最小秩的扭曲 Bogomolov 不等式 \cite[命题~3.2.3.13(iii)]{Lieb} 得}
+\[
+  \begin{aligned}
+    0\leq\Delta(E/T)
+       &=\Delta(E)+2\epsilon a-a^2+4\ch_2(T)\\
+       &\leq\Delta(E)-a^2-(4m+2-2\epsilon)a .
+  \end{aligned}
+\]
+\Bi{The right hand side is negative for large $m$ since $\Delta(E)$ is fixed. Thus every subspace in \eqref{exc:triangle} gives a stable sheaf of the prescribed character.}
+{由于 $\Delta(E)$ 固定，$m$ 充分大时右端为负。故 \eqref{exc:triangle} 中每个子空间都给出具有指定陈特征的稳定层。}
+
+\subsection{\Bi{The virtual class and the insertion}{虚类与插入}}
+
+\Bi{Use the derived moduli with fixed determinant as in the point correspondence. For a derived test family set $F=Rp_*E'$ and form the fiber $J$ of the counit $Lp^*F\to E'$. These operations preserve perfect complexes and commute with derived base change in the parameter, since $p$ is proper and of finite Tor dimension. The geometric fibers are the sheaves just described. Write $R\Hom_{\pi}$ for derived Hom followed by pushforward to the parameter space. The self-Ext calculation for the divisor $C$ has terms $R\Gamma(\OO_C)$ and $R\Gamma(\OO_C(-1))[-1]$, so $R\Hom(\mathcal{T},\mathcal{T})=\C$. Consequently}
+{与点对应中一样，采用固定行列式的导出模栈。对导出测试族令 $F=Rp_*E'$，取余单位映射 $Lp^*F\to E'$ 的纤维 $J$。由于 $p$ 固有且 Tor 维数有限，这些运算保持完美复形，并与参数的导出换基相容。几何纤维就是上文所述的层。用 $R\Hom_{\pi}$ 表示取导出层 Hom 后推前至参数空间。除子 $C$ 的自扩张计算有两项 $R\Gamma(\OO_C)$ 和 $R\Gamma(\OO_C(-1))[-1]$，故 $R\Hom(\mathcal{T},\mathcal{T})=\C$。因此}
+\[
+  V=R\Hom_{\pi}(\mathcal{T},J),\qquad
+  \mathcal{T}\otimes V\xrightarrow{\ \sim\ } J .
+\]
+\Bi{Indeed $V$ is a vector bundle of rank $j$ by the fiber criterion, and evaluation is an equivalence on every geometric fiber, hence an equivalence by derived Nakayama. Conversely take the cofiber of the evaluation in \eqref{exc:triangle}. Applying $Rp_*$ recovers $F$ since $Rp_*Lp^*F=F$ and $Rp_*\mathcal{T}=0$. Under this identification the quotient map is the counit by adjunction. These operations are therefore inverse on derived families.}
+{事实上，由纤维判据 $V$ 为秩 $j$ 的向量丛，求值在每个几何纤维上都是等价，由导出 Nakayama 引理知它本身就是等价。反过来，取 \eqref{exc:triangle} 中求值映射的余纤维。由于 $Rp_*Lp^*F=F$ 且 $Rp_*\mathcal{T}=0$，施以 $Rp_*$ 后恢复 $F$。在这一识别下，由伴随性知商映射就是余单位。因此两个运算在导出族上互逆。}
+
+\Bi{The determinant isomorphism is}
+{相应的行列式同构为}
+\[
+  \det E\simeq p^*\det F\otimes\OO_Y((2m-j)C).
+\]
+\Bi{As $Rp_*\OO_Y=\OO_S$, pullback is fully faithful on the determinant lines over every derived base. Thus the two determinant orientations determine one another, including their automorphisms. The oriented moduli on each side have the same scalar stabilizer $\mu_2$. The common gerbe factor cancels upon passage to coarse degrees.}
+{由于 $Rp_*\OO_Y=\OO_S$，拉回在每个导出底上的行列式线丛之间都是全忠实的。因此两边的行列式定向互相确定，自同构也相应识别。两边的定向模栈都有相同的标量稳定子 $\mu_2$，换算成粗模空间上的次数时，公共 gerbe 因子相消。}
+
+\Bi{Let $\widetilde{x}_0$ be the lift of the center to $\mathcal{G}$ given by the splitting. Duality for the regular immersion of $C$ gives}
+{用 $\widetilde{x}_0$ 表示由分裂给出的中心到 $\mathcal{G}$ 的提升。由 $C$ 的正则嵌入对偶可得}
+\[
+  R\Hom_{\pi}(\mathcal{T},Lp^*F)\simeq L\widetilde{x}_0^*F[-1].
+\]
+\Bi{The normal line $\OO_C(-1)$ cancels the dual of the line in $\mathcal{T}$, leaving $R\Gamma(\OO_C)=\C$. On the classical oriented base write $L\widetilde{x}_0^*F=[A\to B]$ in degrees $-1,0$. After derived base change to this truncation, a map from $V$ into $L\widetilde{x}_0^*F[-1]$ that is injective on fiberwise $H^0$ gives a subbundle of $A$ together with a null-homotopy of its composite to $B$. Hence the relative moduli are the derived zero locus of}
+{法线丛 $\OO_C(-1)$ 与 $\mathcal{T}$ 中线丛的对偶相消，只余 $R\Gamma(\OO_C)=\C$。在经典的定向底栈上，取表示 $L\widetilde{x}_0^*F=[A\to B]$，次数为 $-1,0$。导出换基到此截断后，从 $V$ 到 $L\widetilde{x}_0^*F[-1]$ 且在各纤维的 $H^0$ 上单射的映射，等价于 $A$ 的子丛及其到 $B$ 的复合映射的零伦。故相对模栈为下述映射的导出零轨迹}
+\[
+  V\longrightarrow B
+  \quad\Bi{\text{on}}{\text{于}}\quad
+  g\colon\operatorname{Gr}(j,A)\longrightarrow \mathcal{M}_{n+\ell_m},
+\]
+\Bi{where $\mathcal{M}_{n+\ell_m}$ denotes the oriented stack and $V$ the tautological subbundle. One may add identity complexes to make $\rk A\geq j$. The relative virtual dimension is}
+{其中 $\mathcal{M}_{n+\ell_m}$ 表示定向模栈，$V$ 表示万有子丛。可增添恒等复形使 $\rk A\geq j$。相对虚维数为}
+\[
+  j(\rk A-j)-j\rk B=-j(j+2)=v_n+\epsilon-v_{n+\ell_m}.
+\]
+\Bi{The derived base change preserves the restricted relative cotangent complex and its map to the classical relative cotangent complex. In particular the relative obstruction theory is perfect of amplitude $[-1,0]$. By the derived equivalence, the cotangent triangle gives its compatibility with the two fixed-determinant theories. The base admits quotient stratifications as in the point correspondence, and the relative morphism is representable. Virtual pullback \cite[Theorem~4.8 and Corollary~4.9]{Man} therefore computes the absolute class from the base virtual class. On pushing to the Grassmannian the relative zero-section pullback gives the factor $c_{\mathrm{top}}(V^\vee\otimes B)$ on the smooth pullback of that class. This uses no regularity of the classical section.}
+{导出换基保持限制后的相对余切复形及其到经典相对余切复形的映射。特别地，相对障碍理论完美，振幅在 $[-1,0]$ 中。由导出等价，余切三角给出该理论与两边固定行列式理论的相容性。与点对应中一样，底栈有商栈分层，且相对态射可表。因此可用虚拉回 \cite[定理~4.8 和推论~4.9]{Man} 从底的虚类得到绝对虚类。推到 Grassmann 簇上时，相对零截面拉回在底的虚类的光滑拉回上给出因子 $c_{\mathrm{top}}(V^\vee\otimes B)$。这里无须假定经典截面正则。}
+
+\Bi{On this correspondence the normalized second Chern class of $E$ is $-\ch_2(E')+c_1(E')^2/4$. In $\ch_2(E')$ the only term involving both $C$ and positive parameter degree is $-C\,c_1(V)$, and $c_1(E')=-jC$ by orientation. Thus}
+{在此对应上，$E$ 归一化后的第二陈类为 $-\ch_2(E')+c_1(E')^2/4$。在 $\ch_2(E')$ 中，既含 $C$ 又在参数上有正次数的项只有 $-C\,c_1(V)$，并且由定向知 $c_1(E')=-jC$。于是}
+\begin{equation}\label{exc:insert}
+  \mu_E(C)=-c_1(V),\qquad
+  \mu_E(p^*\beta)=\mu_F(\beta)\quad(\deg\beta>0).
+\end{equation}
+\Bi{The first sign uses $C^2=-1$. The second equality holds also for the point class, since $p^*\beta$ restricts to zero on $C$ and $p$ has degree one.}
+{第一式的符号来自 $C^2=-1$。第二式对点类也成立，因为 $p^*\beta$ 限制到 $C$ 上为零，且 $p$ 的次数为一。}
+
+\subsection{\Bi{The determinant at the center}{中心处的行列式}}
+
+\Bi{Work over $\Q[Q,Q^{-1}]$ with formal variables $u_i$ for $i\geq2$, and $u_0=1$, $u_1=0$. Evaluate $u_i$ at charge $b$ as $u_{i,b}=c_i(L\widetilde{x}_0^*U_b)$. Define the linear functional}
+{在 $\Q[Q,Q^{-1}]$ 上引入形式变量 $u_i$，其中 $i\geq2$，并置 $u_0=1$、$u_1=0$。在荷标号 $b$ 处将 $u_i$ 代为 $u_{i,b}=c_i(L\widetilde{x}_0^*U_b)$。定义线性泛函}
+\[
+  \mathcal{L}_z(P)=
+    \sum_{b\in\Z}Q^b\int_{[M_b]^{\vir}}z(\mu_b)\,P(u_{2,b},u_{3,b},\ldots).
+\]
+\Bi{Grading makes the sum finite on each polynomial. We compute in the quotient by the ideal of all $P$ such that $\mathcal{L}_z(PR)=0$ for every polynomial $R$. Put}
+{由分次，每个多项式只给出有限和。若对任意多项式 $R$ 都有 $\mathcal{L}_z(PR)=0$，便将 $P$ 视为零。以下在由此得到的商环中计算。令}
+\[
+  c(s)=\sum_{i\geq0}u_i s^i,\qquad
+  b_d=[s^d]c(s)^{-1}\quad (b_d=0\ \Bi{\text{for}}{\text{若}}\ d<0).
+\]
+\Bi{The fixed-point formula \eqref{hec:fixed} with all the additional factors in $zR$ gives}
+{在定点公式 \eqref{hec:fixed} 中保留 $zR$ 的全部附加因子，得}
+\begin{equation}\label{exc:local}
+  u_i=-Q b_{i-4}\quad(i\geq3),\qquad
+  c(s)=1+u_2s^2-\frac{Qs^4}{c(s)}.
+\end{equation}
+\Bi{Thus the odd $b_d$ vanish. These relations are used inside integrated products. The positive cohomological degree of each surface or point class in $z$ is needed here as in \eqref{exc:insert}.}
+{故奇数下标的 $b_d$ 都消失。这些关系在积分中的乘积内使用。与 \eqref{exc:insert} 一样，这里用到了 $z$ 中每个曲面类或点类的上同调次数为正。}
+
+\Bi{Let $h_i$ be the Chern roots of $V^\vee$. For a symmetric polynomial $f$ let $\Pi_j(f)$ denote the universal polynomial in the $u_i$ giving}
+{令 $h_i$ 为 $V^\vee$ 的陈根。对称多项式 $f$ 的推前可表示成 $u_i$ 的通用多项式，记为 $\Pi_j(f)$，即}
+\[
+  \Pi_j(f)\big|_{u_i=c_i(B-A)}
+    =g_*\bigl(f(h_1,\ldots,h_j)c_{\mathrm{top}}(V^\vee\otimes B)\bigr).
+\]
+\Bi{For a partition $\lambda$ padded with zeros to length $j$, the Schur polynomial satisfies the following identities. The first holds before passing to the quotient.}
+{对补零至长度 $j$ 的分拆 $\lambda$，Schur 多项式满足下列等式，其中第一式在取商之前就成立。}
+\begin{equation}\label{exc:det}
+  \begin{aligned}
+    \Pi_j(s_\lambda)
+      &=\det\bigl(u_{2+j-i+\lambda_i+l}\bigr)_{i,l=1}^{j}\\
+      &=(-Q)^j\det\bigl(b_{j-i+\lambda_i+l-2}\bigr)_{i,l=1}^{j}.
+  \end{aligned}
+\end{equation}
+
+\Bi{To see the first equality, pass to ordered flags in $V$, writing $h_i$ for the dual line classes in order. Insert $\prod_i h_i^{j-i}$, of fiber integral one. For $a=\rk A$, successive projective bundle integration on flags in $A$ gives}
+{为证第一式，转到 $V$ 的有序旗簇，按顺序以 $h_i$ 记各对偶线丛的第一陈类。插入沿纤维积分为一的 $\prod_i h_i^{j-i}$。记 $a=\rk A$，在 $A$ 的旗簇上逐次作射影丛积分，得到}
+\begin{equation}\label{exc:flag}
+  \Pi_j(f)=
+  \left[\prod_{i=1}^j h_i^{a-1}\right]
+  f(h_1,\ldots,h_j)\prod_{i<l}(h_l-h_i)
+  \prod_{i=1}^j h_i^{a+2+j-i}c(1/h_i).
+\end{equation}
+\Bi{Indeed the $l$-th line lies in the quotient of $A$ by the previous lines. The inverse Chern series of this quotient contributes $\prod_{i<l}(1-h_i/h_l)/c_{1/h_l}(A)$, and the coefficient index is $a-l$. The Euler factor contributes $h_l^{a+2}c_{1/h_l}(B)$, giving the series $c(s)=c_s(B)/c_s(A)$. For $f=s_\lambda$ use}
+{事实上，第 $l$ 条线位于 $A$ 模去先前各条线所得的商丛中，商丛的逆陈级数贡献 $\prod_{i<l}(1-h_i/h_l)/c_{1/h_l}(A)$，所取系数的指标为 $a-l$。Euler 因子贡献 $h_l^{a+2}c_{1/h_l}(B)$，合并即得级数 $c(s)=c_s(B)/c_s(A)$。当 $f=s_\lambda$ 时用}
+\[
+  s_\lambda(h_1,\ldots,h_j)\prod_{i<l}(h_l-h_i)
+   =(-1)^{\binom{j}{2}}\det\bigl(h_l^{j-i+\lambda_i}\bigr)_{i,l=1}^j .
+\]
+\Bi{Taking coefficients gives entries $u_{3+2j-i-l+\lambda_i}$. Reversing columns absorbs the sign and gives the first line of \eqref{exc:det}. Every Chern index is at least three, so \eqref{exc:local} gives the second.}
+{提取系数后，行列式的元素为 $u_{3+2j-i-l+\lambda_i}$。反转列序消去符号，就得到 \eqref{exc:det} 第一行。每个陈类指标至少为三，故由 \eqref{exc:local} 得到第二行。}
+
+\subsection{\Bi{An exterior power pairing}{外幂上的配对}}
+
+\Bi{We evaluate the two powers of $\sum_i h_i$ directly, using the flag formula to keep track of multiplicities. On the polynomial module in $y$ put}
+{下面直接求 $\sum_i h_i$ 的两个幂的推前，用旗簇公式记录重数。在关于 $y$ 的多项式模上定义}
+\[
+  \langle y^a,y^b\rangle=b_{a+b-1},\qquad
+  \left\langle\bigwedge_i f_i,\bigwedge_l g_l\right\rangle_j
+     =\det\bigl(\langle f_i,g_l\rangle\bigr)_{i,l=1}^{j}.
+\]
+\Bi{Let $T$ act on the exterior power by summing multiplication by $y$ over the individual factors. The operator $T$ is self-adjoint, as seen by extracting the coefficient of $s$ in the exterior power of multiplication by $1+s y$. Put $W_j=1\wedge y\wedge\cdots\wedge y^{j-1}$, with $W_0=1$. Then}
+{令 $T$ 为外幂上逐个因子乘以 $y$ 所得算子之和。对乘以 $1+s y$ 的算子取外幂，再取关于 $s$ 的一次项，可知 $T$ 自伴。置 $W_j=1\wedge y\wedge\cdots\wedge y^{j-1}$，$W_0=1$。则}
+\begin{equation}\label{exc:wedge}
+  \Pi_j\left(\left(\sum_i h_i\right)^d\right)
+  =(-Q)^j(-1)^{\binom{j}{2}}\langle T^d W_j,W_j\rangle_j .
+\end{equation}
+\Bi{Indeed, for each monomial $\prod_i h_i^{d_i}$ in the expansion of the power in \eqref{exc:flag}, expand only the Vandermonde as $\det(h_i^{l-1})$. The resulting determinant has entries $u_{2+j-i+d_i+l}=-Q b_{j-i+d_i+l-2}$. This is $-Q$ times the pairing of $y^{j-i+d_i}$ in row $i$ with $y^{l-1}$ in column $l$. Summing with the multinomial coefficients applies $T^d$ to the wedge of the row monomials in descending order. Reversal gives the sign in \eqref{exc:wedge}.}
+{事实上，在 \eqref{exc:flag} 中，对幂展开后的每个单项式 $\prod_i h_i^{d_i}$，将 Vandermonde 因子写成 $\det(h_i^{l-1})$。所得行列式的元素为 $u_{2+j-i+d_i+l}=-Q b_{j-i+d_i+l-2}$，即第 $i$ 行的 $y^{j-i+d_i}$ 与第 $l$ 列的 $y^{l-1}$ 配对后再乘 $-Q$。按多项式系数求和，就是对按降序排列的行单项式的外积施以 $T^d$。反转次序便给出 \eqref{exc:wedge} 的符号。}
+
+\Bi{For the even moments define $\mathfrak{m}(t^a)=b_{2a}$ and $A(s)=\sum_{a\geq0}b_{2a}s^a$. By \eqref{exc:local},}
+{对偶数阶矩，定义 $\mathfrak{m}(t^a)=b_{2a}$ 和 $A(s)=\sum_{a\geq0}b_{2a}s^a$。由 \eqref{exc:local} 得}
+\[
+  A(s)=1-u_2s A(s)+Q s^2 A(s)^2 .
+\]
+\Bi{Define monic polynomials by $R_{-1}=0$, $R_0=1$ and}
+{由 $R_{-1}=0$、$R_0=1$ 与如下递推式定义首一多项式}
+\[
+  R_{a+1}(t)=(t+u_2)R_a(t)-Q R_{a-1}(t).
+\]
+\Bi{For $D(s)=1-u_2s+Q s^2$, the unique solution of the moment equation with constant term one satisfies $A(s/D(s))=D(s)$ by substitution. Hence}
+{设 $D(s)=1-u_2s+Q s^2$。代入矩方程，由常数项为一的解的唯一性知 $A(s/D(s))=D(s)$。因此}
+\[
+  \sum_{a\geq0}\mathfrak{m}(R_a)s^a
+   =\mathfrak{m}\left(\frac{1}{D(s)-st}\right)
+   =\frac{A(s/D(s))}{D(s)}=1.
+\]
+\Bi{Thus $\mathfrak{m}$ extracts the $R_0$ coefficient. Multiplication by $t$ reduces the index by at most one and the lowering coefficient is $Q$. For $b\leq a$ the $R_0$ coefficient of $R_b(t)R_a(t)$ therefore vanishes unless $b=a$, when it is $Q^a$. Set}
+{故 $\mathfrak{m}$ 提取 $R_0$ 的系数。乘以 $t$ 至多将指标降低一，降一项的系数为 $Q$。所以当 $b\leq a$ 时，$R_b(t)R_a(t)$ 的 $R_0$ 系数仅在 $b=a$ 时可能非零，此时为 $Q^a$。置}
+\[
+  P_{2a}=R_a(y^2),\qquad P_{2a+1}=yR_a(y^2).
+\]
+\Bi{This monic basis preserves every $W_j$. Equal parities pair to zero, and $\langle P_{2a},P_{2b+1}\rangle=\delta_{ab}Q^a$. In particular}
+{此首一基保持每个 $W_j$。同奇偶性的基向量配对为零，且 $\langle P_{2a},P_{2b+1}\rangle=\delta_{ab}Q^a$。特别地}
+\begin{equation}\label{exc:block}
+  \langle W_{2a},W_{2a}\rangle_{2a}=(-1)^a Q^{a(a-1)} .
+\end{equation}
+
+\begin{proof}[\Bi{Proof of \Lemma{exc:moment}}{\Lemma{exc:moment} 的证明}]
+\Bi{The multiplication rule in this basis is}
+{在上述基中，乘法规则为}
+\[
+  yP_{2a}=P_{2a+1},\qquad
+  yP_{2a+1}=P_{2a+2}-u_2P_{2a}+Q P_{2a-2},
+  \qquad P_{-2}=0.
+\]
+\Bi{For $j=2m-1$, every term of $TW_j$ except the one raising the last index has a repeated factor. Thus $TW_j=W_{j-1}\wedge P_j$. By \eqref{exc:block},}
+{当 $j=2m-1$ 时，$TW_j$ 中除升高最后一个指标的项外，每项都含重复因子。因此 $TW_j=W_{j-1}\wedge P_j$。由 \eqref{exc:block} 得}
+\[
+  \begin{aligned}
+    \langle TW_j,W_j\rangle_j
+        &=(-1)^{m-1} Q^{(m-1)(m-2)}Q^{m-1},\\
+    \Pi_{2m-1}\left(\sum_i h_i\right)&=-Q^{m^2}.
+  \end{aligned}
+\]
+\Bi{For $j=2m$, again $TW_j=W_{j-1}\wedge P_j$. One more application gives}
+{当 $j=2m$ 时，仍有 $TW_j=W_{j-1}\wedge P_j$。再作用一次得}
+\[
+  T^2W_j=W_{j-2}\wedge
+       \bigl(P_{j-1}\wedge P_j+P_{j-2}\wedge P_{j+1}\bigr).
+\]
+\Bi{Each summand pairs to zero with itself. In the cross term the last two factors pair in order with values $Q^{m-1}$ and $Q^m$. Hence}
+{两项各自的自配对均为零。交叉项中最后两个因子依次配对，值为 $Q^{m-1}$ 和 $Q^m$。于是}
+\[
+  \begin{aligned}
+    \langle T^4 W_j,W_j\rangle_j
+      &=\langle T^2 W_j,T^2 W_j\rangle_j\\
+      &=2(-1)^{m-1}Q^{(m-1)(m-2)}Q^{2m-1},\\
+    \Pi_{2m}\left(\left(\sum_i h_i\right)^4\right)
+      &=-2Q^{m(m+1)+1}.
+  \end{aligned}
+\]
+\Bi{Here \eqref{exc:wedge} supplies the reversal signs $(-1)^{m-1}$ and $(-1)^m$ for odd and even $j$, respectively. By \eqref{exc:insert}, the desired integral on $Y$ is}
+{这里 \eqref{exc:wedge} 给出的反序符号在 $j$ 为奇数、偶数时依次为 $(-1)^{m-1}$ 和 $(-1)^m$。由 \eqref{exc:insert}，所求的 $Y$ 上积分为}
+\[
+  [Q^{n+\ell_m}]\,\mathcal{L}_z
+  \left(\Pi_j\left(\left(\sum_i h_i\right)^{4-3\epsilon}\right)\right).
+\]
+\Bi{Since $n+\ell_m=N+m^2$ for $\epsilon=1$ and $n+\ell_m=N+m(m+1)+1$ for $\epsilon=0$, the two extractions give \eqref{exc:formula}. Only this single coefficient requires the Grassmannian presentation for the chosen $m$.}
+{当 $\epsilon=1$ 时 $n+\ell_m=N+m^2$，当 $\epsilon=0$ 时 $n+\ell_m=N+m(m+1)+1$，故两次提取系数正好给出 \eqref{exc:formula}。对所选的 $m$，只有这一个系数需要用到 Grassmann 簇表示。}
+\end{proof}

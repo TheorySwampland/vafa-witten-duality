@@ -1,0 +1,80 @@
+\section{\Bi{From the large-charge comparison to a fixed twisted charge}{从大荷比较回到给定的扭曲荷}}\label{sec:descent}
+
+\begin{theorem}[\Bi{Descent under the gauge comparison}{规范比较下的递降}]\label{des:theorem}
+\Bi{Use \eqref{gau:identity} under \eqref{gau:bounds} in the following two cases.}
+{在以下两种情形中，使用满足 \eqref{gau:bounds} 时的比较式 \eqref{gau:identity}。}
+\begin{enumerate}
+    \item \Bi{On each surface $T$ obtained from $S$ by one or more point blowups, take an exceptional class $\eta$ and the ordinary comparison on one further blowup with lift $p^*\eta+E$, in all sufficiently large charges.}
+    {令 $T$ 为 $S$ 经一次或多次点吹起所得的固定曲面，取其上的一个例外类 $\eta$。再吹起一点，对提升 $p^*\eta+E$ 及所有充分大的荷作普通比较。}
+    \item \Bi{For each nonalgebraic flux on $S$ with lift $\xi$, take the twisted comparison on the blowup with one odd exceptional coefficient and $m$ zero exceptional coefficients, for the insertions in \eqref{des:chain} and arbitrarily large $m$.}
+    {对 $S$ 上提升为 $\xi$ 的每个非代数通量，在一个例外系数为奇数、另有 $m$ 个例外系数为零的吹起上，对 \eqref{des:chain} 中的插入作扭曲比较，其中 $m$ 可任意大。}
+\end{enumerate}
+\Bi{These comparisons imply $\mathsf{D}(S,\xi)$ for every such lift. In particular, with this additional input, the formula $z_w=Z_w$ for every flux and the rank-two transformation \eqref{eq:duality} hold for all surfaces in \S\ref{sec:main}.}
+{由这些比较，可得每个上述提升都满足 $\mathsf{D}(S,\xi)$。特别地，在这项额外输入下，第~\ref{sec:main} 节的全部曲面均满足所有通量的公式 $z_w=Z_w$ 及秩二变换律 \eqref{eq:duality}。}
+\end{theorem}
+
+\begin{proof}
+\Bi{For a surface $T$ in the statement and an integral class $\eta$ write}
+{对定理中的曲面 $T$ 和整类 $\eta$，记}
+\begin{equation*}
+    \begin{aligned}
+        s_T(\eta)&=(\eta^2+K_T\eta)/2,\\
+        B_{T,\eta}(L)&=2^{2-h+K_T^2}e^{L^2/2}
+          \sum_a(-1)^{a\eta}\SW_T(a)e^{(K_T-2a)L}.
+    \end{aligned}
+\end{equation*}
+\Bi{Define a linear functional $P_{T,\eta}$ on surface and point monomials by prescribing $P_{T,\eta}(e^{L+s x})$ to be the part of $e^{2s}B_{T,\eta}(L)$ of weighted degree $-\eta^2-3h\bmod4$, where $x$ is the point insertion, $L$ has weight one and $s$ has weight two. Polarization recovers all mixed monomials. Thus $P$ is the proposed value in \eqref{app:donaldson}, and $P((x^2-4)z)=0$ for every monomial $z$.}
+{以曲面及点插入的单项式为自变量定义线性泛函 $P_{T,\eta}$，规定 $P_{T,\eta}(e^{L+s x})$ 为 $e^{2s}B_{T,\eta}(L)$ 中权次数属于剩余类 $-\eta^2-3h\bmod4$ 的部分。这里 $x$ 为点插入，$L$ 权为一，$s$ 权为二。通过极化可恢复所有混合单项式。于是 $P$ 是 \eqref{app:donaldson} 的预期值，且对每个单项式 $z$ 都有 $P((x^2-4)z)=0$。}
+
+\Bi{On a further blowup $p\colon Y\to T$ with exceptional curve $E$, use $K_Y=p^*K_T+E$ and the two basic classes over each $a$ in \eqref{eq:sw}. The factor of two in the sum cancels the change of $K^2$, giving}
+{对进一步的吹起 $p\colon Y\to T$，记例外曲线为 $E$。使用 $K_Y=p^*K_T+E$ 和 \eqref{eq:sw} 中每个 $a$ 上方的两个基本类，求和产生的因子二抵消了 $K^2$ 的变化，得到}
+\begin{equation}\label{des:blowup}
+    \begin{aligned}
+        B_{Y,p^*\eta}(p^*L+tE)&=B_{T,\eta}(L)e^{-t^2/2}\cosh t,\\
+        B_{Y,p^*\eta+E}(p^*L+tE)&=-B_{T,\eta}(L)e^{-t^2/2}\sinh t .
+    \end{aligned}
+\end{equation}
+\Bi{At $t=0$ the fourth derivative of the first multiplier equals $-2$, and the first derivative of the second equals $-1$. These degrees respect the projections modulo four, so $P$ satisfies both identities of \eqref{exc:formula}.}
+{在 $t=0$ 处，第一个乘子的四阶导数为 $-2$，第二个乘子的一阶导数为 $-1$。这两个次数均与模四投影相容，故 $P$ 满足 \eqref{exc:formula} 中的两个恒等式。}
+
+\paragraph{\Bi{An algebraic lift at high charge.}{大荷下的代数提升。}}
+\Bi{Fix $T$ and take $\eta$ an exceptional divisor class of square $-1$. The lift $\theta=p^*\eta+E$ is algebraic and pairs oddly with an ample class, for example $2j p^*H_T-E$ with $j\gg0$. By the remark after Lemma~\ref{dim:uniform}, the strict bounds hold on this fixed $Y$ for large charge. The ordinary Donaldson formula and \eqref{des:blowup} give $D^{\mathrm{alg}}_{Y,\theta}(zE)=-P_{T,\eta}(z)$. Since $s_Y(\theta)=s_T(\eta)-1$, the first comparison implies}
+{固定 $T$，取自交数为 $-1$ 的例外除子类 $\eta$。提升 $\theta=p^*\eta+E$ 代数，且与某个充沛类的交数为奇数，例如取 $2j p^*H_T-E$，其中 $j\gg0$。由引理~\ref{dim:uniform} 后的注，大荷下固定的 $Y$ 满足严格维数界。普通 Donaldson 公式与 \eqref{des:blowup} 给出 $D^{\mathrm{alg}}_{Y,\theta}(zE)=-P_{T,\eta}(z)$。因 $s_Y(\theta)=s_T(\eta)-1$，第一种比较推出}
+\begin{equation}\label{des:gauge}
+    D^{\mathrm{g}}_{T,\eta}(z)=(-1)^{s_T(\eta)} P_{T,\eta}(z)
+\end{equation}
+\Bi{in all sufficiently large degrees. Both functionals vanish in the excluded residue classes.}
+{在所有充分大的次数上成立。在被排除的余类中，两个泛函都为零。}
+
+\paragraph{\Bi{Recovery of low degrees and other lifts.}{恢复低次数并变换提升。}}
+\Bi{Fix a monomial $z$ of surface insertions. By Muñoz \cite[Theorem~6]{Mun}, the series $D^{\mathrm{g}}_{T,\eta}(z e^{s x})$ is a sum of polynomials in $s$ times $e^{2s}$ and $e^{-2s}$. Indeed take the exterior-algebra variable of that theorem equal to $1$, extract the required power of its surface variable, and polarize. Thus some power of $\partial_s^2-4$ annihilates the series. The right hand side of \eqref{des:gauge} has the same property. Their difference is a polynomial by the large-degree identity. On a nonzero polynomial the operator has leading coefficient multiplier $-4$, so this difference is zero. This proves \eqref{des:gauge} in every degree for the chosen lift and gives simple type for it.}
+{固定曲面插入的一个单项式 $z$。由 Muñoz 的定理 \cite[定理~6]{Mun}，级数 $D^{\mathrm{g}}_{T,\eta}(z e^{s x})$ 是 $s$ 的多项式分别乘以 $e^{2s}$ 和 $e^{-2s}$ 的和。具体地，在该定理中取外代数变量为 $1$，提取曲面变量所需的幂次，再作极化即可。因此 $\partial_s^2-4$ 的某次幂湮灭该级数。\eqref{des:gauge} 右边有相同性质。由高次恒等式知两者之差为多项式。算子在非零多项式的最高次项上乘以 $-4$，故这个差只能为零。于是 \eqref{des:gauge} 对所选提升在每个次数上成立，且该提升满足简单型条件。}
+
+\Bi{Here $H_1(T,\Z)=0$, so simple type is strong simple type. As $b^+(T)=1+2p_g>1$, \cite[Theorem~2 and Step~4 of its proof]{Mun} now gives strong simple type for all lifts $\zeta$ with a common finite set of exponents and coefficients}
+{由于 $H_1(T,\Z)=0$，简单型即强简单型。又因 $b^+(T)=1+2p_g>1$，由 \cite[定理~2 及其证明的第~4 步]{Mun} 知所有提升 $\zeta$ 均满足强简单型条件，且具有共同的有限指数集与系数}
+\begin{equation*}
+    D^{\mathrm{g}}_{T,\zeta}\bigl((1+x/2)e^L\bigr)
+      =e^{L^2/2}\sum_j(-1)^{(\zeta^2+K_j\zeta)/2}\,b_j e^{K_j L}.
+\end{equation*}
+\Bi{By complementation, $B_{T,\eta}$ has parity $h+K_T\eta\equiv-\eta^2-3h\bmod 2$ in $L$. Thus $P_{T,\eta}((1+x/2)e^L)=B_{T,\eta}(L)$, the two terms recovering the two possible degrees modulo four. The exponentials with distinct exponents are independent by restriction to a generic line and the Vandermonde determinant. There is no cohomological torsion, and at $K_j=K_T-2a$ the sign for $\zeta$ is $(-1)^{s_T(\zeta)+a\zeta}$. The formula for $\eta$ therefore determines the series for every integral $\zeta$. The degree constraint separates the terms with zero and one point, and simple type recovers the higher powers of $x$. This proves \eqref{des:gauge} for every lift. The extension in the lift is entirely in smooth gauge theory.}
+{由基本类互补，$B_{T,\eta}$ 对 $L$ 的奇偶性为 $h+K_T\eta\equiv-\eta^2-3h\bmod 2$。故 $P_{T,\eta}((1+x/2)e^L)=B_{T,\eta}(L)$，两项分别恢复模四的两种可能次数。限制到一般直线并使用 Vandermonde 行列式，即知指数互异的指数函数线性无关。上同调没有挠元，且在 $K_j=K_T-2a$ 时，$\zeta$ 的符号为 $(-1)^{s_T(\zeta)+a\zeta}$。因此 $\eta$ 的公式确定了每个整类 $\zeta$ 的级数。次数约束将零点插入与一次点插入分离，简单型条件再恢复 $x$ 的高次幂。由此对所有提升得到 \eqref{des:gauge}。提升的变换完全在光滑规范理论中进行。}
+
+\paragraph{\Bi{Descent.}{递降。}}
+\Bi{Return to the fixed twisted charge $\kappa_N$ on $S$ and a monomial $z$ of degree $v_N$. Blow up $m\geq1$ distinct points to get $T$, with exceptional curves $C_1,\ldots,C_m$. Blow up one more distinct point to get $Y$ with exceptional curve $E$. Suppress pullbacks of $\xi$ and put $\theta=\xi+E$, $z_m=z C_1^4\cdots C_m^4$. The new charge is $\kappa_N+m+1/4$. Crucially, fix the center of $E$ first. Then $Y$ is the blowup at $m$ points with zero exceptional coefficients of a fixed one-point blowup carrying the odd coefficient. Lemma~\ref{dim:uniform} gives \eqref{gau:bounds} for all sufficiently large $m$. Combining \eqref{exc:formula}, the second comparison, \eqref{des:gauge} and \eqref{des:blowup} gives}
+{回到 $S$ 上固定的扭曲荷 $\kappa_N$，取次数为 $v_N$ 的单项式 $z$。吹起 $m\geq1$ 个不同的点得到 $T$，记例外曲线为 $C_1,\ldots,C_m$。再吹起另一个不同的点得到 $Y$，例外曲线记为 $E$。略去 $\xi$ 的拉回记号，置 $\theta=\xi+E$、$z_m=z C_1^4\cdots C_m^4$。新荷为 $\kappa_N+m+1/4$。关键在于先固定 $E$ 的中心。这样，$Y$ 可看作在带奇系数的固定单点吹起上再吹起 $m$ 个点，新增例外系数均为零。由引理~\ref{dim:uniform}，当 $m$ 充分大时 \eqref{gau:bounds} 成立。合并 \eqref{exc:formula}、第二种比较、\eqref{des:gauge} 与 \eqref{des:blowup} 得到}
+\begin{equation}\label{des:chain}
+    \begin{aligned}
+        -(-2)^m D^{\mathrm{alg}}_{S,\xi}(z)
+           &= D^{\mathrm{alg}}_{Y,\theta}(z_m E)\\
+           &=(-1)^{s_T(\xi)-1}D^{\mathrm{g}}_{T,\xi}(z_m)\\
+           &=-P_{T,\xi}(z_m)=-(-2)^m P_{S,\xi}(z).
+    \end{aligned}
+\end{equation}
+\Bi{Cancel the nonzero factor. This proves \eqref{app:donaldson} on the stated inputs. Theorem~\ref{app:transfer} concludes the argument.}
+{约去非零因子，就在所述输入下证明了 \eqref{app:donaldson}。再用定理~\ref{app:transfer} 即证。}
+\end{proof}
+
+\begin{remark}
+\Bi{The comparison in \S\ref{gau:section} carries the extra analytic burden in this argument. In particular the continuity statement concerns double duals away from a prescribed singular set, and the transverse representatives compare actual virtual degrees. Merely extending the theta vector by modularity would prove neither fact. The rank-two recursion ends at $c_2$. In higher rank, independent insertions of $c_3$ and higher Chern classes can remain, and the rank-two Donaldson input does not determine those sectors.}
+{这条论证中额外的分析工作集中在第~\ref{gau:section} 节的比较。连续性断言涉及避开指定奇异集时的双对偶，横截代表则用于比较实际虚次数。单凭模性延拓 theta 向量无法推出这两点。秩二递降在 $c_2$ 处终止。更高秩下，$c_3$ 及更高陈类的独立插入仍可能保留，秩二 Donaldson 输入无法确定这些扇区。}
+\end{remark}

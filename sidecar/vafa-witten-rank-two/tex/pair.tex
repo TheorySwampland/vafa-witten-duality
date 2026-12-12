@@ -1,0 +1,172 @@
+\section{\Bi{The horizontal contribution for semistable sheaves}{半稳定层的水平贡献}}
+\label{pair:section}
+
+\Bi{A section of a strictly semistable sheaf need not define a stable pair. Thus forgetting a stable section can yield a proper open subset of a projective bundle. A second section allows us to integrate over a full projective bundle at each of two different stability parameters.}
+{严格半稳定层的截面未必给出稳定对，因而遗忘稳定截面的映射可能只给出射影丛的一个开子集。引入第二个截面后，在两个不同的稳定性参数下都可以沿完整的射影丛积分。}
+
+\Bi{The reduction works in any rank $r\geq 2$. Write $\mathsf{h}^{(r)}_{c,N}$ for the horizontal contribution with the same signs and flux normalization as in rank two, so $\mathsf{h}^{(2)}_{c,N}=\mathsf{h}_{c,N}$. On the stack of semistable surface sheaves with a chosen isomorphism $\det E\simeq\OO_S(c)$, let $\mathcal{E}$ be the universal sheaf. Write $\pi$ for projection off $S$ and set}
+{以下约化适用于任意秩 $r\geq 2$。记 $\mathsf{h}^{(r)}_{c,N}$ 为采用与秩二相同的符号和通量归一化的水平贡献，故 $\mathsf{h}^{(2)}_{c,N}=\mathsf{h}_{c,N}$。在带有指定同构 $\det E\simeq\OO_S(c)$ 的半稳定曲面层的栈上，记万有层为 $\mathcal{E}$。以 $\pi$ 表示略去 $S$ 因子的投影，置}
+\begin{align*}
+    R\mathcal{H}om_{\pi}(F,G)&=R\pi_{*}R\mathcal{H}om(F,G),\\
+    \mathcal{A}=\mathcal{A}(\mathcal{E})&=-R\mathcal{H}om_{\pi}(\mathcal{E},\mathcal{E})_{0},\\
+    d=\rk(\mathcal{A})&=2rN-(r-1)c^{2}-(r^{2}-1)h .
+\end{align*}
+\Bi{The subscript $0$ removes the trace. Riemann--Roch gives the last equality. Use $\int_{\mathrm{Moc}}$ for the oriented semistable integral of \cite[Definition~7.20]{Moc}, with trivial parabolic structure.}
+{下标 $0$ 表示去迹，最后一式由 Riemann--Roch 公式得到。以 $\int_{\mathrm{Moc}}$ 表示 \cite[定义~7.20]{Moc} 中取平凡抛物结构的定向半稳定积分。}
+
+\begin{lemma}
+\label{pair:reduction}
+\Bi{For every polarization $H$ and every algebraic determinant class $c$,}
+{对每个极化 $H$ 和每个代数行列式类 $c$，有}
+\begin{equation}
+\label{pair:identity}
+    \mathsf{h}^{(r)}_{c,N}
+    =r\int_{\mathrm{Moc}}c_{d}(\mathcal{A}),
+    \qquad c_{i}=0\quad(i<0).
+\end{equation}
+\Bi{When all semistable surface sheaves of the given charge are stable, this equals the virtual Euler characteristic of their coarse moduli scheme.}
+{当给定荷的半稳定曲面层全都稳定时，右端等于其粗模概形的虚 Euler 数。}
+\end{lemma}
+
+\begin{proof}
+\Bi{Take $L=\OO_S(-\nu H)$ with $\nu$ sufficiently large for the pair construction and for all higher cohomology of $E\otimes L^{-1}$ to vanish on the bounded semistable family. Put}
+{取 $L=\OO_S(-\nu H)$，其中 $\nu$ 充分大，使其既适用于对的构造，又使有界的半稳定族中所有 $E\otimes L^{-1}$ 的高阶上同调都为零。置}
+\begin{equation*}
+    V_L=\pi_{*}(\mathcal{E}\otimes L^{-1}),
+    \qquad \lambda_L=\rk V_L=\chi(E\otimes L^{-1})>0 .
+\end{equation*}
+\Bi{If a very ample line bundle is needed, a power of $H$ rescales the Hilbert variable and selects a cofinal set of twists. Let $\mathcal{B}_L$ be Mochizuki's stack of oriented reduced Bradlow pairs for a sufficiently small positive constant $\delta$. Its extra datum is a line $\ell\subset V_L$. A subsheaf $F$ containing the section has its reduced polynomial increased by $\delta/\rk F$, and the increase for $E$ is $\delta/r$. A subsheaf missing the section has no increase. Strict comparisons persist since different constant terms at equal slope differ by at least $1/r^{2}$. Thus $E$ is semistable and no proper subsheaf with the same reduced polynomial contains $\ell$. This is precisely Joyce--Song stability at zero Higgs field.}
+{需要甚充沛线丛时，改用 $H$ 的正幂只会缩放 Hilbert 多项式的变量，并选出共尾的一列扭转。记 $\mathcal{B}_L$ 为 Mochizuki 在充分小的正常数 $\delta$ 下的定向约化 Bradlow 对栈。附加数据是直线 $\ell\subset V_L$。包含截面的子层 $F$ 的约化 Hilbert 多项式增加 $\delta/\rk F$，而 $E$ 的增加量是 $\delta/r$。不含截面的子层没有增加量。同斜率时不同的常数项至少相差 $1/r^{2}$，所以原有的严格比较保持不变。于是条件恰为 $E$ 半稳定且没有约化 Hilbert 多项式相同的真子层包含 $\ell$。这正是 Higgs 场为零时的 Joyce--Song 稳定性。}
+
+\Bi{Denote by $P_L^0$ the projective scheme of these pairs with an actual section \cite[\S1.4 and Remark~4.5]{Liu}. It is open and closed in the torus fixed locus. Indeed, stable pairs have trivial automorphisms, so the universal pair on the fixed locus has a canonical linearization. Its sheaf on $S$ splits into flat weight summands with locally constant Hilbert polynomials. The single-weight locus is precisely $P_L^0$, since the section has weight zero and the Higgs field changes the weight. This argument works in families, including over nonreduced bases.}
+{记带有实际截面的这类对的射影概形为 $P_L^0$，见 \cite[第~1.4 节及注~4.5]{Liu}。它在环面不动点概形中既开又闭。事实上，稳定对的自同构群平凡，所以不动点概形上的万有对具有典范线性化。其在 $S$ 上的层分解为平坦的权直和项，各项的 Hilbert 多项式局部常值。截面权为零而 Higgs 场改变权，故只有一个权的部分恰为 $P_L^0$。这个论证对族成立，包括底概形非约化的情形。}
+
+\Bi{The map $\kappa\colon\mathcal{B}_L\to P_L^0$ replaces $\mathcal{E}$ by $\mathcal{E}\otimes\ell^{\vee}$ and the line by its resulting section. It is a $\mu_r$-gerbe of degree $1/r$. Indeed, for an actual pair with sheaf $F$ over a base $U$, one has $\det F\simeq\OO_S(c)\otimes\mathcal{D}$ for a line bundle $\mathcal{D}$ from $U$, since $H^1(S,\OO_S)=0$. Its lifts amount to choices of $\ell^{\otimes r}\simeq\mathcal{D}^{-1}$, with oriented sheaf $F\otimes\ell$. This is the orientation of \cite[Definitions~3.2, 3.12 and 3.14]{Moc}.}
+{映射 $\kappa\colon\mathcal{B}_L\to P_L^0$ 把 $\mathcal{E}$ 换成 $\mathcal{E}\otimes\ell^{\vee}$，把直线换成由此得到的截面。它是次数为 $1/r$ 的 $\mu_r$-gerbe。事实上，对 $U$ 上带实际截面的族，记其层为 $F$，则由 $H^1(S,\OO_S)=0$ 可知 $\det F\simeq\OO_S(c)\otimes\mathcal{D}$，其中 $\mathcal{D}$ 是来自 $U$ 的线丛。提升等价于选取 $\ell^{\otimes r}\simeq\mathcal{D}^{-1}$，相应的定向层为 $F\otimes\ell$。这就是 \cite[定义~3.2、3.12 和 3.14]{Moc} 中的定向。}
+
+\Bi{The relative tangent bundle for forgetting the line and the virtual tangent class of $\mathcal{B}_L$ are}
+{遗忘直线的相对切丛和 $\mathcal{B}_L$ 的虚切类分别为}
+\begin{equation}
+\label{pair:tangent}
+    R_L=\ell^{\vee}\otimes(V_L/\ell),
+    \qquad T^{\vir}_{\mathcal{B}_L}=\mathcal{A}+R_L .
+\end{equation}
+\Bi{Indeed the orientation replaces the diagonal part of the sheaf deformation complex by the tangent of the Picard variety, which is zero. Since $E\otimes L^{-1}$ has no higher cohomology, the line contributes the ordinary relative tangent on the stable open. The obstruction theory is perfect by \cite[Propositions~6.2--6.3]{Moc}. The two terms above come from the triangle in \cite[\S\S5.1--5.2, 5.4, 5.6.2 and the proof of Proposition~6.44]{Moc}, with dimensions as in Proposition~6.21. The orientation removes the obstruction $H^2(S,\OO_S)$ that would occur in the unoriented theory of an actual section.}
+{定向将层形变复形的对角部分换成 Picard 簇的切空间，后者为零。由于 $E\otimes L^{-1}$ 的高阶上同调消失，截面直线在稳定开集上贡献通常的相对切丛。由 \cite[命题~6.2--6.3]{Moc}，该障碍理论是完美的。这两项来自 \cite[第~5.1--5.2、5.4、5.6.2 节及命题~6.44 的证明]{Moc} 的障碍三角，维数见命题~6.21。定向消去了实际截面的未定向理论中出现的障碍 $H^2(S,\OO_S)$。}
+
+\Bi{Let $\vartheta$ be the character scaling the Higgs field. On $P_L^0$ the Tanaka--Thomas fixed virtual tangent class $T$ and moving class satisfy}
+{记缩放 Higgs 场的特征标为 $\vartheta$。在 $P_L^0$ 上，Tanaka--Thomas 理论的不动虚切类 $T$ 和移动类满足}
+\begin{equation*}
+    \kappa^{*}T=\mathcal{A}+R_L,
+    \qquad N^{\vir}=-\vartheta\otimes T^{\vee}.
+\end{equation*}
+\Bi{In fact, in \cite[(6.2)]{TT} and \cite[(3), (13) and (25)]{Liu} the trace-free surface endomorphisms give $\mathcal{A}$, while the section contributes $\ell^{\vee}\otimes V_L-\OO=R_L$. Serre duality gives the two moving terms.}
+{事实上，在 \cite[式~(6.2)]{TT} 和 \cite[式~(3)、(13)、(25)]{Liu} 中，曲面上的无迹自同态给出 $\mathcal{A}$，截面贡献 $\ell^{\vee}\otimes V_L-\OO=R_L$。Serre 对偶给出对应的两个移动项。}
+
+\Bi{The oriented obstruction theory descends along $\kappa$. Inertia acts trivially on the endomorphisms and on $\ell^{\vee}\otimes V_L$, hence on the obstruction triangle. On a $\mu_r$-gerbe the weight-zero summand is the pullback category, as is seen étale locally on $U\times B\mu_r$. The morphism to the cotangent complex descends too, since the relative cotangent complex is zero. On the projective scheme $P_L^0$ the descended theory and the fixed theory have the same virtual tangent class, since projection to weight zero is an exact left inverse to pullback. Both perfect complexes admit global two-term vector bundle resolutions on this projective scheme. Siebert's formula \cite[Theorem~4.6]{Siebert} therefore gives equal virtual cycles. Flat pullback gives the oriented cycle, by base change for the intrinsic normal cone and the zero section.}
+{为比较虚类，先沿 $\kappa$ 下降定向障碍理论。惯性群在自同态和 $\ell^{\vee}\otimes V_L$ 上的作用平凡，故在障碍三角上也平凡。对 $\mu_r$-gerbe，权零部分就是从底拉回的范畴，这在平展局部模型 $U\times B\mu_r$ 上即见。相对余切复形为零，故到余切复形的态射也能下降。在射影概形 $P_L^0$ 上，下降的理论与不动理论具有相同的虚切类，因为投影到权零部分给出拉回的正合左逆。在此射影概形上，两个完美复形都可用全局两项向量丛复形表示。故由 Siebert 公式 \cite[定理~4.6]{Siebert} 得到相同的虚类。内在法锥及零截面的基变换说明平坦拉回即给出定向虚类。}
+
+\Bi{Write $\lambda=\lambda_L$ and $D=d+\lambda-1$, taking $\nu$ large enough that $D\geq 0$. The reciprocal moving Euler class integrates to $(-1)^D\evir(P_L^0)$, since only $c_D(T^\vee)$ contributes. The flux sign $(-1)^d$ and the pair sign $(-1)^{\lambda-1}$ cancel this sign. Consequently}
+{记 $\lambda=\lambda_L$，$D=d+\lambda-1$，取 $\nu$ 充分大使 $D\geq 0$。移动 Euler 类的倒数积分为 $(-1)^D\evir(P_L^0)$，因为只有 $c_D(T^\vee)$ 有贡献。通量符号 $(-1)^d$ 与对的符号 $(-1)^{\lambda-1}$ 恰好消去这个符号。因此}
+\begin{equation}
+\label{pair:expansion}
+    \mathsf{h}^{(r)}_{c,N}
+    =\frac{\evir(P_L^0)}{\lambda}
+    =\frac{r}{\lambda}\sum_{i=0}^{\lambda-1}
+    \int_{[\mathcal{B}_L]^{\vir}} c_{D-i}(\mathcal{A})c_i(R_L).
+\end{equation}
+
+\Bi{The classes $c_{D-i}(\mathcal{A})$ with $D-i>d$ may be nonzero. We prove that for every polynomial $P$ in universal sheaf descendents of complementary degree,}
+{即使 $D-i>d$，$c_{D-i}(\mathcal{A})$ 也可能非零。下面证明，对任意具有互补次数的万有层后裔类多项式 $P$，都有}
+\begin{equation}
+\label{pair:vanishing}
+    \int_{[\mathcal{B}_L]^{\vir}}P\,c_i(R_L)=0
+    \qquad (0\leq i<\lambda-1).
+\end{equation}
+\Bi{Take $L_2=L$ and another sufficiently negative twist $L_1$ with the same vanishing. Use indices $1,2$ for the associated lines, bundles and ranks. Consider the oriented stack with both section lines, with small positive rational constants $\delta_1,\delta_2$. This stack has a perfect obstruction theory by \cite[Proposition~6.4]{Moc}. For $F$ of rank $s<r$ and $p_F=p_E$ the remaining stability test is}
+{取 $L_2=L$，另取满足相同消失条件且充分负的扭转 $L_1$。用下标 $1,2$ 区分相应的直线、向量丛与秩。考虑同时带有两条截面直线的定向栈，参数 $\delta_1,\delta_2$ 是充分小的正有理数。由 \cite[命题~6.4]{Moc}，此栈有完美障碍理论。对秩为 $s<r$ 且 $p_F=p_E$ 的子层 $F$，剩下的稳定性检验为}
+\begin{equation*}
+    \frac{\epsilon_1\delta_1+\epsilon_2\delta_2}{s}
+    <\frac{\delta_1+\delta_2}{r},
+    \qquad
+    \epsilon_j=\mathbf{1}_{\{\ell_j\subseteq H^0(S,F\otimes L_j^{-1})\}} .
+\end{equation*}
+\Bi{A wall can occur only when $F$ contains precisely one line. Thus the possible walls are $\delta_1/r_1=\delta_2/r_2$ for positive integers $r_1,r_2$ with $r_1+r_2=r$, even when the two sheaf types coincide \cite[Lemmas~3.62--3.63 and \S4.7.2]{Moc}. Fix $\delta_2$ small enough to cross all these ratios by varying $\delta_1$ while $\delta_1+\delta_2$ stays small. On the two-line stack away from the walls integrate}
+{只有当 $F$ 恰好包含一条直线时才可能遇到墙。故可能的墙为 $\delta_1/r_1=\delta_2/r_2$，其中 $r_1,r_2$ 为正整数且 $r_1+r_2=r$，也允许两个层的类型相同 \cite[引理~3.62--3.63 及第~4.7.2 节]{Moc}。固定充分小的 $\delta_2$，使改变 $\delta_1$ 可跨越所有这些比值，而 $\delta_1+\delta_2$ 仍充分小。离开墙时，在双截面栈的虚类上积分以下插入类}
+\begin{equation}
+\label{pair:insertion}
+    \frac{c_{\lambda_1-1}(R_1)}{\lambda_1}\,P\,c_i(R_2).
+\end{equation}
+
+\Bi{This integral is constant across every wall by \cite[Proposition~7.16]{Moc}. Indeed that proposition allows the first factor times any universal polynomial times any nonnegative power of $c_1(\ell_2^\vee)$. Expand $c_i(R_2)$ using $R_2=\ell_2^\vee\otimes V_2-\OO$ in $K$-theory. By Grothendieck--Riemann--Roch, the Chern classes of $V_2$ belong to the ring of \cite[\S7.1.1]{Moc}. The same holds for $\mathcal{A}$, by decomposing the diagonal of $S$ into Künneth components as in \cite[Proposition~2.1]{GK}. The overall scalar normalization can be changed freely by linearity, and the required vanishings $H^q(S,E\otimes L_j^{-1})=0$ for $q\geq j$ hold by construction. The hypothesis $p_g>0$ kills the split contributions.}
+{由 \cite[命题~7.16]{Moc}，此积分跨越每一面墙都不变。该命题允许第一因子乘任意万有多项式及 $c_1(\ell_2^\vee)$ 的任意非负整数次幂。在 $K$ 理论中用 $R_2=\ell_2^\vee\otimes V_2-\OO$ 展开 $c_i(R_2)$。由 Grothendieck--Riemann--Roch 公式，$V_2$ 的陈类属于 \cite[第~7.1.1 节]{Moc} 的环。按照 \cite[命题~2.1]{GK} 将 $S$ 的对角类作 Künneth 分解，$\mathcal{A}$ 的陈类也属于这个环。由线性性可任意改变整体常数因子。按构造，所需的消失条件 $H^q(S,E\otimes L_j^{-1})=0$ 对 $q\geq j$ 均成立。条件 $p_g>0$ 使分裂项消失。}
+
+\Bi{If $(r-1)\delta_1<\delta_2$, the test excludes exactly the equal-polynomial subsheaves containing $\ell_2$. Thus the first line varies freely in the projective bundle of lines in $V_1$ over $\mathcal{B}_{L_2}$. Its virtual cycle is the smooth pullback by \cite[Proposition~6.45]{Moc}, with the indices exchanged. The relative tangent $R_1$ has Euler integral $\lambda_1$ on the fiber, so \eqref{pair:insertion} integrates to the left hand side of \eqref{pair:vanishing}. If $(r-1)\delta_2<\delta_1$, the second line varies freely over $\mathcal{B}_{L_1}$. Now $c_i(R_2)$ pushes forward to zero because $i<\lambda_2-1$, and all other factors pull back. This proves \eqref{pair:vanishing}.}
+{若 $(r-1)\delta_1<\delta_2$，稳定性检验恰好排除约化 Hilbert 多项式相同且包含 $\ell_2$ 的子层。因此第一条直线可在 $\mathcal{B}_{L_2}$ 上的 $V_1$ 的直线射影丛中自由变化。对调下标应用 \cite[命题~6.45]{Moc}，其虚类为光滑拉回。相对切丛 $R_1$ 的 Euler 类在纤维上的积分为 $\lambda_1$，故 \eqref{pair:insertion} 的积分等于 \eqref{pair:vanishing} 左端。若 $(r-1)\delta_2<\delta_1$，第二条直线在 $\mathcal{B}_{L_1}$ 上自由变化。此时 $i<\lambda_2-1$，所以 $c_i(R_2)$ 的推前为零，其余因子均为拉回。这就证明了 \eqref{pair:vanishing}。}
+
+\Bi{Apply \eqref{pair:vanishing} with $P=c_{D-i}(\mathcal{A})$. Only $i=\lambda-1$ remains in \eqref{pair:expansion}, and this term is zero if $d<0$. Suppose $d\geq 0$. For the normalization, repeat the two projective pushforwards with $i=\lambda_2-1$ in \eqref{pair:insertion} and divide by $\lambda_2$. The two ends now give the same number}
+{在 \eqref{pair:vanishing} 中取 $P=c_{D-i}(\mathcal{A})$，则 \eqref{pair:expansion} 只剩 $i=\lambda-1$ 这一项，当 $d<0$ 时它也为零。以下设 $d\geq 0$。为确定归一化，在 \eqref{pair:insertion} 中取 $i=\lambda_2-1$ 并除以 $\lambda_2$，再次作两端的射影丛推前。两端给出相同的数}
+\begin{equation*}
+    \frac{1}{\lambda_1}\int_{[\mathcal{B}_{L_1}]^{\vir}}
+       P\,c_{\lambda_1-1}(R_1)
+    =\frac{1}{\lambda_2}\int_{[\mathcal{B}_{L_2}]^{\vir}}
+       P\,c_{\lambda_2-1}(R_2).
+\end{equation*}
+\Bi{Here $P$ is any universal polynomial of degree $d$. Thus this number equals the limit defining $\int_{\mathrm{Moc}} P$ in \cite[Definition~7.20, (218)]{Moc}. This is the normalization of Lemma~7.21 there. In detail, $N_L$ on p.~6 of \cite{Moc} is $\lambda_L=\chi(E\otimes L^{-1})$, whereas \S7.2.2 on p.~177 prints $\chi(E\otimes L)$. Either nonzero scalar can be used in the wall equality of Proposition~7.16. For $L=\OO_S(-mH)$ their ratio tends to $1$ as $m\to\infty$, since the leading coefficients agree. Thus either reading of (218) gives the same limit.}
+{这里 $P$ 为任意次数为 $d$ 的万有多项式。因此该数等于 \cite[定义~7.20，式~(218)]{Moc} 中定义 $\int_{\mathrm{Moc}} P$ 的极限。这给出了该文引理~7.21 的归一化。具体而言，\cite{Moc} 第~6 页将 $N_L$ 定义为 $\lambda_L=\chi(E\otimes L^{-1})$，而第~177 页第~7.2.2 节印作 $\chi(E\otimes L)$。在命题~7.16 的换壁等式中可用任一非零常数作分母。当 $L=\OO_S(-mH)$ 且 $m\to\infty$ 时，两者首项系数相同，比值趋于 $1$。因此式~(218) 的两种读法给出相同的极限。}
+
+\Bi{Taking $P=c_d(\mathcal{A})$ proves \eqref{pair:identity}. In the stable case \cite[Lemma~7.22]{Moc} gives integration over the oriented sheaf stack, whose degree over the coarse space is $1/r$.}
+{取 $P=c_d(\mathcal{A})$ 即得 \eqref{pair:identity}。在稳定情形，由 \cite[引理~7.22]{Moc} 可直接在定向层栈上积分，而该栈在粗模空间上的次数是 $1/r$。}
+\end{proof}
+
+\begin{remark}
+\Bi{For the large twists used here one can see the split vanishing directly. By \cite[\S4.7.2, Proposition~4.54 and Lemma~5.40]{Moc}, on a split fixed component of the master space the first summand has an actual section, the second a section line, and the direct sum a single orientation. The two summands are distinguished by their weights even if their numerical types agree. Over the product of their projective schemes of actual pairs the component is a $\mu_{r_2}$-gerbe, since one takes an $r_2$-th root of the inverse of the product of the two determinant lines from the base. The twists may be taken large for all factors simultaneously. Indeed the semistable factors have prescribed Hilbert polynomial for each rank and form bounded families.}
+{对这里采用的大扭转，可以直接看出分裂项为何消失。由 \cite[第~4.7.2 节、命题~4.54 及引理~5.40]{Moc}，在主空间的分裂不动分支上，第一直和项带有实际截面，第二项带有截面直线，直和整体带有一个定向。即使数值类型相同，两个直和项也由权区分。将两项都看作带实际截面的对，这一分支便是相应两个射影概形乘积上的 $\mu_{r_2}$-gerbe，因为需要对来自底的两个行列式线丛之积的逆取 $r_2$ 次根。扭转可对所有因子同时取得充分大，因为每个秩的半稳定因子都有指定的 Hilbert 多项式，构成有界族。}
+
+\Bi{Let $T_j$ be the class \eqref{pair:tangent} on the $j$-th factor, descended to its pair scheme, and let $U_j$ be the bundle of sections of its actual universal sheaf $F_j$ twisted by $L_j^{-1}$. The fixed part of the complex of \cite[\S\S5.7.7, 5.9.8]{Moc} keeps the diagonal endomorphisms, removes one total trace and projectivizes just the second section. Hence its virtual tangent class is}
+{记 $T_j$ 为第 $j$ 个因子的 \eqref{pair:tangent} 下降至相应对概形所得的类，$U_j$ 为其实际万有层 $F_j$ 经 $L_j^{-1}$ 扭转后的截面丛。\cite[第~5.7.7、5.9.8 节]{Moc} 的复形取不动部分后保留对角块上的自同态，去掉一个总迹，且仅将第二个截面射影化。故其虚切类为}
+\begin{align*}
+    &-\sum_{j=1}^{2} R\mathcal{H}om_{\pi}(F_j,F_j)
+       +R\Gamma(S,\OO_S)+U_1+U_2-\OO\\
+    &\hspace{2em}=T_1+T_2-H^2(S,\OO_S)\otimes\OO .
+\end{align*}
+\Bi{Inertia acts trivially on each fixed term, so the theory descends as before. On the product this class is also realized by adding the trivial obstruction space $H^2(S,\OO_S)$ to the product theory with zero map to the cotangent complex. Its virtual class vanishes by the Euler class of this positive-rank trivial bundle. Siebert's formula and flat pullback give the same vanishing on the split component.}
+{惯性群在各不动项上作用平凡，故该理论与前述一样可以下降。在乘积上，也可在乘积理论中添加平凡障碍空间 $H^2(S,\OO_S)$，令新增部分到余切复形的映射为零，以实现相同的虚切类。这个正秩平凡丛的 Euler 类为零，所以虚类消失。由 Siebert 公式和平坦拉回，分裂分支上的虚类也消失。}
+\end{remark}
+
+\subsection{\Bi{Rank two and the residue normalization}{秩二与留数归一化}}
+
+\Bi{Return to rank two, with $d=v$. Assume the numerical conditions (i)--(iii) of \cite[Theorem~2.3]{GK}, with $aH<(c-a)H$ for every basic class $a$. For $a_1=a$, $a_2=c-a$, set $j=n_1+n_2$ and $Y=S^{[n_1]}\times S^{[n_2]}$. Write $\mathfrak{s}$ for a character with equivariant first Chern class $s$, and $\operatorname{Eu}$ for the equivariant Euler class. Using the universal ideal sheaves and the tautological bundles, put}
+{回到秩二，此时 $d=v$。假设 \cite[定理~2.3]{GK} 的数值条件 (i)--(iii) 成立，并且每个基本类 $a$ 都满足 $aH<(c-a)H$。取 $a_1=a$、$a_2=c-a$，记 $j=n_1+n_2$、$Y=S^{[n_1]}\times S^{[n_2]}$。以 $\mathfrak{s}$ 表示等变第一陈类为 $s$ 的特征标，以 $\operatorname{Eu}$ 表示等变 Euler 类。用万有理想层和重言向量丛定义}
+\begin{align*}
+    \mathcal{E}_i&=\mathcal{I}_i(a_i)\otimes\mathfrak{s}^{(-1)^i},
+    &\Xi_i&=\OO_S(a_i)^{[n_i]},\\
+    \mathcal{N}_{12}&=-R\mathcal{H}om_{\pi}(\mathcal{E}_1,\mathcal{E}_2)
+       -R\mathcal{H}om_{\pi}(\mathcal{E}_2,\mathcal{E}_1),
+    &\mathcal{U}&=\mathcal{E}_1\oplus\mathcal{E}_2 .
+\end{align*}
+\Bi{Theorem~7.28 of \cite{Moc} applies to the oriented semistable integral in Lemma~\ref{pair:reduction}. Its residue is the coefficient of $s^{-1}$. Since $p_g=h-1$, for any Laurent series $f$ one has}
+{\cite{Moc} 的定理~7.28 适用于引理~\ref{pair:reduction} 中的定向半稳定积分。其留数取 $s^{-1}$ 的系数。由 $p_g=h-1$，对任意 Laurent 级数 $f$ 有}
+\begin{equation*}
+    [s^{-1}]\frac{f(s)}{(2s)^{j-p_g}}
+    =\frac{1}{2}\CT_s\frac{f(s)}{(2s)^{j-h}} .
+\end{equation*}
+\Bi{The factor $2$ in \eqref{pair:identity} cancels this $1/2$. Thus in the convention of \cite[(13)--(14), footnote~7 and Remarks~2.4--2.5]{GK} we obtain}
+{式 \eqref{pair:identity} 中的因子 $2$ 抵消这里的 $1/2$。因此按 \cite[式~(13)--(14)、脚注~7 及注~2.4--2.5]{GK} 的约定得到}
+\begin{equation}
+\label{pair:residue}
+    \begin{aligned}
+        \mathsf{h}_{c,N}
+        &=-2^{1-\chi(E)}\sum_a\SW(a)
+          \sum_{\substack{n_1,n_2\geq 0\\ n_1+n_2=N-a_1a_2}}
+          \int_Y\CT_s\,\Psi(s),\\
+        \Psi(s)
+        &=\frac{c^{\C^*}(\mathcal{A}(\mathcal{U}))}
+                 {\operatorname{Eu}(\mathcal{N}_{12})}
+          \frac{\operatorname{Eu}(\Xi_1)
+          \operatorname{Eu}(\Xi_2\otimes\mathfrak{s}^2)}
+               {(2s)^{j-h}} .
+    \end{aligned}
+\end{equation}
+\Bi{Here $\chi(E)=2h+p-N$. The total equivariant Chern class in the numerator selects precisely $c_v$ after integration and taking the constant term. Indeed the diagonal part of $\mathcal{A}(\mathcal{U})$ has rank $2j-h$, so $\rk\mathcal{N}_{12}=v-2j+h$. The term with $c_m$ therefore integrates to a multiple of $s^{m-v}$.}
+{这里 $\chi(E)=2h+p-N$。分子中的等变总陈类经积分和取常数项后恰好选出 $c_v$。事实上，$\mathcal{A}(\mathcal{U})$ 的对角部分秩为 $2j-h$，故 $\rk\mathcal{N}_{12}=v-2j+h$。因此含 $c_m$ 的项积分后是 $s^{m-v}$ 的倍数。}

@@ -1,0 +1,175 @@
+\section{\Bi{Evaluation on a family of elliptic surfaces}{一族椭圆曲面上的求值}}
+\label{cal:section}
+
+\Bi{Adding fibers to a determinant on an elliptic surface preserves its fiber degree. This lets us vary the Laurent coefficient index in \eqref{res:extract} while keeping the series fixed. Blowing up points then gives independent choices of the indices $\ell$ in \eqref{res:moment}.}
+{在椭圆曲面上，给行列式加上纤维不改变其纤维次数。因此可以保持级数不变而改变 \eqref{res:extract} 中 Laurent 系数的指标。再吹起若干点，就可以独立选取 \eqref{res:moment} 中的各个指标 $\ell$。}
+
+\subsection{\Bi{The elliptic surface}{椭圆曲面}}
+
+\Bi{Fix $n\geq 0$ and put $h=n+2$. Take the Weierstrass fibration $\pi\colon S_0\to\Pj^1$ with fundamental line bundle $\OO(h)$ and affine equation}
+{固定 $n\geq 0$ 并令 $h=n+2$。取基本线丛为 $\OO(h)$ 的 Weierstrass 纤维化 $\pi\colon S_0\to\Pj^1$，其仿射方程为}
+\begin{equation*}
+    y_0^2=x_0^3+s_0^{4h}x_0+s_1^{6h},
+    \qquad [s_0:s_1]\in\Pj^1 .
+\end{equation*}
+\Bi{The coefficients have no common zero and $4s_0^{12h}+27s_1^{12h}$ has simple zeros. Thus the total surface is smooth and its singular fibers are irreducible nodal cubics. Write $\sigma$ for the section at infinity and $f$ for a fiber. Adjunction in the projective bundle and relative duality give}
+{两系数没有公共零点，且 $4s_0^{12h}+27s_1^{12h}$ 只有单零点。因此总空间光滑，所有奇异纤维都是不可约结点三次曲线。用 $\sigma$ 表示无穷远截面，$f$ 表示纤维。由射影丛中的伴随公式及相对对偶得}
+\begin{equation*}
+    K_{S_0}=nf,\qquad R^1\pi_*\OO_{S_0}=\OO_{\Pj^1}(-h),
+    \qquad \sigma^2=-h,\quad \sigma f=1,\quad f^2=0 .
+\end{equation*}
+\Bi{It follows that $h^1(\OO_{S_0})=0$, $\chi(\OO_{S_0})=h$ and $e(S_0)=12h$. In fact $H_1(S_0,\Z)=0$. A torsion line bundle restricts on the generic fiber to the difference of a point and the origin. The point extends to a section $\tau$, and irreducibility of the fibers makes the bundle of the form $\OO(\tau-\sigma+mf)$ with $m\in\Z$. If $\tau\neq\sigma$, the self-intersection of this divisor is $-2h-2\tau\sigma<0$ by adjunction, which is impossible. Pairing with $\sigma$ now gives $m=0$. Thus the Picard group is torsion free, and the assertion follows from the exponential sequence and the universal coefficient theorem.}
+{故 $h^1(\OO_{S_0})=0$，$\chi(\OO_{S_0})=h$，$e(S_0)=12h$。事实上 $H_1(S_0,\Z)=0$。挠线丛在泛纤维上限制为一点与原点之差。该点延拓成截面 $\tau$，且纤维不可约，故线丛形如 $\OO(\tau-\sigma+mf)$，其中 $m\in\Z$。若 $\tau\neq\sigma$，由伴随公式算得自交数为 $-2h-2\tau\sigma<0$，矛盾。再与 $\sigma$ 相交得 $m=0$。因此 Picard 群无挠，所求结论随即由指数正合列和泛系数定理推出。}
+
+\Bi{In the divisor convention the only basic classes are $df$, $0\leq d\leq n$, with}
+{按除子约定，基本类恰为 $df$，$0\leq d\leq n$，且}
+\begin{equation*}
+    \SW(df)=(-1)^d\binom{n}{d}.
+\end{equation*}
+\Bi{Indeed a basic divisor is part of an effective canonical divisor, hence is a sum of fibers. The formula of Dürr--Kabanov--Okonek then applies with base genus zero and no multiple fibers \cite[Propositions 4.20 and 5.8]{DKO}, \cite[\S 2.3 and Proposition B.2]{Kool}.}
+{事实上，基本类可由有效典范除子的一部分表示，因而是若干纤维之和。在此应用 Dürr--Kabanov--Okonek 的椭圆曲面公式时，底曲线的亏格为零，且无多重纤维 \cite[Propositions 4.20 and 5.8]{DKO}，\cite[\S 2.3 and Proposition B.2]{Kool}。}
+
+\Bi{For any $p_0\in\Z$ take}
+{对任意 $p_0\in\Z$，取}
+\begin{equation*}
+    c_0=\sigma+(p_0+h-1)f,\qquad H_0=\sigma+jf .
+\end{equation*}
+\Bi{Then $c_0^2=2p_0+n$, $c_0K_{S_0}=n$ and $c_0f=1$. For $j>h$ the divisor $H_0$ is ample by the Nakai--Moishezon criterion, since every fiber is integral. Choose $j$ arbitrarily large with $c_0H_0=j+p_0-1$ odd. This also gives $c_0H_0>2n$ for large $j$, as required by both intersection inequalities in \eqref{res:chamber}.}
+{则 $c_0^2=2p_0+n$，$c_0K_{S_0}=n$，$c_0f=1$。因所有纤维均为整曲线，当 $j>h$ 时由 Nakai--Moishezon 判据知 $H_0$ 充沛。可选任意大的 $j$ 使 $c_0H_0=j+p_0-1$ 为奇数。此时只要 $j$ 足够大就有 $c_0H_0>2n$，从而满足 \eqref{res:chamber} 的两个交数不等式。}
+
+\begin{lemma}
+\label{cal:base}
+\Bi{For each $N_0\in\Z$ and all sufficiently large such $j$, the coarse moduli space $M_0$ of $H_0$-stable rank-two sheaves on $S_0$ with Chern classes $(c_0,N_0)$ satisfies}
+{对每个 $N_0\in\Z$ 及满足上述条件的充分大的 $j$，记 $M_0$ 为 $S_0$ 上陈类为 $(c_0,N_0)$ 的 $H_0$-稳定秩二层的粗模空间。则}
+\begin{equation*}
+    \evir(M_0)=[u^{v_0}]\,g(u)^h,\qquad
+    v_0=4N_0-c_0^2-3h .
+\end{equation*}
+\end{lemma}
+
+\begin{proof}
+\Bi{The virtual dimension $v_0$ is even. The assertion is immediate for $v_0<0$, so take $v_0\geq 0$. For a saturated rank-one subsheaf of a torsion-free sheaf of this type, let $d$ denote the first Chern class of the subsheaf and put $\delta=2d-c_0$. The subsheaf and quotient are each a line bundle tensored with an ideal of points, whence $\delta^2\geq c_0^2-4N_0$. The Hodge index theorem applied to the plane spanned by $H_0,f$ gives}
+{虚维数 $v_0$ 为偶数。当 $v_0<0$ 时结论显然，以下设 $v_0\geq 0$。对此型无挠层的任一饱和秩一子层，记其第一陈类为 $d$，令 $\delta=2d-c_0$。子层和商层均为线丛与零维子概形理想层的张量积，故 $\delta^2\geq c_0^2-4N_0$。对 $H_0,f$ 张成的平面应用 Hodge 指标定理得}
+\begin{equation*}
+    -v_0-3h\leq\delta^2
+    \leq 2(\delta H_0)(\delta f)-H_0^2(\delta f)^2 .
+\end{equation*}
+\Bi{Since $\delta f$ is odd, $\delta H_0$ and $\delta f$ have the same strict sign once $H_0^2>v_0+3h$. A saturated destabilizing line on the geometric generic fiber would be unique by the Harder--Narasimhan filtration, hence would descend and extend by saturation. Thus stability on the generic fiber is equivalent to slope stability on the surface. Oddness of $c_0H_0$ also identifies this condition with Gieseker semistability.}
+{由于 $\delta f$ 为奇数，只要 $H_0^2>v_0+3h$，$\delta H_0$ 与 $\delta f$ 就严格同号。几何泛纤维上若有破坏稳定性的饱和线子丛，则由 Harder--Narasimhan 滤过的唯一性知其可以下降，再经饱和延拓到曲面上。因此泛纤维上的稳定性等价于曲面上的斜率稳定性。又因 $c_0H_0$ 为奇数，这也等价于 Gieseker 半稳定性。}
+
+\Bi{To prove that $M_0$ is nonempty, choose $\epsilon\in\{0,1\}$ with $v_0\equiv 2\epsilon\pmod{4}$. Take a nonzero extension class in}
+{为证 $M_0$ 非空，选取 $\epsilon\in\{0,1\}$ 使 $v_0\equiv 2\epsilon\pmod{4}$。在下列空间中取非零扩张类}
+\begin{equation*}
+    \Ext^1\bigl(\OO(\sigma-(h+\epsilon)f),\OO\bigr)
+    \cong H^0\bigl(\Pj^1,\OO(\epsilon)\bigr).
+\end{equation*}
+\Bi{To obtain this isomorphism, use Leray and the exact sequence of the section, which gives $\pi_*\OO(-\sigma)=0$ and $R^1\pi_*\OO(-\sigma)=\OO(-h)$. A nonzero class stays nonzero on the generic fiber, so the middle term is stable there. Indeed a line of degree at least one would map isomorphically to the degree-one quotient and split the sequence. The middle term has $c_2=0$ and virtual dimension $2\epsilon$. Since $v_0\equiv 2-2p_0\pmod{4}$, we have $m=(p_0+2h-1+\epsilon)/2\in\Z$. Twisting by $\OO(mf)$ gives determinant $c_0$ and preserves the virtual dimension. Taking the kernel of a quotient of length $(v_0-2\epsilon)/4$ supported at points gives the required Chern classes and preserves generic fiber stability.}
+{此同构由 Leray 谱序列得到，所用的 $\pi_*\OO(-\sigma)=0$ 与 $R^1\pi_*\OO(-\sigma)=\OO(-h)$ 均来自截面的正合列。该扩张在泛纤维上非分裂，故中项在泛纤维上稳定。事实上，次数至少为一的线子丛必同构地映到次数为一的商丛，从而给出分裂。中项满足 $c_2=0$，虚维数为 $2\epsilon$。由 $v_0\equiv 2-2p_0\pmod{4}$ 知 $m=(p_0+2h-1+\epsilon)/2\in\Z$。用 $\OO(mf)$ 扭曲中项便得到行列式 $c_0$，且虚维数不变。再取长度为 $(v_0-2\epsilon)/4$ 的零维商层，改用商映射的核，便得到所需的陈类，且不改变泛纤维上的稳定性。}
+
+\Bi{For every sheaf $E$ in $M_0$, a trace-free map $E\to E\otimes K_{S_0}$ vanishes on the generic fiber by stability, since $K_{S_0}$ restricts trivially there. It vanishes everywhere by torsion freeness. By Serre duality the trace-free obstruction space vanishes. Consequently $M_0$ is smooth of dimension $v_0$, with virtual Euler number equal to its topological Euler number.}
+{对 $M_0$ 中的每个层 $E$，由于 $K_{S_0}$ 在泛纤维上平凡，稳定性蕴含无迹映射 $E\to E\otimes K_{S_0}$ 在泛纤维上为零，再由无挠性知它处处为零。由 Serre 对偶，无迹障碍空间为零。因此 $M_0$ 光滑且维数为 $v_0$，其虚 Euler 数等于拓扑 Euler 数。}
+
+\Bi{Yoshioka's comparison \cite[Theorems 0.2 and 6.15]{Yos} applies to this sectioned fibration with irreducible fibers, $\gcd(2,c_0f)=1$ and $j\gg 0$. At fixed rank and $c_0$, prescribing $\chi(E)$ is equivalent to prescribing $N_0$. Since $\Pic^0(S_0)$ is trivial, the comparison gives the Hodge polynomial of $S_0^{[v_0/2]}$. We conclude by specializing Göttsche's formula \cite[(2.1)]{Gott} to Euler numbers,}
+{此纤维化有截面，所有纤维不可约，$\gcd(2,c_0f)=1$，且 $j\gg 0$，故可应用 Yoshioka 的比较定理 \cite[Theorems 0.2 and 6.15]{Yos}。固定秩及 $c_0$ 后，指定 $\chi(E)$ 等价于指定 $N_0$。由于 $\Pic^0(S_0)$ 平凡，所得 Hodge 多项式就是 $S_0^{[v_0/2]}$ 的 Hodge 多项式。将 Göttsche 公式 \cite[(2.1)]{Gott} 特化到 Euler 数即得}
+\begin{equation*}
+    \sum_{d\geq 0} e(S_0^{[d]})u^{2d}
+    =\prod_{m\geq 1}(1-u^{2m})^{-12h}=g(u)^h .
+    \qedhere
+\end{equation*}
+\end{proof}
+
+\subsection{\Bi{The blowup chamber}{吹起后的腔室}}
+
+\Bi{Blow up finitely many distinct points of $S_0$, with exceptional classes $e_i$, and denote the resulting surface by $S$. Suppress pullbacks. For arbitrary integers $\ell_i$ put}
+{在 $S_0$ 上吹起有限个互异点，记所得曲面为 $S$，例外类为 $e_i$。省略拉回记号。对任意整数 $\ell_i$，令}
+\begin{equation*}
+    c=c_0+\sum_i\ell_i e_i,\qquad
+    K= nf+\sum_i e_i .
+\end{equation*}
+\Bi{Then}
+{则}
+\begin{equation*}
+    x=2p_0+n-\sum_i\ell_i^2,\qquad
+    y=n-\sum_i\ell_i,\qquad
+    2p=2p_0-\sum_i\ell_i(\ell_i-1).
+\end{equation*}
+
+\begin{lemma}
+\label{cal:chamber}
+\Bi{For each fixed $N$ with $v\geq 0$, there is an ample $H$ on $S$ with $cH$ odd satisfying both intersection inequalities of \eqref{res:chamber}. For this choice the coarse moduli space $M$ of $H$-stable rank-two sheaves with Chern classes $(c,N)$ satisfies}
+{对每个使 $v\geq 0$ 的固定 $N$，存在 $S$ 上的充沛极化 $H$，使 $cH$ 为奇数并满足 \eqref{res:chamber} 的两个交数不等式。此时陈类为 $(c,N)$ 的 $H$-稳定秩二层的粗模空间 $M$ 满足}
+\begin{equation}
+    \evir(M)=[u^v]\,g(u)^{n+2}\prod_i D_{\ell_i\bmod 2}(u).
+    \label{cal:blowup}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+\Bi{Consider a single step with current determinant $c_{-}$, polarization $H$ and $c_{-}H$ odd. Let $e_i$ be the new exceptional class and set $\ell=\ell_i$, $c_{+}=c_{-}+\ell e_i$ and $H'=j'H-e_i$. For $j'\gg 0$ this divisor is ample, and $c_{+}H'=j'c_{-}H+\ell$ is odd for one parity of $j'$. Every basic class $a$ gives exactly $a$ and $a+e_i$ with the same invariant \cite[Theorem 4.12 and Proposition 4.20]{DKO}. For either $a'=a+\epsilon e_i$ we have}
+{考虑其中一步，设当前行列式为 $c_{-}$，极化为 $H$，且 $c_{-}H$ 为奇数。记新例外类为 $e_i$，令 $\ell=\ell_i$，$c_{+}=c_{-}+\ell e_i$，$H'=j'H-e_i$。当 $j'\gg 0$ 时此除子充沛，选定 $j'$ 的奇偶性即可使 $c_{+}H'=j'c_{-}H+\ell$ 为奇数。每个基本类 $a$ 恰给出 $a$ 和 $a+e_i$ 两个基本类，且不变量保持不变 \cite[Theorem 4.12 and Proposition 4.20]{DKO}。对这两种 $a'=a+\epsilon e_i$ 均有}
+\begin{equation*}
+    (c_{+}-2a')H'=j'(c_{-}-2a)H+\ell-2\epsilon .
+\end{equation*}
+\Bi{The same calculation applies to the canonical class with $\epsilon=1$. Hence both strict intersection inequalities persist for large $j'$.}
+{对典范类取 $\epsilon=1$ 也有同一公式。故当 $j'$ 充分大时，两个严格交数不等式都得以保持。}
+
+\Bi{The blowup formula uses slope stability for the nef pullback $H$ \cite[Situation A, footnote 1]{KLT}. To see explicitly which ample polarizations suffice, let $v'$ be the virtual dimension at this step. For a saturated rank-one subsheaf of first Chern class $d$ on the blowup put $\delta=2d-c_{+}$. Then $\delta H$ is odd. If $\delta H$ and $\delta H'$ fail to have the same strict sign, then $|\delta e_i|\geq j'|\delta H|$. Projecting to the plane spanned by $H,e_i$ gives}
+{吹起公式采用相对于拉回的 nef 除子 $H$ 的斜率稳定性 \cite[Situation A, footnote 1]{KLT}。为明确可用的充沛极化，记此步的虚维数为 $v'$。对吹起曲面上第一陈类为 $d$ 的饱和秩一子层，令 $\delta=2d-c_{+}$。则 $\delta H$ 为奇数。若 $\delta H$ 和 $\delta H'$ 不严格同号，就有 $|\delta e_i|\geq j'|\delta H|$。投影到 $H,e_i$ 张成的平面可得}
+\begin{equation*}
+    -v'-3h\leq \delta^2
+    \leq \frac{(\delta H)^2}{H^2}-(\delta e_i)^2
+    \leq \left(\frac{1}{H^2}-(j')^2\right)(\delta H)^2 .
+\end{equation*}
+\Bi{For $0\leq v'\leq v$ this is impossible once $(j')^2>v+3h+1/H^2$. Thus pullback slope stability and $H'$-Gieseker stability specify the same open substack throughout this finite range.}
+{若 $0\leq v'\leq v$，只要 $(j')^2>v+3h+1/H^2$ 即得矛盾。因此在这整个有限范围内，相对拉回极化的斜率稳定性与 $H'$-Gieseker 稳定性确定同一开子栈。}
+
+\Bi{Let $\kappa\in\{0,1\}$ be congruent to $\ell$ modulo two. Tensoring by $\OO(-(\ell+\kappa)e_i/2)$ changes $c_{+}$ to $c_{-}-\kappa e_i$, preserving slope stability, virtual dimension and the trace-free deformation complex. In the virtual dimension variable $u$, the multiplier of Kuhn--Leigh--Tanaka \cite[Theorem 1.4 and Corollary 1.7]{KLT} is}
+{取 $\kappa\in\{0,1\}$ 使其与 $\ell$ 模二同余。张量乘上 $\OO(-(\ell+\kappa)e_i/2)$ 把 $c_{+}$ 变成 $c_{-}-\kappa e_i$，并保持斜率稳定性、虚维数及无迹形变复形。以虚维数为 $u$ 的指数，Kuhn--Leigh--Tanaka 公式 \cite[Theorem 1.4 and Corollary 1.7]{KLT} 的乘子为}
+\begin{equation*}
+    \frac{\displaystyle\sum_{\substack{k_1,k_2\in\Z\\ k_1+k_2=\kappa}}u^{(k_1-k_2)^2}}
+         {\displaystyle\prod_{m\geq 1}(1-u^{4m})^2}
+    =D_{\kappa}(u).
+\end{equation*}
+\Bi{Indeed $k_1-k_2$ runs through the integers of parity $\kappa$ exactly once. Both oriented stacks are $\mu_2$-gerbes of degree $1/2$ over their coarse spaces \cite[Remark 1.1]{KLT}, so the multiplier is unchanged for coarse virtual Euler numbers.}
+{这里 $k_1-k_2$ 在与 $\kappa$ 同奇偶的整数中恰好各取一次。两边的定向栈都是各自粗模空间上次数为 $1/2$ 的 $\mu_2$-gerbe \cite[Remark 1.1]{KLT}，故粗模空间的虚 Euler 数也使用同一乘子。}
+
+\Bi{Each exponent of $D_{\kappa}$ is nonnegative and congruent to $\ell^2$ modulo four. Subtracting such an exponent from $v'$ therefore gives the required residue for the preceding determinant $c_{-}$, since $c_{+}^2=c_{-}^2-\ell^2$. Negative virtual dimensions contribute zero. Thus each intermediate surface needs only the integral charges of virtual dimension between $0$ and $v$. Choose $j$ in Lemma~\ref{cal:base} simultaneously for this finite set on $S_0$, then choose each $j'$ successively as above. Iterating the formula proves \eqref{cal:blowup}.}
+{$D_{\kappa}$ 的每个指数都是非负数，且模四同余于 $\ell^2$。由于 $c_{+}^2=c_{-}^2-\ell^2$，从 $v'$ 减去这样的指数恰给出前一步行列式 $c_{-}$ 所需的余数。负虚维数的贡献为零。因此每个中间曲面上只需考虑虚维数在 $0$ 到 $v$ 之间的有限多个整数第二陈数。在 $S_0$ 上为这些数统一选取引理~\ref{cal:base} 中的 $j$，再依次按上述条件选取各步的 $j'$。迭代吹起公式即得 \eqref{cal:blowup}。}
+\end{proof}
+
+\subsection{\Bi{The sampled coefficient}{取样系数}}
+
+\Bi{On $S_0$ the class $df$ gives $(t,b)=(0,d)$. Summing over basic classes in \eqref{res:extract} yields}
+{在 $S_0$ 上，类 $df$ 给出 $(t,b)=(0,d)$。在 \eqref{res:extract} 中对基本类求和，得到}
+\begin{equation*}
+    T_{S_0}
+    = A_*^n\sum_{d=0}^n(-1)^d\binom{n}{d}X^{d-n}Y^{-d}
+    =G^n .
+\end{equation*}
+\Bi{At a blowup, $k$ decreases by one and $y$ changes by $-\ell$. The two choices of basic class change $(t,b)$ by $(0,0)$ and $(-1,-\ell)$, respectively. They multiply the sum by $PX^\ell+RY^\ell=m_\ell$. Thus $T_S=G^n\prod_i m_{\ell_i}$. Moving the coefficient index from $2p$ to $2p_0$ replaces each $m_{\ell_i}$ by $L_{\ell_i}$ as in \eqref{res:moment}.}
+{每次吹起使 $k$ 减一，$y$ 改变 $-\ell$。基本类的两种选择分别使 $(t,b)$ 改变 $(0,0)$ 和 $(-1,-\ell)$，合起来给出乘子 $PX^\ell+RY^\ell=m_\ell$。因此 $T_S=G^n\prod_i m_{\ell_i}$。按 \eqref{res:moment}，将系数指标从 $2p$ 移至 $2p_0$ 正好把各个 $m_{\ell_i}$ 换成 $L_{\ell_i}$。}
+
+\Bi{It remains to impose integrality of $N$ and positivity of $2h+p-N$ in \eqref{res:chamber}. The intersection numbers above give}
+{还需保证 $N$ 为整数且 \eqref{res:chamber} 中的 $2h+p-N$ 为正。由上述交数得}
+\begin{equation*}
+    \begin{aligned}
+        4N &= v+2p_0+4n+6-\sum_i\ell_i^2,\\
+        4(2h+p-N) &= 2p_0+4n+10-v-\sum_i(\ell_i^2-2\ell_i).
+    \end{aligned}
+\end{equation*}
+\Bi{Hence for any nonnegative integers $n,v$ and any finite list of integers $\ell_i$, equations \eqref{res:extract} and \eqref{cal:blowup} give}
+{因此，对任意非负整数 $n,v$ 及任意有限整数列 $\ell_i$，由 \eqref{res:extract} 与 \eqref{cal:blowup} 得到等式}
+\begin{equation}
+    -2[u^v w^{2p_0}]\,W G^n\prod_i L_{\ell_i}
+    =[u^v]\,g^{n+2}\prod_i D_{\ell_i\bmod 2}
+    \label{cal:sample}
+\end{equation}
+\Bi{for every integer $p_0$ satisfying}
+{对每个满足下列条件的整数 $p_0$ 成立}
+\begin{equation}
+    \begin{aligned}
+        v+2p_0 &\equiv -6+\sum_i\ell_i^2\pmod{4},\\
+        2p_0 &> v-4n-10+\sum_i(\ell_i^2-2\ell_i).
+    \end{aligned}
+    \label{cal:range}
+\end{equation}

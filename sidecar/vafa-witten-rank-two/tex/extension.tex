@@ -1,0 +1,27 @@
+\section{\Bi{A separate input for nonalgebraic fluxes}{非代数通量的独立输入}}\label{app:extension}
+
+\Bi{There is a second route to the equality $z_w=Z_w$ for $w\notin B$. It replaces the period hypothesis by a comparison with rank-two Donaldson theory. To make the extra input precise, fix one nonalgebraic flux, a lift $\xi$ and $N\in\Z$. On $M_N$ write $\mu_N(\beta)$ for the slant of the determinant-normalized second Chern class against the Poincaré dual of $\beta$ as in \eqref{hec:mu}. The complex degrees of a surface insertion and a point insertion are one and two. Write $\mathrm{pt}$ for the cohomology class of a point.}
+{对 $w\notin B$，还有另一条途径可以得到 $z_w=Z_w$，它以秩二 Donaldson 理论的比较代替周期假设。为精确写出所需的额外输入，固定一个非代数通量、一个提升 $\xi$ 及 $N\in\Z$。在 $M_N$ 上，以 $\mu_N(\beta)$ 表示行列式归一化后的第二陈类与 $\beta$ 的 Poincaré 对偶的斜积，见 \eqref{hec:mu}。曲面插入和点插入的复次数分别是一和二。用 $\mathrm{pt}$ 表示点的上同调类。}
+
+\begin{definition}[\Bi{Donaldson input}{Donaldson 输入}]\label{app:input}
+\Bi{For the lift $\xi$ let $\mathsf{D}(S,\xi)$ be the following assertion for every charge with $v_N=4N-\xi^2-3h\geq 0$, every $L\in H^2(S,\Q)$ and a formal variable $s$.}
+{对提升 $\xi$，用 $\mathsf{D}(S,\xi)$ 表示下述断言，其中荷遍历所有满足 $v_N=4N-\xi^2-3h\geq 0$ 的值，$L\in H^2(S,\Q)$ 任意，$s$ 为形式变量。}
+\begin{equation}\label{app:donaldson}
+    \begin{aligned}
+        &\int_{[M_N]^{\vir}}\exp\bigl(\mu_N(L)+s\mu_N(\mathrm{pt})\bigr)\\
+        &\qquad=[z^{v_N}]\,2^{2-h+k}e^{z^2(L^2/2+2s)}
+        \sum_a(-1)^{a\xi}\SW(a)e^{z(K-2a)L}.
+    \end{aligned}
+\end{equation}
+\end{definition}
+
+\Bi{For an ordinary algebraic determinant with odd intersection with the polarization, this is the algebro-geometric Donaldson formula of Göttsche--Nakajima--Yoshioka \cite[\S\S2.2, 4 and 8]{GNY}, in the normalization of \cite[Theorem~5.8]{BGJK}. Here one must allow transcendental insertions $L$, even in the ordinary calculation. For twisted moduli the comparison in \cite[Corollary~5.10]{BGJK} has deformation and coprimality hypotheses.}
+{对与极化交数为奇数的普通代数行列式，这是 Göttsche--Nakajima--Yoshioka 的代数几何 Donaldson 公式 \cite[第~2.2、4、8 节]{GNY}，归一化见 \cite[定理~5.8]{BGJK}。即使在普通计算中，也必须允许超越插入 $L$。扭曲模空间的已有比较 \cite[推论~5.10]{BGJK} 带有形变与互素假设。}
+
+\begin{theorem}[\Bi{Transfer for a single flux}{单个通量的转移}]\label{app:transfer}
+\Bi{Suppose $\mathsf{D}(S,\xi)$ holds for a lift of a nonalgebraic flux $w$. Then \eqref{def:formula} holds in every charge for this flux, and $z_w=I_w$. If this input holds for all nonalgebraic fluxes outside Definition~\ref{def:access}, then \eqref{eq:duality} and both analytic conclusions hold on $S$ without a period assumption.}
+{若非代数通量 $w$ 的某个提升满足 $\mathsf{D}(S,\xi)$，则该通量的每个荷都满足 \eqref{def:formula}，且 $z_w=I_w$。若所有不满足定义~\ref{def:access} 的非代数通量都具备此输入，则在 $S$ 上无须周期假设就得到 \eqref{eq:duality} 及两项解析结论。}
+\end{theorem}
+
+\Bi{Sections~\ref{hec:section} and~\ref{sec:transfer} prove this implication entirely on sheaf moduli spaces. They reduce the Euler number to the integrals in \eqref{app:donaldson} and identify the resulting universal polynomials by varying the surface. Sections~\ref{exc:section}--\ref{sec:descent} examine the extra input separately. The precise comparison to be checked there is \eqref{gau:identity} on auxiliary blowups in a uniform range of charges. We include its argument so that one may assess the unrestricted extension independently of the horizontal theorem, the deformation result and the transfer implication.}
+{第~\ref{hec:section}、\ref{sec:transfer} 节完全在层模空间上证明这一推论。先把虚 Euler 数化为 \eqref{app:donaldson} 中的积分，再通过改变曲面确定所得通用多项式。第~\ref{exc:section} 至~\ref{sec:descent} 节单独研究这项额外输入。需要核对的精确比较是辅助吹起上在一致荷范围内的 \eqref{gau:identity}。文中给出这一比较的论证，以便将无形变限制的推广与水平定理、形变结果及上述转移推论分开审阅。}
