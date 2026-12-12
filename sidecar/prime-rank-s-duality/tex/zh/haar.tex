@@ -1,0 +1,494 @@
+\section{带标记的 K3 振幅求值}\label{sec:haar}
+
+无标记的吹起因子只给出 $r$ 个振幅和。例外插入能将其中的 $2^{r-1}$ 个分项分离。我们把第~\ref{sec:k3} 节的 Grassmann 簇留数转换为紧辛群上的积分，以求出带标记的积分。所得各振幅的比值将在第~\ref{sec:formula} 节的环面上计算。
+
+令 $p=u^{2}$，$q=u^{2r}$，$\mathrm{i}=\sqrt{-1}$，$\zeta=\exp(2\pi\mathrm{i}/r)$。记 $A=\{1,\ldots,r-1\}$，并对 $J\subseteq A$ 记 $\|J\|=\sum_{i\in J}i$。用 $e$ 表示例外除子。对它的系数和相应标记我们使用两套约定。令 $M_{k}(\lambda)$ 表示式 \eqref{k3:grass} 中归一化的 K3 级数，例外系数为 $+k$，插入为
+\begin{equation}\label{haar:mark}
+ \exp\left(\sum_{\ell\in A}\lambda_{\ell}
+ \frac{(-1)^{\ell+1}\ell!}{u^{\ell}}\mu_{\ell+1}(e)\right),
+ \qquad
+ \mu_{\ell+1}(e)=-\int_{\widehat{S}} e\,\operatorname{ch}_{\ell+1}(\widehat{U}).
+\end{equation}
+特别地，由第~\ref{sec:operator} 节知 $M_{k}(0)=D_{k}$。当例外系数为 $-k$ 时，未经缩放的标记是 $p_{\ell}(e)=\ell!\int_{\widehat{S}}e\,\operatorname{ch}_{\ell+1}(\widehat{U})$。记 $\delta_{k}=k_{0}(r-k_{0})$，其中 $0\leq k_{0}<r$ 且 $k_{0}\equiv k\bmod r$。除去最低次幂后，对应于 $\exp(\sum_{\ell\in A}t_{\ell}p_{\ell}(e))$ 的级数为
+\begin{equation}\label{haar:convert}
+ N_{k}^{*}(t)=u^{-\delta_{k}}M_{-k}\bigl(((-u)^{\ell}t_{\ell})_{\ell\in A}\bigr).
+\end{equation}
+
+由式 \eqref{operator:identity} 和 K3 曲面上的合并点求值知，这恰好是
+\[
+ N_k^*(t)=O_k(t)\big|_{q=u^{2r},\,\nu_i=f_i(u^2)} .
+\]
+事实上，原曲面上合并后的无标记因子 $g^2$ 已在式 \eqref{k3:grass} 中除去。固定 $M_k$ 中缩放后标记的多重次数 $\mathbf{b}$，若要算到 $u$ 的 $D$ 次，只需吹起后维数不超过 $D+\sum_\ell\ell b_\ell$ 的项。对 $j=rm-k$ 所对应的留数，原曲面的维数比吹起后的维数多 $j(j+r)$。每次取充分大的 $m$ 时，都只用这个有限范围。
+
+\begin{theorem}\label{haar:theorem}
+对任意素数 $r$，带标记的级数具有如下形式
+\begin{equation}\label{haar:calibration}
+ N_{k}^{*}(t)=u^{-\delta_{k}}
+ \exp\left(\frac{1}{2}t^{\mathsf{T}}Q_{*}t\right)
+ \sum_{J\subseteq A}P_{J}^{*}(Y_{J}^{*})^{k}\exp(L_{J}^{*}\cdot t),
+ \qquad Y_{J}^{*}=\zeta^{\|J\|}.
+\end{equation}
+当 $r$ 为奇数时，按第~\ref{sec:formula} 节的记号有 $P_{J}^{*}=\mathcal{P}_{J}(u)/r$。当 $r=2$ 时有
+\[
+ P_{\varnothing}^{*}=\frac{D_{+}}{2},\qquad
+ P_{\{1\}}^{*}=\frac{D_{-}}{2},\qquad D_{\pm}=D_{0}\pm D_{1}.
+\]
+所有振幅都是 $\mathbb{C}[[u]]$ 中的单位。对称矩阵 $Q_{*}$ 在 $u=0$ 时为零，线性指数构成一个仿射立方体
+\[
+ L_{J}^{*}=L_{\varnothing}^{*}+\sum_{i\in J}l_{i}^{*}
+\]
+其棱向量 $l_{i}^{*}$ 在 $\mathbb{C}((u))$ 上线性无关。标记指数中没有额外的关于 $k$ 的一次项。
+\end{theorem}
+
+\subsection{割口处的坐标}
+
+记 $\theta(w)=\theta_{p}(w)=(w;p)_{\infty}(p/w;p)_{\infty}$ 和 $x(w)=-w\partial_{w}\log\theta(w)$。回顾第~\ref{sec:k3} 节，当实数 $u>0$ 充分小时，逆函数 $w(x)$ 将沿端点为 $\pm 2c$ 的线段及其按 $-1$ 平移所得线段割开的球面映到 $u<|w|<u^{-1}$，其中 $c=\mathrm{i}u(1+O(u^{2}))$。我们使用
+\[
+ s(z)=z+z^{-1},\qquad X(z)=c\,s(z),\qquad
+ W(z)=w(X(z)),\qquad V(z)=W(1/z),
+\]
+其中先在单位圆附近的 $|z|>1$ 一侧取 $W$。由 theta 乘积公式有
+\begin{equation}\label{haar:period}
+ \theta(pw)=-w^{-1}\theta(w),\qquad
+ x(pw)=x(w)+1,\qquad x(p/w)=-x(w).
+\end{equation}
+
+对充分小的 $|u|$，函数 $W(z)/(\mathrm{i}u)$ 能以 $(z,u)$ 为变量解析延拓到围绕 $|z|=1$ 的任一固定闭圆环，并在 $u=0$ 时等于 $z$。事实上，$x(\mathrm{i}u Z)/(\mathrm{i}u)$ 的首项为 $Z+Z^{-1}$。它在 $Z=\pm1$ 附近的两个单临界点解析变动，且由式 \eqref{haar:period} 知两个临界值互为相反数。在 $x(\mathrm{i}u Z)=X(z)$ 两侧分别减去相应的临界值，再除以 $\mathrm{i}u$，两侧均为二重零因子乘以一个单位。取解析平方根并选取在 $u=0$ 时给出 $Z=z$ 的分支，即可将逆函数延拓过各个临界点。其他地方直接使用隐函数定理。由唯一性，这些局部选取彼此相合。特别地，
+\begin{equation}\label{haar:reflection}
+ W(-z)=p/V(z),\qquad V(-z)=p/W(z).
+\end{equation}
+对正实数 $u$，由割口的描述和首项 $\mathrm{i}u z$ 可知，$W$ 将单位圆以度数一映到 $|w|=u$。
+
+对 $i\in A$ 令 $\xi_{i}=\exp(\pi\mathrm{i}i/r)$ 和 $\omega_{i}=\zeta^{-i}$。存在唯一的解析函数芽 $z_{i}$ 使
+\begin{equation}\label{haar:node}
+ z_{i}(0)=\xi_{i},\qquad V(z_{i})=\omega_{i}W(z_{i}),\qquad
+ w_{i}=W(z_{i}),\quad w_{i}'=V(z_{i}),\quad x_{i}=X(z_{i}).
+\end{equation}
+事实上，$W/V$ 以 $z^{2}$ 为首项，所指定的根都是单根。若 $u$ 是正实数，则该比值在单位圆上模长为一，其辐角对角变量的导数为 $2+O(u)$。因此 $|z_{i}|=1$。这些点满足 $x(w_{i})=x(w_{i}')$ 及 $w_{i}=\mathrm{i}u\xi_{i}(1+O(u))$。由式 \eqref{haar:reflection} 还得到 $z_{r-i}=-1/z_{i}$，因而 $w_{r-i}=p/w_{i}$。这就确定了第~\ref{sec:formula} 节所用的分支。
+
+以下式定义对称函数 $v$
+\begin{equation}\label{haar:v}
+ \exp(v(z))=
+ \frac{W(z)^{r}-V(z)^{r}}
+ {(\mathrm{i}u)^{r}(z-z^{-1})\prod_{i\in A}(s(z)-s(z_{i}))},
+ \qquad v|_{u=0}=0.
+\end{equation}
+将 $z^{r}-z^{-r}$ 分解为因子可见，商的首项为一。在 $\pm1,z_{i},z_{i}^{-1}$ 处的零点消去了所有表观极点，因为相应的极限零点都是单零点。对于 $v$ 和
+\[
+ h(z)=\log\left(\frac{W(z)}{\mathrm{i}u z}\right)
+\]
+它们在 $u$ 的每个次数上的系数都是 Laurent 多项式。在 $W/(\mathrm{i}u)$ 的递推中，每个新次数上唯一可能的分母是 $1-z^{-2}$，在 $\pm1$ 处的正则性将它消去。式 \eqref{haar:v} 中的除法可在分母的极限零点处作同样处理。因取对数前的级数以一为首项，取对数后结论仍成立。
+
+\subsection{辛群积分}
+
+在式 \eqref{k3:grass} 中令 $j=rm-k$。直到高斯公式为止的计算适用于任意有限列标记。我们取前 $r-1$ 个标记，以便由棱向量得到方阵。定义
+\[
+ f(z)=\sum_{\ell\in A}\lambda_{\ell}(X(z)/u)^{\ell},\qquad
+ K(z,y)=\log\bigl(1-(X(z)-X(y))^{2}\bigr).
+\]
+将留数变量置为 $X(y_{a})$ 后，标记的指数变为 $\sum_{a=1}^{j}f(y_{a})+j\Lambda(\lambda)$。这里 $\Lambda$ 关于 $\lambda$ 线性，与 $j$ 和留数变量无关。事实上，归一化陈特征与 $-e$ 的斜积为
+\[
+ \frac{j}{r}\operatorname{ch}(U|_{x})-\operatorname{ch}(V_{\mathrm{taut}}),
+\]
+其中 $V_{\mathrm{taut}}$ 是 Grassmann 簇的万有子丛，这里的 $x$ 是吹起中心。由 K3 曲面上的乘法性，第一项给出 $j\Lambda$。其中 $\lambda_{\ell}$ 的系数在 $u=0$ 处正则，因为 $\ell$ 次点类在维数小于 $\ell$ 时的积分为零。由式 \eqref{haar:mark} 知第二项给出 $V_{\mathrm{taut}}^{\vee}$ 的陈根的相应幂。
+
+对零点附近的全纯测试函数 $\varphi$，单变量留数为
+\[
+ \operatorname{Res}_{x=0}\varphi(x)w(x)^{r}\,dx
+ =\frac{c}{2}\operatorname{CT}_{z}
+ \left(\varphi(X(z))(z-z^{-1})(W(z)^{r}-V(z)^{r})\right).
+\]
+左边在一条固定小圆周上逐系数取留数。当正实数 $u$ 充分小时，将圆周形变到椭圆 $X(|z|=R)$，其中 $R>1$ 固定。微分为 $c(z-z^{-1})\,dz/z$。将常数项与它在 $z\mapsto 1/z$ 下的像取平均即得恒等式。只要初始圆周半径小于 $1/2$，式 \eqref{k3:grass} 中的分母 $1+x_{a}-x_{b}$ 在整个形变过程中均不为零。因此可在全部 $j$ 条积分路径上换元。
+
+设 $G\in\mathrm{USp}(2j)$ 的特征值为 $y_{a}^{\pm1}$，记 $s_{a}=s(y_{a})$。对类函数而言，Haar 概率测度的 Weyl 积分公式所用的测度为
+\[
+ \frac{1}{2^{j}j!}
+ \prod_{a=1}^{j}\bigl(-(y_{a}-y_{a}^{-1})^{2}\bigr)
+ \prod_{a<b}(s_{a}-s_{b})^{2}
+ \prod_{a=1}^{j}\frac{dy_{a}}{2\pi\mathrm{i}y_{a}}.
+\]
+留数中的有序差贡献 $(-c^{2})^{j(j-1)/2}\prod_{a<b}(s_{a}-s_{b})^{2}$。配对后的分母贡献 $\exp(-\sum_{a<b}K(y_{a},y_{b}))$，并且 $K(y_{a},y_{a})=0$。
+对每个 $i$，式 \eqref{haar:v} 中的其余因子给出
+\[
+ \prod_{a=1}^{j}(s_{a}-s(z_{i}))=(-1/z_{i})^{j}\det(1-z_{i}G).
+\]
+因此，以 $M_{k}(\lambda)$ 为稳定值的表达式等于
+\begin{equation}\label{haar:weyl}
+\begin{aligned}
+ &\exp(j\Lambda)
+ \left(\frac{c}{\mathrm{i}u}\right)^{j^{2}}
+ \left(\mathrm{i}^{r-1}\prod_{i\in A}(-1/z_{i})\right)^{j}\\
+ &\quad{}\times\int_{\mathrm{USp}(2j)}
+ \prod_{i\in A}\det(1-z_{i}G)
+ \exp\left(\sum_{a=1}^{j}(v+f)(y_{a})
+ -\frac{1}{2}\sum_{a,b=1}^{j}K(y_{a},y_{b})\right)dG .
+\end{aligned}
+\end{equation}
+特别地，来自留数和 Weyl 公式符号的标量为
+\[
+ u^{-j(j+r)}(-1)^{j}c^{j}(\mathrm{i}u)^{rj}(-c^{2})^{j(j-1)/2}
+ =\left(\frac{c}{\mathrm{i}u}\right)^{j^{2}}\mathrm{i}^{(r-1)j}.
+\]
+由此得到前因子中 $u$ 的全部幂次，包括秩二所需的符号。
+
+\subsection{迹积分的稳定性}
+
+记 $T_{0}=j$，并对 $n>0$ 记 $T_{n}=\operatorname{Tr}(G^{n})$。对称 Laurent 级数 $a(z)=a(1/z)$ 满足
+\[
+ \sum_{b=1}^{j}a(y_{b})=\sum_{n\geq 0}a_{n}T_{n},
+ \qquad a_{n}=[z^{n}]a(z).
+\]
+类似地，对 $n,m\geq 0$，$K_{nm}=[z^{n}y^{m}]K(z,y)$ 对应于 $T_{n}T_{m}$。以下矩阵表达式的指标均严格为正。我们也用 $v,f$ 表示相应正次 Laurent 系数构成的列向量。对符号向量 $\varepsilon\in\{\pm1\}^{A}$，令
+\begin{equation}\label{haar:mean}
+\begin{aligned}
+ Z_{i}&=z_{i}^{\varepsilon_{i}},&
+ m_{\varepsilon,n}&=-\mathbf{1}_{2\mid n}-\sum_{i\in A}Z_{i}^{n},\\
+ B_{nm}&=n\delta_{nm},&
+ \kappa_{\varepsilon}&=\prod_{1\leq i\leq l<r}(1-Z_{i}Z_{l})^{-1}.
+\end{aligned}
+\end{equation}
+当 $u=0$ 时，所有分母均非零，因为 $\xi_{i}$ 互异且都在开上半圆内。
+
+\begin{lemma}\label{haar:moment}
+赋予 $T_{n}$ 以权 $n$，其中 $n>0$。对每个加权次数至多为 $d$ 的多项式 $P$ 和任意 $j>d$，
+\begin{equation}\label{haar:ratio}
+\begin{aligned}
+ &\int_{\mathrm{USp}(2j)}\prod_{i\in A}\det(1-z_{i}G)\,P(T)\,dG\\
+ &\qquad=\sum_{\varepsilon}\kappa_{\varepsilon}
+ \left(\prod_{i\in A}z_{i}^{j(1-\varepsilon_{i})}\right)
+ \mathbb{E}_{m_{\varepsilon},B}[P(T)] .
+\end{aligned}
+\end{equation}
+这里的期望是均值为 $m_{\varepsilon}$、协方差为 $B$ 的高斯多项式矩，按代数方式延拓到复均值。
+\end{lemma}
+
+\begin{proof}
+使用 Bump 和 Gamburd 的定理 4~\cite{BG}，取分子参数 $-z_{i}$ 和 $d$ 个倒数因子 $\det(1-b_{a}G)^{-1}$，先假设 $|b_{a}|<1$。令 $\sigma_{n}=\sum_{a}b_{a}^{n}/n$。积分一侧的倒数因子之积为 $\exp(\sum_{n>0}\sigma_{n}T_{n})$。求和一侧，$-z_{i}$ 的幂指数 $j(1-\varepsilon_{i})$ 是偶数。提出式 \eqref{haar:ratio} 的前因子后，余下的因子为
+\[
+ \frac{\prod_{i,a}(1-Z_{i}b_{a})}{\prod_{a<b}(1-b_{a}b_{b})}
+ =\exp\left(\sum_{n>0}m_{\varepsilon,n}\sigma_{n}
+             +\frac{1}{2}\sum_{n>0}n\sigma_{n}^{2}\right).
+\]
+事实上，分母中非对角项的和对对数的贡献为 $\frac{1}{2}\sum_{n>0}n\sigma_{n}^{2}-\sum_{n>0}\sigma_{2n}$。在 $d$ 个变量中，前 $d$ 个幂和代数无关。比较它们的所有权至多为 $d$ 的单项式的系数即得结论。
+\end{proof}
+
+固定 $u$ 和标记的次数后，式 \eqref{haar:weyl} 中的指数函数关于迹的加权次数有一个与 $j$ 无关的上界。事实上，$v=O(u)$ 和 $K=O(u^{2})$ 在每个次数上都只有有限多个非零 Laurent 系数，而标记次数控制 $f$ 的因子个数。含有 $T_{0}$ 的项都是 $j$ 的多项式。因此对每个系数，在 $j$ 充分大时均可应用引理~\ref{haar:moment}。
+
+为提取相位，令 $I(\varepsilon)=\{i\in A:\varepsilon_{i}=-1\}$。由于 $\prod_{i\in A}\xi_{i}=\mathrm{i}^{r-1}$，将式 \eqref{haar:weyl} 和式 \eqref{haar:ratio} 中的标量幂相乘，关于 $u$ 的常数项为
+\begin{equation}\label{haar:phase}
+ (-1)^{(r-1)j}\zeta^{j\|I(\varepsilon)\|}
+ =(-1)^{(r-1)j}\zeta^{-k\|I(\varepsilon)\|},
+ \qquad j=rm-k.
+\end{equation}
+当 $r$ 为奇数时，将这一项标为 $J=I(\varepsilon)$。当 $r=2$ 时，第一个因子是 $(-1)^{k}$，而第二个因子恰在取负号时再贡献一个 $(-1)^{k}$。因此在秩二时，将负号标为 $J=\varnothing$，正号标为 $J=\{1\}$。两种情形下式 \eqref{haar:phase} 都等于 $\zeta^{-k\|J\|}$。
+
+提出这个相位后，在等差数列 $j=rm-k$ 上，每个系数都是 $j$ 的多项式。例如，由二项式展开可见，把常数项为一的级数取 $j$ 次幂或 $j^{2}$ 次幂，所得各系数都有这个性质。因 $\Lambda$ 关于标记线性，因子 $\exp(j\Lambda)$ 也有此性质。第~\ref{sec:k3} 节已经证明整个表达式逐系数稳定。按 $u$ 的固定幂次缩放一个标记，只会在固定标记次数下平移系数指标。和式的多项式在无穷长的一段尾部上为常数，故在 $j=0$ 处的值就是这个常数。此论证保留式 \eqref{haar:phase}，并置 $T_{0}=0$。同时也除去了 $j\Lambda$ 和其余所有被 $j$ 整除的项。这里没有用到单个符号分项的稳定性。
+
+令
+\[
+\begin{aligned}
+ S&=(1+BK)^{-1},\qquad H=KS,\qquad l=S^{\mathsf{T}}v,\\
+ C_{0}&=\det(1+BK)^{-1/2}
+          \exp\left(\frac{1}{2}v^{\mathsf{T}}SBv\right).
+\end{aligned}
+\]
+矩阵 $H$ 对称，$SB$ 也对称。对余下的高斯矩配方得到
+\begin{equation}\label{haar:gaussian}
+\begin{aligned}
+ M_{k}(\lambda)
+ &=\exp\left(\frac{1}{2}f^{\mathsf{T}}SBf\right)
+   \sum_{\varepsilon}\zeta^{-k\|J\|}P_{\varepsilon}
+   \exp\left(f^{\mathsf{T}}S(m_{\varepsilon}+Bv)\right),\\
+ P_{\varepsilon}
+ &=\kappa_{\varepsilon}C_{0}
+   \exp\left(m_{\varepsilon}^{\mathsf{T}}l
+   -\frac{1}{2}m_{\varepsilon}^{\mathsf{T}}Hm_{\varepsilon}\right).
+\end{aligned}
+\end{equation}
+为验证此式，先截断到有限多个迹。高斯分布的协方差逆矩阵由 $B^{-1}$ 变为 $B^{-1}+K$，其逆为 $SB$。当标记为零时，高斯积分中新的线性系数为 $B^{-1}m_{\varepsilon}+v$。在指数中减去原来的归一化项 $\frac{1}{2}m_{\varepsilon}^{\mathsf{T}}B^{-1}m_{\varepsilon}$，就得到式 \eqref{haar:gaussian} 的第二行。含 $m_{\varepsilon}^{\mathsf{T}}B^{-1}m_{\varepsilon}$ 的项在取消截断之前相消。由定义对数可知 $K_{nm}=O(u^{n+m})$，而 $f,v$ 在每个次数上的支撑都有限，因此余下的各式逐次稳定。行列式的平方根取常数项为一的分支。特别地，$P_{\varepsilon}(0)=\kappa_{\varepsilon}(0)\neq 0$。
+
+\begin{lemma}\label{haar:edge}
+经过式 \eqref{haar:convert} 的代换后，式 \eqref{haar:gaussian} 中的指数具有定理~\ref{haar:theorem} 所述的线性和二次部分。
+\end{lemma}
+
+\begin{proof}
+对每个 $i\in A$，记
+\[
+ \alpha_{i,n}=z_{i}^{n}-z_{i}^{-n},\qquad d_{i}=S\alpha_{i}.
+\]
+将第 $i$ 个符号由正变负，均值增加 $\alpha_{i}$，与其余符号无关。因此线性指数的相应增量为 $f^{\mathsf{T}}d_{i}$。在秩二时，从 $\varnothing$ 到 $\{1\}$ 的棱取向相反。当 $u=0$ 时有 $S=1$，而 $f$ 中 $\lambda_{\ell}$ 的系数是 $\mathrm{i}^{\ell}(z+z^{-1})^{\ell}$ 的正次 Laurent 部分。它的最高次谐波为 $\mathrm{i}^{\ell}z^{\ell}$，其余正次谐波的阶都更低。因此 $u=0$ 处的棱矩阵由下列矩阵经可逆三角行变换得到
+\[
+ \left(2\mathrm{i}\sin(\pi n i/r)\right)_{1\leq n,i<r},
+\]
+其中秩二时需计入上述取向。对相应的单位根求和可知，这个实正弦矩阵的各行正交，模长的平方为 $r/2$。因此在原点处，缩放变量下的棱向量线性无关。式 \eqref{haar:convert} 的对角变换在 $\mathbb{C}((u))$ 上可逆，并使 $(Q_{*})_{\ell n}$ 的每个分量带有因子 $u^{\ell+n}$。式 \eqref{haar:gaussian} 对 $k$ 的全部依赖都在所保留的相位之中。
+\end{proof}
+
+在秩二时，无标记的两个方程为 $D_{0}=P_{-}+P_{+}$ 和 $D_{1}=P_{-}-P_{+}$，此处的下标表示实际所取的符号。因此按 $\varnothing,\{1\}$ 的次序，振幅依次为 $D_{+}/2,D_{-}/2$。当 $u=0$ 时，按这个次序的第一个均值分量分别为 $\mathrm{i},-\mathrm{i}$。第一个缩放标记的谐波为 $\mathrm{i}z$，故关于 $\mu_{2}(e)/u$ 的斜率为 $-1,+1$。在式 \eqref{haar:convert} 中将 $k$ 和第一个标记同时反号，特征标不变，关于 $p_{1}(e)/u$ 的斜率则为 $+1,-1$。特别地，$N_{1}^{*}$ 在标记为零处的一阶导数的常数项为 $+1$。
+
+\subsection{两个振幅之比}
+
+本节余下部分假设 $r$ 为奇数。用 $P_{J}$ 表示负号指标集为 $J$ 的 $P_{\varepsilon}$。以下式定义中心均值及一个有理函数
+\[
+ m_{*,n}=-\mathbf{1}_{2\mid n}
+ -\frac{1}{2}\sum_{i\in A}(z_{i}^{n}+z_{i}^{-n}),\qquad
+ R_{i}(z)=\frac{1-z_{i}/z}{1-z_{i}^{-1}/z}.
+\]
+对 $i\notin J$ 记 $B_{i}(J)=P_{J\cup\{i\}}/P_{J}$，$J^{\circ}=A\setminus(J\cup\{i\})$。需要计算两个比值。对互异的 $i,l\notin J$，由式 \eqref{haar:gaussian} 得
+\begin{equation}\label{haar:mixed-algebra}
+ \frac{B_{i}(J\cup\{l\})}{B_{i}(J)}
+ =\frac{R_{i}(z_{l})}{R_{i}(z_{l}^{-1})}
+ \exp(-\alpha_{l}^{\mathsf{T}}H\alpha_{i}).
+\end{equation}
+在这个混合比值中，$\kappa_{\varepsilon}$ 只有指标对 $(i,l)$ 的贡献保留下来，而二次指数的二阶差分给出上式中的双线性项。另一个比值为
+\begin{equation}\label{haar:opposite-algebra}
+ B_{i}(J)B_{i}(J^{\circ})
+ =z_{i}^{2r}\exp\left(2d_{i}^{\mathsf{T}}(v-Km_{*})\right).
+\end{equation}
+事实上，每次变号都在 $\kappa_{\varepsilon}$ 中贡献对角因子 $-z_{i}^{2}$，并对每个 $l\ne i$ 贡献因子 $(1-z_{i}Z_{l})/(1-z_{i}^{-1}Z_{l})$。将后者与对应于 $Z_{l}^{-1}$ 的因子配对得到 $z_{i}^{2}$。两次均值变化的中点之和为 $2m_{*}$，又因 $H\alpha_{i}=Kd_{i}$，便得到式 \eqref{haar:opposite-algebra} 中的指数。
+
+\subsection{外部区域上的对数}
+
+固定 $i$，简记 $d=d_{i}$。我们将用第一条割口的补集上的同一个函数计算这两个比值。在围道积分中，$\oint$ 包含因子 $1/(2\pi\mathrm{i})$。设 $Z(x)$ 为 $X(z)$ 的逆函数，且在无穷远处满足 $Z(x)\sim x/c$，令
+\[
+ F_{a}(x)=-\sum_{n>0}\frac{a_{n}}{n}Z(x)^{-n},\qquad F=F_{d}.
+\]
+对下文所用的序列，它定义了无穷远附近的全纯函数，并在无穷远处消失。对 $n>0$ 有
+\begin{equation}\label{haar:shift}
+ (Ka)_{n}=[z^{n}]\bigl(F_{a}(X(z)+1)+F_{a}(X(z)-1)\bigr).
+\end{equation}
+事实上，当 $D$ 靠近 $1$ 或 $-1$ 时，因式分解
+\[
+ D-X(y)=c Z(D)(1-y/Z(D))(1-y^{-1}/Z(D))
+\]
+对 $m>0$ 给出 $[y^{m}]\log(D-X(y))=-Z(D)^{-m}/m$。将它用于 $K$ 定义中的两个一次因子即可。
+
+为说明围道运算的合理性，固定 $1<\rho<R$，在包含 $(4R)^{-1}\leq |z|\leq 4R$ 的固定圆环上使用上述局部坐标。Cauchy 估计给出
+\[
+ |K_{nm}|\leq C|u|^{2}(4R)^{-n-m}\qquad(n,m>0).
+\]
+因此在以 $\sup_{n>0}|a_{n}|\rho^{-n}$ 为范数的序列空间上，算子 $BK$ 的范数为 $O(|u|^{2})$。当 $|u|$ 充分小时，$\alpha_{i}$ 和 $m_{*}$ 属于这个空间，逆算子 $S$ 由收敛的 Neumann 级数给出。特别地，$d-\alpha_{i}=-BKd$ 指数衰减。同样的 Cauchy 估计也适用于 $v$ 和 $h$ 的 Laurent 系数。这些估计保证振幅比中所用的解析配对有意义，并将它们的 Taylor 级数与上面的逐系数运算联系起来。以下先对充分小的正实数 $u$ 证明恒等式，再取函数芽。
+
+\begin{lemma}\label{haar:exterior}
+在 $u<|w|<u^{-1}$ 上令
+\[
+ g_{i}(w)=\log\left(
+ \frac{\theta(w_{i}/w)}{\theta(w_{i}'/w)}
+ \frac{\theta(w_{i}')}{\theta(w_{i})}\right),\qquad g_{i}(1)=0.
+\]
+则
+\begin{equation}\label{haar:decomposition}
+ g_{i}(w)=F(x(w))-F(x(w)+1).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+由于 $|w_{i}/w|$ 和 $|w_{i}'/w|$ 均介于 $p$ 与 $1$ 之间，乘积的对数是单值的。在割开的球面上，$g_{i}(w(x))$ 全纯且在无穷远处为零。由绕两条割口的 Cauchy 公式，它有唯一分解
+\[
+ g_{i}(w(x))=A_{0}(x)-A_{1}(x+1),
+\]
+其中每个 $A_{a}$ 作为其自身自变量的函数，在第一条割口以外全纯，且在无穷远处为零。先在两条围住割口的小围道以外得到这些函数，再把围道任意移近割口。在 $|z|=R$ 上，$X(z)$ 的外叶逆函数值为 $W(z)$，而由式 \eqref{haar:period} 知 $X(z)-1$ 的外叶逆函数值为 $V(z)/p$。两者均落在中间圆环内，这也可以从模长的首项 $uR$ 和 $1/(uR)$ 看出。
+
+为比较两个 Cauchy 积分，记
+\begin{equation}\label{haar:removable}
+ \frac{\theta(w_{i}/W(z))}{\theta(w_{i}'/W(z))}
+ =R_{i}(z)\eta(z).
+\end{equation}
+这里 $\eta=1+O(u)$ 在固定圆环上全纯且无零点。事实上，左边商的极限为 $(1-\xi_{i}/z)/(1-\xi_{i}^{-1}/z)$，由式 \eqref{haar:node} 知其单零点和单极点恰好分别移到 $z_{i}$ 和 $z_{i}^{-1}$。theta 乘积的其他因子在这里都是单位。由于 $R_{i}(1/z)=z_{i}^{2}/R_{i}(z)$，由式 \eqref{haar:period} 中的拟周期关系知
+\[
+ g_{i}(W(z))+g_{i}(V(z)/p)
+ =\text{常数}+\log\eta(z)+\log\eta(1/z)
+\]
+在围道上成立，至多相差一个常值的对数周期。右边在取倒数下不变，并能作为 $X$ 的全纯函数延拓过椭圆 $X(|z|=R)$。事实上，圆环 $R^{-1}\leq|z|\leq R$ 覆盖整个闭椭圆盘，在 $z=\pm1$ 处，不变的 Taylor 级数只含局部平方根参数的偶次幂。左边的 Cauchy 分解给出 $A_{0}(X)-A_{1}(X)$ 加上 $A_{0}(X-1)-A_{1}(X+1)$，后者已经在整个椭圆盘上正则。因此 $A_{0}-A_{1}$ 延拓到球面上并在无穷远处消失，从而 $A_{0}=A_{1}$。
+
+作展开 $A_{0}(X(z))=-\sum_{n>0}a_{n}z^{-n}/n$，其中 $|z|>1$。在半径严格介于 $1$ 与 $\rho$ 之间的圆周上使用 Cauchy 估计，得系数满足 $\sup_{n}|a_{n}|\rho^{-n}<\infty$。对差
+\[
+ U(z)=g_{i}(W(z))-g_{i}(V(z)/p)
+\]
+使用同一个因式分解 \eqref{haar:removable}，得到下式，至多相差一个常值周期
+\[
+ U(z)=2\log R_{i}(z)-\log(\omega_{i}z_{i}^{2})
+           +\log\eta(z)-\log\eta(1/z).
+\]
+在 $|z|=R$ 上，$\log R_{i}(z)$ 于无穷远处的 Laurent 展开为 $-\sum_{n>0}\alpha_{i,n}z^{-n}/n$。因此 $U$ 中 $z^{n}$ 和 $z^{-n}$ 的系数之和为 $-2\alpha_{i,n}/n$。另一方面，Cauchy 分解给出
+\[
+ U(z)=2F_{a}(X(z))-F_{a}(X(z)+1)-F_{a}(X(z)-1).
+\]
+由式 \eqref{haar:shift} 及平移项在取倒数下的对称性，同一系数之和为 $-2a_{n}/n-2(Ka)_{n}$。因此 $(1+BK)a=\alpha_{i}$。由加权序列空间中的唯一性得 $a=d$，从而证明了式 \eqref{haar:decomposition}。
+\end{proof}
+
+由于 $d=\alpha_{i}-BKd$，外部展开为
+\begin{equation}\label{haar:boundary}
+ F(X(z))=\log R_{i}(z)+\sum_{n>0}(Kd)_{n}z^{-n}\qquad(|z|>1).
+\end{equation}
+修正项可延拓过单位圆。对 $l\neq i$，令 $w=W(z)$，从外部将式 \eqref{haar:decomposition} 延拓至 $z_{l}$ 和 $z_{l}^{-1}$。这两个点都不是 $R_{i}$ 的零点或极点。平移项 $F(x_{l}+1)$ 相消，而式 \eqref{haar:boundary} 中两个修正项之差为 $-\alpha_{l}^{\mathsf{T}}Kd$。取指数后便不依赖于对数提升的选取。结合式 \eqref{haar:mixed-algebra}，得到
+\begin{equation}\label{haar:mixed}
+\begin{aligned}
+ \frac{B_{i}(J\cup\{l\})}{B_{i}(J)}
+ &=\exp(g_{i}(w_{l})-g_{i}(w_{l}'))\\
+ &=\frac{\theta(w_{i}/w_{l})\theta(w_{i}'/w_{l}')}
+         {\theta(w_{i}/w_{l}')\theta(w_{i}'/w_{l})}
+ =(X_{il}^{*})^{-1}.
+\end{aligned}
+\end{equation}
+
+\subsection{对称部分的贡献}
+
+对于 Laurent 级数 $a$，令 $a_{+}(z)=\sum_{n>0}a_{n}z^{n}$，同时将它视为列向量。定义
+\[
+ \sigma(z)=\frac{h(z)-h(1/z)}{2},\qquad
+ b(z)=z\exp(\sigma(z)),\qquad b(z)^{2}=W(z)/V(z).
+\]
+令
+\[
+ \Delta_{-}(z)=(1-z^{-2})\prod_{l\in A}(1-z_{l}/z)(1-z_{l}^{-1}/z),
+ \qquad
+ \mathcal{R}(z)=\frac{b(z)^{r}-b(z)^{-r}}{z^{r}\Delta_{-}(z)}.
+\]
+由于 $z^{r}\Delta_{-}(z)=(z-z^{-1})\prod_{l\in A}(s(z)-s(z_{l}))$，式 \eqref{haar:v} 可分解为
+\begin{equation}\label{haar:split}
+ v(z)=\frac{r}{2}\bigl(h(z)+h(1/z)\bigr)+\log\mathcal{R}(z).
+\end{equation}
+特别地，$\mathcal{R}$ 是以一为首项的对称解析单位。
+
+对于在 $|z|=R$ 的某个圆环邻域内全纯的函数 $a$，采用其在该处的 Laurent 系数。则
+\[
+ d^{\mathsf{T}}a_{+}=\oint_{|z|=R}a(z)\,dF(X(z)).
+\]
+这里 $dF$ 是通常的微分，因为 $dF(X(z))=\sum_{n>0}d_{n}z^{-n}\,dz/z$。将此恒等式用于式 \eqref{haar:split} 的第一部分，再作分部积分，得到
+\begin{equation}\label{haar:symmetric}
+\begin{aligned}
+ \sum_{n>0}d_{n}(h_{n}+h_{-n})
+ &=-\oint_{|z|=R}F(X(z))\,d\log(W(z)V(z))\\
+ &=-\oint_{|w|=1}g_{i}(w)\frac{dw}{w}
+ =\log\left(\frac{\theta(w_{i})}{\theta(w_{i}')}\right).
+\end{aligned}
+\end{equation}
+事实上，对 $F(x(w))$ 而言，$w=W(z)$ 给出绕数为一的正向围道，而对 $F(x(w)+1)$ 而言，$w=V(z)/p$ 给出绕数为负一的围道。两条围道都可在 $u<|w|<u^{-1}$ 内形变到单位圆。两个函数在其上全纯，且由在无穷远处的衰减知 $w=1$ 处也全纯。结合式 \eqref{haar:decomposition}，这就给出第二行。在单位圆上，$\theta(w_{i}/w)$ 和 $\theta(w_{i}'/w)$ 的乘积展开所定义的对数的常数项均为零。余下的对数选取在 $u=0$ 时为零的分支。
+
+\subsection{相位的消去}
+
+\begin{lemma}\label{haar:cancellation}
+式 \eqref{haar:split} 的剩余项满足
+\begin{equation}\label{haar:antisymmetric}
+ d^{\mathsf{T}}\bigl((\log\mathcal{R})_{+}-Km_{*}\bigr)
+ =r\sigma(z_{i}).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+在 $|z|=R$ 上令
+\[
+ \mathcal{H}(z)=\log(1-b(z)^{-2r}),\qquad
+ \mu=m_{*}+rB\sigma_{+},\qquad G_{0}(x)=F_{\mu}(x).
+\]
+这里用幂级数对数，因为当 $u$ 充分小时，在这条围道附近有 $|b^{-2r}|<1$。对正实数 $u$，序列 $m_{*}$ 有界，$B\sigma_{+}$ 指数衰减。因此 $G_{0}$ 在第一条割口的补集上全纯。恒等式
+\[
+ \mathcal{H}=\log\mathcal{R}+\log\Delta_{-}-r\sigma,\qquad
+ \log\Delta_{-}(z)=\sum_{n>0}\frac{2m_{*,n}}{n}z^{-n}
+\]
+来自因式分解，其中 $\Delta_{-}$ 的对数从无穷远处选定。由 $\sigma(1/z)=-\sigma(z)$ 得 $\sigma(z_{i})=\alpha_{i}^{\mathsf{T}}\sigma_{+}$。代入 $\alpha_{i}=(1+BK)d$ 可见，式 \eqref{haar:antisymmetric} 的左边减去右边等于
+\[
+ \mathcal{D}=d^{\mathsf{T}}(\mathcal{H}_{+}-K\mu).
+\]
+由 $\mu$ 的选取得
+\[
+\begin{aligned}
+ 2G_{0}(X(z))&=-\log\Delta_{-}(z)-2r\sigma_{+}(1/z),\\
+ \mathcal{H}(z)+2G_{0}(X(z))
+ &=\log\mathcal{R}(z)-r\bigl(\sigma_{+}(z)+\sigma_{+}(1/z)\bigr).
+\end{aligned}
+\]
+后一个表达式在取倒数下不变，且在圆环上全纯。它下降为 $X$ 平面上整个闭椭圆盘上的全纯函数，包括割口的两个端点。
+
+当 $|z|=R$ 时沿 $x=X(z)$ 积分，在 $\mathcal{H}$ 和 $U$ 中使用外部坐标 $z$。由式 \eqref{haar:shift}，
+\begin{equation}\label{haar:transfer}
+\begin{aligned}
+ \mathcal{D}
+ &=\oint \bigl(\mathcal{H}-G_{0}(x+1)-G_{0}(x-1)\bigr)\,dF(x)\\
+ &=\oint\left(\mathcal{H}\,dF(x)+G_{0}(x)\,d(F(x+1)+F(x-1))\right)\\
+ &=\frac{1}{2}\oint\mathcal{H}\,d(2F(x)-F(x+1)-F(x-1))
+ =\frac{1}{2}\oint\mathcal{H}\,dU .
+\end{aligned}
+\end{equation}
+为说明第二行，注意 $G_{0}(x+1)\,dF(x)$ 仅在 $0$ 和 $-1$ 附近有割口，在无穷远处留数为零。绕第一条割口的积分等于绕第二条割口的积分的负值。将后者平移 $1$ 即得 $-\oint G_{0}(x)\,dF(x-1)$。另一个符号对应的两次平移互换。第三行先用 $\mathcal{H}+2G_{0}$ 与两个平移微分相乘后的正则性，再用式 \eqref{haar:decomposition}。
+
+还需计算二重覆盖上 $dU$ 的和。令 $y=V(z)/W(z)=b(z)^{-2}$。在 $|z|=R$ 附近它等于 $z^{-2}+O(u)$，修正项的导数也满足同样的估计。把围道稍作形变就可取 $|y|=\delta=R^{-2}$。事实上，此处 $\log|y|$ 对 $\log|z|$ 的径向导数为 $-2+O(u)$，故这条等值线是一条光滑曲线，半径可表示成角度的光滑函数。到 $y$ 圆周的映射度数为 $-2$，且无分歧。由式 \eqref{haar:reflection} 知它的两个原像为 $z,-z$。形变过程避开了各标记点，而且在新围道上有 $\mathcal{H}=\log(1-y^{r})$。
+
+我们断言，通过 $y$ 圆周上的两个逆分支拉回 $dU$ 再相加，得到
+\begin{equation}\label{haar:trace}
+ d\log\left(
+ \frac{\varphi_{i}(y w_{i})\,\varphi_{i}(w_{i}'/y)}
+      {\varphi_{i}(y w_{i}')\,\varphi_{i}(w_{i}/y)}\right),
+ \qquad \varphi_{i}(t)=\theta(t)(x_{i}-x(t)).
+\end{equation}
+为此由式 \eqref{haar:period} 将 $\exp(U(z))$ 写成一个与 $z$ 无关的常数乘以下式
+\[
+ \frac{\theta(w_{i}/W)\theta(w_{i}'/V)}
+      {\theta(w_{i}'/W)\theta(w_{i}/V)}.
+\]
+在另一个原像处将 $(W,V)$ 换成 $(p/V,p/W)$。固定 $y$ 后，函数 $x(t)-x(yt)$ 在 $\mathbb{C}^{\times}/p^{\mathbb{Z}}$ 上亚纯，恰有两个单极点 $1,1/y$。由于 $yW=V$ 和式 \eqref{haar:period}，它在 $W$ 和 $p/V$ 处为零。当 $u$ 充分小时，这两点模 $p^{\mathbb{Z}}$ 不同，因为其首项分别为 $\mathrm{i}uz$ 和 $-\mathrm{i}uz$。这就给出了全部零点。比较除子得
+\begin{equation}\label{haar:divisor}
+ \theta(t/W)\theta(tV/p)
+ =C_{y}\,t\,\theta(t)\theta(yt)\bigl(x(t)-x(yt)\bigr) .
+\end{equation}
+事实上，在 $t\mapsto pt$ 下，两边都乘上因子 $p/(yt^{2})$，故它们的商是紧环面上的全纯单位。交换 $W,V$，就得到关于 $1/y$ 的对应等式。在两个原像处表达式的乘积中，于 $t=w_{i},w_{i}'$ 处应用式 \eqref{haar:divisor} 及将参数改为 $1/y$ 的版本。常数 $C_{y},C_{1/y}$ 以及因子 $t\theta(t)$ 相消。由于 $x(w_{i})=x(w_{i}')=x_{i}$，取对数微分即得式 \eqref{haar:trace}。这一步只用到微分，故 $U$ 的对数周期不会进入迹。
+
+当 $u$ 充分小时，式 \eqref{haar:trace} 中的四个因子在圆周上均非零。事实上，在所考虑的紧圆环上，一致地有 $x(\mathrm{i}u Z)/(\mathrm{i}u)=Z+Z^{-1}+O(u)$。方程 $x(\mathrm{i}u Z)=x_{i}$ 的两个极限解为 $\xi_{i},\xi_{i}^{-1}$，模长均为一，而式 \eqref{haar:trace} 中缩放后自变量的极限模长分别为 $\delta$ 和 $\delta^{-1}$。各 theta 因子趋于一。
+
+由覆盖的取向，式 \eqref{haar:transfer} 中最后一个积分等于下述积分的 $-1/2$ 倍，即在正向圆周上将式 \eqref{haar:trace} 乘以 $\log(1-y^{r})$ 后积分。以 $yw_{i}$ 和 $yw_{i}'$ 为自变量的两项经旋转 $\omega_{i}$ 后积分相等，因为 $w_{i}'=\omega_{i}w_{i}$ 且 $\omega_{i}^{r}=1$。反向旋转给出自变量为 $w_{i}'/y$ 和 $w_{i}/y$ 时的相等关系。由幂级数展开知，对数在这些旋转下不变。因此各项两两相消，证明了 $\mathcal{D}=0$。
+\end{proof}
+
+\subsection{分支的选取与归一化}
+
+将式 \eqref{haar:split}、式 \eqref{haar:symmetric} 和引理~\ref{haar:cancellation} 用于式 \eqref{haar:opposite-algebra}，得到
+\begin{equation}\label{haar:opposite}
+\begin{aligned}
+ B_{i}(J)B_{i}(J^{\circ})
+ &=z_{i}^{2r}\exp(2r\sigma(z_{i}))
+   \left(\frac{\theta(w_{i})}{\theta(w_{i}')}\right)^{r}\\
+ &=\left(\frac{\theta(w_{i})}{\theta(w_{i}')}\right)^{r}
+ =(E_{i}^{*})^{-1}.
+\end{aligned}
+\end{equation}
+第二行中的相消用了 $z_{i}^{2r}\exp(2r\sigma(z_{i}))=b(z_{i})^{2r}=\omega_{i}^{-r}=1$。这一步在取任何平方根之前就确定了乘法相位。
+
+\begin{proof}[定理~\ref{haar:theorem} 的证明]
+由式 \eqref{haar:gaussian}、式 \eqref{haar:convert} 和引理~\ref{haar:edge} 得到高斯形式、特征标及关于棱的断言。紧接该引理之后已经计算了秩二的振幅。当 $r$ 为奇数时，依次应用式 \eqref{haar:mixed} 得
+\[
+ B_{i}(J)=B_{i}(\varnothing)\prod_{l\in J}(X_{il}^{*})^{-1}.
+\]
+随后在式 \eqref{haar:opposite} 中取 $J=\varnothing$，得到
+\[
+ B_{i}(\varnothing)^{2}=(E_{i}^{*})^{-1}\prod_{l\ne i}X_{il}^{*}.
+\]
+我们由式 \eqref{haar:mean} 直接确定分支。权 $P_{\varnothing}(0)$ 为正，因为各因子 $1-\xi_{i}\xi_{l}$ 在 $(i,l)\mapsto(r-l,r-i)$ 下与共轭因子配对，而不动因子等于 $2$。对单元素子集，
+\[
+\begin{aligned}
+ B_{i}(\varnothing)\big{|}_{u=0}
+ &=-\xi_{i}^{2}\prod_{l\ne i}
+ \frac{1-\xi_{i}\xi_{l}}{1-\xi_{i}^{-1}\xi_{l}}\\
+ &=-\xi_{i}^{r}(-1)^{i-1}\prod_{l\ne i}\beta_{il}
+ =\prod_{l\ne i}\beta_{il}>0 .
+\end{aligned}
+\]
+事实上，每个商的贡献是 $\xi_{i}$ 乘以 $\sin((i+l)\pi/(2r))/\sin((l-i)\pi/(2r))$，且 $\xi_{i}^{r}=(-1)^{i}$。由 $X_{il}^{*}(0)=\beta_{il}^{2}$ 知混合比值的初值也为正。现在沿通往 $J$ 的各条棱相乘，得到
+\[
+\begin{aligned}
+ \frac{P_{J}}{P_{\varnothing}}
+ &=\prod_{i\in J}B_{i}(\varnothing)
+   \prod_{\substack{i,l\in J\\i<l}}(X_{il}^{*})^{-1}\\
+ &=\left(\prod_{i\in J}(E_{i}^{*})^{-1}
+          \prod_{\substack{i\in J\\l\notin J}}X_{il}^{*}\right)^{1/2}
+ =R_{J}^{*},
+\end{aligned}
+\]
+这里取在零点处为正的平方根。$J$ 内部的配对相消，因为 $X_{il}^{*}=X_{li}^{*}$，这由 $\theta(1/w)=-w^{-1}\theta(w)$ 得出。
+
+最后，由第~\ref{sec:operator} 节无标记情形的求值以及式 \eqref{haar:gaussian} 得
+\[
+ \sum_{k=0}^{r-1}D_{k}
+ =rP_{\varnothing}
+ \sum_{\substack{J\subseteq A\\\|J\|\equiv 0\bmod r}}R_{J}^{*}.
+\]
+最后一个和的常数项为正。解出 $P_{\varnothing}$ 并用第~\ref{sec:formula} 节的定义，得到 $P_{J}=\mathcal{P}_{J}(u)/r$。式 \eqref{haar:convert} 中的变换 $k\mapsto-k$ 将 $\zeta^{-k\|J\|}$ 变为 $(Y_{J}^{*})^{k}$，而这些振幅保持不变。式 \eqref{haar:calibration} 得证。
+\end{proof}

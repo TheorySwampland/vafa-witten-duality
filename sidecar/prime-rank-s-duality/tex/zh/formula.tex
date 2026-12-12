@@ -1,0 +1,203 @@
+\section{主要结论与通量公式}\label{sec:formula}
+
+\subsection{几何约定}
+设 $X$ 为光滑连通复射影曲面，$H$ 为充沛线丛，$r$ 为素数。假设
+\[
+ H_1(X,\bZ)=0,\qquad p_g(X)>0 .
+\]
+记 $h=\chi(\cO_X)$，$K=K_X$，$e=e(X)=12h-K^2$，并令
+\[
+ L=H^2(X,\bZ),\quad A=L/rL,\quad
+ \zeta=\exp(2\pi\ii/r),\quad
+ a=-\frac{h}{2r}+\frac{rK^2}{24}.
+\]
+格 $L$ 无挠且幺模。用 $cd$ 表示两个类的交数，也表示它在 $\bZ/r\bZ$ 中的约化。整数 $h$ 等于 $1+p_g$。若 $A$ 中的一个类可以提升为某个线丛的第一陈类，就称之为代数通量。用 $\zeta$ 将 $\mu_r$ 与 $\bZ/r\bZ$ 等同后，Kummer 正合列将这些类刻画为到 Brauer 群的映射之核。事实上，由 Poincaré 对偶知 $H^3(X,\bZ)=0$，故 $A=H^2(X,\mu_r)$。由复定向将 $H^4(X,\bZ)$ 与 $\bZ$ 等同。对 $c\in L$ 和 $N\in\bZ$，记
+\begin{equation}\label{formula:dimension}
+ v=\vd(c,N)=2rN-(r-1)c^2-(r^2-1)h,\qquad
+ a+\frac{v}{2r}=N-\frac{r-1}{2r}c^2-\frac{re}{24}.
+\end{equation}
+
+各级数的指数均在 $-re/24+(2r)^{-1}\bZ$ 中，且 $q^\lambda=\exp(2\pi\ii\lambda\tau)$。记号中略去 $H$。由于 $H^1(X,\cO_X)=0$，代数提升 $c$ 唯一确定行列式线丛。无迹 Higgs 对 $(E,\phi:E\to EK)$ 的半稳定性是指对不变子层检验 Gieseker 半稳定性，其中 $E$ 无挠。具体而言，记 $p_F(m)=\chi(F(mH))/\rk F$。半稳定性条件为 $p_F\le p_E$，它须对任意满足 $F\subset E$ 且 $\phi(F)\subset F\otimes K_X$ 的非零真子层成立，多项式按充分大的 $m$ 处的值来比较。稳定性要求所有不等式均为严格不等式。固定秩 $r$ 和陈类 $c,N$，给这样的对附加一个 $E(\nu H)$ 的非零截面，要求它不落在任何约化 Hilbert 多项式相同的不变真子层中。在所得的对空间 $P_\nu$ 上取定行列式、无迹的对称障碍理论，用乘法群缩放 Higgs 场，并记 $\chi_\nu=\chi(E(\nu H))$。按 Tanaka--Thomas~\cite{TT} 与 Liu，第 1.4、4.6 节~\cite{Liu} 的记号，令
+\[
+ \VW(c,N)=\frac{(-1)^{\chi_\nu-1}}{\chi_\nu}
+          \int_{[P_\nu^{\bC^*}]^{\vt}}\frac{1}{e(N^{\vt})}
+ \qquad(\nu\gg0).
+\]
+这里 $P_\nu$ 拟射影，不动点轨迹射影，$N^{\vt}$ 是该轨迹的虚法丛，积分中的 $e$ 表示等变 Euler 类。每个荷可分别选取充分大的扭转，Liu 证明了结果与这种选择无关。对代数通量 $w$，任选代数提升 $c$，令
+\[
+ z_w=q^a\sum_N(-1)^v\VW(c,N)\,u^v,\qquad
+ U_c=\frac{1}{r}q^a\sum_N(-1)^v\VW(c,N)\,u^v .
+\]
+
+若 $w$ 非代数，取具有此通量的次数为 $r$ 的 Brauer--Severi 簇 $\pi:Y\to X$ 和任意提升 $c\in L$。这就是说，$\pi$ 在平展局部是纤维为 $\bP^{r-1}$ 的射影空间丛。对 $\mu_r\to\mathrm{SL}_r\to\mathrm{PGL}_r$ 的连接映射采用归一化 $w(\operatorname{Proj}\operatorname{Sym}E^\vee)=c_1(E)\bmod r$。令 $G$ 为秩 $r$ 的向量丛，由商为 $T_{Y/X}$、子丛为 $\cO_Y$ 的非分裂扩张给出，扩张类在相差非零标量的意义下唯一。这里所用的层 $\cF$ 位于 $Y$ 上，要求伴随态射给出同构 $\pi^*\pi_*(\cF\otimes G^\vee)\simeq\cF\otimes G^\vee$。取满足下式的无挠层
+\[
+ e^{c/r}\frac{\ch(R\pi_*(\cF\otimes G^\vee))}
+                   {\sqrt{\ch(R\pi_*(G\otimes G^\vee))}}
+           =(r,c,c^2/2-N),
+\]
+其中平方根的秩为 $r$。模空间 $M_N$ 上的虚切复形为 $T^{\vt}_{M_N}=\RH_\rho(\cF,\cF)_0[1]$，此处 $\rho:Y\times M_N\to M_N$ 为投影，下标表示去迹。将平展局部的万有层张量上来自模空间的线丛不会改变此复形，因而它可以下降。由于 Brauer 像的阶为 $r$，不存在秩更小的正秩无挠扭曲子对象。这些模空间是射影的，所有这样的对象都稳定。令
+\[
+ z_w=q^a\sum_N u^v \int_{[M_N]^{\vt}}c_v(T^{\vt}_{M_N}).
+\]
+虚维数为 $v=\vd(c,N)$。上式中虚维数为负的积分规定为零。周期与指数定理保证 $Y$ 存在。所得级数与 $Y$、整数提升和 $H$ 的选择无关。这里使用 Jiang--Kool，第 2--3 节~\cite{JK} 的存在性及无关性结论和 van Bree--Gholampour--Jiang--Kool，第 2--4 节~\cite{BGJK} 的对应。上式中的 $q^a$ 不能省略。后一预印本第 5.2 节的非代数扇区公式漏印了这一因子。
+
+对代数类 $c$ 令 $P_c=\sum_{w\in A}\zeta^{cw}z_w$。在此 Fourier 和中，各代数通量 $w$ 的代数代表可以独立选择。下标可将此和与对空间的记号区分开来。两个函数 $U_c,P_c$ 分别是题设的 $\mathrm{SU}(r)$ 和 $\mathrm{PSU}(r)$ 级数。
+
+\begin{theorem}[素数秩的变换律]\label{formula:main}
+对上述任意曲面、极化和素数，$z_w$ 与代数提升和极化的选取无关。所有 $z_w$ 以及每个代数类 $c$ 对应的 $U_c$ 和 $P_c$ 均在 $\operatorname{Im}\tau$ 充分大时绝对收敛，且有到 $\bbH$ 的单值亚纯延拓。对任意 $c\in A$ 有
+\begin{equation}\label{formula:law}
+ \frac{z_c(-1/\tau)}{r}
+  =(-1)^{(r-1)h}
+     \exp\!\left(-\frac{e}{2}\operatorname{Log}(r\tau/\ii)\right)
+     \sum_{w\in A}\zeta^{cw}z_w(\tau).
+\end{equation}
+这里的对数取右半平面上在正实轴为实值的分支。特别地，对于代数提升，左边就是 $U_c(-1/\tau)$，右边的和就是 $P_c(\tau)$。
+\end{theorem}
+
+\subsection{维数投影与例外因子}
+用 $\Pi_w$ 表示下述投影，只保留 $u$ 的指数属于以下余类的项
+\[
+ -(r-1)c^2-(r^2-1)h\pmod{2r},\qquad c\bmod r=w.
+\]
+直接展开可知它与提升无关。对任意 $k\in\bZ$，用 $k_0\in\{0,\ldots,r-1\}$ 表示其余数，令 $\delta_k=k_0(r-k_0)$。定义
+\begin{align}
+ g(u)&=\prod_{m\ge1}(1-u^{2m})^{-12},\qquad
+ \eta(\tau)=q^{1/24}\prod_{m\ge1}(1-q^m),\nonumber\\
+ \Theta_k(\tau)&=\sum_{\substack{d_i\in\bZ\\\sum_i d_i=k}}
+             q^{\frac{1}{2}\sum_i(d_i-k/r)^2},\qquad
+ D_k(u)=\frac{\Theta_k(\tau)}{\prod_{m\ge1}(1-q^m)^r},\qquad
+ B_k(\tau)=\frac{\Theta_k(\tau)}{\eta(\tau)^r}.
+ \label{formula:blowup}
+\end{align}
+求和涉及 $r$ 个坐标，给出第 $k$ 个余类在 $A_{r-1}$ 根格中的 theta 级数。级数 $D_k$ 关于 $k$ 为偶，且以 $r$ 为周期，其指数属于 $\delta_k+2r\bZ_{\ge0}$。事实上，分子中 $u$ 的指数为 $r\sum d_i^2-k^2$，当所有分量之差的绝对值至多为一时取最小值。吹起一点使 $a$ 改变 $-r/24$，因此 $B_k=q^{-r/24}D_k$。
+
+\subsection{奇素数秩的普适函数芽}
+令 $[r-1]=\{1,\ldots,r-1\}$。记 $\|I\|=\sum_{i\in I}i$，其中 $I\subseteq[r-1]$。当 $|z|<1$ 时，记
+\[
+ \theta_z(w)=\prod_{n\ge0}(1-wz^n)(1-z^{n+1}/w),
+ \qquad D=w\partial_w .
+\]
+本小节中的 $D$ 对所指的乘法自变量求导。在第一个尖点处令 $Q=q^r$，$T=rD\log\theta_Q$，并取
+\begin{equation}\label{formula:first}
+ T(P_i)-T(P_i')=i,\qquad P_i'=q^iP_i,\qquad P_i(0)=-\frac{i}{r-i}.
+\end{equation}
+点名上的撇号表示另一个点。定义
+\begin{align}
+ E_i&=(-1)^i q^{-i(r-i)/2}P_i^i
+       \left(\frac{\theta_Q(P_i')}{\theta_Q(P_i)}\right)^r,\nonumber\\
+ X_{ij}&=q^{ij/r}\,
+       \frac{\theta_Q(P_i/P_j')\theta_Q(P_i'/P_j)}
+            {\theta_Q(P_i/P_j)\theta_Q(P_i'/P_j')}\qquad(i\ne j),\nonumber\\
+ R_I&=\left(\prod_{i\in I}E_i^{-1}
+              \prod_{\substack{i\in I\\j\notin I}}X_{ij}\right)^{1/2},
+ &J_I&=B_0\,\frac{R_I}{\sum_{\|A'\|\equiv0\bmod r}R_{A'}} .
+ \label{formula:vertical}
+\end{align}
+选取首项系数为正的平方根。
+
+在第二个尖点处令 $p=u^2$，$\omega_i=\zeta^{-i}$。取
+\begin{equation}\label{formula:second}
+ (D\log\theta_p)(w_i)=(D\log\theta_p)(w_i'),\quad
+ w_i'=\omega_i w_i,\quad
+ w_i=\ii u\,e^{\pi\ii i/r}(1+O(u)).
+\end{equation}
+这里正体 $\ii$ 表示虚数单位，$i$ 为指标。定义
+\begin{align}
+ E_i^*&=\left(\frac{\theta_p(w_i')}{\theta_p(w_i)}\right)^r,
+ &X_{ij}^*&=\frac{\theta_p(w_i/w_j')\theta_p(w_i'/w_j)}
+                 {\theta_p(w_i/w_j)\theta_p(w_i'/w_j')},\nonumber\\
+ R_I^*&=\left(\prod_{i\in I}(E_i^*)^{-1}
+              \prod_{\substack{i\in I\\j\notin I}}X_{ij}^*\right)^{1/2},
+ &\mathcal{P}_I&=
+    \left(\sum_{l\bmod r}D_l\right)
+      \frac{R_I^*}{\sum_{\|A'\|\equiv0\bmod r}R_{A'}^*}.
+ \label{formula:horizontal}
+\end{align}
+此处选取在 $u=0$ 时为正的平方根，此时 $E_i^*=1$ 且
+\[
+ X_{ij}^*=\beta_{ij}^2,\qquad
+ \beta_{ij}=\frac{\sin((i+j)\pi/(2r))}{\sin(|i-j|\pi/(2r))}.
+\]
+事实上，第二个尖点处经缩放的一阶方程用到展开式
+$(D\log\theta_p)(uz)=u(-z+1/z)+O(u^2)$，对应的根 $z^2=-1/\omega_i$ 均为单根。在第一个尖点处相应的方程为 $-rP_i/(1-P_i)=i$，其根也是单根。因此两组定义都给出收敛的函数芽。
+
+\subsection{显式公式}
+对 $r=2$ 令 $\mathcal{P}_{\varnothing}=D_0+D_1$，$\mathcal{P}_{\{1\}}=D_0-D_1$，$J_\varnothing=B_0$ 和 $J_{\{1\}}=B_1$。在秩二时用这些定义替代奇素数秩的环面定义。用 $\SW(a')$ 表示基本除子类 $a'$ 的 Seiberg--Witten 不变量，采用 $\SW(0)=1$ 的约定。以下先在极小曲面上定义各项。令 $n=h-2$。
+
+对极小一般型曲面，定义
+\begin{align}
+ \mathsf{F}_w&=r^{2-h+K^2}g^h
+   \sum_{I\subseteq[r-1]}(-1)^{h|I|}\zeta^{(wK)\|I\|}
+                  \mathcal{P}_I^{-K^2},\label{formula:general-h}\\
+ \mathsf{V}_w&=(-1)^{(r-1)h}r^{-h}\eta(r\tau)^{-12h}
+   \sum_{I\subseteq[r-1]}(-1)^{h|I|}
+          \one_{\{w=\|I\|K\}}J_I^{-K^2}.\label{formula:general-v}
+\end{align}
+对Kodaira 维数为零或一的极小曲面，令
+\begin{align}
+ \mathsf{F}_w&=r^{2-h}g^h
+       \prod_{j=1}^{r-1}\sum_{a'}\SW(a')\zeta^{jwa'},\label{formula:fiber-h}\\
+ \mathsf{V}_w&=(-1)^{(r-1)h}r^{-h}\eta(r\tau)^{-12h}
+       \sum_{a_1,\ldots,a_{r-1}}
+       \one_{\{w=\sum_j j a_j\}}\prod_j\SW(a_j).\label{formula:fiber-v}
+\end{align}
+各示性函数均按模 $r$ 同余理解。在 K3 曲面上只有零基本类。若属一纤维化的一般纤维为 $f$，多重纤维为 $m_\alpha f_\alpha$，则乘积公式化为
+\begin{equation}\label{formula:multiple}
+ \mathsf{F}_w=g^h \left(\frac{1}{r}\prod_{j=1}^{r-1}(1-\zeta^{jwf})\right)^n
+      \prod_\alpha\prod_{j=1}^{r-1}
+        \sum_{l=0}^{m_\alpha-1}\zeta^{jlwf_\alpha}.
+\end{equation}
+这里 $f_\alpha$ 由纤维除子除以公重数得到。配对 $wf_\alpha$ 应直接计算，即使 $r\mid m_\alpha$ 也如此。零次幂取一。
+
+对任意一列点吹起，将 $w$ 投影至极小曲面，并在总拉回基下取各例外系数 $k_j$。用极小曲面上的 $\mathsf{F}$ 乘以 $\prod_j D_{k_j}$，用其 $\mathsf{V}$ 乘以 $\prod_j B_{k_j}$。计算 $a$ 和 $\Pi_w$ 时使用吹起后的实际曲面。
+\begin{theorem}[逐通量求值]\label{formula:sector}
+按照上述约定，题设的每个几何通量级数均满足
+\begin{equation}\label{formula:answer}
+             z_w=\mathsf{V}_w+q^a\Pi_w\mathsf{F}_w .
+\end{equation}
+特别地，若通量的 Brauer 像非零，则 $\mathsf{V}_w=0$。
+\end{theorem}
+
+\subsection{证明结构}
+
+\paragraph{普通层的计数。}
+稳定对的定义带来一个相对射影空间的切丛项。即使 Higgs 场为零，也可能有次数高于层模空间虚切秩的陈类贡献。引理~\ref{surface:horizontal} 用两条辅助截面直线消去这些项。点修改仍可能改变 Gieseker 稳定性。引理~\ref{hecke:rule} 比较这一修改的两种表示，定理~\ref{operator:theorem} 则允许用一次吹起把行列式次数变为模 $r$ 的单位。因此第~\ref{sec:ordinary} 节的留数计算只需处理互素次数。算子的证明也适用于稳定的扭曲计数。
+
+\paragraph{非零 Brauer 像。}
+在下文所取的充分大的行列式之差下，从固定的极小秩局部自由源出发的非零映射给出一维商。对偶将它变为曲面上某条曲线上的对。定理~\ref{transport:main} 的比较适用于换壁中的无标架因子。随后定理~\ref{wall:split} 用形式权分离源。第~\ref{sec:brauer} 节中，由全纯二形式得到的插入取高次幂，迫使指定的秩一因子承担障碍的去迹约化。由此得到第二个普适表达式，源的行列式可在每条例外曲线上独立变动。
+
+\paragraph{确定两个表达式。}
+不加插入的例外乘子只给出 $r$ 个和。给例外曲线添加标记并除去一个二次型的指数后，得到秩至多为 $2^{r-1}$ 的矩矩阵。第~\ref{sec:k3}--\ref{sec:haar} 节的 K3 计算和第~\ref{sec:reconstruction} 节的无穷小秩条件共同确定哪些点插入可以在积分中求逆。清除分母后便能与第~\ref{sec:test} 节的测试值比较。先求出普通情形的答案，再将它用于测试族中的一个代数特化，得到扭曲情形的测试值。只有这个辅助族需要曲面周期的变动。
+
+\paragraph{两个尖点的匹配。}
+垂直项的计算从带标架层出发。第~\ref{sec:vertical} 节的周期一阶导数和混合导数确定吹起权的各个分项。第~\ref{sec:continuation} 节延拓它们的和并识别另一尖点处的函数芽。第~\ref{sec:duality} 节比较几何维数投影与模平移，并确定 $r=2$ 时的相位。
+
+\paragraph{归一化检验。}
+在 K3 曲面上，$q^a g^2=\eta(\tau/r)^{-24}$。由于格为偶格，$z_w$ 的水平项恰好从这个 eta 函数的幂中保留形如 $q^{d/r}$、整数指标满足 $d\equiv -(r-1)c^2/2\bmod r$ 的项。垂直项为 $\one_{\{w=0\}}\eta(r\tau)^{-24}/r^2$。特别地，当 $r=2$ 时，$q^{-2}$ 在 $U_0$ 中的系数为 $1/8$，而平方模四为二的通量以 $q^{-1/2}$ 作为 $z_w$ 的首项，即使通量非代数也如此。这就恢复了 Jiang--Kool~\cite{JK} 的 K3 扇区公式。
+
+还须单独核对 $r$ 的幂次，参见 \href{https://arxiv.org/pdf/2006.10368v2\#page=18}{该文的式 (17)}~\cite{JK}。在 $U_c$ 的单位根筛选中，$\eta(\tau/r)^{-24}$ 的零平移项系数为 $1/r^2$，来自投影和电配分函数的归一化。其 $S$ 变换为 $r^{-2}(r\tau)^{-12}\eta(r\tau)^{-24}$。若 $0<j<r$，取 $j'$ 使 $jj'\equiv-1\bmod r$。则
+\[
+ \begin{pmatrix} j & -(1+jj')/r \\ r & -j'\end{pmatrix}
+     \cdot\frac{\tau+j'}{r}=\frac{j-1/\tau}{r}.
+\]
+由于 $\eta^{24}$ 的权为十二，第 $j$ 个平移项经过 $S$ 变换后为 $\tau^{-12}\eta((\tau+j')/r)^{-24}$。除去权因子后，其最低指数为 $-1/r$。若有垂直项，该项变换后也有相同的最低指数。在 $P_c$ 中，$\eta(r\tau)^{-24}$ 的系数为 $1/r^2$，来自零通量。比较指数为 $-r$ 的极项得到 $r^{-12}\tau^{-12}$，即式 \eqref{formula:law} 中的因子。原文所印的 $r^{-11}$ 对应于除以 $r$ 之前整个通量向量的 Fourier 归一化。
+
+\subsection{五次曲面上的两个通量}\label{formula:quintic}
+
+取 Fermat 五次曲面 $X=\{\sum_{i=0}^{3}x_i^5=0\}\subset\bP^3$，令 $H=K=\cO_X(1)$，取 $r=3$。由伴随公式得 $h=K^2=5$，由 Lefschetz 定理得 $H_1(X,\bZ)=0$，且 $a=-5/24$。以下用两个满足下式的通量说明定理~\ref{formula:sector} 的含义
+\[
+                   wK=0,\qquad w^2=1\qquad\text{在 }\bZ/3\bZ\text{ 中成立。}
+\]
+这样的 $w$ 在模三意义下均非 $K$ 的倍数，故由式 \eqref{formula:general-v} 得 $\mathsf{V}_w=0$。对任意提升 $c$，虚维数在 $N=(c^2+20)/3$ 时为零。由式 \eqref{formula:horizontal} 得 $\beta_{12}=2$，且 $(R_{\varnothing}^*,R_{\{1\}}^*,R_{\{2\}}^*,R_{\{1,2\}}^*)$ 在 $u=0$ 处为 $(1,2,2,1)$。只有空集和全集的指标之和模三为零，而 $\sum_k D_k(0)=1$，这里 $k$ 模三取值。因此 $\mathcal{P}_I(0)$ 的四个值为 $(1/2,1,1,1/2)$。维数投影保留常数项，由式 \eqref{formula:general-h} 得
+\[
+             z_w=q^{-5/24}\bigl(558+O(q)\bigr),\qquad
+             558=3^2\bigl(2^5-1-1+2^5\bigr).
+\]
+
+对代数情形，用 $x_0+x_1=0$ 截 $X$。这个平面截面的五条直线 $L_i$ 由伴随公式满足 $L_i^2=-3$。不同的直线在公共点横截相交。取
+\[
+ D_1=L_1+L_2,\qquad D_2=L_1+L_3,\qquad D_3=L_4+L_5 .
+\]
+此处 $D_i$ 表示除子。它们的次数为二，自交数为 $-4$，且 $\chi(\cO_X(D_i))=2$。三个线丛的约化 Hilbert 多项式相同，故其直和严格 Gieseker 半稳定。它的陈类为 $c=H+L_1$ 和 $N=8$，这是因为 $c^2=4$ 且 $2N=c^2-\sum_i D_i^2$。特别地，$cH=6$。这就实现了上述代数通量。电配分函数的首项系数为 $558/3=186$。
+
+还有一个非代数例子。交格的秩为 $e-2=53$，且 $h^{1,1}=45$。在模三意义下，$K$ 的正交补非退化，维数为 $52$。其中平方为一的向量张成整个正交补。事实上，将型对角化，使对角元为 $1,-1$。每个正基向量的平方已经为一。任意两个负基向量由二者的和与差张成，而和与差的平方均为一。若只有一个负基向量，则将它与两个正基向量相加，所得向量的平方为一。由于除子类的像的维数至多为 $45$，必有这样的 $w$ 非代数。对这个 $w$，系数 $558$ 就是扭曲虚 Euler 数，无须再乘符号或除以三。这两个数值都是待审公式的推论。

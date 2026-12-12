@@ -1,0 +1,6 @@
+/.work/
+**/.aux/
+.DS_Store
+__pycache__/
+/output/review/
+/output/review-*/

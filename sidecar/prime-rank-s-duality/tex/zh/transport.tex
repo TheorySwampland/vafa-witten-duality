@@ -1,0 +1,360 @@
+\section{无标架旗的运输}\label{sec:transport}
+
+第~\ref{sec:wall} 节的换壁计算会产生一些因子，它们参数化配有旗但没有标架映射的一维纯层。下面在同一曲面上的两个 gerbe 之间运输这样的因子，保持其支撑、稳定性的数值判据及指定拓扑实现中的万有类。虚循环的比较在有理 Borel--Moore 同调中进行。为构造这一比较，需在支撑的邻域上作张量运算，并使用两个端点的代数障碍理论。中间参数处的 gerbe 可以有无限阶。
+
+\subsection{运输定理}
+
+设 $X$ 为光滑连通复射影曲面，满足 $H_{1}(X,\mathbb{Z})=0$。记 $K=K_{X}$，固定一个整系数充沛除子 $H$。特别地，有 $H^{1}(X,\mathcal{O}_{X})=0$ 和 $H^{3}(X,\mathbb{Z})=0$。固定非零有效除子类 $D$，记 $d=HD$。选取光滑不可约充沛曲线 $B$，使 $HB>d$。若同时考虑几个因子，则取 $HB$ 大于它们的支撑总次数。可以取 $B\in |aH|$，其中 $a$ 充分大。
+
+在解析 $\mathcal{O}_{X}^{*}$-gerbe $\alpha$ 上给定光滑平凡化 $\tau$，在 $B$ 上给定全纯平凡化 $\tau_{B}$，并指定它与 $\tau|_{B}$ 之间的光滑同构。这里的平凡化指权一扭曲线丛。对权一层 $T$，除以 $\tau$ 指转到拓扑复形后与该线丛的逆作张量积。记支撑循环为 $[T]$。若 $T$ 为循环类等于 $D$ 的一维纯层，令
+\begin{equation}\label{transport:realization}
+\begin{aligned}
+\operatorname{ch}_{\tau}(T)&=\operatorname{ch}(T/\tau)=(0,D,s),
+&\chi_{\tau}(T)&=s-\tfrac{1}{2}KD,\\
+V_{T}&=H^{0}(B,T|_{B}/\tau_{B}),
+&\mu_{\tau}(T)&=\chi_{\tau}(T)/d .
+\end{aligned}
+\end{equation}
+这里 $\chi_{\tau}$ 是取整数值的拓扑指标。由 $HB>d$，$B$ 不可能是 $[T]$ 的分量。由纯性，$B$ 的局部方程在 $T$ 上是非零因子。因而导出限制就是通常的限制，长度为 $m=BD$，且对这类纯层的短正合列保持正合。在平坦族中，逐纤维平坦性判据保证限制仍然平坦，沿有限态射推前便得到与基变换相容的秩 $m$ 向量丛。
+
+\begin{definition}\label{transport:stability}
+无标架旗由 $T$ 和全旗 $0=F_{0}\subset F_{1}\subset\cdots\subset F_{m}=V_{T}$ 组成。选取严格递减的正有理权重 $\theta_{1},\ldots,\theta_{m}$。当 $i<m$ 时令 $\delta_{i}=\theta_{i}-\theta_{i+1}$，另令 $\delta_{m}=\theta_{m}$。在小权重腔室中，要求 $T$ 关于 $\mu_{\tau}$ 半稳定，并且对每个斜率相同的非零真饱和子层 $U\subset T$，有
+\begin{equation}\label{transport:flag-test}
+\sum_{i=1}^{m}\delta_{i}
+\left(\dim(F_{i}\cap V_{U})-i\frac{d_{U}}{d}\right)<0,
+\qquad d_{U}=H[U].
+\end{equation}
+权重取一般值，因而排除了等号。从旗中选取若干位置得到一个因子时，对保留下来的位置取全旗，沿用原有的权重和顺序。
+\end{definition}
+
+事实上，可将 $\sum_{i}\delta_{i}\dim(F_{i}\cap V_{U})$ 加到斜率的分子上，同时将所有权重按同一比例缩小。扰动前不相等的斜率至少相差 $1/d^{2}$，扰动量则由最大权重的某个常数倍一致控制。对子层在点处作饱和，指标的增量等于新添的长度。若增量为正，它就超过旗的总权重，因为后者选得小于一。因此只需检验饱和子层，也只需在商层为纯层时使用限制的正合性。在等斜率的检验中，$\theta_{i}$ 在式 \eqref{transport:flag-test} 中的系数为 $\dim(F_{i}\cap V_{U})-\dim(F_{i-1}\cap V_{U})-d_{U}/d$。维数的增量为零或一，而 $0<d_{U}/d<1$，故这个线性型非零。只须考虑有限多种跳跃模式、分母和子序列，所以可同时选到满足各项一般性条件的有理权重。若 $B\in |aH|$，则式 \eqref{transport:flag-test} 的末项为零，同一因子的所有权重平移同一常数不影响判据。
+
+\begin{theorem}\label{transport:main}
+固定 $D,\chi_{\tau},H,B$ 和充分小的一般权重。取两组上述数据 $(\alpha_{i},\tau_{i},\tau_{B,i})$，$i=0,1$，设两端的 gerbe 类均为挠元。以 $M_{i}$ 表示稳定无标架旗经标量刚化所得的模空间。将旗的第一条线平凡化，以此归一化万有层及其旗。这两个空间都是射影的，且存在同胚
+\[
+ h:M_{0}^{\mathrm{an}}\longrightarrow M_{1}^{\mathrm{an}}
+\]
+它与到行列式支撑线性系 $|D|$ 的映射相容。这个同胚将两端拓扑 $K$ 理论中按式 \eqref{transport:realization} 实现的归一化万有类、旗丛以及虚切复形的有理陈特征分别等同起来。令 $v=D^{2}+1+m(m-1)/2$，则有
+\begin{equation}\label{transport:ordinary}
+ h_{*}[M_{0}]^{\mathrm{vir}}=[M_{1}]^{\mathrm{vir}}
+ \quad\text{在 } H^{\mathrm{BM}}_{2v}(M_{1}^{\mathrm{an}},\mathbb{Q})\text{ 中成立。}
+\end{equation}
+令 $M_{i}^{\circ}$ 为不存在零化 $T$ 的非零典范截面的开集。在此开集上，取值于 $H^{2}(X,\mathcal{O}_{X})$ 的迹映射满射。上述同胚将这两个开集等同起来，且有
+\begin{equation}\label{transport:reduced}
+ h_{*}[M_{0}^{\circ}]^{\mathrm{red}}=[M_{1}^{\circ}]^{\mathrm{red}}
+ \quad\text{在 } H^{\mathrm{BM}}_{2(v+p_{g}(X))}((M_{1}^{\circ})^{\mathrm{an}},\mathbb{Q})\text{ 中成立。}
+\end{equation}
+对任意有限有序乘积，各因子的 gerbe 可独立选取，同样的比较仍成立。还可加入保持不动的带标架稳定因子。在不存在同时零化所有目标的非零典范截面的开集上，按各迹之和只作一次约化。这样总维数增加 $p_{g}(X)$。所有比较都容许按上述运输约定加入任意拓扑后裔插入，再与相应开集上的紧支撑类配对。
+\end{theorem}
+
+下面分步证明。行列式支撑与层的零化理想之间的区别，在局部平凡化和选取紧支撑时都会用到。
+
+\subsection{端点处的代数商}
+
+\begin{lemma}\label{transport:quotient}
+在 gerbe 类为挠元的端点，可用同一个修正 Hilbert 多项式同时实现所有子循环在式 \eqref{transport:realization} 中的斜率。稳定旗的商是射影的，其上有按第一条旗线归一化的万有族及行列式支撑映射。
+\end{lemma}
+
+\begin{proof}
+由 Kummer 比较和 GAGA，端点处的 gerbe 有代数代表。将挠类实现为 Azumaya 代数，便得到局部自由的权一生成层 $G$，见 de Jong 的定理，表述取自 van Bree--Gholampour--Jiang--Kool，定理 2.15~\cite{BGJK}。记 $g=\operatorname{rk}(G)$。在 $X$ 上应用 Riemann--Roch 公式得到
+\begin{equation}\label{transport:generator}
+ g^{-1}\chi(G^{\vee}\otimes T(nH))
+ =dn+\chi_{\tau}(T)-g^{-1}c_{1}(G/\tau)D .
+\end{equation}
+将 $c_{1}(G/\tau)/g$ 正交投影到 $\operatorname{NS}(X)_{\mathbb{Q}}$。由 Hodge 指标定理，投影是有理类。记之为 $\gamma$，取 $N>0$ 使 $N\gamma$ 为整类，再将 $G$ 与一个直和作张量积，该直和由第一陈类为 $-N\gamma$ 的线丛和 $N-1$ 个平凡线丛组成。改用 $g$ 表示新秩，则式 \eqref{transport:generator} 的末项在每个代数循环上都消失。中性 gerbe 上的光滑平凡化 $\tau$ 即使选得非平凡，此论证也适用。
+
+取半稳定 Quot 图表 $R^{\mathrm{ss}}$，其标架空间为 $W=H^{0}(G^{\vee}\otimes T(nH))$，其中 $n$ 一致地取充分大。在等价的 Brauer--Severi 描述下，由 Yoshioka，定理 2.1~\cite{Ymod} 知无旗的良商是射影的。指定循环类便选出一个既开又闭的部分。由 GAGA，$B$ 上所选的分裂是代数的。将承载旗的向量空间组成丛 $V$，在 $R^{\mathrm{ss}}$ 上取它的相对全旗簇。约定中心标量在 $W$ 和 $V$ 上以相同的权作用。在旗簇上取有理线性化
+\begin{equation}\label{transport:linearization}
+ \bigotimes_{i=1}^{m}(\det F_{i})^{-\delta_{i}}
+ \ \otimes\
+ (\det W)^{(\sum_{i=1}^{m}i\delta_{i})/\dim W}.
+\end{equation}
+清去分母后，中心作用平凡，所得线丛相对充沛。旗的最后一个行列式只贡献从底拉回的线丛。无旗商的每个仿射开集在 $R^{\mathrm{ss}}$ 中的逆像也是仿射的。在这个仿射概形上应用 Gulbrandsen--Halle--Hulek，命题 2.6 和定理 3.3~\cite{GHH}，作用群取 $\mathrm{PGL}(W)$。
+
+对相对数值判据，只须考虑在图表内有极限的单参数子群。由 Rees 构造，此极限是带标架商的像滤过的相伴分次对象。每个非零分次块都是纯半稳定极限的直和项，故也是半稳定的，且有相同的约化多项式。极限标架给出各块的截面空间，并排除了非零标架块映到零的情形。反过来，对分次块具有上述性质的任一滤过，选取适配其截面滤过的基即可得到极限。次数有界且约化多项式固定，所以这样的半稳定分次块的 Hilbert 多项式只有有限多种。对它们统一取充分大的 $n$，便同时保证整体生成和取截面的正合性。对应于 $U$ 的标架维数为 $(\dim W)d_{U}/d$。限制到 $B$ 在此滤过上正合，旗的极限是其相伴分次旗。将两个权中较大的权赋给 $U$，则在式 \eqref{transport:linearization} 上每个单位跳跃的权是式 \eqref{transport:flag-test} 左边的相反数。对一般滤过，将各两步滤过的权乘以相应的正跳幅后相加即可。这便证明了所述判据。各相对商可粘合，线性化的某个幂也下降为相对充沛线丛，因而所得商在无旗商上射影。
+
+由一般权重下的稳定性，稳定子模去标量后是有限群。保持旗的自同构群是保持旗的自同态向量空间中的可逆元开集，因而连通。故只剩标量。下降前将层及其旗同时用 $F_{1}^{-1}$ 扭转，即可消去这个标量特征标，归一化后第一条旗线自带典范平凡化。等价地，在模问题中给定第一条旗线的平凡化后便不再有非平凡自同构。
+
+最后，在光滑曲面上，一维纯层在局部可用两个等秩向量丛作长度一的解消。对平坦族，提升生成元，再用逐纤维判据验证核局部自由，便得到相对的此类解消。行列式方程定义零阶 Fitting 除子，且与基变换相容。与线丛作张量积只使这些方程相差可逆元，故对扭曲层它们也能下降。由于 $H^{1}(X,\mathcal{O}_{X})=0$，所得类为 $D$ 的相对除子给出态射 $\sigma:M\to |D|$。
+\end{proof}
+
+\subsection{支撑邻域上的张量运算}
+
+记 $\mathbf{e}(u)=\exp(2\pi\mathrm{i}u)$，在足够细的覆盖上使用加性 Čech 上链。由于 $H^{3}(X,\mathbb{Z})=0$，每个解析 gerbe 类都能通过指数序列提升到 $H^{2}(X,\mathcal{O}_{X})$。可在包含 $[0,1]$ 的复圆盘 $\Delta$ 上用如下路径连接给定的两组三元组
+\begin{equation}\label{transport:exponential}
+ \alpha_{t}=\mathbf{e}(\eta_{t}),\qquad
+ \partial b_{t}=\eta_{t},\qquad
+ \tau_{t}=\mathbf{e}(b_{t}),\qquad
+ b_{t}|_{B}=b_{B,t},\qquad \tau_{B,t}=\mathbf{e}(b_{B,t}).
+\end{equation}
+其中 $\eta_{t}$ 是全纯二次上闭链，$b_{t}$ 是光滑一次上链，$b_{B,t}$ 在 $B$ 上全纯。这三项加性数据都是 $t$ 的仿射函数。事实上，给定两个端点后，利用 $B$ 上的光滑同构选取局部标架，对给出平凡化的上链取光滑对数。所得上链的上边界是全纯的，因为其指数全纯。这些上链在 $B$ 上的限制正是那里全纯平凡化的对数。将覆盖加细后插值便得到式 \eqref{transport:exponential}。也可先选定代表 gerbe 的加性上闭链。在 $B$ 上，由于 $H^{2}(B,\mathcal{O}_{B})=0$，它有原上链。利用光滑函数层的细性，可调整 $X$ 上的光滑原上链，使之与 $B$ 上选定的原上链相符。下文还将追踪提升的整类改变量。
+
+\begin{lemma}\label{transport:charts}
+存在 $|D|$ 的有限开覆盖 $\{W_{i}\}$，使得式 \eqref{transport:exponential} 所对应的稳定旗解析族在每个开集上都同构于该处的普通旗模空间与 $\Delta$ 的乘积。用普通层作坐标时，转移映射就是与一族全纯变化、光滑平凡的线丛作张量积，这些线丛在 $B$ 上有指定的平凡化。所得族 $\mathcal{M}$ 在 $\Delta$ 上固有，并有归一化的万有扭曲层。
+\end{lemma}
+
+\begin{proof}
+逐次施加独立的求值条件，选取有限多个点 $x_{i}\in X\setminus B$，使 $|D|$ 中没有成员经过所有这些点。令
+\[
+ U_{i}=X\setminus\{x_{i}\},\qquad
+ W_{i}=\{C\in |D|\mid x_{i}\notin C\}.
+\]
+在本证明中，$X$ 的开集都取解析拓扑。连通曲面 $U_{i}$ 非紧。由顶次上同调消失定理可得
+\[
+ H^{2}(U_{i},\mathcal{O}_{U_{i}}(-B))=0
+\]
+这可由 Siu，主定理~\cite{Siu} 推出，此处用到的局部自由情形已由 Malgrange 证明。因此可在 $U_{i}$ 上选取全纯一次上链 $b_{i,t}$，使得
+\begin{equation}\label{transport:local-primitive}
+ \partial b_{i,t}=\eta_{t}|_{U_{i}},\qquad
+ b_{i,t}|_{B}=b_{B,t}.
+\end{equation}
+确实，将覆盖加细为 Stein 覆盖，在其上延拓 $B$ 上的上链，减去其上边界，再在 $\mathcal{O}_{U_{i}}(-B)$ 中对剩余的上闭链求原上链。在两端分别如此操作，再作插值。差 $b_{i,t}-b_{t}|_{U_{i}}$ 是加性光滑上闭链，其指数定义一个光滑平凡的线丛。式 \eqref{transport:local-primitive} 中在 $B$ 上的指定等同也是构造的一部分。
+
+对于落在 $W_{i}$ 中的支撑，将 $U_{i}$ 上的普通层与 $\mathbf{e}(b_{i,t})$ 作张量积，再延零。$W_{i}$ 上的关联除子在 $X\times W_{i}$ 中闭，且与 $\{x_{i}\}\times W_{i}$ 不交。将它拉回参数基底后，族中所有的层及其子商在所得闭集之外均为零。因此延零保持相干性和平坦性，在无穷小基底上也如此。限制并与逆线丛作张量积给出逆等价。由光滑上链之差定义的线丛在整个支撑的邻域上平凡。由带支撑拓扑 $K$ 理论的切除性质，对原层及其每个子对象，实现所得的类都与普通类相同。特别地，整个图表都使用同一个普通指标。由式 \eqref{transport:local-primitive}，旗所在的向量空间以及所有关于交维数的检验都保持不变。
+
+上述运算在普通层图表和挠类端点的图表中均给出解析态射，并且保留非约化结构。具体地，在 Quot 表示中为高次扭转后的截面丛选取局部标架。利用上同调与基变换，就得到商的全纯 Grassmann 坐标和全纯旗坐标。对每个 Artin 邻域，在以它为底的射影曲面上应用 GAGA，即知代数图表的定义关系均成立，其中扭曲层通过 $G$ 转为普通模的描述。再用 Krull 交定理便知这些关系在解析局部环中成立。与逆线丛作张量积给出逆态射。参与张量积的线丛另带全纯参数时，同样的论证仍然适用。
+
+在交叠处，普通层坐标满足
+\begin{equation}\label{transport:transition}
+ T_{i}=L_{ij}(t)\otimes T_{j},\qquad
+ L_{ij}(t)=\mathbf{e}(b_{j,t}-b_{i,t})
+ \quad\text{定义于 }U_{i}\cap U_{j}.
+\end{equation}
+交集上的上链都取在共同的加细覆盖上。式 \eqref{transport:transition} 中的线丛在 $B$ 上已经刚化，上闭链的加法在三重交叠处给出相容的复合同构。因此可将普通层的乘积图表粘成解析空间 $\mathcal{M}$，其底为 $|D|\times\Delta$。它是 Hausdorff 空间，因为像相同的点都落在该像的某个邻域上方的同一 Hausdorff 图表中。由普通层的旗模空间的射影性，这个映射在目标上局部固有，故固有。再与到 $\Delta$ 的投影复合后仍固有。万有扭曲对象连同第一条旗线的平凡化可以粘合，因为保持这些数据的同构唯一。
+\end{proof}
+
+\begin{lemma}\label{transport:trivialization}
+在实区间上存在同胚 $M_{0}^{\mathrm{an}}\times[0,1]\simeq\mathcal{M}|_{[0,1]}$，它与到 $|D|\times[0,1]$ 的映射相容。在支撑线性系上局部地看，只须在一族全纯的张量等价中代入仅依赖于支撑的连续参数，即得端点映射 $h$。
+\end{lemma}
+
+\begin{proof}
+在 $|D|$ 上选取连续单位分解 $\rho_{j}$，满足 $\operatorname{supp}(\rho_{j})\subset W_{j}$。记
+\[
+ a_{ij}=(b_{j,1}-b_{i,1})-(b_{j,0}-b_{i,0}).
+\]
+对支撑为 $C\in W_{i}$ 的对象，在普通层坐标中令
+\begin{equation}\label{transport:partition}
+ P_{i}(t,C)=\bigotimes_{j}\mathbf{e}\bigl(t\rho_{j}(C)a_{ij}\bigr),
+ \qquad T_{i}(t)=T_{i}(0)\otimes P_{i}(t,C).
+\end{equation}
+系数为零的因子略去。在给定支撑附近，先舍去单位分解中闭支撑不包含该点的有限多个指标，再将所取邻域缩小到其余所有 $W_{j}$ 的交集内。于是 $X$ 中有一个固定的开集，包含该邻域中每个支撑，且所有线丛都在其上有定义。代入 $t\rho_{j}(C)$ 之前，任取相互独立的系数 $\lambda_{j}\in\mathbb{C}$ 便给出一族全纯同构，用 $-\lambda_{j}$ 则得逆同构。这些映射保持 $C$，故代入连续参数后，映射及其逆均联合连续。相容性来自等式
+\[
+ P_{i}(t,C)P_{k}(t,C)^{-1}
+ =\mathbf{e}(t a_{ik})=L_{ik}(t)L_{ik}(0)^{-1}.
+\]
+这就证明了断言。张量运算保持零化理想和刚化后的旗。
+\end{proof}
+
+\subsection{万有层的实现与指标}
+
+设 $\mathcal{T}$ 是 $X\times\mathcal{M}$ 上归一化的万有层。由平坦性及曲面上的解消，它局部完美。向连续复值函数层作导出标量扩张，再除以式 \eqref{transport:exponential} 中的连续扭曲线丛，得到连续函数模层的普通完美复形。借助引理~\ref{transport:trivialization}，将它拉回便得到一个统一的拓扑 $K$ 类，定义在紧空间 $X\times M_{0}^{\mathrm{an}}\times[0,1]$ 上。
+
+这里说明为何该紧空间上连续函数模层的完美复形可用有限秩拓扑向量丛的有界复形表示。利用有限单位分解和局部生成元，构造从有限自由模到最高次上同调的满射。由于连续函数模层是细层，此映射可提升到适当移位的复形。取其映射锥可降低最高次数，同时保持 Tor 次数的下界。重复此步骤，直至到达最低次。最后一步，Tor 振幅集中在一个次数的完美复形是移位的局部自由模。由此得到向量丛类的交错和。它与表示无关，因为有界的无上同调向量丛复形局部分裂。由基变换，导出限制到任一端点便给出该处的实现。旗丛本身由式 \eqref{transport:local-primitive} 和式 \eqref{transport:partition} 运输。
+
+下面给出这些类所用的指标公式。考虑 $p:X\times M\to M$，其中 $M$ 射影且可有奇点。对普通代数完美复形 $Q$，在有理上同调中有
+\begin{equation}\label{transport:index}
+ \operatorname{ch}(Rp_{*}Q)
+ =p_{*}\bigl(\operatorname{ch}(Q)\operatorname{td}(X)\bigr).
+\end{equation}
+事实上，用有界向量丛复形解消 $Q$。对其中每个向量丛 $E$，取充分正的 $L=\mathcal{O}_{X}(nH)$，使 $E\otimes L^{j}$ 在 $1\leq j\leq 3$ 时的高阶直像均为零，且零阶直像局部自由并与基变换相容。取 $L$ 的三个无公共零点的截面，由 Koszul 复形得 $(1-[L])^{3}=0$。因而 $[E]$ 是这些正扭转的整系数线性组合。对这些正扭转，逐纤维 Dolbeault 复形的指标丛就是实际的直像丛。确实，由基变换得到的解析标架构成零次核的连续标架，而高次上同调为零。这个族在底层紧 Hausdorff 空间上连续。局部全纯表示关于曲面变量光滑，沿纤维的各阶导数都关于参数连续。为在参数的邻域上给出等同，利用沿 $X$ 光滑的单位分解将向量丛嵌入平凡丛。相应的正交投影在紧纤维上一致接近，因而可将附近的像丛与一个固定的像丛等同。对这些族应用 Atiyah--Singer IV，定理 3.1 和 5.1~\cite{AS}，再用可加性，即证式 \eqref{transport:index}。此式也可限制到开集上。
+
+特别地，式 \eqref{transport:index} 适用于万有扭曲层的普通自同态复形。由于两个平凡化线丛相消，其陈特征可用实现后的万有类及其对偶计算。对于由运输的类构成的混合表达式，总可使用 $X$ 上的拓扑指标。若在端点给定了实际的混合 Hom 复形，则当平凡化不同时，它在所选实现中的表达式必须计入两种平凡化之差所给的线丛扭转。乘积、缩并及与 $X$ 上固定类的斜积都与上述比较交换。
+
+\subsection{普通障碍理论与约化障碍理论}
+
+在 gerbe 类为挠元的端点，从权一完美复形的导出栈出发。它在 $T$ 处的切复形是 $R\operatorname{Hom}(T,T)[1]$。也可使用 $G$ 的 Azumaya 代数上的完美模范畴。由对角线的局部矩阵描述及 $X$ 的固有性，此范畴光滑且固有。参见 Toën--Vaquié，定理 3.6 和推论 3.17~\cite{TV} 及 Reinecke，定理 3.2 和注 3.3~\cite{Reinecke} 中的 gerbe 描述。对一维纯层，从 $B$ 推前以定义 $V_{T}$ 的复形振幅为零。取旗及平凡化第一条旗线都是相对光滑的操作。在稳定轨迹上，这就消去了无穷小稳定子，且当 $j>2$ 时有 $\operatorname{Ext}^{j}(T,T)=0$。故所得导出增强拟光滑，并由 Schürg--Toën--Vezzosi，推论 1.3~\cite{STV} 在其截断上给出完美障碍理论。相应的障碍层和虚切类为
+\begin{equation}\label{transport:ordinary-theory}
+\begin{aligned}
+ \operatorname{Ob}_{M}&=\mathcal{E}xt^{2}_{p}(\mathcal{T},\mathcal{T}),\\
+ [T^{\mathrm{vir}}_{M}]&=-[Rp_{*}R\mathcal{H}om(\mathcal{T},\mathcal{T})]
+      +[\mathcal{O}_{M}]+[T_{\mathrm{flag}}].
+\end{aligned}
+\end{equation}
+这里 $T_{\mathrm{flag}}$ 是相对旗切丛，额外的线丛来自第一条旗线的刚化。虚维数为 $v$，因为 $\chi(T,T)=-D^{2}$。式 \eqref{transport:index} 给出了所需的虚切复形陈特征的比较。
+
+障碍层上的迹映射在各纤维上对偶于
+\begin{equation}\label{transport:annihilator}
+ H^{0}(X,K_{X})\longrightarrow\operatorname{Hom}(T,T\otimes K_{X}),
+ \qquad \omega\longmapsto \omega\operatorname{id}_{T}.
+\end{equation}
+这就给出了前述迹满射的开集。在支撑邻域上与线丛作张量积保持由求值定义的迹。确实，设 $j$ 为该邻域的嵌入，则 $\mathcal{O}\to Rj_{*}\mathcal{O}$ 的映射锥支撑在邻域外。从完美自同态复形到这个锥的导出 Hom 为零，因为该复形在邻域外正合。因此，取值于 $\mathcal{O}$ 的迹映射由它在邻域上的限制确定，而在此限制中两个线丛因子相消。对族也有相同结论。
+
+作约化时，取普通复形 $G^{\vee}\otimes\mathcal{T}$ 的导出行列式，再除以从 $X$ 的一个固定点拉回的相应行列式线丛，借此作刚化。刚化后的导出 Picard 空间的相应分支截断为一点，切复形为 $H^{2}(X,\mathcal{O}_{X})[-1]$。在每个复点处，障碍次数上的微分是迹的 $g$ 倍。事实上，由 Schürg--Toën--Vezzosi，命题 3.2~\cite{STV}，行列式的微分即为迹。关于平方零扩张上的行列式，另见 Lieblich--Olsson，命题 8.6 和注 8.5~\cite{LO}，其中将完美复形上的诱导映射与迹等同，亦包括系数模移位的情形。与 $G^{\vee}$ 作张量积使迹乘以 $g$。在 $M^{\circ}$ 上，该点的导出纤维拟光滑，截断不变，虚维数为 $v+p_{g}(X)$。
+
+将普通虚切复形写成 $[A\xrightarrow{d}E]$，置于次数 $0,1$，商映射记为 $q:E\to\operatorname{Ob}_{M}$。由射影性及 Tor 振幅，存在全局的两项表示。到 Picard 切复形的映射经由最高次上同调分解，这里最高次为一。在 $M^{\circ}$ 上，取这个实际微分在 $E$ 中的代数核。由逐纤维满射性及 Nakayama 引理，它是向量丛。约化后的表示保留 $A$，并将 $E$ 替换为这个核。其底层拓扑向量丛为
+\begin{equation}\label{transport:kernel}
+ E^{\circ}=\ker\bigl(E\xrightarrow{q}\operatorname{Ob}_{M}
+ \xrightarrow{\operatorname{tr}}H^{2}(X,\mathcal{O}_{X})\otimes\mathcal{O}_{M}\bigr).
+\end{equation}
+要在约化基底上得到这个等式，只须在复点上比较两个映射，允许相差固定因子 $g$。在含幂零元的基底上仍保留实际的代数核。障碍理论间的映射与截断上的恒等映射相容。因此，同一个内在锥栈先映入约化向量丛栈，再经闭嵌入映入普通向量丛栈。沿两个表示拉回时，$A$ 给出的平移相同，故嵌入 $E$ 后得到同一个锥概形。特别地，在约化的 Gysin 计算中，锥的概形重数就是普通理论中的重数。
+
+\subsection{一阶无穷小邻域上的提升障碍元}
+
+设 $[A_{i}\xrightarrow{d_{i}} E_{i}]$ 为 $M_{i}$ 上普通理论的切复形表示，$q_{i}:E_{i}\to\operatorname{Ob}_{i}$ 仍如前所述。以 $C_{i}\subset E_{i}$ 表示内在法锥在向量丛表示中的逆像。它作为概形在 $d_{i}(A_{i})$ 的平移作用下不变，纯维数为 $\operatorname{rk}(E_{i})+v$，并给出 $[M_{i}]^{\mathrm{vir}}=0_{E_{i}}^{!}[C_{i}]$。这里用到 Behrend--Fantechi，定理 3.11、4.5 及命题 5.3~\cite{BF}。由平坦性及法锥的局部相伴分次描述，解析化给出相应的解析锥并保留其重数。
+
+如引理~\ref{transport:trivialization} 那样固定一个支撑邻域，在复向量空间 $\Lambda$ 上保持各张量参数 $\lambda_{j}$ 相互独立。将两个端点图表分别与 $\Lambda$ 作乘积，二者之间有保持支撑的解析同构 $\Psi$，它在 $\Lambda$ 上方定义，且包含两端的张量平凡化。用 $\Psi$ 等同两边的芽后，张量运算诱导解析同构
+\[
+ \beta:\operatorname{Ob}_{0}\longrightarrow\operatorname{Ob}_{1}
+\]
+这是相对于 $\Lambda$ 的障碍层之间的同构。事实上，相对自同态复形可在包含各支撑的固定开集上计算，在那里二者有典范的等同。
+
+\begin{lemma}\label{transport:thickening}
+在局部任取一个到 $\Lambda$ 上相对光滑空间的嵌入，同构 $\beta$ 将相应一阶无穷小邻域上的两个提升障碍元等同起来。特别地，在 $\operatorname{Ob}_{1}\otimes I/I^{2}$ 中，施以 $\beta$ 后两个类相等，其中 $I$ 为嵌入的理想。
+\end{lemma}
+
+\begin{proof}
+在 $\Lambda$ 的同一参数芽上，比较一个复点处的相对导出形变函子。这里需要证明障碍元相等，包括它们在余法模中的系数。仅比较它们的零点集还不够。
+
+设 $S$ 为局部导出 Artin $\mathbb{C}$-代数，其剩余域为 $\mathbb{C}$，并给定以该环取值的参数芽测试点。利用两个端点的 Azumaya 代数，将扭曲复形表示为下列空间上的模
+\[
+ X_{S}=X\times\operatorname{Spec}(S).
+\]
+整个导出空间 $X_{S}$ 在 $\mathbb{C}$ 上固有且局部几乎有限表示。由 Porta，定理 7.1、7.2 和命题 8.2~\cite{Porta}，代数与解析的导出 Artin 测试环彼此对应，解析化在 $X_{S}$ 的相干复形上给出等价，且与固有推前相容。这个等价可以限制到完美复形上。确实，Tor 振幅的有限性可在各点的剩余域纤维上检验，而这些纤维在解析化下相符。对有限局部自由的 Azumaya 代数，相应的模结构也一并运输。与该代数的张量幂作张量积保持相干复形，等价则传递作用映射及其高阶相容数据。由于解析化与完美复形的拉回相容，此构造关于 $S$ 自然。
+
+测试基底的底层拓扑空间是一个点。由导出 Nakayama 引理，每个完美形变在特殊纤维的支撑外都为零。限制到该支撑的固定解析邻域，与参数芽上选定的线丛作张量积，再在支撑外与零对象粘合。在模的描述下，这就是与两个生成层和该线丛给出的 Morita 双模作张量积。此运算及其逆在整个固有解析空间 $X_{S}^{\mathrm{an}}$ 上给出完美复形，因而可由前述等价将它们代数化。这些运算与测试环变换交换。沿 $B$ 的刚化保持旗和第一条旗线的平凡化，也保持它们的形变。由此得到相对导出形变函子之间的等价，在经典测试环上诱导 $\Psi$。它在相对自同态复形上给出的映射正是定义 $\beta$ 的张量同构。全程使用环境曲面上的自同态复形和提升障碍，无须假设去点邻域固有。
+
+对提升问题，取普通 Artin 环之间理想为 $J_{S}$ 的相对平方零扩张 $S'\to S$。借助上述导出测试，可将它写成从 $S$ 到 $S\oplus J_{S}[1]$ 的零导子与分类导子所给的同伦拉回。余切复形给出的障碍是这两个导子在该分裂扩张上诱导的两个提升之差。对底层完美复形 $T_{S}$，它属于扭曲范畴中的群
+\[
+ \operatorname{Ext}^{1}_{X_{S}}
+ \bigl(T_{S},T_{S}\otimes^{\mathbf{L}}_{S}J_{S}[1]\bigr)
+ =
+ \operatorname{Ext}^{2}_{X_{S}}
+ \bigl(T_{S},T_{S}\otimes^{\mathbf{L}}_{S}J_{S}\bigr)
+\]
+这正是 Lieblich--Olsson，第 9.6--9.9 节及命题 9.12~\cite{LO} 的构造，其中还将该类与相应的 Yoneda 二扩张等同。对带为有限群的 gerbe 取权一分量，在特征零下这是正合运算。函子间的等价同时作用于同一分裂扩张上的两个提升，并通过切复形上的映射作用于差类空间。因此它将一个障碍元送到另一个障碍元。对普通 Artin 环 $S$ 和普通模 $J_{S}$，旗及其平凡化可光滑地提升，不产生额外的障碍。自同态复形的推前完美，最高次数为二，故以 $J_{S}$ 为导出系数所得的二次上同调，正是 $\operatorname{Ob}_{i}$ 的拉回与 $J_{S}$ 的张量积。
+
+最后，设 $R$ 为环境空间的解析局部环，其极大理想为 $\mathfrak{m}$。将上述比较应用于平方零扩张
+\[
+ R/(I^{2}+\mathfrak{m}^{n})\longrightarrow R/(I+\mathfrak{m}^{n}),
+ \qquad
+ J_{n}=I/\bigl(I^{2}+(I\cap\mathfrak{m}^{n})\bigr).
+\]
+这些映射都在参数芽上方定义。由函子性，相应的障碍元是一阶邻域上障碍元的像。由 Artin--Rees 引理，$I/I^{2}$ 的这族商与按极大理想各次幂所取的商共尾。因此对任意 $k$，均可取 $n$ 使 $\ker(J\to J_n)\subseteq\mathfrak{m}^kJ$，其中 $J=I/I^2$。与 $\operatorname{Ob}_1$ 作张量积后，由右正合性知新的核就是原核与该模作张量积后的像。它包含于 $\mathfrak{m}^k(\operatorname{Ob}_1\otimes J)$，这里无须任何平坦性假设。两个障碍元在每次这样的系数变换后都相等，故由 Krull 交定理知它们在有限生成模 $\operatorname{Ob}_{1}\otimes I/I^{2}$ 中也相等。
+\end{proof}
+
+\begin{remark}[环境空间上的障碍群]
+引理~\ref{transport:thickening} 针对每个 Artin 测试都使用整个曲面，这一点至关重要。例如，令 $R=\mathbb{C}[[u,v]]$、$T=R/(u)$，并对 $n\ge2$ 令 $R_n=R/(u^n)$。在 $R$ 上，该层有长度一的自由解消，故 $\operatorname{Ext}^{2}_R(T,T)=0$。在 $R_n$ 上，自由解消是周期的，映射交替为乘以 $u$ 和乘以 $u^{n-1}$。两个映射在 $T$ 上的作用均为零，故在\emph{每一个}这样的有限阶上都有 $\operatorname{Ext}^{2}_{R_n}(T,T)=T$。若只在这样的增厚上将线丛代数化，仍未证明实际所需的曲面障碍比较。
+\end{remark}
+
+\begin{lemma}\label{transport:cone}
+在 $\Lambda$ 上的解析比较中，等同障碍商层后，利用商层中的加法将两个锥拉回到 $E_{0}\oplus E_{1}$，所得逆像相同，重数也相同。
+\end{lemma}
+
+\begin{proof}
+在两个乘积的共同芽 $M$ 上讨论。将 $M_{0}$ 的芽嵌入一个维数等于其嵌入维数的光滑芽，再与 $\Lambda$ 作乘积。记这个相对环境空间为 $P$，记 $M$ 的理想为 $I$。在所考察的点处消去两个表示中的可缩直和项。现在可将二者的零次切丛都与 $T_{P/\Lambda}|_{M}$ 等同。事实上，取余切理论的一个链映射代表，由嵌入的极小性、消去后该点处微分为零以及 $h^{0}$ 上的同构，知零次向量丛到 $\Omega_{P/\Lambda}|_{M}$ 的映射在该点可逆。缩小所取的芽。负一次的映射为满射
+\[
+ E_{i}^{\vee}\longrightarrow I/I^{2},
+ \qquad \phi_{i}\in E_{i}\otimes I/I^{2},
+\]
+这是因为 $h^{0}$ 上为同构且 $h^{-1}$ 上为满射。这里 $E_{i}$ 指消去可缩项后留下的向量丛。嵌入的锥就是普通法锥 $C_{M/P}$ 在上述映射下的像。$\phi_{i}$ 在 $\operatorname{Ob}_{i}\otimes I/I^{2}$ 中的像是将恒等映射延拓到一阶邻域的障碍，两种理论的符号一致。事实上，这个扩张的类由如下投影表示
+\[
+ [I/I^{2}\longrightarrow\Omega_{P/\Lambda}|_{M}]
+ \longrightarrow (I/I^{2})[1].
+\]
+
+局部地将 $\beta q_{0}$ 沿 $q_{1}$ 提升为 $L:E_{0}\to E_{1}$。由于消去可缩项后的两个微分在所考察的点均为零，这一提升在该点附近可逆。由引理~\ref{transport:thickening} 得
+\begin{equation}\label{transport:translation}
+ \phi_{1}-L\phi_{0}
+ \in\operatorname{im}\bigl(
+ T_{P/\Lambda}|_{M}\otimes I/I^{2}
+ \xrightarrow{d_{1}\otimes 1} E_{1}\otimes I/I^{2}\bigr).
+\end{equation}
+在法层 $\operatorname{Spec}_{M}\operatorname{Sym}(I/I^{2})$ 上，左边的两个映射相差一个来自切丛作用的平移。平移向量可以线性地依赖于法向量。闭锥概形在该作用下不变，因而仍在概形意义下有 $L(C_{0})\subset C_{1}$。对 $L^{-1}$ 用同样的论证便得等号。因此，从直和出发、分别由 $e_{1}+Le_{0}$ 和 $e_{0}+L^{-1}e_{1}$ 给出的两个投影产生相同的逆像。恢复一个可缩直和项相当于给锥乘上一个自由向量丛因子。改变局部提升只会加上一个经由切丛作用分解的映射，因为源局部自由。这两种操作都保持上述比较及全部概形重数。
+\end{proof}
+
+\subsection{Borel--Moore 循环的比较}
+
+还须从全纯参数过渡到式 \eqref{transport:partition}。这一步在锥上进行，完成后才取 Thom 逆同构。下文略去解析化记号。在 $M_{0}$ 上构造拓扑复向量丛
+\[
+ E_{\Sigma}=E_{0}\oplus h^{*}E_{1}.
+\]
+代入参数后，障碍纤维之间的等同 $\beta$ 在全局有定义。事实上，式 \eqref{transport:partition} 中的张量运算与图表转移相容，而用参与张量积的线丛之间的同构作共轭，不改变自同态之间的等同。尽管障碍层未必是向量丛，仍存在连续线性提升
+\[
+ L_{01}:E_{0}\longrightarrow h^{*}E_{1},\qquad
+ L_{10}:h^{*}E_{1}\longrightarrow E_{0}
+\]
+它们在余核的纤维上给出所需的诱导映射。具体地，先在代入参数前取局部全纯提升，再用单位分解对所得的连续限制取加权平均。所有提升诱导相同的商映射。由引理~\ref{transport:cone} 和切丛平移下的不变性，闭集
+\begin{equation}\label{transport:sum-cone}
+\begin{aligned}
+ C_{\Sigma}
+ &=\{(e_{0},e_{1})\mid e_{1}+L_{01}e_{0}\in h^{*}C_{1}\}\\
+ &=\{(e_{0},e_{1})\mid e_{0}+L_{10}e_{1}\in C_{0}\}
+\end{aligned}
+\end{equation}
+有两种描述。两者都是先作复线性剪切再作投影，分别将 $C_{\Sigma}$ 表为相应锥上的向量丛。
+
+\begin{lemma}\label{transport:bm}
+在 $C_{\Sigma}$ 上，沿定向向量丛拉回顶维循环 $[C_{i}]$ 所得的两个类在 Borel--Moore 同调中相等。在迹满射的开集上改用式 \eqref{transport:kernel} 的向量丛，同样的结论仍成立。
+\end{lemma}
+
+\begin{proof}
+先在足够小的支撑邻域 $W$ 上讨论，使得可如引理~\ref{transport:trivialization} 那样取 $X$ 的一个固定开集。在端点的局部坐标中考虑
+\[
+ h_{s}(x)=\Psi_{s\rho(\sigma(x))}(x),\qquad 0\leq s\leq 1 .
+\]
+这里 $\rho$ 是由保留下来的单位分解函数组成的向量，$\Psi_{\lambda}$ 是参数 $\lambda$ 处的全纯张量同构。映射 $h_{0}$ 在这些图表中使用常参数的张量运算，而在 $W$ 上有 $h_{1}=h$。每个 $h_{s}$ 都保持支撑，故逆映射也关于点和参数联合连续。用前述局部提升和单位分解的论证，在整个区间上选取连续线性提升。
+
+在此区间上，式 \eqref{transport:sum-cone} 的两个表示分别以 $(C_{0}|_{W})\times[0,1]$ 和 $(C_{1}|_{W})\times[0,1]$ 为底。在第一个表示中，对锥上位于 $x$ 上方的点，附加的向量空间是 $(E_{1})_{h_{s}(x)}$。在第二个表示中，$y$ 上方附加的向量空间是 $(E_{0})_{h_{s}^{-1}(y)}$。它们组成仿紧基底上的复向量丛，故各自都同构于其在 $s=0$ 处的限制的拉回。这些同构保持复定向。作此选择后，两个表示之间的转移便成为两个固定空间之间由同胚组成的同伦。由于逆映射联合连续且区间紧，这个同伦固有。因此两端在 Borel--Moore 同调上诱导的映射相同。在 $s=0$ 时，引理~\ref{transport:cone} 给出保留解析定向和全部重数的等式。连续提升如何改变都不影响这一计算。确实，由切丛平移下的不变性，提升之间的直线插值诱导锥上各剪切变换之间的固有同痕。这也使得在 $s=1$ 时可以采用全局加权平均所得提升的限制。
+
+这些局部比较给出 $C_{\Sigma}$ 的\emph{顶次}同调中的全局等式。为说明这一点，对其中一个向量丛表示取 Thom 逆同构。解析锥的顶次 Borel--Moore 同调类可由其顶维约化分量中两两不交的光滑稠密部分检测。舍去的交集、奇异部分和低维分量的实维数至少低二，因而由闭支撑正合列即得此断言。故在所需次数上，若限制到某个覆盖的各开集均为零，则全局也为零。
+
+在迹满射的开集上，由于商映射逐点地与迹相容，每个提升都将核丛映入相应的核丛。这里仍适用同一个同伦。在 $s=0$ 时，两个代数核中的锥都保留普通理论中的重数，且核丛表示在张量比较下诱导相同的复定向。更具体地，在消去可缩项后的表示中，由复点上的相等可知，引理~\ref{transport:cone} 的同构 $L$ 在约化基底上保持这两个核。它给出两个核中锥的约化支撑之间的解析同构。由锥的闭嵌入，各分量的重数正是 $L$ 在普通表示中已经匹配的重数。恢复消去的变量及取两个直和表示只会增添光滑向量丛因子。由此也证明了约化计算的断言。
+\end{proof}
+
+将引理~\ref{transport:bm} 的共同同调类推前到 $E_{\Sigma}$。环境空间中的剪切变换与恒等映射固有同痕。对任一描述，先沿向量丛拉回锥循环再取 $E_{\Sigma}$ 的 Thom 逆同构，等同于直接取相应 $E_{i}$ 的 Thom 逆同构。这正是代数零截面 Gysin 运算在同调中的像，因为该运算是沿向量丛平坦拉回的逆，而循环映射与这种拉回相容。这样就得到式 \eqref{transport:ordinary}，对核丛作同样的论证又得到式 \eqref{transport:reduced}。这里用到的是锥的向量丛表示总空间上的固有同伦，无须假设依赖于支撑的参数可微。
+
+\subsection{乘积上的一次去迹}
+
+\begin{proof}[定理~\ref{transport:main} 证明的最后一步]
+用 $a$ 标记各因子，记 $D_{\mathrm{tot}}=\sum_{a}D_{a}$。在任一端点令
+\[
+ P=\prod_{a}M_{a},\qquad
+ \sigma_{\mathrm{tot}}:P\longrightarrow\prod_{a}|D_{a}|
+ \longrightarrow |D_{\mathrm{tot}}|,
+\]
+其中最后一个映射将除子相加。普通障碍层为 $\bigoplus_{a}\operatorname{Ob}_{a}$，这里略去拉回记号。只取一个映射
+\[
+ \operatorname{tr}_{\Sigma}:\bigoplus_{a}\operatorname{Ob}_{a}
+ \longrightarrow H^{2}(X,\mathcal{O}_{X})\otimes\mathcal{O}_{P},
+ \qquad (u_{a})\longmapsto\sum_{a}\operatorname{tr}_{a}(u_{a}).
+\]
+由式 \eqref{transport:annihilator}，满射开集 $P^{\circ}$ 恰由不存在同时零化各目标的非零典范截面这个条件刻画。只要总循环有一个不可约分量不包含在任何典范除子中就够了，无论它属于哪个因子。
+
+为实现这一映射，选取端点的生成层 $G_{a}$，设其秩分别为 $g_{a}$，取各秩的一个正公倍数 $l$。如前所述，将下列线丛刚化
+\[
+ \bigotimes_{a}
+ \det(G_{a}^{\vee}\otimes\mathcal{T}_{a})^{\otimes l/g_{a}} .
+\]
+它给出到同一个刚化 Picard 分支的导出行列式映射，在每个复点处的障碍次数上，微分为 $l\operatorname{tr}_{\Sigma}$。在 $P^{\circ}$ 上取导出纤维，得到维数为 $\sum_{a}v_{a}+p_{g}(X)$ 的约化理论，截断不变。在代数基底上仍然取实际微分的核。在拓扑意义下，它是 $\bigoplus_{a} E_{a}$ 中各迹之和的核，只取一次。由域上乘积嵌入的相伴分次描述，普通乘积锥是各因子锥的外积。它的重数在核中保留下来。
+
+在各支撑线性系的乘积上取 $\prod_{a} h_{a}$，并将式 \eqref{transport:sum-cone} 中的提升作直和。各局部张量运算的参数相互独立。在引理~\ref{transport:bm} 中同时使用函数 $s\rho_{aj}(\sigma_{a})$。每个分量的迹都保持不变，即使在相应迹映射的秩发生跳跃之处也如此。因此，同一证明将两个乘积在 $P^{\circ}$ 上分别只作一次约化所得的虚类等同起来。
+
+这里具体说明可保持不动的带标架因子。它们是第~\ref{sec:wall} 节所用的射影稳定对空间，数据包括局部自由的源 $A$、一维纯目标层 $T$ 以及映射 $A\to T$，还可配有旗。它们的 gerbe、稳定性条件和万有对象均保持不变。空目标贡献一个点。对映射的普通导出理论，相对于目标层的切复形为 $R\operatorname{Hom}(A,T)$，振幅为 $[0,1]$，因为 $A$ 局部自由且 $T$ 的维数是一。因此，稳定对的障碍层满射到 $\mathcal{E}xt^{2}_{p}(T,T)$，作光滑的取旗构造后也一样。将此满射与目标的迹映射复合，并在行列式公式中使用目标。这些满射不改变关于共同零化子的判据。对这样的因子，在乘积论证中始终对空间、普通理论及其锥表示取恒等映射。这样便涵盖了在保持带标架因子不动的同时运输一个无标架因子的情形。
+
+归一化的拓扑类已经逐因子完成运输。约化虚切类的附加项是以 $H^{2}(X,\mathcal{O}_{X})$ 为纤维的一个平凡丛。由式 \eqref{transport:index} 及帽积的自然性，便得到有关插入的断言，包括来自多个因子的类的乘积及相应开集上的紧支撑类。
+\end{proof}
+
+\subsection{积分的支撑与整周期}
+
+\begin{lemma}\label{transport:slice}
+令 $R=HK$。存在只依赖于 $X,H$ 的常数 $A_{R}$，使得 $|D|$ 中余维为 $k>dA_{R}$ 的一般线性切片避开所有各分量的 $H$-次数均不超过 $R$ 的除子。若 $D=cH+D_{0}$，其中 $D_{0}$ 固定而 $c$ 充分大，则可取 $k=\lceil\dim |D|/2\rceil$。对总支撑线性系也有同样的结论。
+\end{lemma}
+
+\begin{proof}
+当 $R<1$ 时，坏集为空。否则，满足 $1\leq HC\leq R$ 的整曲线 $C$ 只代表有限多个类。确实，取 $a$ 使 $aH-K$ 充沛。由伴随公式和算术亏格的非负性，有 $C^{2}\geq -2-KC\geq -2-aR$。又因 $H$ 方向的坐标有界，由 Hodge 指标定理，负定正交补中的坐标也有界。整格的离散性即给出有限性。因 $H^{1}(X,\mathcal{O}_{X})=0$，这些曲线属于有限多个完备线性系。取 $A_{R}$ 为这些线性系维数的最大值，若列表为空则取零。将至多 $d$ 个此类线性系相加，使总类为 $D$，允许重复，所有这些加法映射的像的有限并正是坏集。事实上，每个次数不超过 $R$ 的有效加项，其分量的次数也都不超过 $R$。由固有性，这些像均为闭集，且维数至多为 $dA_{R}$。最后关于 $k$ 的选择来自 $\dim|cH+D_{0}|$ 的二次增长及 $d$ 的线性增长。
+\end{proof}
+
+零化一个纯目标层的典范截面在其每个支撑分量的泛点都消失。因此在引理~\ref{transport:slice} 中坏集的补集上方，各迹之和满射。在此补集中取线性切片的 Thom 类，其支撑就在该切片上。由总支撑映射的固有性，此类的拉回有紧支撑，因而可延零至迹满射的开集。与该类配对等同于先与切片作精细 Gysin 相交，再施以循环映射。此构造用到切片的整个逆像，无须预先指定由哪个因子包含大次数分量。单凭较弱的条件 $H^{0}(K-D)=0$ 未必能保证满射性。例如，若 $C$ 是典范除子的一个有效子除子，则 $\mathcal{O}_{C}^{\oplus n}$ 的循环为 $nC$，且对每个 $n$ 都被同一个典范截面零化。
+
+\begin{remark}[实现的整类变换]
+令式 \eqref{transport:exponential} 的路径从零出发，取 $\eta_{t}=t\lambda$，其中 $\lambda$ 是整系数二次上闭链。在 $t=1$ 时，全纯 gerbe 为中性。其光滑平凡化线丛的第一陈类为 $\lambda$，用于构造旗的全纯线丛 $L_{B}$ 的次数为 $\lambda B$。对终点处的普通层 $E$，所用约定为
+\[
+\begin{aligned}
+ \operatorname{ch}(E)&=e^{\lambda}\operatorname{ch}_{\tau}(E),
+ &\chi(E)&=\chi_{\tau}(E)+\lambda D,\\
+ \chi_{\tau}(U)&=\chi(U)-\lambda[U],
+ &V_{E}&=H^{0}(B,E|_{B}\otimes L_{B}^{-1}).
+\end{aligned}
+\]
+第一个公式对与模空间作乘积后所得的归一化万有层也成立，其中 $\lambda$ 从 $X$ 拉回。若 $\lambda B=0$，则在 $B$ 上取整系数原上链即可令 $L_{B}=\mathcal{O}_{B}$。更一般地，在 $B$ 上给原上链加一个全纯的加性一次上闭链，便可得到指定次数的任意全纯线丛，因为 $H^{1}(B,\mathcal{O}_{B})$ 满射到 $\operatorname{Pic}^{0}(B)$。因此，改变拓扑实现时，斜率检验中子对象的指标与取旗构造所用的线丛都要随之改变。
+\end{remark}

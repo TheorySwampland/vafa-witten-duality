@@ -1,0 +1,665 @@
+\section{由例外标记的矩重建}\label{sec:reconstruction}
+
+例外除子在计算中有两个作用。在普适表达式中，它的标记给出有限个指数函数之和，外乘一个公共的 Gauss 因子。在几何积分中，同样的标记通过点类的幂级数起作用。先比较这两种表达式各自的矩所满足的关系，由此确定点类插入的代数结构，以便除以在原点为零的矩。然后，把所得积分与同一个椭圆曲面族上的积分作比较。对 Brauer 情形，虽然改变辅助源不影响任何几何矩，仍须恢复普适表达式对该源的依赖。
+
+\subsection{待定系数}
+
+记 $h=\chi(\mathcal{O}_{X})$，$n=h-2$，$K=K_{X}$，设 $c$ 是通量 $w$ 的目标提升。本节令
+\[
+ m=r-1,\qquad q=u^{2r},\qquad
+ y=cK,\qquad p=\frac{c^{2}-y}{2},\qquad
+ v=2rN-(r-1)c^{2}-(r^{2}-1)h .
+\]
+若一个维数可由某个整数 $N$ 按上式给出，就称该维数相容。用 $M(v)$ 表示这个 $N$ 对应的模空间，记 $\operatorname{pr}_{b}$ 为只保留 $u$ 的幂次与 $b$ 模 $2r$ 同余的项的投影。因此，当 $v$ 相容时有 $\operatorname{pr}_{v}=\Pi_{w}$。把按行列式归一化的万有层导出限制到曲面的一点，用 $\nu_{i}$ 表示其第 $i$ 陈类，于是 $\nu_{1}=0$。下文采用粗模空间上的积分，从定向模空间 gerbe 换算时计入因子 $r$。
+
+\begin{theorem}\label{reconstruction:theorem}
+设 $r$ 为素数。对普通层，假设给定的极化曲面上有 $\gcd(r,cH)=1$。对扭曲层，假设 $w$ 的 Brauer 像非零，对 $wH$ 不加限制。在这两种情形下，对层模空间 $M(v)$ 和 $\nu_{2},\ldots,\nu_{r}$ 的任意多项式 $Z$，均有
+\begin{equation}\label{reconstruction:answer}
+ \int_{[M(v)]^{\mathrm{vir}}} c(T^{\mathrm{vir}})\, Z(\nu)
+ =
+ [u^{v}]\,\mathsf{F}_{w}(u)\,
+       Z\bigl(f_{2}(u^{2}),\ldots,f_{r}(u^{2})\bigr)
+\end{equation}
+此式对每个相容的 $v$ 都成立。这里 $\mathsf{F}_{w}$ 是第~\ref{sec:formula} 节中未经投影的水平项表达式，$f_{i}$ 是第~\ref{sec:k3} 节中 K3 曲面上的点类取值。特别地，公式也适用于虚维数为负的情形，此时两边均为零。
+\end{theorem}
+
+证明的末尾将给出显式求值。普通层情形下，即使 $X$ 上有例外曲线，定理中的互素条件也只在 $X$ 本身上要求。在对分母取逆和把 $p$ 增加一这两个步骤中，都要区分 \eqref{reconstruction:answer} 中的完整级数与固定相容余类上的部分。
+
+\subsection{例外标记的两种描述}
+
+在 Brauer 情形下令
+\[
+ z=\xi K,\qquad p_{s}=\frac{\xi^{2}-z}{2},\qquad b=c\xi ,
+\]
+其中 $\xi$ 为源提升，$c-\xi$ 为代数类。由 Wu 公式，定义目标参数与源参数时所取的两个半差都是整数。普通层计算中，略去所有涉及源的因子。下文每组普适参数仅用于相应的计算。特别地，无须要求第~\ref{sec:ordinary} 节和第~\ref{sec:brauer} 节的取系数运算一致。
+
+先回顾两个公式在这里用到的部分。对每个基本类有序元组 $a_{1},\ldots,a_{m}$，在施行公共的线性取系数运算之前，除 Seiberg--Witten 数之外的因子具有以下形式
+\begin{equation}\label{reconstruction:monomial}
+ \begin{aligned}
+ &W^{t} A^{h} B^{K^{2}} C^{p} D^{y}
+       C_{s}^{p_{s}} D_{s}^{z} C_{b}^{b}\\
+ &\hspace{12mm}{}\cdot
+       \prod_{i=1}^{m} E_{i}^{a_{i}K} F_{i}^{ca_{i}} (F_{i}^{s})^{\xi a_{i}}
+       \prod_{1\le i<j\le m} E_{ij}^{a_{i}a_{j}} .
+ \end{aligned}
+\end{equation}
+因子 $W^{t}$ 只出现在 Brauer 情形。单独的字母 $D$ 表示与 $y$ 配对的因子，与 theta 乘子 $D_{k}$ 区分。所有点类多项式都由同一个线性插入法则表示。对固定的多项式，在比较的两边作同样的插入，就可在整个比较过程中保留它。下文将使用几何一侧点类的乘法，无须假设取系数之前的线性插入法则保持乘积。
+
+记 $[m]=\{1,\ldots,m\}$。对 $J\subseteq[m]$，令
+\begin{equation}\label{reconstruction:cube}
+ \begin{aligned}
+ P_{J}&= B^{-1}\prod_{i\in J} E_{i}^{-1}
+                    \prod_{\substack{i<j\\i,j\in J}} E_{ij}^{-1},\\
+ Y_{J}&= D\prod_{i\in J} F_{i},\qquad
+ Z_{J}=D_{s}\prod_{i\in J} F_{i}^{s},\qquad
+ \epsilon_{J}=(-1)^{|J|}.
+ \end{aligned}
+\end{equation}
+带下标的 $Z_{J}$ 表示源权。普通层公式中取 $Z_{J}=1$。
+
+对例外曲线为 $e$ 的吹起，取目标提升 $c-ke$ 与源提升 $\xi-le$，记号中略去拉回。令 $k_{0}\in\{0,\ldots,r-1\}$ 为 $k$ 模 $r$ 的代表元，并令
+\[
+ \delta_{k}=k_{0}(r-k_{0}),\qquad
+ \tau(k)=\frac{k(k+1)}{2}.
+\]
+用 $\mathbf{a}=(a'_{1},\ldots,a'_{m})$ 表示第~\ref{sec:operator} 节中未经缩放的标记变量 $\mathbf{t}$，将 $t$ 留作辅助源的指数。在指数中，各标记变量分别乘以下列类
+\[
+ p_{i}(e)=i!\int_{\widehat{X}} e\,\operatorname{ch}_{i+1}(\widehat{U}),
+ \qquad 1\le i\le m ,
+\]
+其中 $\widehat{U}$ 已中心化。将吹起后的级数除以 $u^{\delta_{k}}$，以此归一化标记。采用这些约定后，第~\ref{sec:ordinary} 节与第~\ref{sec:brauer} 节的相应因子为
+\begin{equation}\label{reconstruction:marked}
+ \begin{aligned}
+ N_{k,l}(\mathbf{a})={}&
+  u^{-\delta_{k}} C^{-\tau(k)} C_{s}^{-\tau(l)} C_{b}^{-kl}\\
+ &{}\cdot\exp\!\left((k\mathbf{b}+l\mathbf{b}_{s})\cdot\mathbf{a}
+               +\frac{1}{2}\mathbf{a}^{T}Q\mathbf{a}\right)
+  \sum_{J\subseteq[m]} P_{J}Y_{J}^{k}Z_{J}^{l}
+                    \exp(L_{J}\cdot\mathbf{a}),\\
+ L_{J}={}& L_{\varnothing}+\sum_{i\in J}\ell_{i},\qquad Q=Q^{T}.
+ \end{aligned}
+\end{equation}
+特别地，在两种计算中，$N_{k}=N_{k,0}$ 具有相同的参数形式。子集 $J$ 记录哪些类增加了 $e$。各量 $p,p_{s},b$ 的改变量依次为 $-\tau(k),-\tau(l),-kl$，这就解释了第一行中的三个幂因子。互不相交的中心所给的因子相乘。检验 $u^{v}$ 处的系数时，归一化因子的乘积对应于吹起后维数为 $v+\sum\delta_{k}$ 的项。
+
+定理~\ref{operator:theorem} 中与之对应的几何算子为
+\[
+ O_{k}(\mathbf{a})\in
+ \mathbb{C}[[q,\nu_{2},\ldots,\nu_{r}]][[\mathbf{a}]].
+\]
+它与 $l$ 无关，关于 $k$ 以 $r$ 为周期，且 $u^{\delta_{k}}O_{k}(0)=D_{k}$。它在底面的积分中起作用。对互不相交的中心取算子的乘积，还允许在这些中心之外加入任意点类插入。
+
+对变量 $x_{1},\ldots,x_{m}$ 的多项式 $P$ 以及标记级数 $F$，定义矩
+\[
+ \langle P\rangle_{F}
+   =\left.P(\partial_{\mathbf{a}})F(\mathbf{a})\right|_{\mathbf{a}=0}.
+\]
+在 $q=0$ 处，如 \eqref{operator:leading} 所示，该算子由 Grassmann 丛积分给出。具体地，取陈类为 $\nu_{i}$ 的秩 $r$ 向量丛 $V$，考虑其秩 $k_{0}$ 重言商丛 $U'$。积分中计入相对切丛的总陈类，并作代换
+\begin{equation}\label{reconstruction:center}
+ x_{i}=p_{i}(U')-\frac{k_{0}}{r}p_{i}(V),
+\end{equation}
+其中 $p_{i}$ 表示陈根的幂和。当 $q=0$ 且 $\nu=0$ 时，将这个泛函记作
+\begin{equation}\label{reconstruction:grassmann}
+ d_{k_{0}}(P)=
+ \int_{\operatorname{Gr}(k_{0},r)} c(T)\,
+                 P\bigl(p_{1}(U'),\ldots,p_{m}(U')\bigr).
+\end{equation}
+特别地，$d_{0}(P)=P(0)$。
+
+\subsection{积分中各矩的关系}
+
+令 $M=2^{m}$。把 \eqref{reconstruction:marked} 中的参数视为有理函数域中的不定元，其中保留 $L_{J}$ 的所示仿射形式以及 $Y_{J},Z_{J}$ 的乘法形式。甚至可让各 $P_{J}$ 彼此独立。参数 $u$ 可逆。以 $\mathcal{A}_{0}$ 表示由所有 $k\ge0$ 对应的 $N_{k}$ 的矩生成的复子代数。允许引入源时，还要用到由这些矩及下列各行的矩共同生成的代数
+\begin{equation}\label{reconstruction:sourcerows}
+ (k,l)=(0,-1),\ (0,-2),\ (1,-1).
+\end{equation}
+局部论证只需要 $\mathcal{A}_{0}$。除显式列出的生成元外，不再把 $u$ 的任何幂添作标量生成元。
+
+按定理~\ref{reconstruction:theorem} 固定极化曲面与提升。在扭曲情形下先取极小曲面。令 $\mathcal{V}=\mathbb{C}[[u,\nu_{2},\ldots,\nu_{r}]]$，定义
+\begin{equation}\label{reconstruction:functional}
+ \begin{aligned}
+ \mathcal{J}(F)&=
+ \sum_{\substack{v\ge0\\v\ \text{相容}}}
+       u^{v}\int_{[M(v)]^{\mathrm{vir}}} c(T^{\mathrm{vir}})F(\nu),\\
+ I&=\{F\in\mathcal{V}\mid \mathcal{J}(FG)=0
+                         \text{ 对所有 }G\in\mathcal{V}\text{ 成立}\}.
+ \end{aligned}
+\end{equation}
+第一式先对点类多项式定义，再按 $\mathbb{C}[[u]]$ 线性和连续性延拓。由上同调次数可知，这个定义有意义，且 $I$ 是闭理想。此外，$I$ 关于 $u$ 饱和，因为 $\mathcal{J}$ 的值没有 $u$ 挠元。
+
+\begin{lemma}\label{reconstruction:morphism}
+存在代数同态
+\[
+ \mathcal{A}_{0}\longrightarrow\mathcal{V}/I,\qquad
+ \langle P\rangle_{N_{k}}\longmapsto\langle P\rangle_{O_{k}} .
+\]
+对扭曲积分，这个同态可延拓到上述额外各行，将 $\langle P\rangle_{N_{k,l}}$ 映到 $\langle P\rangle_{O_{k}}$。
+\end{lemma}
+
+\begin{proof}
+取形式矩之间的一个多项式恒等式。将两边同乘给定曲面的 \eqref{reconstruction:monomial} 对所有基本类元组的加权和，再乘以任意点类多项式 $G$ 对应的插入。对每个单项式，分别取互不相交的中心来实现它的各个因子。同余式
+\begin{equation}\label{reconstruction:congruence}
+ \delta_{k}\equiv k(r-k)\equiv (r-1)k^{2}\pmod{2r}
+\end{equation}
+表明，底面上的相容次数经过所述平移后，在每个吹起曲面上都给出相容次数。提取该次数的系数并应用几何吹起算子，就得到原多项式在各矩的像上取值后与 $G$ 相乘的积分为零。不相容次数的系数也为零，因为像中的算子只含 $q$ 的幂次。
+
+对任一固定系数作此论证时，给原行列式加上扭转 $rLH$，其中 $L$ 充分大。对普通层，依次在拉回极化附近的斜率腔室中选取新极化，通过选定 $aH-e$ 中大乘数的余类来保持互素性。每一步只涉及有限多个荷。对扭曲层，如第~\ref{sec:brauer} 节所述，始终使用同一个辅助指数 $t$ 和固定的极小曲面上的源。给定关系中的所有指标都有界。增大 $L$ 后，相应的两种运算均可用于所需的有限组数据，且扭转保持中心化插入。由此对所有点类多项式 $G$ 证明了断言，再由连续性推及所有 $G$。
+\end{proof}
+
+上述同余关系也反映在参数化中。若 $\omega^{2r}=1$，则代换
+\[
+ u\longmapsto\omega u,\qquad C\longmapsto\omega^{2}C,\qquad
+ Y_{J}\longmapsto\omega^{r+1}Y_{J}
+\]
+在保持所有源参数不变时也保持 \eqref{reconstruction:marked} 中的每个矩不变。因此，对以 $u$ 的 Laurent 多项式为标量的关系，可先按特征标分解，再提出公共幂因子。余下的标量属于 $\mathbb{C}[q,q^{-1}]$，只会在相容次数之间作平移。凡会改变行列式对应余类的显式幂因子，都留在矩代数之外。
+
+标量值 \eqref{reconstruction:grassmann} 定义了 $\mathcal{A}_{0}$ 的一个复点。事实上，由第~\ref{sec:k3} 节，在带截面的椭圆 K3 曲面上取纤维次数为一的行列式，就可选到一个非零的无标记系数。此例中 $I$ 是真理想，将引理~\ref{reconstruction:morphism} 的同态模极大理想约化，就得到上述复点。记 $\mathcal{A}$ 为在此点处的局部化。对每个真理想 $I$，所得标量值都相同，故该同态延拓到 $\mathcal{A}$。这里保留整个商环 $\mathcal{V}/I$，其中可能有幂零元。
+
+\subsection{标量点处的秩条件}
+
+以 $(k,Z)$ 为行标，以 $P$ 为列标，其中 $Z,P\in\mathbb{C}[x_{1},\ldots,x_{m}]$，构造矩阵
+\begin{equation}\label{reconstruction:matrix}
+ \left\langle ZP\right\rangle_{
+ N_{k}(\mathbf{a})
+ \exp(-k\mathbf{b}\cdot\mathbf{a}-\mathbf{a}^{T}Q\mathbf{a}/2)} .
+\end{equation}
+其秩至多为 $M$。事实上，固定一行后，每个矩阵元都是 $M$ 个值 $P(L_{J})$ 的加权和。下文在该矩阵的子式方程中，将 $\mathbf{b}$ 和 $Q$ 的各个分量看成未知量。
+
+采用分次 $\deg(x_{i})=i$。用幂和表示完全对称多项式 $h_{a}$，把高于所列次数的幂和置零，即
+\[
+ \sum_{a\ge0} h_{a} s^{a}=
+ \exp\!\left(\sum_{i=1}^{m} \frac{x_{i}s^{i}}{i}\right).
+\]
+对 Schur 多项式 $s_{\lambda}$ 采用同一约定。对 \eqref{reconstruction:grassmann} 中的普通 Grassmann 簇，这一约定与实际计算完全一致。事实上，在全旗空间上，由平凡丛的特征多项式，$U'$ 的每个陈根 $z'$ 都满足 $(z')^{r}=0$，而且拉回是单射。
+
+\begin{lemma}\label{reconstruction:basis}
+在 $\mathbf{b}=0$、$Q=0$ 的标量点处，\eqref{reconstruction:matrix} 的列空间的一组基由下列集合中的分拆对应的 $s_{\lambda}$ 给出
+\[
+ \mathcal{S}=\{\lambda\mid \lambda_{1}+\operatorname{length}(\lambda)\le r\},
+\]
+其中包括空分拆。在这些列上有一个 $M$ 行 $M$ 列的子矩阵，其行列式为一。
+\end{lemma}
+
+\begin{proof}
+一个多项式给出零列，当且仅当它在所有普通 Grassmann 簇上的限制都为零。事实上，$c(T)$ 为单位元，Schur 多项式张成各个环，而 Poincaré 配对是完美配对。在第 $k$ 个环中，Schur 基由 $k$ 行 $r-k$ 列的矩形内的分拆给出，其余 Schur 多项式均为零。由此得到上述矩形的并。在此并集中，长度恰为 $k$ 的分拆有 $\binom{r-1}{k}$ 个，这只要删去高度为 $k$ 的一列即可看出。故总数为 $M$。
+
+对长度为 $k$ 的分拆 $\lambda$，选取行 $(k,s_{\lambda^{\vee}})$，其中 $\lambda^{\vee}$ 是该矩形内的补图旋转 $180$ 度所得的分拆。对空分拆，选取 $(0,1)$。将行与列都按分拆的大小排序，若列分拆大于行分拆，则相应的矩阵元为零。大小相等时，只有 $c(T)$ 的零次部分有贡献，互补 Schur 类的普通 Poincaré 配对给出单位矩阵。
+\end{proof}
+
+下文将用到关于无穷小秩条件的一个初等推论。考察此矩阵在 $\mathbb{C}[\varepsilon]/(\varepsilon^{2})$ 上的无穷小变形，假定所有 $M+1$ 阶子式均为零。若 $P$ 属于公共核，则在引理~\ref{reconstruction:basis} 所给的基的线性包中存在唯一修正项 $\dot{P}$，使 $P+\varepsilon\dot{P}$ 对应的列为零。先在可逆子矩阵对应的行上求解，再由加边子式可知每一行都为零。
+
+\begin{lemma}\label{reconstruction:gaussian}
+\eqref{reconstruction:marked} 中 $\mathbf{b}$ 与 $Q$ 的各分量均属于 $\mathcal{A}$，且在其标量点处的剩余类均为零。
+\end{lemma}
+
+\begin{proof}
+先证明在 $\mathcal{A}$ 上的有限性。对方向 $a\in\mathbb{C}^{m}$，令 $Q[a]=a^{T}Qa$，$X_{a}=\sum_{i}a_{i}x_{i}$。考虑下列矩阵的 $M+1$ 阶行列式
+\[
+ \left[
+ \left.\left(\frac{d}{ds}\right)^{i+j}
+   \bigl(N_{0}(sa)\exp(-Q[a]s^{2}/2)\bigr)\right|_{s=0}
+ \right]_{0\le i,j\le M}.
+\]
+由 \eqref{reconstruction:matrix} 知行列式为零。作为 $Q[a]$ 的多项式，它的次数为 $M(M+1)/2$，首项系数是 $N_{0}(0)^{M+1}$ 的非零常数倍。例如，代入 $Q[a]=-T^{2}$，将第 $i$ 行和第 $j$ 列分别除以 $T^{i}$ 和 $T^{j}$。在无穷远处所得的首项矩阵等于 $N_{0}(0)$ 乘以 $1,s,\ldots,s^{M}$ 关于实标准 Gauss 分布的 Gram 矩阵。这个 Gram 矩阵在乘该标量前正定。首项系数是 $\mathcal{A}$ 的单位元，而在标量点处 $N_{0}(sa)=1$，故唯一的根为零。取各坐标方向及其两两之和，即得 $Q$ 的每个分量都是整元，且在约化的特殊纤维上为零。
+
+接着在 \eqref{reconstruction:matrix} 中取行 $(ri,1)$ 与列 $X_{a}^{j}$，其中 $0\le i,j\le M$。把所得行列式看成 $\mathbf{b}\cdot a$ 的多项式，其首项系数为
+\[
+ \det[(-ri)^{j}]_{0\le i,j\le M}\prod_{i=0}^{M} N_{ri}(0),
+\]
+这是一个单位元。取 $Q=0$ 作特化后，由于 $d_{0}$ 是在原点处求值，只有首项单项式保留下来。因此，参数域的子代数 $\mathcal{B}=\mathcal{A}[\mathbf{b},Q]$ 在 $\mathcal{A}$ 上有限，其特殊纤维约化后只有一个点。由有限性与 $\mathcal{A}$ 的嵌入可知该纤维非空。
+
+现在计算该纤维的切空间。固定各矩，使 $\mathbf{b},Q$ 分别作变分 $\dot{\mathbf{b}},\dot{Q}$。令 $\partial_{i}=\partial/\partial x_{i}$。对核中的每个多项式 $P$，由引理~\ref{reconstruction:basis} 后的推论，可取满足下式的修正项 $\dot{P}$
+\begin{equation}\label{reconstruction:tangent}
+ \begin{aligned}
+ &d_{k_{0}}\!\left(
+ Z\left[\dot{P}-k\dot{\mathbf{b}}\cdot\partial P
+      -\frac{1}{2}\sum_{i,j}\dot{Q}_{ij}\partial_{i}\partial_{j}P\right]\right)\\
+ &\hspace{24mm}=\sum_{i,j}\dot{Q}_{ij}
+               d_{k_{0}}(\partial_{i}P\,\partial_{j}Z).
+ \end{aligned}
+\end{equation}
+这是乘积求导法则的结果，因为仍含 $P$ 本身的各项都为零。特别地，由 $\dot{Q}$ 的对称性，两个因子各求一次导数的项的系数为一。
+
+对 $r\ge3$，取 $P=h_{r}$。记 $z'$ 为 $\operatorname{Gr}(1,r)$ 上的超平面类。比较 $k=1$ 与 $1+r$ 两行可得 $\dot{\mathbf{b}}=0$，因为 $P$ 在该空间上的各个偏导数为线性无关的类 $(z')^{r-i}/i$，且 $d_{1}$ 给出完美配对。对 $2\le j\le m$，在 $k=1$ 处取 $Z=(x_{j}-x_{1}^{j})Z'$。左端对每个 $Z'$ 都消失，故
+\begin{equation}\label{reconstruction:quadratic}
+ \sum_{i=1}^{m}\frac{(z')^{r-i}}{i}
+ \left(\dot{Q}_{ij}-j(z')^{j-1}\dot{Q}_{i1}\right)=0
+                  \quad\bmod (z')^{r}.
+\end{equation}
+保持 $Z$ 不变，改取
+\[
+ P=s_{(r-1,1)}=h_{r-1}h_{1}-h_{r}.
+\]
+这也属于核，在射影空间上，除 $\partial_{1}P=(z')^{r-1}$ 外，其余偏导数全为零。因此当 $j\ge2$ 时，$\dot{Q}_{1j}=0$。由对称性及 \eqref{reconstruction:quadratic}，余下可能非零的分量只有 $\dot{Q}_{11}$。
+
+再取 $P=h_{r}$。比较单行 Schur 类 $h_{r-2}$ 在 $\operatorname{Gr}(1,r)$ 和 $\operatorname{Gr}(2,r)$ 上的系数。该分拆同时落在两个矩形中，因而任一公共多项式在两处的限制中，该类的系数相同。在 $k=1$ 时，泛函
+\[
+ Z\longmapsto d_{1}\bigl((z')^{r-1}\partial_{1}Z\bigr)
+\]
+给出 $Z$ 中 $x_{1}$ 的系数。相对于 $d_{1}$ 配对，该泛函由类 $(z')^{r-2}/c(T)$ 表示，其中 $h_{r-2}$ 的系数为一。在 $k=2$ 时，对应的泛函为零，因为 $\partial_{1}h_{r}=h_{r-1}$ 在此矩形中为零。\eqref{reconstruction:tangent} 左端方括号内是公共多项式，故 $\dot{Q}_{11}=0$。
+
+当 $r=2$ 时，记 $x=x_{1}$。两个泛函为 $d_{0}(Z)=Z(0)$ 与 $d_{1}(Z)=2Z(0)+Z'(0)$。取 $P=h_{2}=x^{2}/2$ 及 $\dot{P}=A'+B'x$，则 \eqref{reconstruction:tangent} 化为
+\[
+ d_{k_{0}}\bigl(Z(A'+B'x-k\dot{b}x-\dot{Q}/2)\bigr)
+     =\dot{Q}\,d_{k_{0}}(xZ').
+\]
+在 $k=1,3$ 时取 $Z=1$ 得 $\dot{b}=0$，在 $k=0$ 时则得 $A'=\dot{Q}/2$。再取 $k=1$，$Z=x$，得 $A'-\dot{Q}/2=\dot{Q}$，故 $\dot{Q}=0$。
+
+特殊纤维是切空间为零的有限局部 $\mathbb{C}$ 代数。其极大理想等于自身的平方，故由 Nakayama 引理为零。于是 $\mathcal{A}$ 的像张成该纤维。对有限 $\mathcal{A}$ 模 $\mathcal{B}/\mathcal{A}$ 使用 Nakayama 引理得到 $\mathcal{B}=\mathcal{A}$。特别地，这就给出了只含有限多个矩的有理表达式，且分母在标量点处已非零。
+\end{proof}
+
+\subsection{点类参数}
+
+接下来允许几何矩变动。由第~\ref{sec:operator} 节的单瞬子计算可得
+\begin{equation}\label{reconstruction:instanton}
+ [q]\left.\langle h_{r}^{2}\rangle_{O_{0}}\right|_{\nu=0}=\frac{(-1)^{r+1}}{r}\ne0 ,
+\end{equation}
+这里用的是刚定义的截断多项式 $h_{r}$，在该节中记作 $H_{r}$。特别地，秩二时用到的是 $x_{1}^{2}/2$ 的平方。
+
+\begin{lemma}\label{reconstruction:point}
+对 \eqref{reconstruction:functional} 中的任一真理想 $I$，在 $\mathcal{V}/I$ 中令 $\rho=f_{2}^{\langle-1\rangle}(\nu_{2})$，其中逆是指复合逆。则
+\begin{equation}\label{reconstruction:pointrelations}
+ \rho^{r}=q,\qquad \nu_{i}=f_{i}(\rho)\quad(2\le i\le r).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+在 \eqref{reconstruction:matrix} 中由 $M+1$ 阶子式给出的方程里，以 $O_{k}$ 代替 $N_{k}$。暂将 $q,\nu_{2},\ldots,\nu_{r},\mathbf{b},Q$ 视为独立变量。原点是一个解。下面证明，在原点处满足 $\dot{\nu}_{2}=0$ 的无穷小解只能是零解。
+
+对核中的多项式 $P=h_{r}$ 取行 $(0,h_{r})$。由 \eqref{reconstruction:center} 可知，在 $q=0$ 时，即使点类变动，这一行的全部标记也都在零处求值。列修正项的贡献为零。多项式 $h_{r}$ 关于 $x_{i}$ 既无常数项也无线性项，故 $h_{r}^{2}$ 及其一阶、二阶导数在零处都为零。因此这一行的方程只剩下 \eqref{reconstruction:instanton} 乘以 $\dot{q}$ 等于零，迫使 $\dot{q}=0$。
+
+只须再对 $q=0$ 处的 Grassmann 丛积分求导。在 \eqref{reconstruction:tangent} 的左端方括号内增加一项 $\Delta_{k_{0}}P$，即在 $\nu_{i}=\varepsilon\dot{\nu}_{i}$ 的 Grassmann 丛上按 \eqref{reconstruction:center} 作代换后，$P$ 所给的类的一阶变分。用矩形内的 Schur 基识别其在对偶数环上的上同调模。上述导数公式之所以成立，是因为 $P$ 在原来的环上限制为零，故其他因子和积分泛函的变分都没有贡献。新增的项关于 $k$ 周期，且与限制为零的 $Z$ 相乘为零。因此，比较 $k=1,1+r$ 两行并用 $Z=(x_{j}-x_{1}^{j})Z'$ 作检验，关于 $\dot{\mathbf{b}}$ 和除 $\dot{Q}_{11}$ 以外的所有 $\dot{Q}_{ij}$ 都得到与之前完全相同的结论。秩二时，再没有其他 $\nu$ 变量可变动，前面的两列计算便完成了证明。
+
+设 $r\ge3$。对 $2\le d\le r$，计算 $h_{r-d}$ 在 $\Delta_{1}h_{r}$ 和 $\Delta_{2}h_{r}$ 中的系数之差。两个矩形都包含所指的单行分拆，$d=r$ 时则取空分拆。断言此差为
+\begin{equation}\label{reconstruction:rowdifference}
+ \frac{(-1)^{d-1}}{r}\dot{\nu}_{d}.
+\end{equation}
+分三项计算，取 $k=1,2$，其中 $U'$ 的记号同 \eqref{reconstruction:center}。
+第一项来自 $U'$ 上次数为 $r$ 的未截断完全对称类，其变分为
+\[
+ \sum_{d=2}^{r}(-1)^{d-1}\dot{\nu}_{d}\,h_{r-d}(U').
+\]
+事实上，用 $c_{s}$ 表示陈多项式，若令 $H_{V}(s)=1/c_{-s}(V)$，则 $H_{U'}(s)=H_{V}(s)c_{-s}(\ker(V\to U'))$。核的秩小于 $r$，且在原点，末因子中 $s^{r-d}$ 的系数为 $h_{r-d}(U')$。第一项在两行中的贡献相同。
+
+第二项来自截断。在 $x_{r-1}$ 处截断相当于减去 $p_{r}(U')/r$。在旗空间上，$U'$ 的各个根均满足 $V$ 的特征多项式，故 $p_{r}(U')$ 的变分为
+\[
+ \sum_{d=2}^{r}(-1)^{d-1}\dot{\nu}_{d}\,p_{r-d}(U'),\qquad p_{0}(U')=k .
+\]
+当 $d<r$ 时，$p_{r-d}$ 中单行 Schur 类的系数为一，这可通过特化到单个变量看出。当 $d=r$ 时，$p_{0}$ 在两行中的两个取值给出 \eqref{reconstruction:rowdifference} 中的差。
+
+最后，对 $2\le d<r$，\eqref{reconstruction:center} 中 $x_{d}$ 的中心化产生的贡献为
+\[
+ -\frac{k}{r}(-1)^{d-1}\dot{\nu}_{d}\,h_{r-d}(U')
+\]
+这里用到了 $\partial_{d}h_{r}=h_{r-d}/d$ 和 $V$ 的 Newton 恒等式。$d=r$ 时没有中心化项。这就证明了 \eqref{reconstruction:rowdifference}。
+
+消去 $\dot{Q}$ 的其余分量后，由引理~\ref{reconstruction:gaussian} 中的计算，\eqref{reconstruction:tangent} 右端泛函的代表类最低次数为 $r-2$。左端的公共多项式在两个矩形中有相同的单行系数。因此由 \eqref{reconstruction:rowdifference}，在 $d>2$ 时必有 $\dot{\nu}_{d}=0$。再用假设 $\dot{\nu}_{2}=0$，比较 $r-2$ 次项，可得 $\dot{Q}_{11}=0$。
+
+由于切空间有限维，上面证明零解唯一只需用到有限多个子式。从中选出方程数与未知数个数相同的子方程组，使其关于下列变量的 Jacobi 矩阵可逆
+\[
+ q,\quad \nu_{3},\ldots,\nu_{r},\quad \mathbf{b},\quad
+                (Q_{ij})_{1\le i\le j\le m}.
+\]
+由形式隐函数定理，对这些变量，经过原点的解作为 $\nu_{2}$ 的级数唯一。代入任意完备局部 $\mathbb{C}$ 代数，只要各变量的取值都属于其极大理想，唯一性就仍成立。由引理~\ref{reconstruction:morphism} 与 \ref{reconstruction:gaussian}，在 $\mathcal{V}/I$ 中确有这样的解，其中 $q=u^{2r}$。
+
+为确定这些级数，使用第~\ref{sec:k3} 节合并各维数余类后得到的 K3 点类求值。在带截面的椭圆 K3 曲面上，令 $p$ 遍历模 $r$ 的余类，则各行列式 $\sigma+(p+1)f$ 恰好给出所有偶数维数余类，每个余类恰好出现一次。相应的点类泛函之和为
+\begin{equation}\label{reconstruction:k3}
+ g^{2}\,F\bigl(f_{2}(u^{2}),\ldots,f_{r}(u^{2})\bigr),
+ \qquad
+ g=\prod_{j\ge1}(1-u^{2j})^{-12},\qquad
+ f_{2}(s)=rs+O(s^{2}).
+\end{equation}
+此处 $F$ 的系数中所含的 $u$ 幂次仍置于代换之外。上文用到的每个湮灭理想中的恒等式对每个求和项都成立，故对这个和也成立。特别地，在这一代换下，各变量与它们关于 $\nu_{2}$ 的普适级数之差都为零。由于 $g$ 是单位元，且 $f_{2}$ 有复合逆，$q$ 和 $\nu_{i}$ 的级数必分别为 $(f_{2}^{\langle-1\rangle}(\nu_{2}))^{r}$ 和 $f_{i}(f_{2}^{\langle-1\rangle}(\nu_{2}))$。由此得 \eqref{reconstruction:pointrelations}。
+\end{proof}
+
+\begin{definition}\label{reconstruction:calibration}
+对以 $\mathbb{C}[[q]]$ 为标量、以点类和归一化几何矩为变量的多项式，定义其标定为在 $q=\rho^{r}$ 及 $\nu_{i}=f_{i}(\rho)$ 的代换下在 $\mathbb{C}[[\rho]]$ 中的像。对普适矩的多项式，先取引理~\ref{reconstruction:morphism} 中的几何像。标定值用星号表示，常在令 $\rho=u^{2}$ 的扩域中写出。
+\end{definition}
+
+对合并后的 K3 积分，这个定义给出向标量级数的代换。而对固定曲面上的固定行列式，由引理~\ref{reconstruction:point} 只能得到 $\rho^{r}=u^{2r}$。在作维数投影时，必须容许 $\rho$ 与 $u^{2}$ 不同。
+
+\begin{lemma}\label{reconstruction:inverse}
+设归一化矩的多项式 $\mathcal{D}$ 的标定非零，则在点类计算中，可用一个多项式 $B_{\mathcal{D}}(\nu_{2},q)$ 表示其倒数。该多项式关于 $\nu_{2}$ 的次数小于 $r$，系数属于 $\mathbb{C}((q))$。准确地说，对任意点类插入 $G$，都有
+\[
+ \mathcal{J}\bigl(G B_{\mathcal{D}}\mathcal{D}(O)\bigr)=\mathcal{J}(G),
+\]
+其中 $\mathcal{D}(O)$ 表示几何代换。若 $\mathcal{D}^{*}$ 关于 $\rho$ 的阶不超过 $B'$，则 $B_{\mathcal{D}}$ 的各个系数关于 $q$ 的极点阶数为 $O_{r}(1+B')$。
+\end{lemma}
+
+\begin{proof}
+这 $r$ 个级数 $1,f_{2}(\rho),\ldots,f_{2}(\rho)^{r-1}$ 的初始赋值模 $r$ 两两不同，因而在 $\mathbb{C}((\rho^{r}))$ 上线性无关，构成 $\mathbb{C}((\rho))$ 在该域上的一组基。按这组基展开 $(\mathcal{D}^{*})^{-1}$，并以 $\nu_{2}$ 代替 $f_{2}(\rho)$。等价地，先按基 $1,\rho,\ldots,\rho^{r-1}$ 展开，此时将指数按模 $r$ 的余类分组便得到所述界，再作一次固定的换基。若 $I$ 是真理想，则容许关于 $q$ 的 Laurent 系数后，由引理~\ref{reconstruction:point} 可得所述恒等式。若 $I=\mathcal{V}$，则两个积分均为零。两种情形下，同一个多项式都适用于所有积分。
+\end{proof}
+
+\subsection{分离带标记的求和项}
+
+现在可以使用标定后级数非零的分母，即使它们的常数项为零也无妨。采用本文对 $k$ 的符号约定及未缩放的标记，由定理~\ref{haar:theorem} 可知，$N_{k}$ 的标定为
+\begin{equation}\label{reconstruction:haar}
+ N_{k}^{*}(\mathbf{a})=
+ u^{-\delta_{k}}\exp\!\left(\frac{1}{2}\mathbf{a}^{T}Q_{*}\mathbf{a}\right)
+ \sum_{J\subseteq[m]}P_{J}^{*}(Y_{J}^{*})^{k}
+                            \exp(L_{J}^{*}\cdot\mathbf{a}) .
+\end{equation}
+仿射立方体 $L_{J}^{*}$ 的 $m$ 个棱向量在 $\mathbb{C}((u))$ 上线性无关。令 $\zeta=\exp(2\pi\mathrm{i}/r)$，$\|J\|=\sum_{i\in J} i$，则
+\[
+ Y_{J}^{*}=\zeta^{\|J\|},\qquad P_{J}^{*}=\mathcal{P}_{J}/r.
+\]
+这包括 $r=2$ 时的 $P_{\varnothing}^{*}=(D_{0}+D_{1})/2$ 和 $P_{\{1\}}^{*}=(D_{0}-D_{1})/2$。所有 $P_{J}^{*}$ 均为单位元。式 \eqref{reconstruction:haar} 本身就是 $l=0$ 时 \eqref{reconstruction:marked} 的一个实例，其中 $C=1$，$\mathbf{b}=0$。因此，引理~\ref{reconstruction:gaussian} 中的有理表达式特化为 $\mathbf{b}=0$ 与 $Q=Q_{*}$。事实上，清除分母后所得的恒等式在参数域中成立，且其分母在标量点处是单位元。
+
+引入归一化权
+\begin{equation}\label{reconstruction:weights}
+ \Lambda_{J}=\frac{Y_{J}}{C u^{r-1}},\qquad
+ \gamma=\frac{u^{2}}{C}.
+\end{equation}
+特别地，$Y_{J}=u^{r+1}\Lambda_{J}/\gamma$。按 \eqref{reconstruction:matrix} 去掉线性和二次这两个指数因子后，$k=0,1,2$ 三行对应的测度在点 $L_{J}$ 处的权依次为
+\begin{equation}\label{reconstruction:threerows}
+ P_{J},\qquad P_{J}\Lambda_{J},\qquad P_{J}\Lambda_{J}^{2}\gamma .
+\end{equation}
+对这三个指标都有 $\delta_{k}=k(r-k)$，包括 $r=2$ 时的 $k=2$。
+
+\begin{lemma}\label{reconstruction:recovery}
+利用 $N_{k}$ 的有限多个矩，便能在相差一个置换的意义下恢复各点 $L_{J}$ 及对应的权 $P_{J},\Lambda_{J}$，还可恢复标量 $\gamma$。若再用 \eqref{reconstruction:sourcerows} 所列的各行，就能恢复相同各点上的 $Z_{J}$ 以及标量 $C_{s},C_{b}$。添入一个可分多项式按序排列的各根之后，所有这些量都可由有理式恢复，分母在标定时非零。它们的标定值满足
+\begin{equation}\label{reconstruction:values}
+ \Lambda_{J}^{*}=u^{1-r}\zeta^{\|J\|},\qquad
+ \gamma^{*}=u^{2},\qquad
+ Z_{J}^{*}=C_{s}^{*}=C_{b}^{*}=1 .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+利用 $\mathbf{b},Q$ 的有理表达式，构造三个测度的矩。取能分离各 $L_{J}^{*}$ 的复线性泛函 $\lambda$。这只需避开有限个真子空间的并。记 $a_{J}=\lambda(L_{J})$，以 $m_{d}$ 表示第一个测度投影后的第 $d$ 阶矩。其 Hankel 矩阵的行列式为
+\[
+ \det[m_{i+j}]_{0\le i,j<M}
+       =\prod_{J}P_{J}\prod_{I<J}(a_{I}-a_{J})^{2}
+\]
+其中可任意排列各顶点。该行列式在标定时非零。解方程组
+\[
+ m_{d+M}+\sum_{i=0}^{M-1} c'_{i}m_{d+i}=0,\qquad 0\le d<M,
+\]
+即可恢复以各 $a_{J}$ 为根的首一多项式。其系数都是原来各矩的有理函数。在添入有序根的域中，对 $0$ 阶至 $M-1$ 阶的矩作 Vandermonde 反演，依此顺序得到每个投影测度的各个权。对第一个测度，再利用 $x_{i}\lambda(\mathbf{x})^{d}$ 的矩恢复 $P_{J}(L_{J})_{i}$。现在对 \eqref{reconstruction:threerows} 中的各权作除法即可恢复 $\Lambda_{J}$ 和 $\gamma$。特别地，在任一点处，将第三个权与第一个权的乘积除以第二个权的平方，就得到 $\gamma$。这给出 \eqref{reconstruction:values} 中前两个标定值。
+
+对带源的计算，先取 $(0,-1)$ 行，只去掉二次指数因子。其各点为 $L_{J}-\mathbf{b}_{s}$。由于这一行的几何像与 $(0,0)$ 行相同，投影测度的 Hankel 行列式在标定时仍非零。将该测度的首一递推多项式中 $M-1$ 次项的系数减去 $(0,0)$ 行中相应的系数，得 $M\lambda(\mathbf{b}_{s})$。取 $m$ 个线性无关的分离线性型，就能以有理式恢复 $\mathbf{b}_{s}$，其标定值为零。此处无须把两组根一一配对。
+
+去掉每个带源的行中全部前置指数因子，保留 \eqref{reconstruction:marked} 中的标量幂次。此时原来各顶点上的权为
+\begin{equation}\label{reconstruction:sourceweights}
+ \begin{array}{c|c}
+  (k,l) & L_{J}\text{ 处的权}\\ \hline
+  (0,-1)& P_{J}Z_{J}^{-1}\\
+  (0,-2)& P_{J}Z_{J}^{-2}C_{s}^{-1}\\
+  (1,-1)& P_{J}\Lambda_{J}Z_{J}^{-1}C_{b}.
+ \end{array}
+\end{equation}
+事实上，$\tau(-1)=0$，$\tau(-2)=1$。对原来排好序的根应用同一个 Vandermonde 逆矩阵，再作除法，就能恢复表中的源参数。在标定时，前两个测度均与 $(0,0)$ 行的测度一致，最后一个测度与 $(1,0)$ 行的测度一致。因此所有源因子都取值一。特别地，这里没有用源权之间的差作分母。
+\end{proof}
+
+\begin{lemma}\label{reconstruction:descent}
+设恢复所得数据的某个有理表达式在任意置换立方体各坐标轴或反转其中任意几条轴时不变。只要分母在一般点非零，它就是各矩的有理函数。若该表达式可写成一个商，且标定时对每种有效标号分母都非零，则它也可写成两个矩多项式之商，且分母在标定时非零。
+\end{lemma}
+
+\begin{proof}
+用子集给有序根编号。若对应的点满足下式，就称这种标号有效
+\[
+ L_{J}=L_{\varnothing}+
+        \sum_{i\in J}(L_{\{i\}}-L_{\varnothing}) .
+\]
+不论对一般参数还是在标定处，仿射立方体的棱向量矩阵均可逆。任意两种有效标号相差一个标准立方体顶点集的仿射自同构。由于它将由实顶点组成的一组仿射基映到实顶点，其系数为实数。因此它保持凸包，并将任一顶点处的棱映到像顶点处的棱。这样的自同构恰由坐标轴的置换与反转给出。
+
+针对每一种标号，将上式两边之差的各坐标作一次线性组合。所有标号都按同一个子集次序使用同一组一般的复系数。由于只有有限多种标号，可以使所得检验式在标定时对每个无效标号均非零，对每个有效标号均为零。对标号 $\sigma'$，用 $A_{\sigma'}$ 表示其在立方体自同构作用下的轨道以外所有标号的检验式之积。若标号无效，这个乘积为零。在标定时，所有有效标号对应的乘积都取同一个非零值。这些断言在一般点处也成立。空积规定为一。
+
+先清除所给商中的分母，将分子和分母分别写成顶点数据的多项式。为了使二者在有效标号上分别不变，可以把分母换成它在立方体自同构轨道上的乘积，并相应地调整分子。把这两个多项式分别对所有标号求和，每一项以 $A_{\sigma'}$ 加权。两个和之比就是所求表达式。标定时，分母中的和非零，因为其中所有非零项都相同。两个和都是有序根的对称有理函数。为了将它们化为根的多项式，可清除分母中判别式的幂和引理~\ref{reconstruction:recovery} 中各非零权的对称乘积。利用对称多项式基本定理和递推关系，即可把这两个和写成原来各矩的有理函数，并满足所述的分母非零条件。若仅需一般点上的有理性，选取一般的分离投影，在一般点作同样的论证即可。
+
+允许原来可逆的参数及其逆出现时，如此得到的每个恒等式在清除分母后都是普适参数的多项式恒等式。特别地，即使实际的普适被积式有顶点重合，这些恒等式仍可在作取系数运算之前使用。
+\end{proof}
+
+由定义~\ref{reconstruction:calibration}，能下降为矩的有理函数的对称表达式在 $\mathbb{C}((\rho))$ 中有标定值。秩二时，单个值 $\Lambda_{J}^{*}=\pm u^{-1}$ 属于较大的域 $\mathbb{C}((u))$。对合 $u\mapsto-u$ 将这两个值互换，同时也将 \eqref{reconstruction:haar} 中的两个振幅互换。在积分中无须为点类参数选取平方根。
+
+\subsection{普通层椭圆测试曲面上的点类插入}
+
+设 $S_{h}$ 是第~\ref{sec:test} 节中高度为 $h$、奇异纤维只有结点的带截面椭圆曲面，截面为 $\sigma$，纤维为 $f$。于是 $\sigma^{2}=-h$，$\sigma f=1$ 且 $K=nf$。计算普通层时取
+\[
+ c_{p}=\sigma+(p+h-1)f,\qquad c_{p}^{2}=2p+n,\qquad c_{p}K=n .
+\]
+记 $\mathcal{J}_{p}$ 为纤维腔室中取此行列式时的泛函 \eqref{reconstruction:functional}。必要时逐系数选取极化。对涉及的荷和 $p$ 值的任一有限列表，可统一选取 $r\sigma+a f$，其中 $a$ 充分大且与 $r$ 互素。该极化与 $c_{p}$ 的配对模 $r$ 等于 $a$，秩二时也一样。斜率腔室条件与互素性保证，张量上 $f$ 的倍数所定的线丛时，稳定性与中心化类均保持不变。因此 $\mathcal{J}_{p}$ 只依赖于 $p$ 模 $r$ 的余类。对该泛函应用引理~\ref{reconstruction:morphism} 至 \ref{reconstruction:inverse} 时，也可采用同一约定。恒等式中任一固定系数只牵涉有限多个荷，因此在指定腔室中取一个极化就够了。
+
+令
+\[
+ v_{p}=-(r-1)(2p+n)-(r^{2}-1)h\pmod{2r}.
+\]
+各个余类 $v_{p}$ 都是偶数余类，且 $v_{p+1}-v_{p}\equiv2\bmod 2r$。当 $r=2$ 时，偶性由 $n=h-2$ 得出。故 $p$ 模 $r$ 的余类与所有偶数余类一一对应。
+
+\begin{lemma}\label{reconstruction:ellipticpoint}
+对 $S_{h}$ 上的每个点类多项式 $Z$，有
+\begin{equation}\label{reconstruction:ordinarytest}
+ \mathcal{J}_{p}(Z)=
+ \operatorname{pr}_{v_{p}}\!\left(
+   g^{h}Z(f_{2}(u^{2}),\ldots,f_{r}(u^{2}))\right).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+由第~\ref{sec:test} 节得 $\mathcal{J}_{p}(1)=\operatorname{pr}_{v_{p}}g^{h}$。对点类插入，关键恒等式为
+\begin{equation}\label{reconstruction:pshift}
+ \mathcal{J}_{p+1}(Z)=u^{2}\mathcal{J}_{p}(\rho^{-1}Z),
+\end{equation}
+其中 $\rho^{-1}$ 按引理~\ref{reconstruction:inverse} 的方法表示。为证明此式，先用第~\ref{sec:surface} 节中的除子多项式 $(1-X^{f})^{n}$，得到普通层取系数运算之前的表达式
+\begin{equation}\label{reconstruction:ordinarybase}
+ A^{2} C^{p} G^{n},\qquad G=A\sum_{J}\epsilon_{J}Y_{J}.
+\end{equation}
+事实上，所有基本类之间的配对均为零，各槽独立求和后得到 $\prod_{i=1}^{m}(1-F_{i})^{n}$。特别地，乘以 $C$ 就使 $p$ 增加一，而其余被积因子不变。
+
+由引理~\ref{reconstruction:recovery} 和 \ref{reconstruction:descent}，可写成 $\gamma^{-1}=\mathcal{N}'/\mathcal{D}'$，其中分子、分母均为矩多项式，且 $(\mathcal{D}')^{*}\ne0$。使用多项式恒等式
+\[
+ C\,\mathcal{D}'=u^{2}\mathcal{N}'
+\]
+将其两边同乘 \eqref{reconstruction:ordinarybase} 以及 $Z B_{\mathcal{D}'}$ 的公共插入。对每个固定的最终系数，须在应用恒等式 \emph{之前} 将 $B_{\mathcal{D}'}$ 的标量 Laurent 级数截断到所需次数。事实上，实际的归一化算子只含 $q$ 的非负次幂，底面积分也没有负次数，故两边的几何积分中被省略的项都为零。这样，在普适表达式的比较中只须插入有限多项式。
+
+在 $p$ 的余类中选取充分大的正代表元，同时将 $p+1$ 增加相同的量。对这里用到的有限多个额外中心和荷，两个曲面上的普通层腔室不等式都成立。事实上，行列式的平方趋于无穷大，与典范类的配对固定，且可以先取充分接近纤维射线的极化，再在各次吹起后依次取充分接近拉回射线的极化。由于 $\sigma f=1$，底面上与所有基本类的严格斜率不等式均成立，在每一步取充分大的拉回乘数即可保持这些不等式。这些选择还保持互素性。因此，两项分别由 $\mathcal{J}_{p+1}$ 与 $u^{2}\mathcal{J}_{p}$ 作用于相应的矩乘积及插入来计算。余类的平移恰好对应于上式所示的 $u$ 幂次。在左边，由引理~\ref{reconstruction:inverse} 消去分母。在右边，由 \eqref{reconstruction:pointrelations}，$\mathcal{N}' B_{\mathcal{D}'}$ 表示 $(\gamma^{*})^{-1}=\rho^{-1}$。这就证明了 \eqref{reconstruction:pshift}。
+
+由 $\mathbb{C}((q))$ 线性，将 $\mathbb{C}((\rho))$ 中任意元素按点类基表示后作插入，仍有同一恒等式。迭代得
+\[
+ \mathcal{J}_{p}(\rho^{j})=u^{2j}\mathcal{J}_{p-j}(1)
+              =u^{2j}\operatorname{pr}_{v_{p}-2j}g^{h},
+ \qquad 0\le j<r.
+\]
+这些幂次构成 $\mathbb{C}((q))$ 上的一组基，故 \eqref{reconstruction:ordinarytest} 得证。若某个点类积分泛函恒为零，上述多项式表示仍有意义，所有运算也都在其零商环中成立。
+\end{proof}
+
+\subsection{极小曲面的被积式比较}
+
+此步在极小曲面上进行。对普通层，可取给定极化曲面的极小模型以及行列式在该模型上的分量。现阶段仅计算 \eqref{reconstruction:monomial} 中对该模型各基本类元组的求和，无须对极小模型施加稳定性条件。
+
+对两种计算，分别选取具有相同 $h,p$ 的测试曲面及数据。对普通层，取上文的 $c_{p}$。在 Brauer 情形，取提升
+\begin{equation}\label{reconstruction:brauertest}
+ \begin{aligned}
+ &\xi_{0}\perp\sigma,f,\qquad p_{s,0}=\xi_{0}^{2}/2,\qquad
+ c_{0}=\xi_{0}+\sigma+(p+h-1-p_{s,0})f,\\
+ & c_{0}f=1,\qquad c_{0}K=n,\qquad c_{0}^{2}=2p+n,\qquad
+ \xi_{0}K=0,\qquad b_{0}=c_{0}\xi_{0}=\xi_{0}^{2}.
+ \end{aligned}
+\end{equation}
+这里固定 $\xi_{0}$，使其平方充分负，且其模 $r$ 的余类非代数。即使 $h=2$，也存在这样的选择。由 $\sigma,f$ 张成的平面幺模，因而可在整数格中劈出。由于 $p_{g}>0$，Néron--Severi 格的秩小于 $b_{2}$，故其模 $r$ 的像不可能同时包含这个平面和整个正交补。在符号型为 $(2h-2,10h-2)$ 的正交补中选一个平方为负的整数向量，取该像之外的一个提升，加上此向量的 $r$ 倍的一个充分大的整数倍。由于 $K=nf$，由 Wu 公式知正交补为偶格。这样便得到所述选择。差 $c_{0}-\xi_{0}$ 是纤维次数为一的代数类，且 $b_{0}$ 有与 $p$ 无关的界。
+
+从 \eqref{reconstruction:monomial} 中提出公共因子 $W^{t} A^{2} C^{p}$，普通层情形略去 $W^{t}$。将余下带基本类权的和记为 $T$，相应的测试和记为 $T_{0}$。对基本类作与 \eqref{reconstruction:ordinarybase} 相同的计算，得
+\[
+ T_{0}=C_{s}^{p_{s,0}} C_{b}^{b_{0}}G^{n}.
+\]
+仍按前面的约定，计算普通层时略去两个源因子。定义
+\[
+ S_{\Lambda}=\sum_{J}\epsilon_{J}\Lambda_{J},
+ \qquad S_{\Lambda}^{*}= r u^{1-r},
+\]
+其中标定值由 $\prod_{i=1}^{r-1}(1-\zeta^{i})=r$ 得出。
+
+\begin{lemma}\label{reconstruction:comparison}
+对极小曲面的被积式，清除分母后要使用的恒等式为
+\begin{equation}\label{reconstruction:transfer}
+ \begin{aligned}
+ T &= T_{0}\, u^{(r+1)(y-n)}\,\mathcal{R},\\
+ \mathcal{R} &=
+ C_{s}^{p_{s}-p_{s,0}} C_{b}^{b-b_{0}}\,
+        \gamma^{n-y}\frac{\mathcal{H}}{S_{\Lambda}^{n}} .
+ \end{aligned}
+\end{equation}
+对极小一般型曲面，取
+\begin{equation}\label{reconstruction:general}
+ \mathcal{H}=\sum_{J} \epsilon_{J}^{h}
+                        P_{J}^{-K^{2}}\Lambda_{J}^{y}Z_{J}^{z}.
+\end{equation}
+对 K3 取 $\mathcal{H}=1$。对一般纤维为 $f$、多重纤维为 $m_{\alpha}f_{\alpha}$ 的极小属一纤维曲面，令
+\[
+ d=cf,\quad d_{s}=\xi f,\quad
+ d_{\alpha}=cf_{\alpha},\quad d_{s,\alpha}=\xi f_{\alpha},\qquad
+ V_{J}(a,b')=\Lambda_{J}^{a}Z_{J}^{b'} .
+\]
+计算普通层时取 $d_{s}=d_{s,\alpha}=0$。则
+\begin{equation}\label{reconstruction:multiple}
+ \begin{aligned}
+ \mathcal{H}={}&
+   \left(\sum_{J}\epsilon_{J}V_{J}(d,d_{s})\right)^{n}\\
+ &{}\cdot\prod_{\alpha}
+  \left[
+    V_{\varnothing}(d_{\alpha},d_{s,\alpha})^{m_{\alpha}-1}
+    \prod_{i=1}^{m}\sum_{a=0}^{m_{\alpha}-1}
+    \left(\frac{V_{\{i\}}(d_{\alpha},d_{s,\alpha})}
+               {V_{\varnothing}(d_{\alpha},d_{s,\alpha})}\right)^{a}
+  \right].
+ \end{aligned}
+\end{equation}
+在每种情形下，$\mathcal{R}$ 都可写成归一化矩的两个多项式之商，且分母在标定处非零。
+\end{lemma}
+
+\begin{proof}
+用第~\ref{sec:surface} 节的基本除子。一般型情形下，两种选择 $0,K$ 的权分别为 $1,(-1)^{h}$。对恰在 $J$ 所列位置取 $K$ 的元组，含 $B,E_{i},E_{ij}$ 的因子给出 $P_{J}^{-K^{2}}$，含 $D,D_{s},F_{i},F_{i}^{s}$ 的因子给出 $Y_{J}^{y}Z_{J}^{z}$。对 K3，只有零元组。
+
+属一情形下，各基本除子和 $K$ 之间的所有交数均为零。考虑多项式
+\[
+ (1-X^{f})^{n}
+       \prod_{\alpha}\sum_{a=0}^{m_{\alpha}-1} X^{a f_{\alpha}}
+\]
+在每个槽中分别求值，把 $X^{a'}$ 映到 $F_{i}^{c a'}(F_{i}^{s})^{\xi a'}$。前置因子 $D^{y}D_{s}^{z}$ 可分配到所得的各个乘积中，因为
+\[
+ y=nd+\sum_{\alpha}(m_{\alpha}-1)d_{\alpha},\qquad
+ z=nd_{s}+\sum_{\alpha}(m_{\alpha}-1)d_{s,\alpha}.
+\]
+这给出 \eqref{reconstruction:multiple} 中用 $Y_{J}$ 代替 $\Lambda_{J}$ 后的表达式。特别地，即使 $r$ 整除 $m_{\alpha}$，也使用与 $f_{\alpha}$ 的整数配对。
+
+每种情形下，关于 $Y_{J}$ 的总次数都是 $y$，而测试情形的次数为 $n$。代入 $Y_{J}=u^{r+1}\Lambda_{J}/\gamma$ 得到 \eqref{reconstruction:transfer}，其中包括 $n=0$ 的情形，约定零次幂为一。这个恒等式可由乘法得到，无须除以被积式 $T_{0}$。
+
+为验证该表达式能下降为矩的有理函数，先置换坐标轴，这只会重排表达式的指标。反转一条轴使 $S_{\Lambda}$ 变号。在 \eqref{reconstruction:general} 中，分子乘以 $(-1)^{h}=(-1)^{n}$。在 \eqref{reconstruction:multiple} 中，第一行也乘以相同的符号。对每个多重纤维，与反转坐标对应的比值变为其倒数，而 $V_{\varnothing}$ 乘以原比值。因此，连同前置因子一起计算的等比和保持不变。这里用到了 $\Lambda_{J}$ 与 $Z_{J}$ 都具有立方体上的乘法形式。故 $\mathcal{R}$ 在引理~\ref{reconstruction:descent} 的一切重新标号下不变。由 \eqref{reconstruction:values} 及 $S_{\Lambda}$ 的标定值可知，所有分母在标定处非零。分子中没有任何纤维和需要取逆。
+\end{proof}
+
+\subsection{估计与取系数的次序}
+
+下面详述应用 \eqref{reconstruction:transfer} 时所需的估计。之所以需要这些估计，是因为所清除的分母在尖点处的阶可能为正，且实现该分母所用的吹起次数可能随扭转增长。
+
+在普通层计算中，给原曲面上的行列式加上 $rLH$ 的扭转，其中 $L$ 充分大。将所得的类写作
+\[
+ c_{\min}-\sum_{j=1}^{a} k_{j}e_{j},
+\]
+其中 $e_{j}$ 是原有例外曲线的全变换。在 \eqref{reconstruction:transfer} 中，$p,y$ 由 $c_{\min}$ 和极小模型的典范类确定。每个 $k_{j}$ 都是 $O(1+L)$，其个数 $a$ 固定。计算扭曲层时，先只考虑极小曲面，采用第~\ref{sec:brauer} 节中固定的提升 $\xi$ 和目标 $c=\xi+rLH$。因此这一步有 $a=0$。在两种情形下，$p$ 都以正的二次首项增长。记
+\[
+ s=(r+1)(y-n),\qquad
+ E_{\mathrm{old}}=\prod_{j=1}^{a}u^{\delta_{k_{j}}}N_{k_{j}}(0).
+\]
+原有的例外因子未经归一化。根据第~\ref{sec:surface} 节的吹起法则，这些因子计入了普通层情形下吹起曲面上实际的基本类元组。即使有无穷近中心，结论仍成立，因为全变换的交叉矩阵为 $-\mathrm{Id}$。
+
+\begin{lemma}\label{reconstruction:bound}
+在 \eqref{reconstruction:transfer} 中写 $\mathcal{R}=\mathcal{N}/\mathcal{D}$。可选取矩多项式 $\mathcal{N},\mathcal{D}$，使它们只涉及由 $r$ 决定的固定有限组矩，次数为 $O(1+L)$，且 $\mathcal{D}^{*}\ne0$ 关于 $\rho$ 的阶为 $O(1+L)$。
+\end{lemma}
+
+\begin{proof}
+对给定的秩，恢复 Gauss 因子和顶点数据、检验仿射关系以及通过对称性作下降，各自只需固定的有限组矩。\eqref{reconstruction:transfer} 至 \eqref{reconstruction:multiple} 中所有指数的绝对值均为 $O(1+L)$。事实上，$y,b,d,d_{\alpha}$ 至多线性增长，而极小曲面上的源所给出的量 $p_{s},z,d_{s},d_{s,\alpha}$ 固定。可能呈二次增长的 $p$ 已经包含在提出的公共因子中。
+
+下面详述如何控制对称下降中的分母。在引理~\ref{reconstruction:descent} 中对标号求和之前，将分子与分母同乘 $S_{\Lambda}^{n}$ 以及对称乘积 $\prod_{J}P_{J}\Lambda_{J}Z_{J}$ 的充分高次幂。对恢复所得标量 $\gamma,C_{s},C_{b}$ 的负次幂也清除分母。这样得到的分子和分母都是顶点数据的 $O(1+L)$ 次多项式，且在有效标号上各自保持不变。在有效标号下，分母是若干固定非零因子的乘积，各因子的指数为 $O(1+L)$，其中包括 $S_{\Lambda}^{2n}$。这样做也使得在任何无效标号下都无须除以某个坐标表达式。
+
+用判别式及各权之积的公共对称幂，清除恢复这些数据时出现的分母。关于有序根的次数仍为 $O(1+L)$。将对称多项式写成初等对称函数的多项式时，加权次数不变。代入递推系数并清除它们的固定分母，所增加的次数仍至多线性增长。标定时，分母对所有标号求和的结果等于有效标号的数目乘以同一个非零项，因为引理~\ref{reconstruction:descent} 中的乘积 $A_{\sigma'}$ 在这些标号下都相等。用来清除分母的各个因子的标定值都固定且非零，所用的幂次至多线性增长。因此，这些因子关于 $u$ 的阶给出最终分母的阶的线性上界。由于它下降为矩的多项式，其标定级数属于 $\mathbb{C}[[\rho]]$，结论得证。
+\end{proof}
+
+\begin{lemma}\label{reconstruction:application}
+对上述任一种计算，假设选定的测试曲面在维数余类 $v_{p}$ 上满足点类求值公式 \eqref{reconstruction:ordinarytest}。对原曲面上任一固定的相容次数 $v$ 和任一点类多项式 $Z$，有
+\begin{equation}\label{reconstruction:transferred}
+ \begin{aligned}
+ [u^{v}]\mathcal{J}(Z)
+   =[u^{v}]\, u^{s}g^{h}\mathcal{R}^{*}
+        Z\bigl(f_{2}(u^{2}),\ldots,f_{r}(u^{2})\bigr)
+             \prod_{j=1}^{a}D_{k_{j}}(u).
+ \end{aligned}
+\end{equation}
+右端可以使用上述任一充分大扭转后的数据。
+\end{lemma}
+
+\begin{proof}
+使用清除分母后的恒等式
+\begin{equation}\label{reconstruction:cleared}
+ E_{\mathrm{old}}\,T\mathcal{D}
+   =u^{s}E_{\mathrm{old}}\,T_{0}\mathcal{N}.
+\end{equation}
+乘回公共因子 $W^{t}A^{2}C^{p}$，并在两边对乘积 $Z B_{\mathcal{D}}(\nu_{2},q)$ 作相同的插入。由引理~\ref{reconstruction:inverse} 和 \ref{reconstruction:bound} 可知，其标量系数关于 $q$ 的极点阶数为 $O(1+L)$。为提取 $v$ 次系数，先在 $B_{\mathcal{D}}$ 中仅保留 $q$ 的指数 $j'$ 满足下式的项
+\[
+ 2rj'\le v+|s| .
+\]
+在两边的几何求值中，所有略去的项均为零，因为归一化算子和点类积分都没有负次幂，原有因子的次数也非负。所得恒等式只含有限项，可以对它施行原来的线性运算。特别地，此处没有把无穷 Laurent 展开与尚未计算的留数交换次序。
+
+现在核对这个有限恒等式适用的几何范围。两边每个单项式都有 $O(1+L)$ 个辅助中心，指标与标记阶数均有界。计入标量平移及归一化之后，所需的吹起后次数的绝对值为 $O(1+L)$。由于 $B_{\mathcal{D}}$ 关于 $\nu_{2}$ 的次数小于 $r$，点类多项式的次数有界。若吹起后的维数为负，相应取系数运算的分次就使该项的贡献为零。在两个公式中，若吹起后曲面的虚维数为 $v'$，则该曲面上次数为 $d'$ 的插入留下的等变次数为 $d'-v'$。要取到非零常数项，插入次数必须等于虚维数。由此可排除 $v'<0$，无须引入负指标的插入。
+
+对普通层，取吹起后的荷 $(c',N')$，第~\ref{sec:ordinary} 节的数值不等式可写成
+\begin{equation}\label{reconstruction:ordinaryrange}
+ N'<2h+\frac{(c')^{2}-c'K'}{2}
+ \quad\Longleftrightarrow\quad
+ v'<(c')^{2}-r c'K'+(4r-r^{2}+1)h ,
+\end{equation}
+其中 $K'$ 为吹起后的典范类。在原曲面一边，起初的扭转使给定曲面上行列式的平方以正的二次首项增长。在测试曲面一边，极小模型上的平方 $2p+n$ 与 $c_{\min}^{2}=2p+y$ 之差为 $n-y=O(1+L)$。减去同一个 $\sum_{j}k_{j}^{2}$ 后，剩余的正二次首项便与原曲面一边相同。全部辅助中心对平方的改变量合计仅为 $O(1+L)$，与典范类的配对也至多线性增长。故 \eqref{reconstruction:ordinaryrange} 始终成立。至于严格斜率条件，给定曲面的基本类构成固定的有限集，作充分大的扭转即可。在测试曲面上，从极化 $r\sigma+a'f$ 出发，取 $a'$ 充分大且与 $r$ 互素。测试底面上的全部基本类都是 $f$ 的倍数，且行列式的纤维次数为一。依次取充分接近拉回射线的极化，在测试曲面上也计入原有的例外系数，每次都选取大乘数的余类以保持行列式次数与秩互素。这样既保持严格不等式，也为有限的荷列表给出所需的斜率腔室。整个论证都无须要求给定曲面上的普通层极化落在原有例外曲线的拉回腔室中。
+
+对扭曲层，第~\ref{sec:brauer} 节恰好在极小曲面和 \eqref{reconstruction:brauertest} 的测试曲面上给出这个范围，其中每一项都统一取
+\[
+ t=\left\lfloor\left(1-\frac{1}{2r}\right)p\right\rfloor
+\]
+这里的公共参数 $p$ 在额外吹起之前计算。所需的例外源指标只有零以及 \eqref{reconstruction:sourcerows} 中所列的指标。特别地，因子 $W^{t}$ 对整个有限恒等式是公共的。此处不涉及普通层与 Brauer 情形的取系数运算之间的比较。
+
+现在可以计算 \eqref{reconstruction:cleared} 的两边。在原曲面一边，$\mathcal{D}$ 的每个单项式中的矩因子表示对给定曲面作的额外吹起。由引理~\ref{reconstruction:inverse}，这些吹起的算子与点类插入 $B_{\mathcal{D}}$ 合起来在积分中起单位元的作用。所得结果为 $[u^{v}]\mathcal{J}(Z)$。这里只对新中心使用几何吹起公式。在测试曲面一边，原有的因子都对应于对测试曲面所作的实际无标记吹起，因而给出 $D_{k_{j}}$。由测试曲面的点类求值，新中心与 $B_{\mathcal{D}}$ 一起给出标定后的商 $\mathcal{R}^{*}$。更确切地，所得为
+\[
+ [u^{v}]\,u^{s}\prod_{j=1}^{a}D_{k_{j}}\,
+  \operatorname{pr}_{v_{p}}\!\left(
+     g^{h}\mathcal{R}^{*} Z(f_{2}(u^{2}),\ldots,f_{r}(u^{2}))\right).
+\]
+为得此式，将归一化算子按 $q$ 和点类次数展开。由于 $q$ 每平移一个整数幂，维数就改变 $2r$ 的整数倍，因此测试公式可逐系数应用。故先在投影内作乘法，再选取测试曲面的余类。
+
+最后，$s\equiv-(r-1)(y-n)\bmod 2r$，原有的 theta 因子的次数模 $2r$ 分别为 $\delta_{k_{j}}$。由 \eqref{reconstruction:congruence}，原曲面的相容余类恰为 $v_{p}+s+\sum_{j}\delta_{k_{j}}$。因此提取指定系数时可去掉上式中的投影，从而得到 \eqref{reconstruction:transferred}。
+\end{proof}
+
+\subsection{求值与 Brauer 测试}
+
+\begin{proof}[定理~\ref{reconstruction:theorem} 的证明]
+先在满足测试假设的情形下计算 \eqref{reconstruction:transferred} 的右端。由 \eqref{reconstruction:values}，所有源因子都特化为一。公共的 $u$ 幂次相消，因为
+\[
+ s+2(n-y)+(1-r)(y-n)=0.
+\]
+在一般型情形下，剩下的极小曲面上未经投影的表达式为
+\begin{equation}\label{reconstruction:evaluatedgeneral}
+ g^{h} r^{-n}\sum_{J}\epsilon_{J}^{h}
+       (\mathcal{P}_{J}/r)^{-K^{2}}\zeta^{y\|J\|}
+  = r^{2-h+K^{2}}g^{h}
+       \sum_{J}(-1)^{h|J|}\mathcal{P}_{J}^{-K^{2}}\zeta^{y\|J\|}.
+\end{equation}
+秩二时，记 $D_{\pm}=D_{0}\pm D_{1}$，则上式为
+\[
+ 2^{2-h+K^{2}}g^{h}
+   \left(D_{+}^{-K^{2}}+(-1)^{h+y}D_{-}^{-K^{2}}\right).
+\]
+对属一纤维化，和 $\sum_{J}\epsilon_{J}\zeta^{d\|J\|}$ 等于 $\prod_{i=1}^{r-1}(1-\zeta^{id})$。在 \eqref{reconstruction:multiple} 中每个等比和的公比都特化为 $\zeta^{i d_{\alpha}}$。因此极小曲面上的表达式为
+\begin{equation}\label{reconstruction:evaluatedfiber}
+ g^{h}\left(\frac{1}{r}\prod_{i=1}^{r-1}(1-\zeta^{id})\right)^{n}
+     \prod_{\alpha}\prod_{i=1}^{r-1}
+               \sum_{a=0}^{m_{\alpha}-1}\zeta^{i d_{\alpha} a}.
+\end{equation}
+对 K3，结果为 $g^{2}$。乘回原有的 theta 因子，恰得到第~\ref{sec:formula} 节的 $\mathsf{F}_{w}$。最初的扭转保持相位中出现的余类和 theta 指标，故不改变上述任何表达式。\eqref{reconstruction:transferred} 中公共的点类求值也保持不变。
+
+由于引理~\ref{reconstruction:ellipticpoint} 保证普通层情形下的测试假设成立，至此已经证明普通层的断言。下面将这一已证结论用于 Brauer 测试族的一个代数特化。
+
+对 \eqref{reconstruction:brauertest} 中的提升，选取极化 $r\sigma+a'f$，其中 $a'$ 充分大且与 $r$ 互素。它与 $c_{0}$ 的配对模 $r$ 等于 $a'$。对每个高度 $h\ge2$，第~\ref{sec:test} 节的比较都适用于这一带截面的族。对于所需的每个系数，比较给出一个代数特化，使运输后的目标通量有整数代数提升 $\widetilde{c}$。比较保持归一化判别式和点类插入。为直接看出后一相容性，将相对万有 Azumaya 模的陈特征除以 Azumaya 代数陈特征的平方根，再去掉一次陈特征中的标量部分。在各曲面上选定的点处，该平方根是常数 $r$，万有模的标量扭转在中心化后相消。因此，沿局部截面作导出限制，或与平行移动的点类作斜积，都与相对虚拉回相容。在分裂的纤维上，Morita 等价给出普通的中心化限制。随后由 Newton 恒等式得到 $Z$ 中使用的全部类。
+
+截面类和纤维类都是平行的。因此 $\widetilde{c}f\equiv1\bmod r$，且极化次数与 $r$ 互素。此外，平行移动后 $(r-1)(\widetilde{c}^{2}-c_{0}^{2})$ 可被 $2r$ 整除，因为两个提升之差是一个整数类的 $r$ 倍。故维数余类为 $v_{p}$。在这个特化上，刚证明的普通层结论中未经投影的因子为 $g^{h}$，因为该纤维化没有多重纤维，且
+\[
+ \prod_{i=1}^{r-1}(1-\zeta^{i\widetilde{c}f})=r .
+\]
+当 $h=2$ 时，同一断言就是 K3 公式。这样，对目标为 $c_{0}$ 的非代数通量测试，带点类插入的每个系数都满足 \eqref{reconstruction:ordinarytest}。此论证无须假设测试曲面形变时源保持固定。几何点类泛函中已不再出现源。
+
+由上述求值与引理~\ref{reconstruction:application} 可得极小曲面上的扭曲层断言。对吹起曲面上的扭曲类，由于各例外直和项都由整数代数类生成，极小模型上的通量仍有非零 Brauer 像。依次使用第~\ref{sec:operator} 节的无标记算子，并使点类插入避开各中心。每一步都乘以 $D_{k}$，相应的维数平移正如 \eqref{reconstruction:congruence} 所要求的那样。这就证明了给定曲面上的扭曲层断言。最后，\eqref{reconstruction:evaluatedgeneral} 中的振幅都是单位元，所有 theta 乘子的阶均非负，且标定后的点类取值都是幂级数。因此，所有相容的负次项也都如所述那样为零。
+\end{proof}

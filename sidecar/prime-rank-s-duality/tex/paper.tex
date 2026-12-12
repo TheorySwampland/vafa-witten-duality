@@ -1,0 +1,94 @@
+\newcommand{\PaperTitle}{\Bi{Vafa--Witten S-duality in prime rank on projective surfaces}{射影曲面上素数秩的 Vafa--Witten S 对偶}}
+\newcommand{\Subject}{\Bi{A proposed proof for Theoretical Physics Research Atlas Problem 23, revision of 15 November 2026}{理论物理研究图谱第 23 题的候选证明，2026 年 11 月 15 日修订题面}}
+\newcommand{\ShortTitle}{\Bi{Vafa--Witten S-duality on projective surfaces}{射影曲面上的 Vafa--Witten S 对偶}}
+\input{style}
+\begin{document}
+\thispagestyle{empty}
+\pdfbookmark[0]{\PaperTitle}{prime}
+\noindent{\sffamily\small\bfseries\color{Link}THEORETICAL PHYSICS RESEARCH ATLAS\quad\textperiodcentered\quad 23}\hfill
+{\sffamily\small\color{Gray}\Bi{REVIEW MANUSCRIPT}{匿名审阅稿}}
+\par\vspace{9mm}
+{\color{Ink}\bfseries\fontsize{23.6}{29.4}\selectfont
+\Bi{Vafa--Witten S-duality in prime rank\\on projective surfaces}{射影曲面上素数秩的\\Vafa--Witten S 对偶}\par}
+\vspace{3mm}
+\noindent{\sffamily\small\color{Gray}\Bi{Formulation of 15 November 2026}{2026 年 11 月 15 日修订题面}\quad\textperiodcentered\quad a722fedb}
+\par\vspace{4mm}
+\noindent{\color{Link}\rule{\linewidth}{0.75pt}}\par
+\medskip
+\noindent\textbf{\Bi{Abstract.}{摘要。}}
+\Bi{We propose a proof of the prime-rank Vafa--Witten transformation on every smooth connected complex projective surface $X$ with $H_1(X,\bZ)=0$ and $p_g(X)>0$. We evaluate each flux series for arbitrary polarization, including strictly semistable charges and nonzero Brauer classes. Marked exceptional divisors separate the terms in the horizontal contribution. A comparison for one-dimensional sheaves supplies the twisted calculation without deforming the original surface. On the vertical side we recover individual subset weights from derivatives of periods of a polynomial curve. The two calculations give the same functions at opposite cusps. We obtain absolute convergence near infinity, single-valued meromorphic continuation to the upper half-plane and the identity}
+{本文给出素数秩 Vafa--Witten 变换律的一份候选证明，适用于满足 $H_1(X,\bZ)=0$、$p_g(X)>0$ 的任意光滑连通复射影曲面 $X$。我们对任意极化逐个求出通量级数，包含严格半稳定荷与非零 Brauer 类。带标记的例外除子使水平贡献中的各项得以分离。一维层的比较给出扭曲情形的计算，无须形变原曲面。对垂直贡献，我们借助多项式曲线的周期导数恢复每个子集的权。两种计算在两个尖点给出的函数彼此吻合。由此得到无穷远附近的绝对收敛性、向上半平面的单值亚纯延拓以及等式}
+\begin{equation*}
+ \VW^{\mathrm{SU}(r)}_{X,c}(-1/\tau)
+ =(-1)^{(r-1)\chi(\cO_X)}
+  \left(\frac{r\tau}{\ii}\right)^{-e(X)/2}
+  \VW^{\mathrm{PSU}(r)}_{X,c}(\tau).
+\end{equation*}
+\Bi{Here $r$ is prime, $c$ is algebraic and the power uses the logarithm on the right half-plane that is real on the positive axis. The flux formula also determines all rows of the finite Fourier transform.}
+{这里 $r$ 为素数，$c$ 为代数类。幂次所用的对数取右半平面上在正实轴为实值的分支。通量公式还确定了有限 Fourier 变换的每一行。}
+
+\medskip
+\noindent\textbf{\Bi{Relation to prior work.}{与已有工作的关系。}}
+\Bi{The transformation originates in the gauge-theoretic prediction of Vafa and Witten \cite{VW,DPS}. We address the geometric formulation of Jiang and Kool \cite[Conjectures~1.1--1.2]{JK} with the common vacuum shift retained in every sector. Their prime-rank K3 calculation and the gerbe calculation of Jiang and Tseng \cite{JT} precede this work. The explicit predictions of Göttsche, Kool and Laarakker \cite{GK,GKL} motivate the evaluation.}
+{变换律源于 Vafa 与 Witten 的规范理论预言 \cite{VW,DPS}。这里研究 Jiang 与 Kool 的几何表述 \cite[猜想~1.1--1.2]{JK}，所有扇区都保留相同的真空平移。二人在 K3 曲面上的素数秩计算和 Jiang 与 Tseng 的 gerbe 计算 \cite{JT} 均为已有结果。Göttsche、Kool 和 Laarakker 等的显式预言 \cite{GK,GKL} 是求值的出发点。}
+
+\Bi{Kuhn, Liu and Thimm \cite[Theorem~1.4.14 and Corollary~1.4.15]{KLTh} treat changes of stability for the total invariant. Kool, Manschot and Thomas \cite[Theorem~12.14 and Corollary~12.18]{KMT} strengthen the rank-two residue formula in the coprime setting. The argument here evaluates the horizontal and vertical series separately and treats the twisted sectors through sheaf geometry at every prime.}
+{Kuhn、Liu 和 Thimm \cite[定理~1.4.14 和推论~1.4.15]{KLTh} 研究总不变量随稳定性条件的变化。Kool、Manschot 和 Thomas \cite[定理~12.14 和推论~12.18]{KMT} 加强了互素情形下的秩二留数公式。本文分别求出水平与垂直级数，并在每个素数秩用层的几何处理扭曲扇区。}
+\vfill
+\noindent{\color{Light}\rule{\linewidth}{0.5pt}}\par
+{\small\noindent\textbf{\Bi{Review status.}{审阅状态。}}
+\Bi{The new arguments await independent verification as a whole. There is no Lean proof or Comparator acceptance. Section~\ref{sec:formula} gives the full definitions and statements.}
+{新增论证尚待独立的全稿数学审查。无 Lean 证明或 Comparator 验收记录。第~\ref{sec:formula} 节列出完整定义和命题。}\par}
+
+\clearpage
+\pdfbookmark[0]{\contentsname}{reading}
+\begingroup
+\setlength{\parskip}{0pt}
+\tableofcontents
+\endgroup
+\medskip
+\subsection*{\Bi{How the two calculations meet}{两项计算如何衔接}}
+\Bi{With $\tau\in\bbH=\{\operatorname{Im}\tau>0\}$ put $q=\exp(2\pi\ii\tau)$ and $u=\exp(\pi\ii\tau/r)$. Fractional powers are taken on this lift. We grade even cohomology by complex codimension and use virtual tangent classes on the moduli spaces.}
+{取 $\tau\in\bbH=\{\operatorname{Im}\tau>0\}$，令 $q=\exp(2\pi\ii\tau)$ 和 $u=\exp(\pi\ii\tau/r)$。分数幂按此提升取值。偶次上同调按复余维分次，模空间上使用虚切类。}
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.23}
+\begin{tabularx}{\linewidth}{@{}>{\sffamily\color{Link}}p{.16\linewidth}>{\raggedright\arraybackslash}X@{}}
+\toprule
+\Bi{Section}{章节} & \Bi{Role in the argument}{在证明中的作用}\\
+\midrule
+2--4, 7 & \Bi{Pass from pairs to surface integrals. Use point modifications to control marked blowups and reach the coprime residue formula.}{把对的计数化为曲面积分。用点修改控制带标记的吹起，并归结到互素留数公式。}\\
+5--6, 11 & \Bi{Calibrate the point classes on K3 surfaces and the height on elliptic surfaces.}{在 K3 曲面上标定点类，在椭圆曲面上标定高度。}\\
+8--10 & \Bi{Compare obstruction classes for rank-zero sheaves, then separate the source in the flag calculation to recover the Brauer sectors.}{比较秩零层的障碍元，再在带旗计算中分离源，以求出 Brauer 扇区。}\\
+12 & \Bi{Recover the horizontal series for both kinds of flux by inverting exceptional moments before dimension projection.}{先反演例外矩，再取维数投影，得到两类通量的水平级数。}\\
+13--14 & \Bi{Determine the vertical weights and continue their sums to the other cusp.}{求出垂直权，并将它们的和延拓到另一个尖点。}\\
+15 & \Bi{Identify the translated terms with the dimension projection and fix the Fourier phase, including at two.}{将平移项与维数投影对应，确定包括秩二在内的 Fourier 相位。}\\
+\bottomrule
+\end{tabularx}
+\end{center}
+\Bi{The surface used to test the twisted calculation varies in a particular family in Section~\ref{sec:test}. The original surface need not move in that family or admit an algebraic specialization of its flux. No large-charge comparison with gauge theory enters the proof.}
+{第~\ref{sec:test} 节用于检验扭曲计算的曲面在一个特定族中变动。原曲面无须在该族中变动，也无须具有能使通量变为代数类的特化。证明不使用与规范理论的大荷比较。}
+
+\clearpage
+\sect{formula}
+\clearpage
+\sect{surface}
+\sect{hecke}
+\sect{operator}
+\sect{k3}
+\sect{haar}
+\sect{ordinary}
+\sect{transport}
+\sect{wall}
+\sect{brauer}
+\sect{test}
+\clearpage
+\sect{reconstruction}
+\clearpage
+\sect{vertical}
+\sect{continuation}
+\clearpage
+\sect{duality}
+\input{reference}
+\end{document}

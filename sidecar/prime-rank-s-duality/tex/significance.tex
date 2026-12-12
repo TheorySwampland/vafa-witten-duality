@@ -1,0 +1,63 @@
+\newcommand{\PaperTitle}{\Bi{Why a formula for every flux matters in Vafa--Witten S-duality}{逐通量公式对 Vafa--Witten S 对偶的重要性}}
+\newcommand{\Subject}{\Bi{Significance of a proposed proof of Atlas Problem 23 in prime rank}{Atlas 第 23 题素数秩候选证明的重要性说明}}
+\newcommand{\ShortTitle}{\Bi{Vafa--Witten S-duality\enspace\textperiodcentered\enspace Significance}{Vafa--Witten S 对偶\enspace\textperiodcentered\enspace 重要性说明}}
+\input{style}
+\begin{document}
+\opening{\Bi{Why a formula for every flux matters\\in Vafa--Witten S-duality}{逐通量公式对 Vafa--Witten S 对偶的重要性}}
+\begin{center}
+\small\sffamily\color{Gray}
+\Bi{Atlas Problem 23\enspace\textperiodcentered\enspace Revision of 15 November 2026\enspace\textperiodcentered\enspace a722fedb}
+{Atlas 第 23 题\enspace\textperiodcentered\enspace 2026 年 11 月 15 日修订题面\enspace\textperiodcentered\enspace a722fedb}
+\end{center}
+
+\Bi{A curve on a projective surface determines an integral cohomology class. Many cohomology classes have no such geometric representative, even modulo a prime. Yet the duality predicted by \paperref{hep-th/9408074v2}{Vafa and Witten} sums over all residues. How can invariants defined by a fixed algebraic determinant detect the remaining terms?}
+{射影曲面上的曲线确定一个整上同调类。许多上同调类即使模去一个素数，也找不到代数除子作为代表。然而 \paperref{hep-th/9408074v2}{Vafa 与 Witten} 所预言的对偶需要对全部余类求和。由固定代数行列式定义的不变量，如何反映其余各项？}
+
+\section*{\Bi{The geometric content of a Fourier transform}{Fourier 变换的几何内容}}
+\Bi{Let $X$ be a smooth connected complex projective surface with $H_1(X,\bZ)=0$ and $p_g(X)>0$, and let $r$ be prime. In the formulation of \paperref{2006.10368v2}{Jiang and Kool}, each flux $w\in H^2(X,\bZ)/r$ carries a series $z_w$. An algebraic flux counts trace-free Higgs pairs. A flux with nonzero image in the Brauer group counts twisted sheaves. For any algebraic class $c$, the proposed identity is}
+{设 $X$ 是满足 $H_1(X,\bZ)=0$ 且 $p_g(X)>0$ 的光滑连通复射影曲面，$r$ 为素数。在 \paperref{2006.10368v2}{Jiang 与 Kool} 的表述中，每个通量 $w\in H^2(X,\bZ)/r$ 对应一个级数 $z_w$。代数通量计数无迹 Higgs 对，Brauer 群中像非零的通量计数扭曲层。对任意代数类 $c$，待证恒等式为}
+\[
+ \underbrace{\frac{z_{c\bmod r}(-1/\tau)}{r}}_{\mathrm{SU}(r)}
+ =
+ (-1)^{(r-1)h}
+ \left(\frac{r\tau}{\ii}\right)^{-e/2}
+ \underbrace{\sum_{w}e^{2\pi\ii cw/r}z_w(\tau)}_{\mathrm{PSU}(r)},
+ \qquad h=\chi(\cO_X),\quad e=e(X).
+\]
+\Bi{Here $cw$ is the intersection pairing. The logarithm is real on the positive real axis of the right half-plane. Every term includes $q^{-h/(2r)+rK_X^2/24}$, with $q=e^{2\pi\ii\tau}$. The two series must converge absolutely near infinity and continue meromorphically to the upper half-plane. These analytic requirements give meaning to evaluation at $-1/\tau$.}
+{这里 $cw$ 是交配对，对数取右半平面上在正实轴为实值的分支。每个扇区都包含因子 $q^{-h/(2r)+rK_X^2/24}$，其中 $q=e^{2\pi\ii\tau}$。两边的级数须在无穷远附近绝对收敛，并亚纯延拓到上半平面。这些解析要求使在 $-1/\tau$ 处求值具有意义。}
+
+\Bi{Theorem 1.2 of the accompanying manuscript gives a candidate formula for each individual $z_w$. This is stronger than recovering the sums indexed by algebraic $c$. Indeed, if $B$ is the subgroup of algebraic fluxes, all the available characters are constant on cosets of $B^\perp$. The electric rows alone can distinguish only the sums over these cosets.}
+{随附论文的定理 1.2 对每一个 $z_w$ 分别给出候选公式。这比恢复以代数类 $c$ 为指标的和更强。事实上，若 $B$ 为代数通量子群，则可用的特征标在 $B^\perp$ 的每个陪集上都是常数。仅凭各个电荷行只能分辨这些陪集上的和。}
+
+\section*{\Bi{Two counts on one surface}{同一曲面上的两种计数}}
+\Bi{On the Fermat quintic take the hyperplane class $H=K_X$ and $r=3$. One plane section consists of five concurrent lines $L_1,\ldots,L_5$. The divisors $L_1+L_2$, $L_1+L_3$ and $L_4+L_5$ have the same degree and square. Their three line bundles form a strictly semistable direct sum with determinant $H+L_1$ and second Chern number eight. This flux satisfies $wH=0$ and $w^2=1$ modulo three. Section 1.6 also constructs a non-algebraic flux with those data.}
+{在 Fermat 五次曲面上取超平面类 $H=K_X$ 和 $r=3$。某个平面截面由五条共点直线 $L_1,\ldots,L_5$ 组成。除子 $L_1+L_2$、$L_1+L_3$ 和 $L_4+L_5$ 的次数和自交数相同，三个相应线丛的直和严格半稳定，其行列式为 $H+L_1$，第二陈数为八。模三后，此通量满足 $wH=0$ 且 $w^2=1$。第 1.6 节还给出了具有这组数据的非代数通量。}
+
+\Bi{Both sectors have virtual dimension zero at the leading charge. The formula gives the same leading term $558q^{-5/24}$ for both. In the first case the coefficient is a horizontal pair count. In the second it is the virtual Euler number of a projective twisted-sheaf moduli space. This number follows from the proposed proof. One could test the formula by computing the two intersection numbers independently.}
+{两个扇区在首项所对应的荷上虚维数均为零。公式给出的首项同为 $558q^{-5/24}$。前者的系数是水平对计数，后者的系数是扭曲层射影模空间的虚 Euler 数。这个数值由候选证明推出，独立计算两个模空间的交数可为公式提供检验。}
+
+\clearpage
+\section*{\Bi{How the computation separates the sectors}{如何分离各扇区}}
+\Bi{For prime rank, scaling the Higgs field leaves two kinds of contributions after vanishing. The zero-field term is horizontal. The other term, called vertical, has $r$ successive rank-one weights. The manuscript uses two calculations that meet at the two cusps of the modular transformation.}
+{在素数秩时，缩放 Higgs 场并应用消失定理后，留下两种贡献。零场部分称为水平项，另一部分称为垂直项，有 $r$ 个相邻的秩一权。论文提出两种分别求值的计算，它们在模变换的两个尖点处衔接。}
+
+\paragraph{\Bi{Strict semistability.}{严格半稳定性。}}
+\Bi{When a proper subsheaf has the same reduced Hilbert polynomial, some section lines are forbidden. A wall crossing with two auxiliary lines gives the correct surface integral. A second wall crossing treats a modification at a point. This makes it possible to blow up the point, change the determinant to have degree prime to $r$, and descend the answer coefficient by coefficient. The initial polarization can lie on a wall.}
+{如果某个真子层的约化 Hilbert 多项式与原层相同，就有部分截面直线不可取。一次带两条辅助直线的换壁给出正确的曲面积分，另一次换壁处理点修改。这样就可以吹起该点，把行列式次数改成与 $r$ 互素，再逐系数把结果降回原曲面。初始极化可以位于墙上。}
+
+\paragraph{\Bi{The Brauer classes.}{Brauer 类。}}
+\Bi{A nonzero map between torsion-free sheaves of minimal twisted rank is generically an isomorphism. Taking its quotient and dualizing gives a pair supported on a curve. The argument transports the unframed virtual classes in homology, then uses flags to separate the source. The central point in Lemmas 8.6--8.8 is to identify the actual lifting obstruction over a square-zero extension, keeping the multiplicities in the normal cone.}
+{极小扭曲秩的无挠层之间的非零映射在泛点为同构。取商再作对偶，就得到支撑在曲线上的对。论证在同调中运输无标架的虚类，再利用旗分离源。引理 8.6--8.8 的要点是识别平方零扩张上的实际提升障碍元，以保留法锥的重数。}
+
+\paragraph{\Bi{Marking the exceptional curves.}{标记例外曲线的作用。}}
+\Bi{A blowup without insertions yields $r$ sums of $2^{r-1}$ amplitudes. Marking the exceptional divisor gives extra moments. Point calculations on K3 surfaces and tests on elliptic surfaces determine the amplitudes in the horizontal integral. On the vertical side the starting point is the framed theory of \paperref{2602.07898v2}{Arbesfeld, Kool and Laarakker}. Varying periods resolves its individual subset weights at odd primes. The dimension projection then agrees with the sum over modular translates.}
+{无插入的吹起只给出 $2^{r-1}$ 个振幅的 $r$ 个和。标记例外除子就能得到额外的矩。K3 曲面上的点计算与椭圆曲面上的测试共同确定水平积分中的振幅。垂直项以 \paperref{2602.07898v2}{Arbesfeld、Kool 和 Laarakker} 的带标架理论为起点，用周期的变动确定奇素数秩下各个子集的权。最后，维数投影与模平移求和恰好一致。}
+
+\section*{\Bi{Scope and status}{范围与状态}}
+\Bi{The manuscript treats the cohomological theory at every prime, including two. Each algebraic representative may be chosen independently. The deformation comparison of \paperref{2308.02288v2}{van Bree, Gholampour, Jiang and Kool} is applied on an auxiliary test family with coprime degree. The surface in the question has no such requirement. The proof uses no extra gauge-theoretic comparison at large charge. Composite ranks and a general refined parameter lie outside the statement.}
+{本文处理所有素数秩的上同调理论，包括秩二。每个代数代表均可独立选取。\paperref{2308.02288v2}{van Bree、Gholampour、Jiang 和 Kool} 的形变比较用在满足互素条件的辅助测试族上，题设曲面无须满足这些附加条件。证明不依赖额外的大荷规范理论比较。命题范围不含合数秩或一般精细化参数。}
+
+\Bi{The geometric comparisons, the reconstruction in Section 12 and the analytic passage in Sections 13--15 await independent review as a whole. No Lean proof or Comparator acceptance is claimed.}
+{几何比较、第 12 节的重建及第 13--15 节的解析论证仍待全稿独立审查。尚无 Lean 证明或 Comparator 验收。}
+\end{document}

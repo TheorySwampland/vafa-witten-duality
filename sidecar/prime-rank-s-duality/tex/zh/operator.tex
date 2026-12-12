@@ -1,0 +1,154 @@
+\section{带标记的吹起算子}\label{sec:operator}
+
+\subsection{命题}
+
+设 $p:Y\to X$ 为在 $x$ 处的吹起，例外曲线为 $C$。本节中吹起后的第一陈类为 $p^*c-k C$，$0\le k<r$。若原曲面上的普通层满足 $(cH,r)=1$，从而稳定，则取靠近 $p^*H$ 的腔室。对原曲面上任意普通半稳定情形，取 $k=1$ 和极化 $rN'p^*H-C$ 所在的腔室，逐荷选取充分大的 $N'$。在极小扭曲秩情形，可取任意极化和任意 $k$。稳定情形可以通过张量例外线丛而允许任意整数 $k$。本节在 $k=1$ 时的半稳定结论只针对上面写出的提升。
+
+设 $\widehat{U}$ 为吹起后的中心化万有层，记 $\nu_i=c_i(U)$，其中 $U$ 是将原曲面上的中心化层导出限制在 $x$ 处所得的类。于是 $\nu_1=0$。采用例外标记
+\begin{equation}\label{operator:mark}
+ p_i(C)=i!\int_Y C\,\ch_{i+1}(\widehat{U}),\qquad
+ \exp\!\left(\sum_{i=1}^{r-1} t_i p_i(C)\right).
+\end{equation}
+对原曲面上的插入 $P$，定义水平泛函
+\[
+ \mathcal{J}_{X,c}(P)=\sum_N u^{\vd(c,N)} J_{X,c,N}(c(T_N)P)
+\]
+并将它线性延拓到形式变量。在固有空间上积分时，对每个次数只需点类的幂级数中有限多个项。
+
+\begin{theorem}\label{operator:theorem}
+存在一个共用的级数
+\[
+ O_k(\mathbf{t})\in\bC[[q,\nu_2,\ldots,\nu_r]][[t_1,\ldots,t_{r-1}]]
+\]
+使得吹起后带插入 \eqref{operator:mark} 的水平级数等于
+\begin{equation}\label{operator:identity}
+           u^{\delta_k}\mathcal{J}_{X,c}(O_k(\mathbf{t})).
+\end{equation}
+在原曲面上的层稳定的情形，级数 $O_k$ 以 $r$ 为周期。它满足
+$O_k(0)=u^{-\delta_k}D_k$。多个不交的中心给出算子的乘积。不在中心处的额外点插入在比较过程中可以保持不变。
+\end{theorem}
+
+\subsection{拉回射线处的有界性}
+
+记 $L=p^*H$。由于这里无须假设次数互素，我们详述数值有效端点处的论证。固定陈特征后，关于 $L$ 的斜率半稳定性蕴含 $\Delta\ge0$。事实上，任一给定的 $L$-稳定层对于 $L-tC$ 在 $t>0$ 充分小时仍稳定。这是因为在 $L$ 处斜率有离散的间隔，而在某个固定的充沛类 $L-t_0 C$ 处各子层的斜率有上界，两者之间可作线性插值。对这些稳定层用通常的 Bogomolov 不等式，再对式 \eqref{hecke:delta} 中饱和的等斜率子对象按秩归纳。由于 $L^2>0$，Hodge 指标定理适用。
+
+在任一 $L-tC$ 处的等斜率分解中，$0\le t\le t_0$，由式 \eqref{hecke:delta} 中的不等式 $-D^2\le s(r-s)\Delta$ 知 $D$ 只有有限种可能。事实上，正锥内这条紧线段上各点的正交超平面一致负定。同一恒等式也给出各因子的其他数值数据的界。在 $L$ 处重复这一论证，便得到各稳定因子的陈特征的界。固定每一个陈特征后，在 $L$ 处稳定的所有层在同一个小区间内仍保持稳定。若首次失去稳定性，就会遇到有限列表中的一道半稳定墙，且 $DL\ne0$。对任一给定的层，若稳定性丧失，则这道首墙的存在性从上面的插值推出。在远离两端的线段上，斜率差出现零点会同时给出两个端点处次数的上界和下界，而分母有界。反之，在充分小的 $t$ 处稳定的层必为 $L$-半稳定，因为在 $L$ 处严格破坏稳定性的子层在一段区间内仍有这个性质，势必产生一道正参数的墙。
+
+现在可将通常的充沛极化有界性定理用于稳定因子。通过扩张即可得到 $L$-半稳定层及其等斜率饱和子对象的有界性。当原曲面上的次数互素时，在 $L$ 处没有等斜率情形。在另一种普通情形 $k=1$ 下，靠近射线处的稳定性恰好等价于 $L$-半稳定性以及下述不等式
+\begin{equation}\label{operator:nef}
+ \frac{c_1(A)C}{s}>\frac{c_1(\widehat{E})C}{r}=\frac{k}{r}
+\end{equation}
+这里遍历关于 $L$ 斜率相同、秩较低的所有饱和真子层 $A$，记其秩为 $s$。例外次数排除了等号。由斜率间隔和墙的有限性可知，这一论证对给定陈特征一致有效。当 $m$ 充分大时，式 \eqref{operator:nef} 等价于
+\begin{equation}\label{operator:chi}
+ \frac{\chi(A(-mC))}{s}<\frac{\chi(\widehat{E}(-mC))}{r}.
+\end{equation}
+二次项相消，一次项之差为 $-m$ 乘以式 \eqref{operator:nef} 中的两边之差。有界性对所有这些对子排除了式 \eqref{operator:chi} 中的等号，且允许对同一 $m$ 使用一致的相对 Serre 生成和消失。
+
+\subsection{相对 Grassmann 簇}
+
+固定吹起后的荷，取 $m\gg0$。记
+\[
+ j=rm+k,\quad d_j=j(j+r),\quad
+ A_m=(d_j+\delta_k)/(2r)=rm(m+1)/2+k(m+1).
+\]
+对上述 $\widehat{E}$，令 $E'=\widehat{E}(-mC)$，$F=p_*E'$。层 $F$ 无挠且斜率半稳定。事实上，借助延拓与饱和，关于 $L$ 的斜率可以在 $C$ 的补集上检验，此处斜率就是原曲面去掉 $x$ 后的斜率。给定等斜率的饱和子层 $G\subset F$，取 $p^*G$ 在 $E'$ 中的像的饱和，记为 $A(-mC)$。它的推前包含 $G$，在 $x$ 以外与之相等，故由饱和性知推前等于 $G$。由于 $m$ 的一致选取，高阶直像消失。因此由式 \eqref{operator:chi} 得到 $F$ 的 Gieseker 稳定性，即使原曲面上可能存在同一陈特征的严格半稳定层，结论也成立。
+
+由伴随性得到正合列
+\begin{equation}\label{operator:sequence}
+ 0\longrightarrow S\otimes V\longrightarrow p^*F
+       \longrightarrow E'\longrightarrow0,\qquad
+ S=\cO_C(C),\quad \dim V=j .
+\end{equation}
+以下证明对扭曲范畴也适用，只需在 $x$ 的完备化邻域上作分裂。此时按指定的权理解 $S$。由于长度一的解消拉回后在泛点保持单射，因而左端仍为单射，故 $F$ 的通常拉回就是导出拉回。于是 $Rp_*p^*F=F$。伴随满射的核 $J$ 的导出推前为零，且其支撑包含在 $C$ 中。每个这样的层都是若干个 $S$ 的直和。事实上，对 $C$ 的理想 $I$ 有 $H^1(J/IJ)=0$。若 $b\ge1$ 是使 $I^bJ\ne0$ 的最大整数，则后一个非零层为 $(J/IJ)(b)$ 的商。由 $\bP^1$ 上的消失知这个商整体生成，与 $H^0(J)=0$ 矛盾。因此 $IJ=0$，再由这两个消失即得所述结论。重数可由第一陈类算出。
+
+反过来，任一 $j$ 维子空间 $V\subset\Hom(S,p^*F)$ 都给出单射的求值映射。该映射之像的推前为零，因为它是无挠层 $F$ 中支撑在 $x$ 处的子层。在 $S\otimes V$ 到像的正合列中，核的两个直像因而都为零。由上面的分类和线性无关性可知核为零。余核满足 $Rp_*E'=F$。比较陈特征得到
+\[
+                 \Delta(\widehat{E})=\Delta(F)-d_j .
+\]
+现在从原曲面上此陈特征的任意半稳定层 $F$ 出发。若 $\widehat{E}=E'(mC)$ 有挠子层 $T$，则其支撑包含在 $C$ 中，且 $p_*T(-mC)=0$ 排除了零维子层。若在 $C$ 上有正的泛长度 $b$，则由 Riemann--Roch 公式和 $\chi(T(-mC))\le0$ 得到 $\ch_2(T)\le-b(m+1/2)$。根据补集上的检验，无挠商是 $L$-半稳定的，因此
+\begin{equation}\label{operator:torsion}
+ 0\le\Delta(\widehat{E}/T)
+       \le\Delta(\widehat{E})-b^2-(2rm+r+2k)b .
+\end{equation}
+当 $m$ 足够大时这不可能成立，且所需的界与 $F$ 无关。对每个等斜率的 $A$，$A(-mC)$ 的推前是 $F$ 的子层。比较约化 Euler 示性数先得到式 \eqref{operator:chi} 的弱不等式，再由 $m$ 的选取知它严格。因此 $\widehat{E}$ 稳定，而由正向的论证又知 $F$ 稳定。在整个半稳定底空间上的这一构造，在严格半稳定的 $F$ 上方没有支撑。
+
+在极小扭曲秩时，射影性给出固定吹起后陈特征的有界性，作同样的论证时略去式 \eqref{operator:nef}--\eqref{operator:chi}。此时不存在更小的正秩。在式 \eqref{operator:torsion} 中使用扭曲 Bogomolov 不等式，例如 Lieblich，命题 3.2.3.13~\cite{Lieb}。对用无穷远直线紧化的带标架平面，限制到该直线后平凡，故关于直线类半稳定。只须利用商的无挠性，将饱和子层限制到该直线。由于保留标架，同样省去这两个判据。固定 $B_0$ 并取充分大的 $m$ 时，比较对所有带标架的原曲面荷 $0\le N\le A_m+B_0$ 一致成立。事实上，吹起后的维数为 $\delta_k+2r(N-A_m)$。由式 \eqref{operator:torsion} 和 Bogomolov 不等式，负维数不可能出现，其余维数构成一个固定的有限集合。关于大扭转构造的普通几何，参见 Kuhn--Tanaka，命题 3.25 和 3.34~\cite{KT}。
+
+式 \eqref{operator:sequence} 的相对问题有一个共同的导出表示。在导出族上，$Lp^*Rp_*E'\to E'$ 的纤维逐个取经典纤维后是 $S^{\oplus j}$。因为 $R\operatorname{Hom}(S,S)=\bC$，从 $S$ 取相对 Hom 后由纤维判据得到秩为 $j$ 的向量丛，且由导出 Nakayama 引理知求值为等价。反向构造则取式 \eqref{operator:sequence} 中的余纤维。$S\otimes V$ 的行列式典范地等于 $\cO(jC)$，并配有 $C$ 以外的平凡化。事实上，在 $B\mathrm{GL}_j$ 上的经典万有族中，这可由除子解消 $[\cO\to\cO(C)]$ 张量 $V$ 看出，扭曲情形下在局部分裂中计算。具有所述平凡化的同构唯一，因而可以下降，故能在任意导出底上沿 $V$ 的分类映射拉回。无穷远处的标架不受影响。这些构造互逆，且与固定行列式相容。由于 $Rp_*\cO_Y=\cO_X$，拉回给出刚化 Picard 切复形在障碍次数上的同构。
+
+记 $U=Li_x^*F=[A\to B]$。正则浸入的对偶性使法线丛与 $S$ 相消，得到
+\[
+ \RHp(S,Lp^*F)=U[-1].
+\]
+因此在经典底空间上，所求表示为 Grassmann 簇 $g:\operatorname{Gr}(j,A)\to M_F$ 上 $V\to B$ 的导出零点轨迹，其中 $V$ 是万有子丛。其相对切类为 $-V^\vee U-\End V$。若标记给出类 $Z$，则在底空间上对总陈类的运算就是乘以
+\begin{equation}\label{operator:push}
+ R_j(U;Z)=g_*\left(e(V^\vee B)\,
+                   c(-V^\vee U-\End V)\, Z\right).
+\end{equation}
+由余切三角和虚拉回法则可得此式。在带定向对的底空间上，选定 $m$ 后再取辅助扭转。在该相对问题的支撑上，$F$ 稳定，所以辅助直线是自由的，其归一化切丛 Euler 类推前为一。两个 gerbe 的阶相同。带标架版本使用 $-R\operatorname{Hom}(F,F(-\ell_\infty))$ 及局部化中的通常固有相对推前。
+
+为备后用，若 $h_i$ 为 $V^\vee$ 的根，则对称多项式 $Z(h)$ 乘以 $e(V^\vee B)$ 后的推前为
+\begin{equation}\label{operator:res}
+ \frac{1}{j!}\left[\prod_{i=1}^j x_i^{-1}\right]\!
+ Z(x)\prod_i\bigl(x_i^r c_{1/x_i}(U)\bigr)
+       \prod_{i\ne l}(x_i-x_l).
+\end{equation}
+具体地，取 $V$ 的全旗并插入其相对切丛的 Euler 类除以 $j!$。在取第 $i$ 条直线的一步，$A$ 的剩余商丛的陈多项式的倒数给出已选因子 $\prod_{l<i}(x_i-x_l)$ 及相应的次数平移。相对旗的 Euler 类给出另一方向的全部有序差。分子 $e(V^\vee B)$ 与 $A$ 的陈多项式的倒数合并，得到所示的秩 $r$ 级数。等价地，由交替式公式，在 $s_\lambda(h)$ 上得到
+$\det(c_{r+j+\lambda_i-i+l}(U))_{1\le i,l\le j}$
+此式逐次数理解，且允许给解消添加平凡直和项。
+
+\subsection{由带标架情形确定算子}
+
+在例外直线上，先将底面的层中心化，再将 $p^*F-S\otimes V$ 的陈特征乘以 $\exp(jC/r)$，即得吹起后中心化的陈特征。这里约定 $V$ 也张量相同的底空间标量线丛。对 $S$ 作导出自限制，会使它作为 $C$ 上线丛的限制多出因子 $1-\cO_C(-C)$。因此用射影丛积分可知，式 \eqref{operator:mark} 中每个标记都是 $U,V$ 和平面上两个权的多项式，次数如定义所示。在带标架测试中，保留共同的标架权而不作中心化，只施加吹起后的例外修正。将平面上的权和第一个点陈类特化为零，便给出普通情形的规则。在非等变的中心化约定下，特别有
+\[
+ -\int_Y C\,\ch(\widehat{U})
+     =\frac{j}{r}\ch(U)-\ch(V).
+\]
+因此对 $i=1$，$p_1(C)$ 的负值等于 $\sum h_i$。
+
+在式 \eqref{operator:push} 中取指数标记。由式 \eqref{operator:res} 知，所得是关于所有 $c_i(U)$ 及平面上两个权的普适级数，滤过次数至少为 $d_j$。按固定次序应用式 \eqref{hecke:substitution}，直到只余指标至多为 $r$ 的项。把恰经 $s$ 步才首次满足此条件的项合并为 $P_{j,s}$。由引理~\ref{hecke:rule}，将式 \eqref{operator:push} 与原曲面上荷为 $N$ 时的总陈级数一起积分，得到若干 $\mathcal{I}_{N-s}(P_{j,s})$ 之和。当后续各项因荷或维数的限制而消失时即截断。吹起后的模空间固有且虚维数为 $v'$ 时，所需范围是
+\begin{equation}\label{operator:range}
+             0\le s\le A_m+\left\lfloor
+                       \frac{v'-\delta_k}{2r}\right\rfloor .
+\end{equation}
+这里只用到维数差，即使整数指标 $N$ 为负也成立。由于每个修正项都支撑在中心或相应的例外曲线上，中心以外的其他标记经过拉回和投影保持不变。
+
+为说明这些级数与 $m$ 无关，我们给出三角递推的唯一性论证。令平面上的两个权和全部 $r$ 个标架权相互独立。对每个 $a\ge0$ 归纳定义 $\Omega_{\delta_k+2ra}$，取吹起后维数为 $\delta_k+2ra$ 时带标记的标架积分，减去原曲面上各正荷空间中已确定的算子所给出的贡献。将这个差解释为一个算子在标架荷为零处的值，此时底空间为一点，点丛带任意标架权。这个定义起初只给出了这些权的对称有理式。将低于 $\delta_k$ 的算子置零。带标记的标架积分本身也有这个下界。事实上，由 \href{https://arxiv.org/pdf/2205.12953v2\#page=16}{Kuhn--Leigh--Tanaka，定理 4.5(i)}~\cite{KLT}，每个带标架不动点的维数参数满足
+\[
+  2r\bigl(|Y|+|Z|\bigr)+\sum_{i<l}(k_i-k_l)^2
+    \ \ge\ \delta_k,\qquad \sum_i k_i=-k .
+\]
+所有图形均为空、各整数相差至多一时取到最小值。参数更低时，即使其非负，不动点之和也是空和。我们断言，对任意固定的有限界 $B_0$，只要 $m$ 充分大，就有
+\begin{equation}\label{operator:determine}
+             P_{j,s}=\Omega_{2rs-d_j},\qquad 0\le s\le A_m+B_0.
+\end{equation}
+事实上，对于原曲面上的标架荷 $N=0,\ldots,A_m+B_0$，依次与上述一致的 Grassmann 簇计算比较。每个 $N$ 对应的吹起后维数为 $2rN-d_j$。先前确定的各项相消，唯一的新项是 $P_{j,N}$ 在平凡带标架层上的值。其点陈类为独立标架权的初等对称函数。这些函数代数无关，故得到式 \eqref{operator:determine}，尤其是在尚未把任何平面权置零时就证明了所述完备级数的正则性。给定荷下，不动点处的切丛 Euler 分母有固定次数，故这一论证逐标记系数、逐齐次次数成立。Kuhn--Leigh--Tanaka，定理 3.2 和注 3.3~\cite{KLT} 也采用了这一方法，下文简称该文为 KLT。
+
+现在把平面权和 $\nu_1$ 在 $\sum_{a\ge0}q^a\Omega_{\delta_k+2ra}$ 中置零。这就定义了 $O_k$，并由式 \eqref{operator:range} 证明了式 \eqref{operator:identity}。由 KLT 情形 B 的定理 1.4，无标记的标架级数的乘子为 $D_k$。事实上，在该文的局部化 $\chi_{-y}$ 中，将每个权 $w$ 替换为 $\epsilon w$，并令 $y=e^{-\epsilon}$。每个切权的贡献为
+\[
+       \frac{1-e^{-\epsilon(1+w)}}{1-e^{-\epsilon w}}
+                    \ \longrightarrow\ \frac{1+w}{w}.
+\]
+每个荷上的不动点之和都是有限和。乘子特化为 $D_k$，与所有权无关。因此在荷为零处作同样的归纳可知，无标记算子为常数，等于这个乘子的相应系数。由上面的投影结论和连通曲面上不同点处限制的上同调类相同，便知不交中心对应的算子相乘。定理~\ref{operator:theorem} 得证。
+
+\subsection{重建中使用的前两项}
+
+当 $q=0$ 时，算子是在秩 $r$ 的丛 $V_0$ 的秩 $k_0$ 商 $W'$ 所成的 Grassmann 簇上的积分，其中原丛的陈类为 $\nu_i$，积分时带入相对切丛的总陈类以及标记
+\begin{equation}\label{operator:leading}
+                p_i(W')-\frac{k_0}{r}p_i(V_0).
+\end{equation}
+右边的 $p_i$ 表示陈根的幂和。事实上，在标架荷最小时，吹起后的层是平凡带标架丛沿 $C$ 到 $W'$ 的商映射之核。不动点对应于选取 $k_0$ 条标架直线，所有图形均无方格。由 KLT 定理 4.4--4.5，当曲面权置零时，切空间为 $\Hom(\ker(V_0\to W'),W')$。限制初等变换正合列，利用 $C^2=-1$ 及修正因子 $\exp(k_0 C/r)$，得到式 \eqref{operator:leading}。所以当 $\nu=0$ 时，积分在普通 Grassmann 簇上进行，标记为 $p_i(W')$。在零余类中，常数项算子为一，所有标记正次项系数均为零。
+
+再记录一个 $q$ 的正次数系数。此处用 $P_i$ 表示幂和变量，令
+\[
+ H_r=[t^r]\exp\!\left(\sum_{i=1}^{r-1}P_i t^i/i\right).
+\]
+这是删去 $P_r$ 后的完全对称多项式。对 $k=0$，相应于 $H_r^2$ 的算子在 $\nu=0$ 处的 $q$ 的系数为 $(-1)^{r+1}/r$。为证明这一点，注意同一插入的前一项算子即使在等变情形也为零，因为拉回层沿例外曲线的斜积都为零。在单瞬子积分中，插入的次数为 $2r$，故零次输出只用到总陈类的常数项。由式 \eqref{operator:determine} 所证的正则性，这个输出是常数。取总和为零、两两不同且一般的标架权 $a_i$，使曲面上的权趋于零。
+
+有两类不动点。边次数为零且只有一个方格时，切丛分母二阶消失。由于摩天楼层修正中包含例外除子的等变限制，每个标记至少一阶消失。$H_r$ 的每个单项式至少有两个因子，因此这些项都消失。在其余不动点处，有序指标对 $i,j$ 的边次数为 $1,-1$，且无方格。写 $f(z)=\prod_l(z-a_l)$。当曲面权为零时，切丛分母为
+\[
+           (-1)^r(a_i-a_j)^2 f'(a_i)f'(a_j).
+\]
+事实上，两个反向的边重数分别为三和一，其余每个指标分别与 $i,j$ 中的两个指标各贡献一个因子。次数为 $b$ 的标记等于 $a_j^b-a_i^b$，至多相差有序指标的互换。取互异的 $r$ 次单位根作为 $a_i$。被省去的 $r$ 次幂之差为零，故由完全对称函数的生成式知 $H_r=(a_j-a_i)a_j^{r-1}$。求和得到
+$(-1)^r r^{-2}\sum_{i\ne j}a_i/a_j=(-1)^{r+1}/r$。
+这包括 $r=2$ 时的 $-1/2$。

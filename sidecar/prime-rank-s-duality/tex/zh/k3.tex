@@ -1,0 +1,106 @@
+\section{K3 曲面上的点求值}\label{sec:k3}
+
+\subsection{合并维数余类}
+
+取带截面的椭圆 K3 曲面 $S$，截面为 $\sigma$，纤维为 $f$。对 $r$ 种余类 $p\bmod r$，各取一个行列式 $\sigma+(p+1)f$，其自交数为 $2p$。选择充沛极化使行列式次数与秩互素，所有荷对应的向量都是本原的。当第二陈数和 $p\bmod r$ 变动时，相应虚维数恰将全体偶数各取一次。对每个余类选取一个代表和合适的极化。例如取第~\ref{sec:test} 节中 $h=2$ 的纤维化，以 $\sigma+jf$ 为极化，其中 $j$ 充分大且 $r\nmid j+p-1$。极化与行列式的交数为 $j+p-1$。在维数 $2n\ge0$ 时，由 K3 曲面的本原向量模空间定理知模空间 $M$ 光滑且非空，这个定理也用于 Jiang--Kool，第 3 节~\cite{JK}。用 $U$ 表示万有层在一点的中心化限制，用 $I$ 表示 $S^{[n]}$ 上的万有理想层在一点的导出限制。
+
+\begin{lemma}\label{k3:markman}
+对点限制的陈类的任意多项式 $Z$ 都有
+\[
+ \int_M c(T_M)Z(U)=\int_{S^{[n]}} c(T)Z(I^{\oplus r}).
+\]
+\end{lemma}
+\begin{proof}
+当 $n>1$ 时，取两个复 Mukai 空间之间的等距映射，使 Mukai 向量和点向量组成的有序对映为 $((1,0,1-n),r\,\mathrm{pt})$。两边的 Gram 矩阵相同，行列式为 $-r^2$。用 Oberdieck，定理 2.4 和推论 2.8~\cite{Ob} 中的 Markman 算子。它保持乘法、积分和切丛陈类，并将典范万有向量变成此等距映射下对应的向量。与点配对，用二次分量的负值除以秩后取指数，乘以所得指数以消去二次分量。这恰好消去了典范向量中来自底空间的指数因子。在 Hilbert 概形一侧得到 $r\,\ch(I)$。当 $n=1$ 时，同一文献式 (2.7) 中的归一化等距映射将点向量映为秩。除以 K3 模曲面的 Todd 类的平方根得到 $r(1-\mathrm{pt})$，与所要的陈特征一致。当 $n=0$ 时，两个模空间都是点。应用 Newton 恒等式即得结论。
+\end{proof}
+
+因为所有点的上同调限制都相同，任意有限多个点上的乘积也在这一结论的范围内。本节余下部分令 $p=u^2$，并定义
+\begin{equation}\label{k3:functional}
+ \mathbb{E}(Z)=g(u)^{-2}\sum_{n\ge0}p^n\int_{S^{[n]}} c(T)Z(I).
+\end{equation}
+由 Hilbert 概形的 Euler 乘积公式 \cite{Gott} 得到 $\mathbb{E}(1)=1$。
+
+\subsection{标量方程}
+
+\begin{lemma}\label{k3:scalar}
+泛函 \eqref{k3:functional} 保持乘法。记 $C(t)=c_t(I)$，令 $Y(x)=x\mathbb{E}(C(1/x))$。则 $Y=x+O(p/x)$ 由下式确定
+\begin{equation}\label{k3:equation}
+ \left[Y(x)+p\frac{Y(x-1)Y(x+1)}{Y(x)}\right]_{x^{<0}}=0 .
+\end{equation}
+各平移函数在 $x=0$ 处按 $p$ 的系数逐项作 Taylor 展开。
+\end{lemma}
+\begin{proof}
+对秩一应用式 \eqref{hecke:push}。点修改的自交项再限制到该点时，普通 K 类为零。因此其他点插入不变。式 \eqref{hecke:substitution} 中切类修正项的总陈类为 $c(I^\vee L')c(I(L')^\vee)$，此处 $I$ 取在低一荷上。记 $Y_C(x)=x C(1/x)$。将因子 $c_{2+j}(I)$ 换为 $(-\ell)^j$，再对商推前，得到
+\begin{equation}\label{k3:rec}
+ \mathbb{E}(c_{2+j}(I)Z)
+ =-p\,\mathbb{E}\left(Z\,[x^{-1-j}]
+             \frac{Y_C(x-1)Y_C(x+1)}{Y_C(x)}\right).
+\end{equation}
+事实上，当 $x=-\ell$ 时，切丛因子为
+$-Y_C(x-1)Y_C(x+1)$，对商推前则是乘以 $1/C(1/x)$ 后取常数项。这只需先按陈根展开，再作 Taylor 展开。负号来自秩一对偶。
+
+由于 $c_1(I)=0$，上述递推可按 $p$ 的次数归纳确定每个多项式的值。也可以在 $p$ 的每个次数上求解式 \eqref{k3:equation}，确定 $Y$ 的全部负次幂系数，并令关于 $x$ 的常数项等于零。对倒数级数归纳可知，$p^n$ 的系数不含低于 $x^{1-2n}$ 的幂。把所得数值代入各陈类，就给出了式 \eqref{k3:rec} 的一个连续且保持乘法的解。由唯一性得引理。
+\end{proof}
+
+对 $2\le i\le r$ 令 $f_i(p)=\mathbb{E}(c_i(I^{\oplus r}))$。因此 K3 曲面上前 $r$ 个陈类的合并点泛函为
+\[
+               g^2\, Z(f_2(u^2),\ldots,f_r(u^2)).
+\]
+特别地，由 $S^{[1]}=S$ 和理想层点类的积分为一，可得 $f_2(p)=r p+O(p^2)$。若只取一个行列式，则必须在乘法之后施加相应维数投影。
+
+\subsection{一致化}
+
+\begin{lemma}\label{k3:inverse}
+当 $|p|<|w|<1$ 时，令
+\[
+ x(w)=-w\partial_w\log\theta_p(w)
+     =\sum_{l\ge1}\frac{w^l-p^l/w^l}{1-p^l}.
+\]
+在以 $x=0$ 为中心的一条固定小圆周附近，外叶上的逆函数在 $p=0$ 处展开为
+\begin{equation}\label{k3:ratio}
+           w(x)=Y(x)/Y(x+1),\qquad
+           w(x)\big|_{p=0}=x/(1+x).
+\end{equation}
+\end{lemma}
+\begin{proof}
+先从上述 theta 函数给出的映射本身求逆。对初始有理映射递归求逆可知，$\log(w(x)(1+x)/x)$ 的每个系数都是有理函数，有限极点只能出现在 $0,-1$。这里先将 $x(w)$ 写成 $w/(1-w)$ 加上一个级数，其中 $p$ 的正次幂系数都是关于 $w$ 的 Laurent 多项式。该对数在无穷远处为 $O(x^{-2})$，因为 $w=1$ 处的主部固定。对于变换 $x\mapsto-1-x$，它是奇的，原因是 $x(1/w)=-1-x(w)$。
+
+下面证明它在 $0$ 处的极部是 $x$ 的偶函数。取充分小的实数 $u>0$，令 $p=u^2$，则在 $w=u e^{\ii\alpha}$ 上有
+\[
+       x(w)=2\ii\sum_{l\ge1}u^l\sin(l\alpha)/(1-u^{2l}).
+\]
+它在虚轴上的一条线段上往返各一次。由首项的正弦函数和可逐项求导的解析展开知，恰好有两个单临界点。其临界值为 $\pm2c$，其中 $c=\ii u(1+O(u^2))$，这是因为 $x(p/w)=-x(w)$。上述映射将 $u<|w|<u^{-1}$ 双全纯映到沿这条线段及其平移 $-1$ 的像割开的球面。事实上，在 $1$ 处只有一个单极点，两条边界曲线绕割口以外任一点的绕数均为零。辐角原理给出唯一的原像。由保角性，反向行进的边界弧映到割口的两侧，在每条割口的两个端点处均为简单折叠。若某个割口点有内点原像，则与邻近各点的原像唯一性矛盾。
+
+第一条割口附近的另一个逆分支为 $p/w(-x)$。两分支之和在整个小圆盘内正则，乘积也正则且处处非零。事实上，在圆环 $p/\epsilon<|w|<\epsilon$ 上固定充分小的 $\epsilon$，由边界映射的度数知，充分小的圆盘上方按重数计共有两个原像。对称函数全纯延拓过分支点。因此 $\log(w(x)/w(-x))$ 的 Laurent 展开在 $p$ 的每个正次数上均不含负次幂。具体地，可以在 $p=0$ 时于固定圆周上选取两分支乘积除以 $p$ 的对数，并在 $p$ 充分小时将它延拓到圆周内部。这就证明了所需的奇偶性。
+
+令 $L(x)$ 为 $0$ 处的极部。由部分分式分解、反射对称性和在无穷远处的消失，得到
+\[
+   w(x)=\frac{x}{1+x}\exp\big(L(x)-L(x+1)\big).
+\]
+令 $\widetilde{Y}(x)=x\exp L(x)$，这是一个奇级数。两个逆分支之和为
+\[
+ \frac{\widetilde{Y}(x)+p\,\widetilde{Y}(x-1)\widetilde{Y}(x+1)/\widetilde{Y}(x)}
+      {\widetilde{Y}(x+1)}.
+\]
+分母在 $x=0$ 处是单位。正则性给出式 \eqref{k3:equation}，唯一性给出式 \eqref{k3:ratio}。这里对逆函数只使用初等的 theta 展开，无须预先假定某个模空间级数收敛。
+\end{proof}
+
+\subsection{例外积分的留数}
+
+这里使用例外系数 $+k$ 和 $j=rm-k$，逐系数取 $m$ 充分大。按式 \eqref{operator:sequence} 中的记号，吹起后的切类为原切类减去 $V^\vee U+\End V$，且 $\mu_2(C)=-\int C\,\ch_2(\widehat{U})=\sum h_i$，其中 $h_i$ 是 $V^\vee$ 的根。在 K3 情形还可以在光滑模空间上核对。由于 $K_Y=C$，无迹映射 $\widehat{E}\to\widehat{E}(C)$ 限制到中心以外，就给出一个无迹自同态，它能延拓过这个点，成为原曲面上稳定双对偶的无迹自同态。由单性知它消失。因此吹起后的模空间光滑，维数等于预期维数。于是第~\ref{sec:operator} 节中的零点轨迹在光滑的相对 Grassmann 簇中正则。
+
+\begin{lemma}
+带有插入 $\exp(t\mu_2(C))$ 的合并标记级数除以 $g^2$，等于下式随 $m$ 增大而逐系数稳定的值
+\begin{equation}\label{k3:grass}
+ \frac{u^{-j(j+r)}}{j!}
+ \underset{x_1,\ldots,x_j=0}{\operatorname{Res}}
+ \left(\prod_{a=1}^j e^{t x_a}w(x_a)^r\,dx_a\right)
+ \prod_{a\ne b}\frac{x_a-x_b}{1+x_a-x_b}.
+\end{equation}
+利用例外曲线斜积给出的代换，还可加入式 \eqref{operator:mark} 中的其他标记。
+\end{lemma}
+\begin{proof}
+在式 \eqref{operator:res} 中，$x=x_a$ 处的射影分子是 $x^r c_{1/x}(U)$。相对切类贡献分母 $(1+x)^r c_{1/(1+x)}(U)$ 和有序的自同态因子。对它们的商应用引理~\ref{k3:markman} 和~\ref{k3:scalar}，再用式 \eqref{k3:ratio}，所得为 $w(x)^r$，即得上式。
+
+对每个固定的 $j$，先对原曲面的维数求和，再平移 $-j(j+r)$。由式 \eqref{operator:push} 的滤过界，吹起后维数为负的项都为零。给定吹起后的任意有限个系数，在原曲面上相应选取行列式余类，并取充分大的 $m$ 使所有几何识别均成立。维数差保证原曲面上的余类正确。除以单位 $g^2$ 时，每个次数只用到有限个这样的系数。取任意固定阶的导数时，允许作缩放 $t\mapsto t/u$。对其他标记的固定阶数，同一论证也适用。
+\end{proof}

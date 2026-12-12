@@ -1,0 +1,154 @@
+% Common type and notation. Only one of the two arguments of \Bi is expanded.
+\ifZH
+    \newcommand{\Bi}[2]{#2}
+\else
+    \newcommand{\Bi}[2]{#1}
+\fi
+\usepackage[a4paper,top=25mm,bottom=25mm,left=26mm,right=26mm,headheight=16pt,headsep=7mm,footskip=12mm]{geometry}
+\usepackage[no-math]{fontspec}
+\defaultfontfeatures{Ligatures=TeX}
+\setmainfont{STIXTwoText-Regular.otf}[
+    ItalicFont=STIXTwoText-Italic.otf,
+    BoldFont=STIXTwoText-Bold.otf,
+    BoldItalicFont=STIXTwoText-BoldItalic.otf]
+\setsansfont{LibertinusSans-Regular.otf}[
+    ItalicFont=LibertinusSans-Italic.otf,
+    BoldFont=LibertinusSans-Bold.otf]
+\ifZH
+    \usepackage{xeCJK}
+    \setCJKmainfont{FandolSong-Regular.otf}[
+        BoldFont=FandolSong-Bold.otf,
+        ItalicFont=FandolKai-Regular.otf,
+        BoldItalicFont=FandolHei-Bold.otf,Script=Default]
+    \setCJKsansfont{FandolHei-Regular.otf}[BoldFont=FandolHei-Bold.otf,Script=Default]
+    \xeCJKsetup{PunctStyle=kaiming,CheckSingle=true}
+    \renewcommand{\refname}{参考文献}
+    \renewcommand{\contentsname}{目录}
+    \setlength{\parindent}{2em}
+    \linespread{1.16}
+\else
+    \setlength{\parindent}{1.35em}
+    \linespread{1.052}
+\fi
+\usepackage{amsmath,mathtools}
+\usepackage[notext,lcgreekalpha]{stix2}
+\usepackage{etoolbox,booktabs,tabularx,xcolor}
+\usepackage{microtype,fancyhdr,titlesec,enumitem,needspace}
+\definecolor{Ink}{HTML}{1D2D42}
+\definecolor{Link}{HTML}{185B6E}
+\definecolor{Gray}{HTML}{555E69}
+\definecolor{Light}{HTML}{B8C5CC}
+
+\IfFileExists{yurie-thm.sty}{\usepackage{yurie-thm}}{%
+    \usepackage{amsthm}
+    \newtheoremstyle{VWclaim}{\parskip}{\parskip}{\itshape}{}{\bfseries}{.}{ }{}
+    \newtheoremstyle{VWnote}{\parskip}{\parskip}{\normalfont}{}{\bfseries}{.}{ }{}
+    \theoremstyle{VWclaim}
+    \newtheorem{definition}{Definition}[section]
+    \newtheorem{theorem}[definition]{Theorem}
+    \newtheorem{lemma}[definition]{Lemma}
+    \newtheorem{statement}[definition]{Statement}
+    \theoremstyle{VWnote}
+    \newtheorem*{fact}{Fact}
+    \newtheorem*{remark}{Remark}
+}
+\ifZH
+    \patchcmd{\definition}{{Definition}}{{定义}}{}{\PackageError{paper}{Definition heading}{}}
+    \patchcmd{\theorem}{{Theorem}}{{定理}}{}{\PackageError{paper}{Theorem heading}{}}
+    \patchcmd{\lemma}{{Lemma}}{{引理}}{}{\PackageError{paper}{Lemma heading}{}}
+    \patchcmd{\statement}{{Statement}}{{命题}}{}{\PackageError{paper}{Statement heading}{}}
+    \patchcmd{\fact}{{Fact}}{{事实}}{}{\PackageError{paper}{Fact heading}{}}
+    \patchcmd{\remark}{{Remark}}{{注}}{}{\PackageError{paper}{Remark heading}{}}
+    \renewcommand{\proofname}{证明}
+\fi
+\usepackage[unicode,linktoc=all,bookmarksnumbered=true,colorlinks=true,linkcolor=Link,citecolor=Link,urlcolor=Link]{hyperref}
+\usepackage{bookmark}
+\urlstyle{same}
+\hypersetup{
+    pdfauthor={},pdfcreator={XeLaTeX},pdfkeywords={},
+    pdflang={\Bi{en}{zh-CN}},pdfdisplaydoctitle=true,
+    pdftitle={\PaperTitle},pdfsubject={\Subject}
+}
+\numberwithin{equation}{section}
+\newcommand{\VW}{\mathsf{VW}}
+\newcommand{\SW}{\mathrm{SW}}
+\newcommand{\vt}{\mathrm{vir}}
+\newcommand{\cO}{\mathcal{O}}
+\newcommand{\cE}{\mathcal{E}}
+\newcommand{\cF}{\mathcal{F}}
+\newcommand{\cT}{\mathcal{T}}
+\newcommand{\cU}{\mathcal{U}}
+\newcommand{\cM}{\mathcal{M}}
+\newcommand{\cA}{\mathcal{A}}
+\newcommand{\cP}{\mathcal{P}}
+\newcommand{\bbH}{\mathbb{H}}
+\newcommand{\bZ}{\mathbb{Z}}
+\newcommand{\bQ}{\mathbb{Q}}
+\newcommand{\bC}{\mathbb{C}}
+\newcommand{\bP}{\mathbb{P}}
+\newcommand{\ii}{\mathrm{i}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\vd}{\operatorname{vd}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\RH}{R\mathcal{H}om}
+\newcommand{\RHp}{R\mathcal{H}om_{\pi}}
+\newcommand{\ct}{\operatorname{CT}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\preprint}[1]{\href{https://arxiv.org/abs/#1}{\mbox{arXiv:#1}}}
+\newcommand{\paperref}[2]{\href{https://arxiv.org/abs/#1}{#2}}
+\newcommand{\sect}[1]{\par\Needspace{12\baselineskip}\ifZH\input{zh/#1}\else\input{en/#1}\fi}
+\setcounter{tocdepth}{1}
+\makeatletter
+\renewcommand*{\l@section}{\@dottedtocline{1}{0pt}{2.1em}}
+\makeatother
+\setcounter{secnumdepth}{2}
+\allowdisplaybreaks[2]
+\setlist{topsep=.5em,parsep=0pt,itemsep=.35em}
+
+\setlength{\parskip}{3pt plus .5pt minus .5pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\jot}{4pt}
+\AtBeginDocument{%
+    \setlength{\abovedisplayskip}{7pt plus 2pt minus 2pt}
+    \setlength{\belowdisplayskip}{7pt plus 2pt minus 2pt}
+    \setlength{\abovedisplayshortskip}{3pt plus 1pt}
+    \setlength{\belowdisplayshortskip}{5pt plus 2pt}
+}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\raggedbottom
+\titleformat{\section}{\normalfont\Large\bfseries\color{Ink}}{\textcolor{Link}{\thesection}}{0.7em}{}
+\titlespacing*{\section}{0pt}{14pt plus 2pt minus 2pt}{6pt}
+\titleformat{\subsection}{\normalfont\large\bfseries\color{Ink}}{\textcolor{Link}{\thesubsection}}{0.7em}{}
+\titlespacing*{\subsection}{0pt}{10pt plus 1pt minus 1pt}{4pt}
+\titleformat{\paragraph}[runin]{\normalfont\bfseries\color{Ink}}{}{0pt}{}
+\titlespacing*{\paragraph}{0pt}{5pt plus 1pt}{0.7em}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{Gray}\ShortTitle}
+\fancyhead[R]{\footnotesize\sffamily\color{Link}\Bi{PRIME RANK}{素数秩}}
+\fancyfoot[L]{\footnotesize\sffamily\color{Gray}\Bi{Review manuscript}{审阅稿}\enspace\textperiodcentered\enspace \Bi{Atlas Problem 23}{Atlas 第 23 题}}
+\fancyfoot[R]{\sffamily\bfseries\color{Ink}\thepage}
+\renewcommand{\headrulewidth}{0.42pt}
+\renewcommand{\headrule}{{\color{Light}\hrule height \headrulewidth width \headwidth}}
+\newcommand{\opening}[1]{%
+    \thispagestyle{plain}
+    \begingroup
+        \centering
+        {\color{Ink}\fontsize{18.8}{23.6}\selectfont\bfseries #1\par}
+        \vspace{4pt}
+        {\color{Link}\rule{34mm}{0.75pt}\par}
+        \vspace{5pt}
+    \endgroup
+}
+\newenvironment{synopsis}{%
+    \begin{list}{}{\setlength{\leftmargin}{1.2em}\setlength{\rightmargin}{1.2em}\setlength{\topsep}{3pt}}
+    \item\small\textbf{\color{Link}\Bi{Abstract}{摘要}}\enspace\ignorespaces
+}{\end{list}}

@@ -1,0 +1,229 @@
+\section{非零 Brauer 类的水平项表达式}\label{sec:brauer}
+
+\subsection{两个行列式}
+
+固定极小曲面上的一个非代数通量。全程采用第~\ref{sec:surface} 节的权约定。先取一个固定的扭曲局部自由源 $F$，令其秩 $r$ 与变化的无挠目标 $E$ 相同。在光滑实现中假设
+\[
+ c_1(F)=\xi,\qquad c_2(F)=0,\qquad
+ c_1(E)=c=\xi+D,\qquad c_2(E)=N .
+\]
+这里 $D$ 是正次数的代数类，满足 $H^0(rK-D)=0$。下文也允许作点吹起。令
+\begin{align}
+ \kappa&=N-(r-1)c^2/(2r),\qquad
+ \kappa_F=-(r-1)\xi^2/(2r),\nonumber\\
+ M&=\chi(F,E)=r^2h+\frac{D^2-rKD}{2}-r(\kappa+\kappa_F).
+ \label{brauer:M}
+\end{align}
+这是将 Riemann--Roch 公式用于无扭曲的 Hom 复形所得的结果。假设 $M>0$。
+
+\begin{lemma}\label{brauer:source}
+对任一非代数通量，若提升 $\xi$ 的自交数充分负，便存在上述类型的源。它在有理拓扑 K 理论中的类等于 $\cO^{r-1}\oplus L_\xi$ 的类，其中 $L_\xi$ 是第一陈类为 $\xi$ 的拓扑线丛。在任意多个互异点吹起后，对任意整数 $l_i$，都可将源改成第一陈类为 $\xi-\sum l_i e_i$、第二陈类为零的局部自由层。
+\end{lemma}
+\begin{proof}
+在一个固定的光滑实现中，从扭曲模问题中行列式为一的参照丛 $R$ 出发。取光滑曲线 $C_0\in|rH_0|$，其中 $H_0$ 充分充沛。固定 gerbe 在 $C_0$ 上的一个分裂，取 $R(H_0)|_{C_0}$ 的大次数线商。这样的线商可以按次数逐一递增地选取。事实上，曲线的 Brauer 群为零，充分正的 Hom 丛由整体截面生成，且秩至少为二，故一般截面处处非零。由到光滑除子上线丛的满射的局部形式可知，曲面上作初等变换所得的核局部自由。它的行列式与 $R$ 的行列式相同。由 Riemann--Roch 公式，在固定的实现中，线商的次数每增加一，第二陈数也增加一。由此可以实现这一约定下所有充分大的荷。
+
+将光滑提升从 $\xi_*$ 改为 $\xi_*+r\gamma$ 时，第二陈数的改变量为 $(r-1)\gamma\xi_*+\binom{r}{2}\gamma^2$。因此，为使新的实现中第二陈数为零，原实现中所需的荷是一个整数，且当新提升的自交数趋于负无穷时，该整数趋于正无穷。取一个自交数为负的整向量，将其 $r$ 倍的任意整数倍加到原提升上，就能使自交数任意负。所需的负平方整向量确实存在，因为 $b_2^-=10h-1-K^2\ge h-1>0$，其中一般型情形用 Bogomolov--Miyaoka--Yau 不等式，其余情形用 $K^2=0$。用有理向量逼近一个负平方实向量，再清去分母即可。在新的实现中，所得源的拓扑陈特征与所述线丛直和的陈特征相同。
+
+在各吹起中心周围取互不相交的球，在每个球上将 gerbe 和原向量丛平凡化。在球的逆像上将其中一个线丛直和项换成 $\cO(-l_i e_i)$，沿例外曲线的补集作典范粘合。对相应的 Azumaya 模应用 GAGA，即可将所得向量丛代数化。$c_1^2$ 和 $\ch_2$ 的改变量分别为 $-l_i^2$ 和 $-l_i^2/2$，故 $c_2$ 仍为零。随着吹起中心的数目增加，这一构造无须对判别式充分大所需的阈值作任何估计。
+\end{proof}
+
+\subsection{从等秩映射到一维层}
+
+由扭曲秩的极小性，非零映射 $F\to E$ 在泛点为同构，因而是单射。由闭点处的深度引理，其余核 $G$ 为一维纯层。同理，若有非零映射 $E\to FK$，其行列式非零，且可由自反性跨过所缺的点延拓。这与 $H^0(rK-D)=0$ 矛盾，故由对偶性知 $R\operatorname{Hom}(F,E)$ 的振幅为 $[0,1]$。这里无须假设一次上同调消失。
+
+令 $\mathcal{Q}$ 参数化模去目标同构后的非零映射。这就是 $E$ 的模空间上的映射射影化问题。在定向 gerbe 上选取一条映射直线。将其万有子线丛的对偶用于扭转，即得实际的万有目标 $E_{\mathrm{pair}}=\cE\otimes\cO(1)$，它可下降到 $\mathcal{Q}$。映射具有满秩，因而消去全部自同构。如引理~\ref{surface:horizontal} 中一样，定向版本是由行列式归一化给出的 $\mu_r$-gerbe。对 $x_0\in X$，令
+\[
+ \psi=\frac{1}{r} c_1(E_{\mathrm{pair}}|_{x_0}),\qquad
+ F_\Omega=\int_X\Omega\,\ch_2(E_{\mathrm{pair}}),
+ \qquad \Omega\in H^{2,0}(X),\quad \Omega\xi=1 .
+\]
+这样的形式存在，因为整数类 $\xi$ 不是 $(1,1)$ 型。还有 $\Omega c=1$。第一个类是定向射影化上的超平面类，第二个类则是该超平面类加上一个从底空间拉回的类。后一结论用到中心化前\emph{光滑实现中的}陈特征。取由中心化的类和层的切类组成的 $v$ 次多项式 $\mathcal{P}$，则对任意 $0\le t\le M-1$，有
+\begin{equation}\label{brauer:projective}
+ \int_{[M_N]^{\vt}}\mathcal{P}
+       =\int_{[\mathcal{Q}]^{\vt}}
+                    \mathcal{P}\,F_\Omega^t\psi^{M-1-t}.
+\end{equation}
+事实上，对相对 Hom 复形的两项表示 $[V^0\to V^1]$，先乘以 $e(V^1(1))$，再沿参数化 $V^0$ 的子直线的射影丛推前。次数为 $M-1$ 的首一项推前为一，所有较低次幂推前为零。两边的 gerbe 次数相消。
+
+对一维纯层，令 $G^{\mathrm{D}}=\mathcal{E}xt^1(G,\cO_X)=\RH(G,\cO_X)[1]$。由于这类层在闭点处的投射维数为一，该对偶是对合。取余核的构造将 $\mathcal{Q}$ 与下列对的模空间等同
+\begin{equation}\label{brauer:dual}
+              A=F^\vee\longrightarrow T=G^{\mathrm{D}}
+\end{equation}
+这里要求目标为纯层，且余核长度有限。事实上，式 \eqref{brauer:dual} 中的余核为 $\mathcal{E}xt^1(E_{\mathrm{pair}},\cO_X)$。反过来，此映射给出一个扩张 $0\to F\to E\to T^{\mathrm{D}}\to0$。在每个余维一的点处，由对偶映射的满射性和离散赋值环上的对偶性，中间项自由。由于两端都没有支撑在点上的非零子层，中间项也没有。因此 $E$ 无挠，并由指标假设知它稳定。
+
+这是导出族中互逆的三角构造。使用完美对偶并取纤维或余纤维，在经典几何纤维上要求相应对象是层并满足纯性条件。对纯层的平坦族，由逐纤维判据，长度一的解消对偶后仍是平坦族的解消。行列式满足恒等式
+$\det T=\det E_{\mathrm{pair}}\otimes(\det F)^{-1}$。
+这由可加性得到，因为在 $G$ 的对偶中移位与取逆相消。因而将 Picard 目标刚化后，两边的行列式条件一致。在相应的权范畴中，可通过下降计算这些秩零层的行列式，也可借助生成层取共同倍数，再从迹中除去相应的标量因子。利用万有子线丛的逆将定向映射直线与实际截面局部等同的做法，对导出族也适用，因为在特征零下，行列式的根构成平展 gerbe。
+
+特别地，共同的虚切类为
+\begin{equation}\label{brauer:triangle}
+\begin{aligned}
+ &-\RHp(E_{\mathrm{pair}},E_{\mathrm{pair}})
+           +\RHp(F,E_{\mathrm{pair}})+H^2(\cO_X)\\
+ &\hspace{18mm}=-\RHp(T,T)+\RHp(A,T)+H^2(\cO_X).
+\end{aligned}
+\end{equation}
+这里的一份 $H^2$ 用来去掉障碍中的迹。在层的一侧，无迹切类含有一份 $H^0(\cO_X)$，它与计算射影切类时扣去的项相消。在右侧，迹映射满射。若某个非零典范截面零化 $T$，则在每个分量上，其消失阶乘以 $r$ 就是该分量在 $D$ 中重数的一个上界，因为 $T$ 在那里至多需要 $r$ 个生成元。这将给出 $rK-D$ 的非零截面。也可以先构造经典同构，再由这些射影概形上的完美切复形在 K 群中的类相等，利用 Siebert 公式推出虚类相等。
+
+设 $\sigma:\mathcal{Q}\to|D|$ 为总支撑映射。则
+\begin{equation}\label{brauer:hyperplane}
+                 \sigma^*c_1(\cO_{|D|}(1))=r\psi .
+\end{equation}
+事实上，映射的行列式在参数空间上的线丛为 $\det(E_{\mathrm{pair}}|_{x_0})\det(F|_{x_0})^{-1}$。在族中，局部地用 $[P^{-1}\to P^0]$ 解消 $E_{\mathrm{pair}}$，并将从 $F$ 出发的映射局部提升到 $P^0$。$G$ 的方阵解消 $[P^{-1}\oplus F\to P^0]$ 与给出 $T$ 的转置解消具有相同的行列式方程，在非约化基底上也如此。下文将在 $\psi^{M-1-t}$ 中保留足够多次的超平面类，以实现定理~\ref{wall:split} 所需的紧支撑。
+
+\subsection{单源因子}
+
+在充分大的截值处，对式 \eqref{brauer:dual} 应用定理~\ref{wall:split}，其中取引理~\ref{brauer:source} 所给分解的对偶。将该定理中所有源权的符号反转，使原来 $F$ 一侧的权为 $\lambda_i$。当 $i<r$ 时记 $\alpha_i=0$，并记 $\alpha_r=\xi$。由同一对偶，每个普通单源对等价于秩一无挠层的一个截面，空目标则对应于平凡同构。按统一的光滑实现约定，数据为
+\begin{equation}\label{brauer:slots}
+  F_i=L_{\alpha_i},\quad
+  E_i=L_{\alpha_i}\,I_{Z_i}(a_i)e^{x_i},\quad
+  \sum_i a_i=D,\quad n_i=\operatorname{length}Z_i .
+\end{equation}
+各 $a_i$ 是有效代数类，$x_i$ 是相应截面参数空间的超平面类。据此令 $E^{\mathrm{eq}}=\sum_i E_i e^{\lambda_i}$ 和 $F^{\mathrm{eq}}=\sum_i F_i e^{\lambda_i}$。记 $G_i=E_i-F_i$，则对偶一侧相应槽实现后的 K 理论类为 $-G_i^\vee$。将其代入式 \eqref{wall:cross} 并交换两个指标，得到无旗时的移动类
+\begin{equation}\label{brauer:moving}
+       \sum_{i\ne j}\big(-\RHp(E_i,E_j)+\RHp(F_i,E_j)\big)
+                                      e^{\lambda_j-\lambda_i}.
+\end{equation}
+展开式 \eqref{brauer:triangle} 的两边也可得到此式。不同槽之间的交叉项是拓扑指标。
+
+根据式 \eqref{brauer:hyperplane} 对 $\psi$ 作平凡提升。它的限制为 $\sum_i x_i/r$。取 $\int\Omega\,\ch_2(E^{\mathrm{eq}})-\lambda_r$ 为 $F_\Omega$ 的提升。在这些乘积上，所得的类为
+\begin{equation}\label{brauer:selection}
+ x_r-\sum_i\Omega_{[n_i]},\qquad
+ \Omega_{[n]}=\int_X \Omega\,\ch_2(\cO_{\mathcal{Z}_n}),
+\end{equation}
+其中 $\mathcal{Z}_n$ 为万有点族。事实上，$\Omega a_i=0$ 且 $\Omega\alpha_i=\one_{\{i=r\}}$。对其余万有插入，使用 $E^{\mathrm{eq}}$ 的完整一次陈特征作中心化。当齐次插入的次数等于虚维数时，定理~\ref{wall:split} 中的权重多项式为常数，故可如此计算式 \eqref{brauer:projective}。统一缩放权重即可舍去较高及较低次数的齐次项，细节见下文。
+
+存在某个 $j$ 满足 $H^0(K-a_j)=0$。否则，将相应的截面相乘便与 $H^0(rK-D)=0$ 矛盾。对这个因子使用上文关于消失阶的论证，只需一个生成元，便知迹映射处处满射。因此，这个射影乘积上有全局的联合约化。它的虚类是第 $j$ 槽的约化虚类与其他各槽的普通虚类的外积。事实上，只在该槽上约化与按总迹约化给出的虚切类相同，可以应用 Siebert 定理。两者限制到包含支撑切片逆像的开集上，都给出所需的类。由此可在各槽的紧乘积上恢复通常的超平面类乘积。比较中所有混合插入均予保留。
+
+\subsection{秩一关联空间与约化槽的选取}
+
+在族中，局部解消的最高阶子式给出从秩一无挠层到其行列式的映射。逐纤维单射性保证余核平坦且长度为 $n$。再除以行列式，便得到理想层的族。因此，给定代数除子 $a$ 的截面问题就是 $X^{[n]}\times |a|$ 中由 $Z\subset C$ 确定的关联空间，它由 $\cO(a)^{[n]}(1)$ 的万有截面切出。去迹之前，它在 K 群中的切类为
+\begin{equation}\label{brauer:incidence}
+ T_{X^{[n]}}-R\Gamma(\cO_X)
+       + R\Gamma(\cO_X(a))e^x-\cO(a)^{[n]}(1),
+\end{equation}
+这是由通常的秩一 Hilbert 概形切类及式 \eqref{brauer:triangle} 得到的。中间两项给出有效除子的切复形 $R\pi_*\cO_C(C)$。在 $|a|$ 上，障碍丛 $\mathcal{B}=R^1\pi_*\cO_C(C)$ 满足正合列
+\[
+ 0\to H^1(\cO_X(a))\otimes\cO(1)
+   \to\mathcal{B}\to H^2(\cO_X)\otimes\cO
+   \to H^2(\cO_X(a))\otimes\cO(1)\to0 .
+\]
+由对偶性及乘以非零截面的单射性，最后一个映射满射。因此，普通虚类向乘积的推前为
+\begin{equation}\label{brauer:unreduced}
+                e(\mathcal{B})e(\cO(a)^{[n]}(1)).
+\end{equation}
+例如，可将障碍丛加入截面零点集的障碍理论，再利用 Siebert 公式与式 \eqref{brauer:incidence} 比较。若 $H^0(K-a)=0$，则由于障碍丛有非零的平凡商丛，普通推前为零。此时由相同的切类比较，约化推前为 $x^{h^1(a)} e(\cO(a)^{[n]}(1))$。沿射影因子对其积分，等价于用下式
+\begin{equation}\label{brauer:rankone}
+ [x^{-1}]\ \frac{1}{e(R\Gamma(I_Z(a))e^x)}
+       =[x^{-1}]\ \frac{e(\cO(a)^{[n]}(1))}{x^{\chi(a)}}
+\end{equation}
+作用于其余插入。这里 $\chi(a)=\chi(\cO_X(a))$。将权差视为可逆元，在 $x=0$ 处展开混合分母。若剩余类 $a$ 非有效且 $H^0(K-a)=0$，则 $\chi(a)\le0$，由次数可知此式给出零。因此可统一使用此式。
+
+现设 $a$ 与 $K-a$ 均有效。给定除子只有有限多个有效子除子，故加法映射 $|a|\times|K-a|\to|K|$ 的纤维有限。因此 $h^0(a)+h^0(K-a)\le p_g+1$，再由 Riemann--Roch 公式推出 $a(a-K)/2\le0$。若后一不等式严格成立，则 $e(\mathcal{B})$ 的次数大于 $\dim |a|$。若取等号，则 $h^1(a)=0$，且该 Euler 类的积分为通常的有效除子不变量
+\[
+             (-1)^{h^0(a)-1}\binom{p_g-1}{h^0(a)-1}=\SW(a)
+\]
+这来自上述正合列及第~\ref{sec:surface} 节的除子约定。该 Euler 类已占满射影因子的次数。因此每个普通槽中只有基本类有贡献。令 $x_i=0$，保留 $\SW(a_i)e(\cO(a_i)^{[n_i]})$。特别地，必须恰有一个槽作约化。
+
+式 \eqref{brauer:selection} 中的类 $\Omega_{[n]}$ 是对称积上的二形式之和沿 Hilbert--Chow 映射的拉回。在各点互异的开集上，万有零循环给出此等式。这两个二次上同调类之差支撑在例外除子上，故为 $(1,1)$ 型。另一方面，由代数对应以及对称积的有限覆盖上的不变和可知，两个类都是 $(2,0)$ 型。这便证明了 Hilbert 概形上的等式。在 $X$ 上有 $\Omega^2=0$。从有序点空间到对称积的有限覆盖在有理上同调上诱导的拉回为单射，故
+\begin{equation}\label{brauer:nilpotence}
+                \left(\sum_i\Omega_{[n_i]}\right)^{1+\sum_i n_i}=0 .
+\end{equation}
+当 $t>\sum n_i$ 时，若第 $r$ 槽为普通槽，则由式 \eqref{brauer:selection}，这种分配的贡献为零。因此只有最后一槽作约化。前 $r-1$ 个槽取普通基本类，最后一槽实现后的线丛类为 $c-\sum_{i<r}a_i$。这就是全纯二形式的作用。
+
+\subsection{支撑与数值的一致估计}
+
+下面验证，在确定哪个槽作约化之前，就能满足此计算中的全部假设。在极小曲面上按引理~\ref{brauer:source} 固定源的提升 $\xi$，取 $c=\xi+rLH$，令 $L\to\infty$。这只改变目标通量的提升。在这个极小底面上记 $p=(c^2-cK)/2$。它随 $L$ 二次增长。取高度同为 $h$ 的带截面椭圆测试曲面，记截面为 $\sigma$，纤维为 $f$。取自交数充分负的非代数提升 $\xi_0\perp\sigma,f$，令
+\begin{equation}\label{brauer:test}
+       c_0=\xi_0+\sigma+(p+h-1-\xi_0^2/2)f .
+\end{equation}
+第~\ref{sec:reconstruction} 节将说明这一选择可行。此时 $c_0K=h-2$、$(c_0^2-c_0K)/2=p$ 且 $c_0\xi_0=\xi_0^2$。测试曲面使用的 $p$ 与原曲面完全相同。
+
+在两个曲面上都允许再吹起 $O(1+L)$ 个互异点，目标的例外系数为 $-k_j$，源的例外系数为 $-l_j$，这些系数的界均与 $L$ 无关。二形式取 $\Omega$ 的拉回。在原曲面一侧，差 $D=c-\xi$ 与数值有效的 $H$ 的拉回的交数为正，且当 $L$ 充分大时有 $H^0(rK-D)=0$。在测试曲面上则使用 $Df=1$、$Kf=0$。沿充分接近上述数值有效射线的方向选择辅助充沛极化，之后再选取用于构造旗的曲线。由于扭曲秩极小，实际目标对每种极化都稳定。
+
+在所得曲面上，对满足 $|v|=O(1+L)$ 的所有相容虚维数，一致地有
+\begin{equation}\label{brauer:size}
+ \frac{c^2}{2}=p+O(1+L),\quad \frac{D^2}{2}=p+O(1+L),\quad
+ M=p+O(1+L).
+\end{equation}
+事实上，与典范类的配对、$c\xi$、$\xi^2$ 以及 $K^2$ 的改变量至多线性增长。因此式 \eqref{brauer:M} 中的 $\kappa,\kappa_F$ 也如此。对于通过式 \eqref{brauer:unreduced} 中普通因子检验的分配，除一个以外的所有 $a_i$ 都是基本类。它们在极小模型上的部分属于固定的有限集，例外坐标则为零或一。写 $\beta_i=\alpha_i+a_i$，由陈特征的可加性得
+\begin{equation}\label{brauer:length}
+          \sum_i n_i=N-\sum_{i<j}\beta_i\beta_j
+                          =\frac{r-1}{r}p+O(1+L).
+\end{equation}
+只有一个 $\beta_i$ 含有随参数增长的大项 $D$。在原底面上，它与各固定类的交数至多线性增长。在测试曲面上，$f$ 的大倍数与 $\xi_0$ 以及极小模型上的所有基本除子的配对均为零。每个例外修正的贡献都有界。因此，在确定约化槽的指标之前，式 \eqref{brauer:length} 就已成立。
+
+在整个比较中统一选取整数
+\begin{equation}\label{brauer:exponent}
+                 t=\left\lfloor(1-1/(2r))p\right\rfloor
+\end{equation}
+它超过式 \eqref{brauer:length} 中的总长度，且 $M-1-t=p/(2r)+O(1+L)$ 二次增长。在原底面上，考虑所有分量的 $H$-次数都不超过 $HK_X$ 的坏除子。由引理~\ref{transport:slice}，这些除子的参数空间维数为 $O(1+L)$。给定吹起前的除子及吹起后的类，取严格变换即可确定所有例外重数。因此在吹起后的曲面上，余维为 $M-1-t$ 的一般线性切片也避开相应的像。吹下后次数超过上述界的分量不可能包含在吹起后的任何典范除子中。在测试曲面上，每个支撑都含有水平分量，而典范除子均为垂直的。这样就验证了乘积上途经的所有墙所需的支撑条件。由式 \eqref{brauer:hyperplane}，保留的 $\psi$ 的幂实现了这一切片。这些估计还说明，无论前 $r-1$ 个位置取哪个有序基本类元组，剩余类都满足 $H^0(K-a_r)=0$。因此可以对所有这类元组求和，也包括式 \eqref{brauer:rankone} 已处理的剩余类非有效的情形。
+
+\subsection{对有贡献的元组作统一运算}
+
+下面证明，结果对源和目标的依赖恰为式 \eqref{reconstruction:monomial} 所列的形式。这里关键在于区分统一的线性系数提取与逐个留数求值。
+
+记 $x=x_r$，取 $\lambda_i=\epsilon b_i$，其中 $b_i$ 固定为两两不同的一般值。令
+\[
+ s_i=\lambda_i\ (i<r),\qquad s_r=\lambda_r+x,\qquad
+ \beta_i=a_i\ (i<r),\quad \beta_r=c-\sum_{i<r}a_i .
+\]
+在 Hilbert 概形的乘积上取
+\[
+   \cE_i=I_i L_{\beta_i} e^{s_i},\quad
+   \cF_i=L_{\alpha_i}e^{\lambda_i},\quad
+   \cE=\sum_i\cE_i,\qquad
+   \cT=-\RHp(\cE,\cE)+R\Gamma(\cO_X).
+\]
+取 $\mathcal{P}$ 为 $\cT$ 的总陈类与下列中心化陈特征所给标记的乘积
+$\ch(\cE)\exp(-c/r-\sum_i s_i/r)$。
+在下列生成函数中，各长度独立地遍取非负整数。对每组长度，取
+\[
+ v=c^2-r\sum_i\beta_i^2-(r^2-1)h+2r\sum_i n_i,\qquad
+ M=\sum_{i,j}\chi(\beta_j-\alpha_i)-r\sum_i n_i ,
+\]
+其中对拓扑线丛也记 $\chi(a)=h+(a^2-aK)/2$。引入指数变量 $s$。被积式为
+\begin{equation}\label{brauer:integrand}
+\begin{aligned}
+ &u^v(x/r)^M\,\mathcal{P}\,
+       \exp\!\left(-s\sum_i\Omega_{[n_i]}\right)
+       \prod_{i<r}e(\cO(a_i)^{[n_i]})\\
+ &\qquad{}\cdot\frac{1}{e(\RHp(\cF_r,\cE_r))}
+       \prod_{i\ne j}\frac{e(\RHp(\cE_i,\cE_j))}
+                           {e(\RHp(\cF_i,\cE_j))}.
+\end{aligned}
+\end{equation}
+积分后按普通因子的 Seiberg--Witten 权重求和。对 $u$ 和各标记逐系数计算，先将 $\epsilon$ 视为可逆元在 $x=0$ 处展开，再在 $\epsilon=0$ 处展开。各混合权在这一迭代级数域中可逆。按通常分次展开总陈类因子的倒数，常数项为一。对所得的和 $Z$ 施加的统一运算为
+\begin{equation}\label{brauer:extract}
+        [\epsilon^0][x^{-1}]\,
+        \frac{r}{x}\,r^t
+        \left.(1+x^{-1}\partial_s)^t Z\right|_{s=0}.
+\end{equation}
+事实上，记 $S=\sum\Omega_{[n_i]}$，则式 \eqref{brauer:integrand} 和式 \eqref{brauer:extract} 中的各次幂合起来给出
+$(x/r)^{M-1-t}(x-S)^t$。
+这恰好给出式 \eqref{brauer:projective} 中各因子的提升。第一个分母就是式 \eqref{brauer:rankone} 中的分母，其余 Euler 因子则来自式 \eqref{brauer:moving}。
+
+为说明取公共权重尺度的常数项恰好选出正确的次数，令 $n_*=\sum_i n_i$、$n_-=\sum_{i<r}n_i$。交叉 Euler 因子组成的分子次数为 $h-v-rh+2n_*$，分母的总次数为 $M-(r-1)h+n_-$。若取 $\mathcal{P}$ 中次数为 $d'$ 的插入，则沿各 Hilbert 概形积分后，所得次数为
+\[
+ (M-1)+d'+n_-+(h-v-rh+2n_*)
+            -(M-(r-1)h+n_-)-2n_*=d'-v-1 .
+\]
+取 $[x^{-1}]$ 后，$\epsilon$ 的次数为 $d'-v$。因此，取常数项恰好选出定理~\ref{wall:split} 所需的次数 $v$，并在 $v<0$ 时给出零。给定系数时只有有限多组长度。此断言只需在式 \eqref{brauer:size} 的范围内使用。
+
+用空项将式 \eqref{brauer:integrand} 给出的 Hilbert 级数归一化。所得级数对输入相互独立的不交并具有乘法性。长度的权为 $(u^{2r}(x/r)^{-r})^{\sum n_i}$。各 Euler 因子除以相应的空项后，具有引理~\ref{ordinary:egl} 所用的多项式展开。暂时允许任意的上同调类作为输入，应用该引理。所得对数是这些输入的四次特征数的线性函数。特别地，它对 $s$ 的依赖恰为 $sV$，其中 $V$ 是按长度分次没有常数项的普适级数。事实上，
+\[
+ \Omega^2=\Omega K=\Omega a_i=\Omega e_j=0,\qquad
+ \Omega c=\Omega\xi=1 .
+\]
+其中 $a_i$ 是代数支撑类，$e_j$ 是例外除子。关于 $s$ 的二次项以及它与例外标记或点标记的混合项都消失。因此，先施以 $r^t(1+x^{-1}\partial_s)^t$ 再令 $s=0$，贡献一个公共因子 $W^t$，其中
+\[
+                       W=r(1+V/x).
+\]
+余下的线性运算就是 $[\epsilon^0][x^{-1}]\,r/x$。它与荷及曲面的一切数据都无关。
+
+最后，在每个曲面上分别记 $y=cK$、$p=(c^2-y)/2$、$z=\xi K$、$p_s=(\xi^2-z)/2$、$b=c\xi$。只有在式 \eqref{brauer:exponent} 中仍取 $p$ 在\emph{极小模型}上的值。代入各 $\beta_i$，并对 $i<r$ 使用 $a_i^2=a_iK$，即可将空项中的每个指数写为下列各量的整系数线性型
+\[
+ h,\ K^2,\ p,\ y,\ p_s,\ z,\ b,\quad
+        a_iK,\ ca_i,\ \xi a_i,\ a_i a_j\ (i<j<r).
+\]
+对正长度项则利用对数的线性。这就证明了式 \eqref{reconstruction:monomial}，点多项式插入的处理规则与第~\ref{sec:ordinary} 节相同。吹起一点后，若目标为 $c-ke'$，源为 $\xi-le'$，则 $z$ 增加 $l$，$p_s$ 减少 $l(l+1)/2$，而 $b$ 减少 $kl$。若选取增加了 $e'$ 的基本类，则与源的配对增加 $l$。此时例外标记的对数中还多出一个与 $l$ 成正比的线性项，来自与 $\xi$ 的配对。这样恰好得到式 \eqref{reconstruction:marked}，其中源和目标各有自己的权。证明中未对普通留数与式 \eqref{brauer:extract} 之间的关系作任何假设。

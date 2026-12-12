@@ -1,0 +1,126 @@
+\section{两个定理的证明}\label{sec:duality}
+
+\subsection{几何级数的识别}
+
+\begin{proof}[定理~\ref{formula:sector} 的证明]
+对非代数通量，定义恰好给出定理~\ref{reconstruction:theorem} 的稳定层积分乘以公共因子 $q^a$。垂直项的支撑中每个元组都由代数类组成，故该项为零。这样便对每个非代数通量分别得到了 \eqref{formula:answer}。
+
+对代数通量，水平项的系数由引理~\ref{surface:horizontal} 中的层积分给出。因此当次数与秩互素时，取点类多项式为一，该系数即由 \eqref{reconstruction:answer} 给出。对任意 $H,c$，再吹起一点，取行列式 $p^*c-C$，并在定理~\ref{operator:theorem} 的腔室内取极化 $rN'p^*H-C$。行列式的次数模 $r$ 为 $-1$。对每个荷都可分别取 $N'$ 充分大。由已证的互素情形，吹起后的水平级数在乘上真空因子前等于底面上预期的级数 $\Pi_w\mathsf{F}_w$ 乘以 $D_1$。事实上，$\delta_1=r-1$ 恰为维数余类的改变量，且 $D_1$ 的每一项的幂次模 $2r$ 都属于这个余类。根据定理~\ref{operator:theorem}，同一级数也等于底面上实际的水平级数乘以 $D_1$。约去这个非零 Laurent 级数即可。此处无须选择一个对无穷多个荷都落在相应腔室内的极化。
+
+如 \S\ref{sec:surface} 所述，余下的贡献仅为垂直项。奇素数秩时，这就是定理~\ref{vertical:theorem} 的级数，其中也包括其他类型的极小曲面的高度公式。秩二时，AKL 定理 1.1、注 1.2 及推论 1.7 给出
+\begin{equation}\label{duality:vertical2}
+       \mathsf{V}_w=(-1)^h2^{-h}\eta(2\tau)^{-12h}
+      \sum_{b\equiv w}\SW(b) B_0^{bK-K^2}B_1^{-bK}.
+\end{equation}
+在每一类极小曲面上，这正是所述的垂直项。由基本类的吹起法则，每次吹起都使它乘以 $B_k$，与奇素数秩的情形相同。至此，各素数秩的系数恒等式均已得证。特别地，将提升改变一个线丛类的 $r$ 倍，结果中的相位与投影都不变。
+\end{proof}
+
+\subsection{奇素数秩}
+
+令 $b=\rk L=e-2$，对定义在 $A$ 上的函数，引入矩阵
+\[
+ \rho(S)_{vw}=r^{-b/2}\zeta^{-vw},\qquad
+ \rho(T)_{vw}=\one_{\{v=w\}}\zeta^{v^2/2}.
+\]
+此处 $v,w$ 是通量指标。先考虑极小曲面，令 $k=K^2$。格 $L$ 的正、负惯性指数分别为
+\[
+                  b_+=2h-1,\qquad b_-=10h-1-k .
+\]
+这由 $b_1=0$、Hodge 分解与 Noether 公式得出。由幺模性可知行列式为 $(-1)^{b_-}$。根据奇特征有限域上二次型按维数与行列式的分类，此型等价于 $b_+$ 个正单位平方项和 $b_-$ 个负单位平方项的和。因此矩阵 $\rho$ 可分解为 $b_+$ 个 $\overline{\rho_-}$ 与 $b_-$ 个 $\rho_-$ 的张量积。于是对 $g=\left(\begin{smallmatrix}a&b'\\ c&d\end{smallmatrix}\right)\in\Gamma_0(r)$，有
+\begin{equation}\label{duality:rep}
+         (\rho(g)f)(v)=\lambda_g^{8h-k}\zeta^{a b' v^2/2}f(av).
+\end{equation}
+
+eta 因子的变换律为
+$\eta(rg\tau)^{-12}=W_g^{12}\eta(r\tau)^{-12}$。
+事实上，在生成元上检验可知，$\eta^{12}$ 的权为六，特征标是 $\mathrm{SL}_2(\mathbb{F}_2)$ 上的符号特征标。由于 $r$ 是奇数，作用在 $\tau$ 与 $r\tau$ 上的两个矩阵模二约化后相同。对 \eqref{formula:general-v} 中每个非零项，都有 $v^2=k\|I\|^2$ 在模 $r$ 意义下成立。因此，由 \eqref{continuation:J}、\eqref{duality:rep}、$\lambda_g^8=1$ 及 $e=12h-k$ 得
+\begin{equation}\label{duality:triang}
+               \mathsf{V}(g\tau)=W_g^e\,\rho(g)\mathsf{V}(\tau)
+                          \qquad(g\in\Gamma_0(r)).
+\end{equation}
+对基本类各向同性的极小曲面，也可直接由 \eqref{formula:fiber-v} 推出此式。该式中出现的每个通量都各向同性，将槽指标乘以 $a$ 只会置换按序排列的基本类元组。在所有情形下，反转指标 $i\mapsto r-i$ 都表明向量在 $v\mapsto-v$ 下不变。对一般型公式，此处还用到第一个尖点处的等式 $E_{r-i}=E_i$ 与 $X_{r-i,r-j}=X_{ij}$，二者可由 $P_{r-i}=1/P_i$ 及拟周期性推出。
+
+斜线算子
+\[
+             F|g=W_g^{-e}\rho(g)^{-1}F(g\tau)
+\]
+给出一个右作用。事实上，对表示单位元的字，$B$ 的变换律给出 $W_g\lambda_g=1$，eta 变换律给出 $W_g^{12}=1$。于是由 \eqref{duality:rep} 和 $\lambda_g^8=1$ 得 $W_g^e\rho(g)=1$。考察矩阵末行模 $r$ 后所定的射影点，可知 $\Gamma_0(r)\backslash\mathrm{SL}_2(\bZ)$ 的一组代表元为 $1,ST^j$，其中 $0\le j<r$。因此，在上述斜线作用下，亚纯向量
+\begin{equation}\label{duality:induction}
+             \mathsf{V}+\sum_{j=0}^{r-1}(\mathsf{V}|S)|T^j
+\end{equation}
+在两个生成元下均不变。只须再将其系数与已经算出的水平项积分相匹配。
+
+记 $\Psi=r(\mathsf{V}|S)$。对一般型曲面，将引理~\ref{continuation:other} 的结论代入 Fourier 和。与 $\|I\|K$ 配对给出 $\zeta^{(vK)\|I\|}$。成对交换既不改变这个指数，也不改变子集大小的奇偶性。利用 $\eta(-r/\tau)=(\tau/(r\ii))^{1/2}\eta(\tau/r)$，可知 $r$ 的指数为
+\[
+                   1-b/2-h+6h+k/2=2-h+k
+\]
+而 $\tau/\ii$ 的各个幂次相消。真空因子为 $q^{-h/(2r)+rk/24}$。故
+\begin{equation}\label{duality:matching}
+                         \Psi_v=q^a\mathsf{F}_v .
+\end{equation}
+在各向同性情形，Fourier 变换只需把元组的示性函数换成相应的特征标之积，结合 \eqref{formula:fiber-h} 即得同一恒等式。特别地，第二个尖点处的各个因子都是收敛函数芽，其中包括水平项公式用到的一切负次幂。
+
+由 \eqref{duality:triang} 知 $(\mathsf{V}|S)|T^r=\mathsf{V}|S$，因此 \eqref{duality:induction} 中的 $r$ 个平移对 $\Psi_v$ 作投影，恰好保留 $q$ 的指数属于以下余类的项
+\[
+                -\frac{re}{24}-\frac{r-1}{2r}v^2+\bZ .
+\]
+事实上，在此斜线作用下，平移一个单位使指数为 $\alpha$ 的项乘以 $\exp(2\pi\ii(\alpha+re/24))\zeta^{-v^2/2}$。由 \eqref{formula:dimension} 可知，所得结果正是 $q^a\Pi_v\mathsf{F}_v$。因此在充分高的上半平面内，\eqref{duality:induction} 恰为定理~\ref{formula:sector} 中的向量，从而给出该向量的亚纯延拓。由于向量是偶的，其 $S$ 变换律中的 Fourier 指数也可取正号。除以 $r$ 即得 \eqref{formula:law}，因为 $1+b/2=e/2$。
+
+\subsection{秩二}
+
+为明确起见，即使交叉格为奇格，也直接在整个格上计算。令 $b=e-2$，$G=L/2L$，$B_\pm=B_0\pm B_1$，并取 \eqref{duality:vertical2} 中的向量。定义
+\begin{align}
+ A_w&=2^{1+K^2-h}\eta(\tau/2)^{-12h}
+          \sum_\beta(-1)^{\beta w}\SW(\beta)
+                   B_+^{\beta K-K^2} B_-^{-\beta K},\nonumber\\
+ D_{ww}&=\exp\!\left(2\pi\ii(-e/12-w^2/4)\right),\qquad
+ C=D^{-1}A(\tau+1).
+ \label{duality:rank2}
+\end{align}
+这里的平方按模四计算。本小节的 $A_w$ 表示一个解析求和项，$D$ 表示相位对角矩阵。由 \eqref{formula:general-h} 至 \eqref{formula:fiber-h}，水平项为 $2A_w$ 到 $D_{ww}$ 所对应的指数余类上的投影。吹起后此结论仍成立，因为两种基本类选择给出 $(B_++(-1)^kB_-)/2=B_k$。在 $\tau\mapsto\tau+2$ 下，eta 的幂给出 $(-1)^h$，而 $B_\pm$ 互换并同乘相位 $e^{-\pi\ii/3}$。把 $\beta$ 换成其典范补类，再用 $\SW(K-\beta)=(-1)^h\SW(\beta)$ 和 $wK\equiv w^2\bmod2$，得 $A(\tau+2)=D^2 A(\tau)$。因此该投影为 $A+C$，从而 $z=\mathsf{V}+A+C$。
+
+令 $F=2^{-b/2}((-1)^{vw})_{v,w\in G}$，$R=(-1)^h F$。对函数采用算子
+\[
+    \mathcal{S} f(\tau)=(\tau/\ii)^{e/2}f(-1/\tau),\qquad
+    \mathcal{T} f(\tau)=f(\tau+1).
+\]
+则 $\mathcal{S}^2=R^2=1$。Poisson 求和给出
+$B_0(-1/\tau)=(2\tau/\ii)^{-1/2}B_+$ 和
+$B_1(-1/\tau)=(2\tau/\ii)^{-1/2}B_-$。
+再结合 eta 变换律，得到
+\[
+          A=R\mathcal{S}\mathsf{V},\qquad
+          \mathcal{T}\mathsf{V}=D\mathsf{V}.
+\]
+事实上，第一式中二的指数为 $-h+6h+K^2/2-b/2=1+K^2-h$，第二式对每个非零垂直项用到了 $\beta^2=\beta K$。
+
+计算 $C$ 的变换时须保留权因子的分支。有
+\[
+ \mathcal{S}\mathcal{T}\mathcal{S}
+        =e^{-\pi\ii e/4}\mathcal{T}^{-1}\mathcal{S}\mathcal{T}^{-1}.
+\]
+两边的分式线性变换都把自变量变为 $\tau/(1-\tau)$。权因子之比为常数，在取 $e/2$ 次幂之前，该比值在 $\tau=\ii$ 处的辐角为 $-\pi/2$。由前述恒等式及 $\mathcal{T}^2 A=D^2 A$ 得
+\begin{equation}\label{duality:C}
+ \mathcal{S} C=e^{-\pi\ii e/4}D^{-1} R D^{-1} R D^{-1} C .
+\end{equation}
+记 $D'=\operatorname{diag}(\ii^{w^2})$，则 $D^{-1}=e^{\pi\ii e/6}D'$。在 $G$ 上配方，得
+\[
+ D' F D' F D'=\gamma F,\qquad
+ \gamma=2^{-b/2}\sum_{w\in G}\ii^{w^2}=e^{\pi\ii\sigma(X)/4}.
+\]
+将 Milgram 公式用于偶格 $L(2)$ 即得最后一个等号。它的判别群为 $G$，符号差 $\sigma(X)$ 等于原交叉型的符号差。因而 \eqref{duality:C} 中 $F$ 的标量因子为 $e^{\pi\ii(e+\sigma(X))/4}=(-1)^h$，这里用了 $e+\sigma(X)=4h$。于是 $\mathcal{S} C=RC$，进而 $\mathcal{S} z=Rz$，正是所要证明的秩二公式。
+
+\subsection{吹起与解析结论}
+
+\begin{proof}[定理~\ref{formula:main} 证明的最后一步]
+对每个素数，由根格的 Poisson 求和公式与 eta 变换律得
+\[
+ B_k(-1/\tau)=(r\tau/\ii)^{-1/2}
+                   \sum_{l\bmod r}\zeta^{-kl}B_l(\tau).
+\]
+该符号与例外类的负配对一致。由于 $B_l=B_{-l}$，取任一符号都给出同一个和。\eqref{formula:blowup} 中的例外指数 $\delta_k$ 恰好给出平移后的投影。水平与垂直两部分几何级数都乘以同一个 $B_k$，故逐次作点吹起时，完整的变换律始终成立，其中 Euler 数每次增加一。这里所取的平方根在正虚轴上为正，因此所有幂都采用指定的对数分支。
+
+对每个素数，提出显式幂因子后，各因子在尖点处都是以 $q$ 的某个共同分数次幂为变量的收敛 Laurent 级数。对奇素数，这由单根与 theta 函数的构造、首项非零以及定理~\ref{vertical:theorem} 得出。对素数二，各因子都是正规收敛且首项非零的 theta 与 eta 乘积及其倒数的有限组合。有限乘积、余类投影及有限求和都保持绝对收敛性，故可取一个共同的高半平面。奇素数秩时，\eqref{duality:induction} 给出向量的单值亚纯延拓。秩二时，\eqref{duality:rank2} 与 \eqref{duality:vertical2} 中的函数直接给出这样的延拓。刚才证明的变换律是这些延拓函数之间的恒等式。
+
+通量公式中每一项对 $c$ 的依赖都只通过 $w$ 和维数余类，而后者也由 $w$ 确定。极化与代数代表的选择均不出现在公式中。结论适用于含公共真空因子的每个几何通量。最后，分别通过除以 $r$ 和作有限 Fourier 求和，即得所述的 $\mathrm{SU}(r)$ 与 $\mathrm{PSU}(r)$ 的结论。
+\end{proof}

@@ -1,0 +1,977 @@
+\section{奇素数秩的垂直级数}\label{sec:vertical}
+
+设 $r$ 为奇素数，记 $h=\chi(\mathcal{O}_X)$，$K=K_X$，$k=K^2$。
+本节计算通量级数的垂直项 $\mathsf{V}_c$，其中已包含规定的 $q$ 幂次与符号，尚未按 $\mathrm{SU}(r)$ 的归一化除以 $r$。
+沿用第~\ref{sec:formula} 节的函数，取 $Q=q^r$，并令
+\[
+ \theta_Q(w)=\prod_{n\geq 0}(1-Q^n w)(1-Q^{n+1}/w),
+ \qquad D=w\partial_w,\qquad T(w)=rD\log\theta_Q(w).
+\]
+范围 $1\leq i<r$ 内的指标 $i$ 表示整数，虚数单位则记作 $\mathrm{i}$。
+记 $[r-1]=\{1,\ldots,r-1\}$，$\|I\|=\sum_{i\in I}i$。
+
+所用几何结果取自 Arbesfeld--Kool--Laarakker，第 2 版~\cite{AKL}，下文简称 AKL。
+将其中的普适函数记为 $\mathsf{A},\mathsf{B},\mathsf{C}_{ij}$，细化变量记为 $y$，并依其式 (12) 令
+\[
+ \mathsf{C}_I=\mathsf{B}\prod_{\substack{i\leq j\\ i,j\in I}}\mathsf{C}_{ij}.
+\]
+AKL 的吹起方程给出若干个 $\mathsf{C}_I^{-1}$ 的和。
+为恢复各个求和项，先分别保留例外曲线上每一种线丛配置。
+每种配置的贡献由对相邻标架参数之差的一阶导数以及对两个不同间隙的混合导数决定。
+为计算这些导数，考虑一个以 theta 函数为系数的一元多项式所定曲线的周期变分。
+
+\begin{theorem}\label{vertical:theorem}
+上同调特化逐系数存在，并且满足
+\begin{equation}\label{vertical:individual}
+ \left.\mathsf{C}_I^{-1}\right|_{y=1}=J_I
+ \qquad (I\subseteq[r-1]).
+\end{equation}
+对符合题设的极小一般型曲面，有
+\begin{equation}\label{vertical:general}
+ \mathsf{V}_c(\tau)=r^{-h}\eta(r\tau)^{-12h}
+ \sum_{I\subseteq[r-1]}(-1)^{h|I|}
+ \mathbf{1}_{c\equiv\|I\|K\bmod r}\,J_I(\tau)^{-k}.
+\end{equation}
+在所示的分数幂约定下，这些级数在尖点处给出收敛函数芽。
+作点吹起时，若行列式的例外系数为 $l$，则垂直级数乘以 $B_l(\tau)=\Theta_l(\tau)/\eta(\tau)^r$。
+这些结论也适用于出现严格半稳定对象的荷。
+\end{theorem}
+
+\subsection{几何归一化}
+
+根据 AKL，定理 1.1、注 1.2 及式 (4)~\cite{AKL}，按本文的归一化，细化垂直项为
+\begin{equation}\label{vertical:AKL}
+ \big((y^{1/2}-y^{-1/2})\mathsf{A}\big)^h\mathsf{B}^{k}
+ \sum_{\substack{\beta_1,\ldots,\beta_{r-1}\\
+                  c\equiv\sum_i i\beta_i\bmod r}}
+ \prod_i\operatorname{SW}(\beta_i)
+ \prod_{i\leq j}\mathsf{C}_{ij}^{\beta_i\cdot\beta_j}.
+\end{equation}
+这里 $\operatorname{SW}$ 采用除子约定，求和遍及所有基本类。
+由假设 $H_1(X,\mathbb{Z})=0$，Picard 群的挠子群贡献的因子为一。
+式中的 $c$ 可以取为代数提升。
+对非代数通量，垂直项为零，相应的同余式无解。
+
+为明确 \eqref{vertical:AKL} 中的特化方式，对扭转参数 $\nu$，将对空间积分的垂直部分除以
+\[
+ (-1)^{\chi_\nu-1}[\chi_\nu]_y,\qquad
+ [n]_y=\frac{y^{n/2}-y^{-n/2}}{y^{1/2}-y^{-1/2}}.
+\]
+这是 Laarakker，定理 A、B 及注 1.4~\cite{La} 的约定，适用于 $p_g>0$ 且极化任意的情形。
+该约定与 Liu，第 1.4 节式 (6)、(8)~\cite{Liu} 的单项对公式一致，后者把符号计入了量子整数。
+由 Thomas，命题 2.22~\cite{Th}，在每个固有的不动分量上，扭曲虚结构层的贡献在 $y=1$ 处特化为相应的上同调定位积分。
+事实上，整体的对空间具有虚维数为零的对称障碍理论，所引文献中用虚 Riemann--Roch 公式给出的证明可逐个用于各不动分量。
+移动部分的外幂类取逆后，首项给出等变 Euler 类的逆，Todd 类与平方根扭转的常数项都为一。
+总次数更高的项在积分后给出等变参数的正次幂。
+由于 $[\chi_\nu]_1=\chi_\nu$，乘在对空间积分上的因子恰为 $(-1)^{\chi_\nu-1}/\chi_\nu$。
+特别地，通量级数中已有的符号与 $q$ 的幂次平移都无须再作修正。
+
+\eqref{vertical:AKL} 的第一个因子有显式表达式。
+用乘积展开确定 AKL，式 (6)~\cite{AKL} 中的平方根，得
+\[
+ \lim_{y\to 1}(y^{1/2}-y^{-1/2})\mathsf{A}
+ =\frac{(-1)^{r-1}}{r\,\eta(r\tau)^{12}}
+ =\frac{1}{r\,\eta(r\tau)^{12}}.
+\]
+事实上，$\phi_{-2,1}(q^r,y^r)^{1/2}$ 的第一个因子为 $y^{r/2}-y^{-r/2}$，其余因子的乘积趋于一。
+下面确定剩余的普适因子。
+
+\subsection{局部级数及其极点}
+
+本小节以 $x,z$ 表示环面作用的两个加法参数，以 $a=(a_0,\ldots,a_{r-1})$ 表示标架。
+此处的 $a$ 是局部记号，与通量级数的整体平移量无关。
+在 AKL，式 (7)、(38)、(39)~\cite{AKL} 的带标架级数中作代换
+\begin{equation}\label{vertical:scaling}
+ t_1=e^{-\epsilon x},\qquad t_2=e^{-\epsilon z},
+ \qquad e_j=e^{\epsilon a_j},\qquad y=e^{-\epsilon m}.
+\end{equation}
+对于由 $r$ 个分拆组成的元组 $\mathbfit{\lambda}$，令 $w$ 按重数遍历切空间的加法权，相应的特征标写成 $e^{-\epsilon w}$。
+对一般参数，局部级数在 $\epsilon\to0$ 时的极限为
+\begin{equation}\label{vertical:local}
+ Z(x,z;a,m)=\sum_{\mathbfit{\lambda}}q^{|\mathbfit{\lambda}|}
+ W_{\mathbfit{\lambda}},\qquad
+ W_{\mathbfit{\lambda}}=\prod_w\frac{w-m}{w}.
+\end{equation}
+事实上，每个权贡献 $(1-ye^{\epsilon w})/(1-e^{\epsilon w})$，而用于对称化的单项式趋于一。
+以下局部级数的极限都按 $q$ 逐系数取。
+
+先说明下文的特征标约定。
+记 $\mathcal{W}=\sum_j e_j$ 和 $\mathcal{V}=\sum_b e^{\epsilon v_b}$，其中 $b$ 遍历所有方格。若某个方格的颜色为 $j$，位置是从一开始编号的 $(l,d)$，则
+\[
+ e^{\epsilon v_b}=e_j t_1^{1-l}t_2^{1-d}.
+\]
+以 $*$ 表示对偶，切空间特征标为
+\begin{equation}\label{vertical:tangent}
+ \mathcal{W}^*\mathcal{V}+t_1t_2\mathcal{V}^*\mathcal{W}
+ -(1-t_1)(1-t_2)\mathcal{V}^*\mathcal{V}.
+\end{equation}
+例如，在归一化的 Ext 公式中令 $A=(1-t_1^{-1})(1-t_2^{-1})$。
+由原点的 Koszul 解消，带标架的理想层直和在原点处限制后的特征标为 $\mathcal{W}-A\mathcal{V}$。
+从 $\mathcal{W}^*\mathcal{W}$ 中减去该限制的自同态特征标，再除以 $A$。
+由于 $A^*=t_1t_2A$，这就得到 \eqref{vertical:tangent}。
+
+还允许引入有限多个形式源，使 \eqref{vertical:local} 中的每个求和项乘以
+\[
+ \exp\left(\sum_{d\geq 0}s_d\sum_{b} v_b^d\right).
+\]
+记所得级数为 $Z_{\mathbf{s}}$。
+所谓关于 $x,z$ 的齐次展开，是指固定 $a,m$，作代换 $(x,z)\mapsto(\delta x,\delta z)$ 后在 $\delta=0$ 处作 Laurent 展开。
+用 $O_{\mathrm{hom}}(0)$ 表示所有非负次项。
+对 $q$ 和源的每个固定次数，负次项都只有有限多个。
+
+\begin{lemma}\label{vertical:poles}
+若各 $a_j$ 两两不同，则
+\begin{equation}\label{vertical:free}
+ \log Z(x,z;a,m)=\frac{F(a,m;q)+(x+z)H(a,m;q)}{xz}
+       +O_{\mathrm{hom}}(0),\qquad H=-\frac{1}{2}\partial_m F.
+\end{equation}
+$F$ 的各系数在 $a$ 同时平移下不变，关于 $(a,m)$ 二次齐次，且在 $a_j$ 两两不同时全纯。
+对源的每个单项式，$\log Z_{\mathbf{s}}(s,-s;a,m)$ 中的相应系数在 $s=0$ 处的极点阶数至多为二。
+\end{lemma}
+
+\begin{proof}
+先让 $a,m$ 取一般值，证明紧曲面上的一个正则性结论。
+在二维光滑射影环面簇 $S$ 上，取 Hilbert 概形的乘积 $\prod_j S^{[n_j]}$ 及相应的万有理想层 $\mathcal{I}_j$。
+记该乘积再与 $S$ 作积后向原乘积的投影为 $\pi$。
+考虑类
+\[
+ \mathcal{T}=\sum_{i,j}
+ \left(R\pi_*\mathcal{O}-R\pi_*R\mathcal{H}om(\mathcal{I}_i,\mathcal{I}_j)\right)
+ e_j/e_i .
+\]
+由理想层的无迹形变复形可知，其对角部分是乘积的切丛。
+秩一理想层的单性和 Serre 对偶性使零次与二次无迹群均消失。
+令 $\mathcal{T}_{\mathrm{off}}$ 表示对 $i\ne j$ 求和所得的非对角部分。
+采用 \eqref{vertical:scaling} 的加法约定，把 $\mathcal{T}$ 的所有根都平移 $-m$ 后取 Euler 类，除以 $\mathcal{T}_{\mathrm{off}}$ 的普通 Euler 类并积分。
+等价地，若把特征标的通常指数 $\epsilon^{-1}\log(e^{-\epsilon w})=-w$ 作为权，则在分子中作平移 $+m$。
+两种约定给出相同的定位比值。
+按照使方格权为 $v_b$ 的约定，对带特征标 $e_j$ 的重言丛的直和，取其陈特征第 $d$ 分量的 $d!$ 倍，以此插入源指数项。
+这一积分在曲面环面参数的原点正则。
+事实上，非对角的 Euler 分母中有非零的标架平移量。若把分子写成虚丛的形式，其中出现的 Euler 分母也都有一般的质量平移量。
+在作固有推前之前，可在以标架与质量参数的有理函数域为系数的完备化等变上同调中展开这些倒数。
+
+在乘积的每个环面不动点处，归一化的 Ext 差按 $S$ 的顶点分解。
+将理想层展开为 $\mathcal{O}-\mathcal{O}_{Z_j}$ 即可看出这一点，因为余下每项都涉及一个点概形，而支撑在不同顶点的项之间的 Ext 为零。
+每个顶点处的特征标均由 \eqref{vertical:tangent} 给出，其中取相应坐标图的两个权。
+重言丛的特征标也以同样方式分解。
+等变定位还要除以对角部分的 Euler 类。
+因而以 $q^{\sum_j n_j}$ 为权对所有 $(n_j)$ 求和所得的生成级数是各顶点处 $Z_{\mathbf{s}}$ 的乘积，具有所述的正则性。
+
+乘积关于 $q$ 的常数项为一，故其对数也正则。
+比较原曲面与在权为 $x,z$ 的顶点处作吹起所得的曲面，始终采用平凡的标架线丛。
+两者的对数相减时，除被替换的顶点外，其余顶点的贡献都相消。
+因此局部对数中任一负齐次次数的系数 $L$ 都满足
+\begin{equation}\label{vertical:cocycle}
+ L(x,z-x)+L(x-z,z)-L(x,z)=0 .
+\end{equation}
+取 $S=\mathbb{P}^2$，可令所选顶点处的权彼此独立，故这是一个有理函数恒等式。
+将分拆转置即得关于 $x,z$ 的对称性。
+对每种颜色，设一个方格的臂长为 $A_b$、腿长为 $L_b$。在允许互换坐标轴的意义下，其两个钩权为
+\[
+ -L_b x+(A_b+1)z,\qquad (L_b+1)x-A_b z .
+\]
+沿行和列对 \eqref{vertical:tangent} 的对角部分求和即得这两个权。
+非对角权在径向缩放下具有非零常数项。
+因而在坐标轴外的任何极点处，$z/x$ 必为正有理数。
+若其中最大的比值为 $p$，则 \eqref{vertical:cocycle} 第一项在 $z/x=p+1$ 处有极点，而此处第二项对应的比值为负，末项也正则。
+因此极点只能落在坐标轴上。
+
+写 $L=x^{-N}f(z/x)$，其中 $N>0$，$f$ 是 Laurent 多项式。
+在 $t$ 趋于无穷大时，
+\[
+ f(t-1)-f(t)=-(1-t)^{-N}f(t/(1-t))=O(t^{-N}).
+\]
+由此可知 $f$ 不含正次幂。
+若首个严格负次幂为 $t^{-d}$，则必有 $d\geq N-1$。
+由对称性得 $f(t)=t^{-N}f(1/t)$。
+当 $N\geq3$ 时，只可能留下 $1+t^{-N}$ 的倍数，代回原式可知，仅当 $N$ 为奇数时这一倍数才可能非零。
+当 $N=2$ 时，同样的代入排除了首尾两项，只留下 $t^{-1}$。
+当 $N=1$ 时，只可能出现 $1+t^{-1}$ 的倍数。
+对每个奇数阶，首尾两项之和在 $(x,z)=(s,-s)$ 上均为零。
+这就证明了带源时的断言。
+
+源全为零时，由 \eqref{vertical:scaling} 和 AKL，定理 3.1(2)~\cite{AKL} 可知，在 $a\mapsto-a$ 下级数不变。
+\eqref{vertical:tangent} 中的权按 $w,x+z-w$ 配对，故质量反射 $m\mapsto x+z-m$ 也不改变乘积。
+将这些对称性与所有加法参数同时取负相结合，得
+\[
+ Z(x,z;a,m)=Z(-x,-z;a,m-x-z).
+\]
+比较首个齐次部分可知，$\log Z$ 的系数的最高阶极点不可能为奇数阶。
+由刚才的分类，只可能出现 \eqref{vertical:free} 所示的两项。
+比较 $-1$ 次项，得 $H=-\partial_m F-H$。
+最后，\eqref{vertical:tangent} 直接表明标架参数只以差的形式出现，而 \eqref{vertical:local} 中的比值是零次齐次的。
+各系数是 $m$ 的多项式，径向展开后只有标架参数重合时才可能出现关于标架的极点。
+这证明了全部断言，也表明在标架参数互不重合处对其求导后，各断言仍成立。
+\end{proof}
+
+\subsection{各子集的例外贡献}
+
+取相邻标架参数之间的间隙 $d_i=a_i-a_{i-1}$，$1\leq i<r$，再加上所有 $a_j$ 的均值作为坐标。
+对间隙求导时，均值始终固定。
+记 $F_i=\partial_{d_i}F$，$F_{ij}=\partial_{d_i}\partial_{d_j}F$。
+除非另行指定标架，这些导数均在下列参数处取值
+\[
+ a_j=j\quad(0\leq j<r),\qquad m=1 .
+\]
+向量 $e^{(i)}=\partial_{d_i}a$ 的各分量为 $i/r-\mathbf{1}_{j<i}$，指标范围是 $0\leq j<r$。
+定义
+\[
+ g_{ij}=e^{(i)}\cdot e^{(j)}
+       =\frac{\min(i,j)(r-\max(i,j))}{r},\qquad
+ b_i=\sum_{j=1}^{r-1}g_{ij}=\frac{i(r-i)}{2}.
+\]
+对 $i<j$，令 $\gamma_{ij}=\gamma_{ji}=j(r-i)/(r(j-i))$，并令 $\gamma_i=i^i(r-i)^{r-i}/r^r$。
+下文将确定以下各量的指数函数
+\begin{equation}\label{vertical:logs}
+ \begin{aligned}
+ L_i&=F_i-b_i\log q+\log\gamma_i,\\
+ L_{ij}&=F_{ij}-g_{ij}\log q+\log\gamma_{ij}\qquad(i\ne j).
+ \end{aligned}
+\end{equation}
+此处 $\log q=2\pi\mathrm{i}\tau$，正实常数的对数取实值。
+
+\begin{lemma}\label{vertical:ratio}
+两个例外权之比逐系数特化为
+\begin{equation}\label{vertical:cut}
+ \left.\frac{\mathsf{C}_I^{-1}}{\mathsf{C}_{\varnothing}^{-1}}\right|_{y=1}
+ =
+ \exp\left(-\frac{1}{2}\sum_{i\in I}L_i
+      +\frac{1}{2}\sum_{\substack{i\in I\\ j\notin I}}L_{ij}\right).
+\end{equation}
+其首项的幂因子为 $q^{\kappa_I}$，其中
+$\kappa_I=\frac{1}{2}\sum_{i,j\in I}g_{ij}$，且首项系数为正。
+\end{lemma}
+
+\begin{proof}
+在二维光滑射影环面簇的一个顶点作吹起。
+记例外曲线为 $C$，令 $\epsilon_i=\mathbf{1}_{i\in I}$。
+在吹起后的曲面上取除子 $\epsilon_i C$。
+这些除子满足 $(\epsilon_i C)^2=(\epsilon_i C)K_{\mathrm{bl}}=-\epsilon_i$。
+在同一曲面上，先对这些除子，再对零元组应用 AKL，命题 1.3~\cite{AKL}。
+相除后公共因子 $\mathsf{A}^{\chi}\mathsf{B}^{K_{\mathrm{bl}}^2}$ 相消，恰得到 \eqref{vertical:cut} 左端在特化前的比值。
+AKL 式 (8) 中的二次型给出单项式 $q^{\kappa_I}$。
+其式 (26) 中两种情形的常数 $\Upsilon$ 之比为
+\begin{equation}\label{vertical:edge}
+ \prod_{i\in I}\binom{r}{i}_{\!y}
+ \prod_{\substack{i<j\\i,j\in I}}
+ \frac{[r]_y[j-i]_y}{[j]_y[r-i]_y}.
+\end{equation}
+量子二项式系数由上文不带符号的量子整数 $[n]_y$ 的阶乘定义。
+这个因子在 $y=1$ 处正则，且取严格正值。
+
+取线丛 $\mathcal{O}(\ell_j C)$，其中 $\ell_{i-1}-\ell_i=\epsilon_i$。
+配备自然的线性化后，这些线丛在例外顶点的坐标图之外平凡。
+$\mathcal{O}(C)$ 在两个新顶点处的限制的特征标分别为 $t_1,t_2$，因为它们是 $C$ 在相应点处的法线。
+在每张坐标图上，AKL，式 (45)~\cite{AKL} 中的标架特征标等于线丛特征标乘以 $y^{-j}$。
+因此，在 $a_j=j$ 处用加法变量表示的两个新标架分别为 $a-\ell x$ 和 $a-\ell z$。
+其余因子都相消。
+对这两张坐标图取上同调极限后，局部因子之商成为
+\begin{equation}\label{vertical:twocharts}
+ \frac{Z(x,z-x;a-\ell x,1)\,Z(x-z,z;a-\ell z,1)}
+      {Z(x,z-x;a,1)\,Z(x-z,z;a,1)} .
+\end{equation}
+所需的值是该商沿一般射线趋于 $x=z=0$ 时的极限。
+
+下面说明为何可以按此顺序作两次特化。
+在 \eqref{vertical:scaling} 中取 $\epsilon\to0$ 的极限之前，按 AKL 式 (45) 后的做法，采用带标架级数的有理定位表达式。
+由 AKL，引理 2.4 及命题 1.3~\cite{AKL}，对一般的 $y$，与两种除子选择对应的完整乘积都在 $t_1=t_2=1$ 处正则。
+分母乘积关于 $q$ 的常数项为一。
+约去其余顶点的因子后，两乘积之商仍有相同的正则性。
+固定 $q$ 次数的一个上界，并取一对固定的一般参数，作代换 $(x,z)=\delta(x_0,z_0)$。
+对每个因子 $(1-ye^{\epsilon w})/(1-e^{\epsilon w})$ 约去 $\epsilon$ 后，都可写成在 $(\epsilon,\delta)=(0,0)$ 处全纯的两个函数之商。
+对不同颜色，所得分母是单位元，因为它在该处的值与非零的标架参数之差至多相差一个符号。
+对相同颜色，由于射线的选取一般，分母为 $\delta$ 乘以一个单位元。
+这些论断在作标架平移后仍成立，因为平移量关于 $\delta$ 是线性的。
+因而该商在指定次数以内的每个系数都属于 $(\epsilon,\delta)$ 的全纯函数芽环对 $\delta$ 的局部化，即只允许关于后者的有限阶极点。
+由于常数项为一，关于 $q$ 作形式除法不会引入新的分母。
+由上述紧曲面上的正则性，对一般的非零 $\epsilon$，关于 $\delta$ 的 Laurent 展开中所有负次项系数均消失。
+由全纯性，它们恒为零。
+因此，在两个参数同时为零处的值与特化次序无关，且确为 \eqref{vertical:twocharts} 的径向极限。
+
+记 $\partial_I=\sum_{i\in I}\partial_{d_i}$。
+两个平移分别使指定的间隙增加 $x,z$，而均值的改变无关紧要。
+\eqref{vertical:twocharts} 的对数中的零次项为
+\begin{equation}\label{vertical:derivative}
+ -\frac{1}{2}\partial_I^2F+\partial_I H .
+\end{equation}
+事实上，在 \eqref{vertical:free} 中对 $F$ 项作 Taylor 展开，一阶项的两个乘子分别为 $1/(z-x)$ 和 $1/(x-z)$，故其和为零。
+到二阶时，对应的乘子之和为 $x/(z-x)+z/(x-z)=-1$。
+对 $H$ 的一阶变分，乘子为 $z/(z-x)+x/(x-z)=1$。
+其余齐次项对该极限的贡献为零，因为零次项在变分前就已相消。
+
+对 $F$ 关于 $(d,m)$ 的齐次性应用 Euler 公式，得 $\sum_j d_j F_{ij}+m F_{im}=F_i$。
+因此在指定的标架处有 $2\partial_{d_i}H=-F_i+\sum_j F_{ij}$。
+\eqref{vertical:derivative} 中所有对角二阶导数相消，只剩下
+\[
+ -\frac{1}{2}\sum_{i\in I}F_i+
+ \frac{1}{2}\sum_{\substack{i\in I\\j\notin I}} F_{ij}.
+\]
+最后，由 $\sum_j g_{ij}=b_i$ 得到 \eqref{vertical:cut} 中的指数 $\kappa_I$。
+在 $j=i$ 处分开乘积并约去阶乘，可得
+\[
+ \gamma_i^{-1}\prod_{j\ne i}\gamma_{ij}=\binom{r}{i}^{2}.
+\]
+因此 \eqref{vertical:cut} 中的常数因子等于 \eqref{vertical:edge} 在 $y=1$ 处的值。
+引理得证。
+\end{proof}
+
+\subsection{由方格定义的有理函数}
+
+取曲面的两个权为 $(s,-s)$，并取 $m=1$。
+先假设当 $i\ne j$ 时有 $a_i-a_j\notin\mathbb{Z}$。
+从现在起，$x$ 专指谱变量。
+对依赖于分拆元组的量，记
+\[
+ \langle A\rangle_s=
+ Z(s,-s;a,1)^{-1}
+ \sum_{\mathbfit{\lambda}} q^{|\mathbfit{\lambda}|}
+ W_{\mathbfit{\lambda}} A_{\mathbfit{\lambda}} .
+\]
+定义
+\[
+ Y_0(x)=\prod_{j=0}^{r-1}(x-a_j),\qquad
+ Y_{\mathbfit{\lambda}}(x)
+ =Y_0(x)\prod_{b\in\mathbfit{\lambda}}
+ \frac{(x-v_b)^2-s^2}{(x-v_b)^2},
+ \qquad v_b=a_j+(l-d)s .
+\]
+上式中 $v_b$ 的表达式用到了方格 $b$ 的位置 $(l,d)$ 与颜色 $j$。
+
+\begin{lemma}\label{vertical:corner}
+对一般的 $s$，下式在每个 $q$ 次数上的系数都是有理函数
+\begin{equation}\label{vertical:finiteWard}
+ \left\langle
+ Y_{\mathbfit{\lambda}}(x)
+ +q(1-s^2)
+ \frac{Y_{\mathbfit{\lambda}}(x-1)Y_{\mathbfit{\lambda}}(x+1)}
+      {Y_{\mathbfit{\lambda}}(x)}
+ \right\rangle_s
+\end{equation}
+其极点只能位于角点坐标平移 $1$ 或 $-1$ 后的位置。
+\end{lemma}
+
+\begin{proof}
+为计算特征标，以 $e^v$ 表示形式权，令
+\[
+ U=(1-e^s)(1-e^{-s}),\quad
+ W=\sum_j e^{a_j},\quad V=\sum_b e^{v_b},\quad \mathcal{E}=W-UV .
+\]
+对行长为 $\lambda_l$ 的分拆，将每行的几何级数相消，得
+\[
+ 1-U\sum_{(l,d)\in\lambda}e^{(l-d)s}
+ =1-(1-e^s)\sum_{l\geq1} e^{(l-1)s}(1-e^{-\lambda_l s}).
+\]
+相邻等长的行给出的项相消。
+结果是所有可加角点的权之和减去所有可删角点的权之和，其中可加角点包括新增末行的首个方格。
+分别乘以各 $e^{a_j}$ 后求和，便得到 $\mathcal{E}$ 的相应表示。
+把每个特征标 $e^v$ 换成线性因子 $x-v$，同时把特征标的加法换成乘法，就将 $\mathcal{E}$ 变为 $Y_{\mathbfit{\lambda}}(x)$。
+因此，当参数一般时，$Y_{\mathbfit{\lambda}}$ 在可加角点处有单零点，在可删角点处有单极点。
+
+在坐标为 $v$ 的可加角点处，将 $V$ 换成 $V+e^v$ 后，\eqref{vertical:tangent} 的改变量为
+\[
+ e^{-v}\mathcal{E}+e^v\mathcal{E}^*-U .
+\]
+角点 $v$ 给出的两项与 $U$ 中的两个常数项相消。
+余下的一对权 $\pm s$ 贡献 $(s^2-1)/s^2$。
+其余每个坐标为 $v'$ 的角点依其正负号贡献因子 $1-1/(v-v')^2$ 或其倒数。
+由于 $(v-1-v)(v+1-v)=-1$，比值为
+\begin{equation}\label{vertical:box}
+ \frac{W_{\mathbfit{\lambda}+\Box}}{W_{\mathbfit{\lambda}}}
+ =\frac{1-s^2}{s^2}
+  \frac{Y_{\mathbfit{\lambda}}(v-1)Y_{\mathbfit{\lambda}}(v+1)}
+       {Y_{\mathbfit{\lambda}}'(v)^2}.
+\end{equation}
+由乘积公式可知，$Y_{\mathbfit{\lambda}+\Box}$ 在 $v$ 处的留数为 $-s^2Y_{\mathbfit{\lambda}}'(v)$。
+利用 \eqref{vertical:box}，可知 \eqref{vertical:finiteWard} 中对应于 $\mathbfit{\lambda}+\Box$ 的第一项的留数与对应于 $\mathbfit{\lambda}$ 的第二项的留数恰好相消，两者所带的 $q$ 幂次也相同。
+每个可删角点均由此得到。
+由于参数一般，平移后的分子因子在这些坐标处正则。
+\end{proof}
+
+\begin{lemma}\label{vertical:profile}
+存在级数 $Y(x)\in\mathbb{C}(x)[[q]]$，其常数项为 $Y_0(x)$，且每个次数上可能出现的有限极点仅为各 $a_j$。
+对任意给定的有限组平移量 $t_\alpha$ 和整数指数 $n_\alpha$，都有
+\begin{equation}\label{vertical:factor}
+ \lim_{s\to0}\left\langle\prod_\alpha
+       Y_{\mathbfit{\lambda}}(x+t_\alpha)^{n_\alpha}
+       \right\rangle_s
+ =\prod_\alpha Y(x+t_\alpha)^{n_\alpha}.
+\end{equation}
+该级数满足
+\begin{equation}\label{vertical:Ward}
+ Y(x)+q\frac{Y(x-1)Y(x+1)}{Y(x)}
+ \quad\text{在每个 }a_j\text{ 处正则}.
+\end{equation}
+若 $e_1(a),e_2(a)$ 为前两个初等对称多项式，则
+\begin{align}
+ \frac{1}{2\pi\mathrm{i}}\oint_{a_j} x\,d\log Y(x)&=a_j,
+   \label{vertical:periodY}\\
+ Y(x)&=x^r\left(1-\frac{e_1(a)}{x}
+ +\frac{e_2(a)+q\partial_q F(a,1;q)}{x^2}
+ +O(x^{-3})\right).
+ \label{vertical:inftyY}
+\end{align}
+此处的周期沿环绕 $a_j$ 的正向小圆积分，第二式是在无穷远处的展开。
+\end{lemma}
+
+\begin{proof}
+将
+\[
+ A_{\mathbfit{\lambda}}(x)=
+ \log\frac{Y_{\mathbfit{\lambda}}(x)}{Y_0(x)}
+ =-\sum_{d\geq1}\frac{s^{2d}}{d}
+       \sum_{b\in\mathbfit{\lambda}}(x-v_b)^{-2d}
+\]
+在 $x=\infty$ 处展开。
+即使先作固定的平移，每个 Laurent 系数仍是 $s^2$ 乘以方格坐标幂和的有限线性组合，其中的系数是 $s$ 的多项式。
+方格坐标幂和的联合累积量是 $\log Z_{\mathbf{s}}$ 在源全为零处的导数。
+由引理~\ref{vertical:poles}，在每个 Laurent 系数和每个 $q$ 次数上，$l$ 个这样的对数 $A_{\mathbfit{\lambda}}$ 的联合累积量都是 $O(s^{2l-2})$。
+在形式恒等式
+\[
+ \log\langle\exp A\rangle_s
+ =\sum_{l\geq1}\frac{1}{l!}
+ \left.\frac{d^l}{dt^l}\log\langle\exp(tA)\rangle_s\right|_{t=0},
+ \qquad A=\sum_\alpha n_\alpha A_{\mathbfit{\lambda}}(x+t_\alpha),
+\]
+中，每个 Laurent 次数上都只有有限项有贡献。
+取极限后恰好只留下第一累积量，它是平移后的各个对数的线性函数。
+取 $Y(x)=\lim_{s\to0}\langle Y_{\mathbfit{\lambda}}(x)\rangle_s$，这就在无穷远处证明了 \eqref{vertical:factor}。
+
+固定 $q$ 次数后，所有这些有理函数乘积的平均值都是有限个有理函数之和，且关于 $s$ 只有有限阶极点。
+它们关于 $x$ 的分母可以取为首一线性因子的乘积，各因子的根在 $s=0$ 处正则。
+将各因子的倒数按 $x^{-1}$ 展开可知，在无穷远处作 Laurent 展开与提取任意 $s$ 次数的系数可以交换。
+因此，关于 $s$ 的极部中若有非零系数，该系数在无穷远处的 Laurent 展开也必非零。
+这就证明了极限存在，所述分解作为有理函数恒等式成立，且 $Y$ 的极点集满足上述限制。
+在 \eqref{vertical:finiteWard} 中相消后，可以取只含平移角点因子的分母。
+其根的极限均在 $a_i\pm1$ 之中，与每个 $a_j$ 都不同。
+取极限即得 \eqref{vertical:Ward}。
+
+对第一累积量，改为固定 $x$，将 $A_{\mathbfit{\lambda}}$ 展成 $s$ 的幂级数。
+$s$ 的每一正次项都是 $(x-a_j)^{-d}$ 的倍数之和，其中 $d\geq2$。
+在任一固定的 $q$ 次数上，由于各权的极点阶数有限，只有有限多阶会影响平均值的常数项。
+因此 $\log(Y/Y_0)$ 的所有留数均为零，因为它在无穷远处的 Laurent 展开与这个第一累积量的展开相同。
+分部积分即得 \eqref{vertical:periodY}。
+$A_{\mathbfit{\lambda}}$ 中 $x^{-2}$ 的系数为 $-s^2|\mathbfit{\lambda}|$。
+其平均值的极限为
+\[
+ \lim_{s\to0}(-s^2)q\partial_q\log Z(s,-s;a,1)=q\partial_q F(a,1;q)
+\]
+这里用到了 \eqref{vertical:free}。
+由于没有 $x^{-1}$ 的修正项，\eqref{vertical:inftyY} 得证。
+\end{proof}
+
+\subsection{多项式曲线及其周期映射}
+
+对椭圆参数 $q$ 采用记号
+\[
+ \vartheta_q(z)=\left(\prod_{n\geq1}(1-q^n)\right)\theta_q(z)
+ =\sum_{\ell\in\mathbb{Z}}(-z)^\ell q^{\ell(\ell-1)/2},
+ \qquad D_z=z\partial_z .
+\]
+第二个等号是 Jacobi 三重积公式。
+
+\begin{lemma}\label{vertical:curve}
+在对 $a$ 的一般性假设下，存在系数为形式级数的首一多项式
+\[
+ P(x)=x^r-e_1(a)x^{r-1}+p_2 x^{r-2}+\cdots,\qquad P(x)|_{q=0}=Y_0(x),
+\]
+满足
+\begin{equation}\label{vertical:hamilton}
+ p_2=e_2(a)+q\partial_q F(a,1;q)+C(r,q,e_1(a)),
+\end{equation}
+其中 $C$ 对 $a$ 的依赖只通过 $e_1(a)$。
+方程
+\begin{equation}\label{vertical:G}
+ G(x,z)=\sum_{\ell\in\mathbb{Z}}(-z)^\ell
+             q^{\ell(\ell-1)/2}P(x-\ell)=0
+\end{equation}
+在 $z=Y(x)/Y(x-1)$ 处形式地成立。
+\end{lemma}
+
+\begin{proof}
+考虑乘积
+\begin{equation}\label{vertical:product}
+ \begin{aligned}
+ \mathcal{G}(x,z)={}&Y(x)
+  \prod_{n\geq1}\left(1-zq^{n-1}\frac{Y(x-n)}{Y(x-n+1)}\right)\\
+ &{}\cdot\prod_{n\geq1}\left(1-z^{-1}q^n\frac{Y(x+n)}{Y(x+n-1)}\right).
+ \end{aligned}
+\end{equation}
+固定 $q$ 的次数后，所得系数是以 $x$ 的有理函数为系数的 $z$ 的 Laurent 多项式。
+由于两个乘积中各自的指标互异，$z^\ell$ 的系数中 $q$ 的最低可能次数至少为 $\ell(\ell-1)/2$。
+因此，将 $z$ 乘以 $q$ 的整数次幂作为代换，所得表达式作为 $q$ 的 Laurent 级数仍有意义。
+在 $x=a_j$ 处，将 $n=1$ 的两个因子乘以 $Y(x)$，所得为 \eqref{vertical:Ward} 中的表达式减去
+$zY(x-1)+qz^{-1}Y(x+1)$。
+其他因子在该处均正则，因为任一 $a_i$ 平移非零整数后都不等于 $a_j$。
+因而 $\mathcal{G}$ 的每个 Laurent 系数在各 $a_j$ 处均正则。
+
+提出一个端部因子，得 $\mathcal{G}(x,qz)=-z^{-1}\mathcal{G}(x+1,z)$。
+若以 $\mathcal{G}_\ell(x)$ 表示 $z^\ell$ 的系数，则上式给出
+\[
+ \mathcal{G}_\ell(x)=(-1)^\ell q^{\ell(\ell-1)/2}\mathcal{G}_0(x-\ell).
+\]
+对每个 $\ell$，左端在各 $a_j$ 处都正则，故 $\mathcal{G}_0$ 在所有平移点 $a_j+\mathbb{Z}$ 处都没有极点。
+由 \eqref{vertical:product}，只有这些点可能是有限极点。
+在无穷远处，每个系数的增长阶至多为 $x^r$。
+因此 $P(x)=(\prod_{n\geq1}(1-q^n))\mathcal{G}_0(x)$ 是多项式，而且 $G=(\prod_{n\geq1}(1-q^n))\mathcal{G}$。
+因为 $Y(x)/Y(x-1)$ 是 $\mathbb{C}(x)[[q]]$ 中的单位元，\eqref{vertical:product} 中第一个含 $z$ 正次幂的因子就给出所述方程的解。
+
+$G$ 关于 $x$ 的首项系数为 $\vartheta_q(z)$。
+次首项系数为 $-e_1(a)\vartheta_q(z)-rD_z\vartheta_q(z)$。
+事实上，\eqref{vertical:product} 中 $Y$ 的平移之比有两种，分别以 $1-r/x$ 和 $1+r/x$ 开头。
+取关于 $z$ 的常数项，就得到 $P$ 的前两个系数。
+在任意两个平移之比中，直到 $x^{-2}$ 阶，\eqref{vertical:inftyY} 中的系数 $e_2(a)+q\partial_q F$ 都相消。
+因此它对 $[x^{r-2}]G$ 的唯一贡献来自前置因子 $Y(x)$，并乘以 $\vartheta_q(z)$。
+这就给出 \eqref{vertical:hamilton}。
+当 $q=0$ 时，该乘积为 $Y_0(x)-zY_0(x-1)$。
+\end{proof}
+
+\begin{lemma}\label{vertical:analytic}
+对任一由两两不同的 $a_j$ 构成的有序元组，在它的某个邻域中，当 $q$ 充分小时，可以全纯地选取 \eqref{vertical:G} 中 $P$ 的各个系数。在 $P|_{q=0}=Y_0$ 附近，该选择由下列周期唯一确定
+\begin{equation}\label{vertical:periods}
+ \mathcal{A}_j(P,q)=\frac{1}{2\pi\mathrm{i}}\oint_{|z|=\rho}x_j(z)\frac{dz}{z}
+ =a_j\qquad(0\leq j<r).
+\end{equation}
+这里，在一个充分小的固定圆周上，$x_j(z)$ 是 \eqref{vertical:G} 的根，位于 $Y_0$ 的第 $j$ 个指定根附近。
+对一般标架，Taylor 展开就是引理~\ref{vertical:curve} 中的多项式。
+特别地，在 $a_j=j$ 处，这个解仍满足 \eqref{vertical:hamilton} 及其关于间隙的各阶导数等式。
+\end{lemma}
+
+\begin{proof}
+先让首一多项式 $P$ 的各个待定系数独立变动。
+在紧圆环 $0<\rho_1\leq |z|\leq \rho_2$ 上，只要 $|q|$ 一致地小于一，定义 $G$ 的级数就正规收敛，且关于 $x$ 和多项式系数局部一致。
+这是因为 $q$ 的指数呈二次增长，足以压倒关于 $|\ell|$ 的指数上界及 $P(x-\ell)$ 的多项式增长。
+当 $q=0$ 时，方程为 $P(x)-zP(x-1)=0$。
+以多项式邻域的中心所对应的各个有序单根为圆心，选取两两不交的圆盘。
+缩小 $P$ 的邻域，并取 $|z|\leq 2\rho$ 充分小。由 Rouché 定理，$q=0$ 时每个圆盘中恰有一个单根。
+由一致收敛性，在 $q$ 充分小时，对 $\rho/2\leq|z|\leq2\rho$ 也有同样的结论。
+在这个圆环上，每个圆盘内的根关于参数和 $z$ 都全纯。
+当 $q=0$ 时，这些根延拓到 $z=0$，故此时的周期就是 $P$ 的各个有序根。
+由于各根都是单根，它们关于多项式系数的 Jacobi 矩阵可逆。
+因此，全纯逆函数定理给出所述周期方程的解。
+对两个圆周之间的紧圆环应用同样的论证可知，减小固定半径 $\rho$ 不改变所得函数芽。
+
+下面对一般的 $a$ 比较 Taylor 展开与形式级数，论证无须假设 $Y$ 收敛。
+令 $z_0(x)=Y_0(x)/Y_0(x-1)$。
+它是在 $a_j$ 处为零的全纯局部坐标。
+将周期积分的圆周取得充分小，使它在此坐标下的原像为一条简单闭曲线 $\Gamma_j$，只围住 $a_j$，不围住 $Y_0(x-1)$ 的任何零点。
+固定 $N$，把形式多项式及 $Y(x)/Y(x-1)$ 分别截断至 $q^N$，记截断结果为 $P^{[N]}$ 和 $z^{[N]}(x)$。
+对充分小的 $q$，$z^{[N]}(\Gamma_j)$ 位于上述圆环中，绕原点的绕数为一。
+在其上取 $P^{[N]}$ 对应的全纯根，得
+\[
+ x_j(z^{[N]}(x))=x+O(q^{N+1}) \qquad(x\in\Gamma_j).
+\]
+事实上，由引理~\ref{vertical:curve}，代入后 \eqref{vertical:G} 直到该阶都成立，且在整条闭曲线上，零阶项关于 $x$ 的导数的模有一致的正下界。
+沿这条像曲线积分，所得周期直至 $q^N$ 都与下式一致
+\[
+ \frac{1}{2\pi\mathrm{i}}\oint_{\Gamma_j}
+ x\,d\log\frac{Y(x)}{Y(x-1)}=a_j .
+\]
+分母的对数导数逐系数在曲线内部正则，分子则给出 \eqref{vertical:periodY}。
+这对每个 $N$ 都成立，故由周期映射的形式逆的唯一性，比较得证。
+
+在整个邻域上，$P$ 中 $x^{r-1}$ 的系数均为 $-e_1(a)$。
+对 \eqref{vertical:G} 中的根求和也可得此结论，因为由乘积展开知，$D_z\log\vartheta_q$ 在 $|q|<|z|<1$ 上的常数项为零。
+周期解的系数 $p_2$ 关于椭圆参数的 Taylor 展开的各系数都是 $a$ 的全纯函数。
+对 \eqref{vertical:hamilton} 右边，由引理~\ref{vertical:poles} 知 $F$ 的系数在标架参数互异时全纯。由构造，余下的修正项逐系数是 $e_1(a)$ 的多项式。
+等式从一般元组延伸至整个邻域，在其中可以求导。
+特别地，$q\partial_q F_i$ 和 $q\partial_q F_{ij}$ 都是在 $q=0$ 处为零的全纯函数的 Taylor 级数，因为仅依赖于 $e_1(a)$ 的修正项在求导后消失。
+再对 $dq/q$ 积分并取常数项为零，就得到 $F_i$ 与 $F_{ij}$ 的收敛函数芽。
+\end{proof}
+
+\subsection{等差标架}
+
+在 $a_j=j$ 处，周期方程的解为
+\begin{equation}\label{vertical:arithmetic}
+ G(x,z)=\vartheta_q(z)\prod_{j=0}^{r-1}
+             \big(x-j-T(q^j z)\big).
+\end{equation}
+为证明此式，先在 $0<|q|<1$ 时考察该乘积及其首项系数。
+初等恒等式
+\begin{equation}\label{vertical:identities}
+ T(Qw)=T(w)-r,\qquad T(1/w)=r-T(w),\qquad T(Q/w)=-T(w)
+\end{equation}
+由 $\theta_Q(Qw)=-w^{-1}\theta_Q(w)$ 与 $\theta_Q(Q/w)=\theta_Q(w)$ 得出。
+在 $\vartheta_q$ 的每个零点 $q^n$ 处，乘积中恰有一个因子出现单极点。
+因此，\eqref{vertical:arithmetic} 的右端在 $z\in\mathbb{C}^*$ 上全纯，并满足函数方程 $G(x,qz)=-z^{-1}G(x+1,z)$。
+于是其关于 $z$ 的 Laurent 系数具有 \eqref{vertical:G} 中的形式，其中 $P$ 由常数项给出。
+在 $|z|=\rho$ 上展开可知，这个常数项在 $q=0$ 处全纯。
+事实上，在该圆周上，$T(z)$ 趋于 $-rz/(1-z)$，而当 $0<j<r$ 时，$T(q^jz)$ 趋于零。
+因此 $P|_{q=0}=\prod_{j=0}^{r-1}(x-j)$。
+对充分小的 $q$，只要 $\rho$ 足够小，就可以按 \eqref{vertical:periods} 对根编号。
+因为 $|Q|<|q^jz|<1$，所有 $T(q^jz)$ 在该圆周上的均值都为零。
+各周期恰为 $j$，故由引理~\ref{vertical:analytic} 得证 \eqref{vertical:arithmetic}。
+
+用 $w$ 表示初始分支上的坐标，该分支上 $z=w$ 且 $x=T(w)$。
+第 $j$ 个分支由取 $w=q^jz$ 并将 $x$ 增加 $j$ 得到。
+沿完整平移 $w\mapsto Qw$ 延拓后，$x$ 的改变量为 $-r$。
+初始分支与第 $i$ 个平移分支的交点由下列椭圆函数确定
+\begin{equation}\label{vertical:crossing}
+ D_i(w)=T(w)-T(q^i w)-i
+ \quad\text{定义于 }\mathbb{C}^*/Q^{\mathbb{Z}} .
+\end{equation}
+它恰有两个单极点，分别为 $1$ 和 $q^{-i}$。
+在 $q=0$ 附近，当 $w$ 与 $0,1,\infty$ 均保持正距离时，求零点的极限方程为 $-rw/(1-w)=i$。
+单根 $-i/(r-i)$ 全纯延拓为第~\ref{sec:formula} 节中的点 $P_i$。
+记 $P_i'=q^iP_i$。
+由 \eqref{vertical:identities}，另一个零点为 $Q/(q^iP_i)$，且 $P_{r-i}=1/P_i$。
+特别地，另一个零点就是 $P_{r-i}'$。
+这就给出了全部交点。在参数环面上，对应的点对为
+\[
+ (P_i,P_i')\qquad(1\leq i<r).
+\]
+事实上，初始分支上的点 $P_i$ 与平移分支上的 $q^iP_i$ 配对。
+第二个零点描述的是以互补指标标记并交换了次序的同一个交点。
+各 $P_i$ 的极限互异且非零，各 $P_i'$ 关于 $q$ 的阶依次为 $1,\ldots,r-1$，彼此不同。
+因此，对充分小的正 $q$，全部 $2(r-1)$ 个点模 $Q^{\mathbb{Z}}$ 两两互异，各交点都是横截的单交点，且无三点重合。
+下文对这样的 $q$ 计算周期，这已足以证明尖点处的函数芽相等。
+
+\subsection{周期的一阶变分}
+
+记 $x$ 为周期族的初始分支上的根。固定 $w$ 求导后，在 $a_j=j$ 处取值。
+记
+\[
+ v_i(w)=\partial_{d_i}x,\qquad
+ v_{ij}(w)=\partial_{d_i}\partial_{d_j}x .
+\]
+先在单根处定义这些导数。
+例如，$v_i=-(\partial_{d_i}G)/G_x$ 在 $(T(w),w)$ 处取值。
+通过隐式求导，二阶导数同样可写成 $w$ 的亚纯函数。
+由 \eqref{vertical:G} 可知，$w\mapsto Qw$ 引起的平移量与标架无关，故这些导数是椭圆函数。
+对 $z$ 上的另一个分支，取这些导数在 $w=q^j z$ 处的值即可。
+在 $\vartheta_q$ 的零点处，若 $T(w)$ 有限，则 \eqref{vertical:arithmetic} 中唯一趋于无穷的因子抵消该零点，初始分支上的根为单根。
+因此，只须考察模 $Q^{\mathbb{Z}}$ 意义下的 $w=1$ 和各交点。
+
+\begin{lemma}\label{vertical:poleatone}
+在 $w=1$ 附近取 $\xi=\log w$，则
+\begin{equation}\label{vertical:firstjet}
+ \begin{aligned}
+ v_i(w)&=-\frac{2}{r^2}\big(\partial_{d_i}p_2\big)\xi+O(\xi^2),\\
+ v_{ij}(w)&=-\frac{2}{r^2}\big(\partial_{d_i}\partial_{d_j}p_2\big)\xi
+             +O(\xi^2).
+ \end{aligned}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+取倒数变量 $b=1/x$，令 $\widehat{G}(b,w)=b^rG(1/b,w)$。
+在整个周期族上都有
+\[
+ \widehat{G}(b,w)=\vartheta_q(w)-
+     \big(e_1(a)\vartheta_q(w)+rD\vartheta_q(w)\big)b+O(b^2).
+\]
+由于 $\vartheta_q$ 在 $1$ 处有单零点，零附近关于 $b$ 的根是 $\xi$ 和标架参数的全纯函数，且 $b=\xi/r+O(\xi^2)$。
+对任何间隙变分 $\delta$，系数 $e_1(a)$ 保持不变。
+由 \eqref{vertical:G} 得
+\[
+ \delta\widehat{G}
+ =(\delta p_2)b^2\left(\vartheta_q-(r-2)bD\vartheta_q+O(b^2)\right)
+       +O(b^3\vartheta_q)+O(b^4).
+\]
+左端的变分是在固定 $b$ 时取的。
+沿着该根，括号内的量为 $(2/r)D\vartheta_q(1)\xi+O(\xi^2)$，而
+$\widehat{G}_b=-rD\vartheta_q(1)+O(\xi)$。
+沿该族，$x$ 的变分为 $\delta\widehat{G}/(b^2\widehat{G}_b)$。
+这就证明了第一式，余项全纯，且估计对邻近的标架一致成立。
+再求一次导数即得第二式。
+\end{proof}
+
+\begin{lemma}\label{vertical:firstvariation}
+一阶变分为
+\begin{equation}\label{vertical:vi}
+ v_i(w)=D\log\theta_Q(w/P_i)-D\log\theta_Q(w/P_i')+\frac{i}{r}.
+\end{equation}
+微分 $v_{ij}(w)\,dw/w$ 的留数全为零。
+\end{lemma}
+
+\begin{proof}
+这里及下文均相对于对数微分 $dw/w$ 取留数。
+在 \eqref{vertical:periods} 中对间隙求导可知，在圆周 $|w|=q^j\rho$ 上，$v_i$ 的周期为 $i/r-\mathbf{1}_{j<i}$，而对每个 $l$，$v_{il}$ 的周期都为零。
+在交点附近，$x$ 平面中的一个小圆周可将两个重合的根与其余各根分开。
+这两根的和与积关于底空间变量和标架参数都全纯。例如，可对 $m=1,2$ 计算 $x^m G_x/G$ 的围道积分来验证。
+因而对每个变分，两个分支的奇异部分在求和时相消。
+$P_j$ 与 $P_j'$ 处的局部参数由乘以 $q^j$ 来识别，这一变换保持 $dw/w$ 不变。
+此外，由横截性及以 $G_x$ 为分母的导数公式，各一阶导数至多有单极点。
+
+先取 $0<\rho<\min_j|P_j(0)|/2$ 充分小，使周期的计算成立，再取 $q>0$ 充分小。
+对 $1\leq j<r$，圆环
+$q^j\rho<|w|<q^{j-1}\rho$ 中唯一的交点原像为 $P_j'$。
+事实上，$P_l'=q^lP_l$，各 $|P_l|$ 都有一致上界，且一致地大于 $\rho$，而平移后的 $QP_l$ 均位于最内层的圆周之内。
+两个周期相减可得，在 $P_j'$ 处，$v_i$ 的留数为 $-\mathbf{1}_{i=j}$，每个二阶导数的留数均为零。
+由于两根在局部的和全纯，$P_j$ 处的留数与上述留数互为相反数。
+由引理~\ref{vertical:poleatone} 可知，再无其他极点。
+
+\eqref{vertical:vi} 中的两个对数导数之差是椭圆函数，其主部恰如上述。
+利用乘积展开与 $\theta_Q$ 的拟周期性，可得在 $|w|=\rho$ 上两者的均值分别为 $0$ 和 $1$。
+因此，加上常数 $i/r$ 即得到所需的外圈周期。
+余下的差是均值为零的全纯椭圆函数。
+\end{proof}
+
+令 $p(w)=DT(w)$，用上点表示 $q\partial_q$，始终取 $Q=q^r$。
+对 $w$ 的函数，除非明确指出自变量也在变动，上点都表示固定 $w$ 时的这个偏导数。
+由 $\vartheta_Q$ 的级数表达式得
+\[
+ \dot{\vartheta}_Q=\frac{r}{2}(D^2-D)\vartheta_Q,\qquad
+ \frac{\dot{\vartheta}_Q}{\vartheta_Q}
+  =\frac{p}{2}+\frac{T^2}{2r}-\frac{T}{2}.
+\]
+特别地，
+\begin{equation}\label{vertical:heat}
+ \dot{T}=(T-r/2)p+(r/2)Dp.
+\end{equation}
+两个关于椭圆参数的对数导数相减时，可用 $\vartheta_Q$ 代替 $\theta_Q$，因为二者之比与自变量无关。
+
+\begin{lemma}\label{vertical:firstfactor}
+在等差标架处，有 $\exp L_i=E_i$。
+\end{lemma}
+
+\begin{proof}
+固定均值时，由 $e_2(a)=(e_1(a)^2-\sum_j a_j^2)/2$ 得到此标架处的等式 $\partial_{d_i}e_2(a)=-b_i$。
+因此由 \eqref{vertical:hamilton} 与 \eqref{vertical:logs} 得 $\dot{L}_i=\partial_{d_i}p_2$。
+由 \eqref{vertical:identities} 可知 $p(1/w)=p(w)$，故在 \eqref{vertical:vi} 中于 $w=1$ 处作用 $D$，再用 \eqref{vertical:firstjet}，得
+\begin{equation}\label{vertical:delta}
+ \dot{L}_i=\frac{r}{2}\big(p(P_i')-p(P_i)\big).
+\end{equation}
+对
+\[
+ E_i=(-1)^i q^{-b_i}P_i^i
+           \left(\frac{\theta_Q(P_i')}{\theta_Q(P_i)}\right)^r
+\]
+求导时，$\dot{E}_i/E_i$ 中 $\dot{P}_i/P_i$ 的系数为 $i+T(P_i')-T(P_i)=0$。
+由上面的热方程恒等式，所得对数导数等于 \eqref{vertical:delta} 的右端加上
+\[
+ -b_i+iT(P_i')+\frac{T(P_i')^2-T(P_i)^2}{2}
+              -\frac{r}{2}\big(T(P_i')-T(P_i)\big)=0.
+\]
+最后，$\theta_Q(P_i')\to1$ 且 $\theta_Q(P_i)\to 1-P_i(0)$，故
+$\lim_{q\to 0} q^{b_i}E_i=\gamma_i$。
+由于 $F$ 的常数项为零，这正是 \eqref{vertical:logs} 中相应的常数因子。
+对数导数与首项分别相同，故两个函数芽相等。
+\end{proof}
+
+\subsection{两个不同间隙的混合变分}
+
+固定 $i\ne j$，令
+\begin{equation}\label{vertical:M}
+ M=\log\frac{\theta_Q(P_i/P_j)\theta_Q(P_i'/P_j')}
+                   {\theta_Q(P_i/P_j')\theta_Q(P_i'/P_j)}.
+\end{equation}
+下文只用到这个对数的导数及其指数函数。
+固定 $q$，把 $P_i,P_j$ 看作独立自变量，保持 $P_l'=q^lP_l$ 的关系不变，并对 $l=i,j$ 记 $M_l=\partial_{\log P_l} M$。
+这个比值只依赖于 $P_i/P_j$，故 $M_i+M_j=0$。
+利用 \eqref{vertical:vi} 得
+\[
+ M_i=v_j(P_i)-v_j(P_i'),\qquad
+ M_j=v_i(P_j)-v_i(P_j').
+\]
+利用 $\theta_Q(1/w)=-w^{-1}\theta_Q(w)$ 可知 \eqref{vertical:M} 在交换两个指标时对称，由此也能推出第二个等号。
+
+\begin{lemma}\label{vertical:mixedvariation}
+对 $i\ne j$，混合变分满足
+\begin{equation}\label{vertical:vij}
+ v_{ij}(w)=
+ -\sum_{l\in\{i,j\}}\frac{M_l}{(DD_l)(P_l)}
+       \big(K_0(w/P_l)-K_0(w/P_l')\big),\qquad
+ K_0=-D^2\log\theta_Q=-p/r .
+\end{equation}
+因此
+\begin{equation}\label{vertical:mixed}
+ \dot{L}_{ij}=\partial_{d_i}\partial_{d_j}p_2
+ =\frac{r}{2}\sum_{l\in\{i,j\}}M_l\,
+                 \frac{(D^2D_l)(P_l)}{(DD_l)(P_l)}.
+\end{equation}
+这里 $D$ 对 \eqref{vertical:crossing} 中的交点函数 $D_l$ 的自变量求导。
+\end{lemma}
+
+\begin{proof}
+在标号为 $l$ 的交点处，分离出由交点附近的两个根给出的首一二次因子。
+与引理~\ref{vertical:firstvariation} 的证明一样，此因子的系数全纯变动。
+将它的两个根写成 $c_0\pm\sqrt{\Delta}$，其中 $c_0,\Delta$ 全纯。
+在等差标架处，取正号的根为 $T(w)$，故在那里 $2\sqrt{\Delta}=D_l(w)$。
+$c_0,\Delta$ 的下标表示固定 $w$ 时对间隙所取的导数。
+在交点之外，取正号的根的混合导数在等差标架处的值为
+\[
+ (c_0)_{ij}+\frac{\Delta_{ij}}{D_l}
+            -\frac{2\Delta_i\Delta_j}{D_l^3}.
+\]
+对 $l=i$，$v_i$ 在 $P_i$ 处的单极点的留数为一。
+由于 $v_i=(c_0)_i+\Delta_i/D_i$，这就给出
+$\Delta_i(P_i)=(DD_i)(P_i)$。
+还有
+\[
+ \frac{2\Delta_j(w)}{D_i(w)}=v_j(w)-v_j(q^i w),
+\]
+它在 $P_i$ 处正则，取值 $M_i$。
+由于 $D_i$ 有单零点，混合导数中 $1/(\log(w/P_i))^2$ 的系数为 $-M_i/(DD_i)(P_i)$。
+交换 $i,j$ 即得 $P_j$ 处的系数。
+当 $l\notin\{i,j\}$ 时，$\Delta_i$ 和 $\Delta_j$ 均在 $P_l$ 处为零，因此至多出现单极点。
+在每个配对点处，关于相应对数变量的主部恰好相反。
+由引理~\ref{vertical:firstvariation}，所有留数均为零。
+
+椭圆函数 $K_0$ 在 $1$ 处的主部为 $1/(\log w)^2$。
+它的各个平移在每个避开极点的圆周上均值都为零，因为它们都是单值亚纯函数关于对数坐标的导数。
+因此，给定这些主部以及一个零周期，就得到 \eqref{vertical:vij}。
+在 $w=1$ 处对此式求导，要用到 $(Dp)(1/w)=-(Dp)(w)$ 和
+\[
+ (D^2D_l)(P_l)=(Dp)(P_l)-(Dp)(P_l').
+\]
+此时由 \eqref{vertical:firstjet} 得到 \eqref{vertical:mixed} 的最后一个等号。
+第一个等号由 \eqref{vertical:hamilton} 得出，因为固定均值时有
+$\partial_{d_i}\partial_{d_j}e_2(a)=-g_{ij}$。
+\end{proof}
+
+\begin{lemma}\label{vertical:secondfactor}
+在等差标架处，当 $i\ne j$ 时有 $\exp L_{ij}=X_{ij}$。
+\end{lemma}
+
+\begin{proof}
+将 $D_l(P_l)=0$ 对 $q$ 求导。
+由 \eqref{vertical:heat} 和 $T(P_l')+l=T(P_l)$，
+\[
+ 0=(DD_l)(P_l)
+       \left(\frac{\dot{P}_l}{P_l}+T(P_l)-\frac{r}{2}\right)
+      +\frac{r}{2}(D^2D_l)(P_l).
+\]
+因此
+\begin{equation}\label{vertical:motion}
+ \frac{\dot{P}_l}{P_l}
+ =-T(P_l)+\frac{r}{2}-\frac{r}{2}\frac{(D^2D_l)(P_l)}{(DD_l)(P_l)}.
+\end{equation}
+接下来固定 $P_i,P_j$，计算 $M$ 关于椭圆参数的偏导数，其中必须计入 $P_i',P_j'$ 所含的显式 $q$ 幂次。
+选取局部对数，令
+\[
+ \begin{aligned}
+ t&=\log q,\qquad U_m=\log P_i+mi\,t,\qquad V_n=\log P_j+nj\,t,\\
+ f(x)&=\frac{d}{dx}\log\theta_Q(e^x)-\frac{1}{2},\qquad
+ \sum{}^{\pm} A_{mn}=\sum_{m,n=0}^1(-1)^{m+n} A_{mn}.
+ \end{aligned}
+\]
+这里 $mi$ 与 $nj$ 都是整数指标的乘积。
+在每个求和项中记 $x=U_m-V_n$，由热方程恒等式得
+\begin{equation}\label{vertical:explicit}
+ \left.\partial_t M\right|_{P_i,P_j}
+ =\sum{}^{\pm}\left(\frac{r}{2}(f'(x)+f(x)^2)+(mi-nj)f(x)\right).
+\end{equation}
+事实上，略去的公共项以及仅与 $mi-nj$ 成正比的项在交错求和后均消失。
+有 $M_i=\sum{}^{\pm}f(x)$ 且
+\[
+ r\big(f(U_m)-f(V_n)\big)=T(P_i)-T(P_j)-mi+nj .
+\]
+从 \eqref{vertical:explicit} 中减去 $(T(P_i)-T(P_j))M_i$，余下
+\begin{equation}\label{vertical:addition}
+ \frac{r}{2}\sum{}^{\pm}
+ \left(f'(x)+\big(f(U_m)-f(V_n)-f(x)\big)^2
+              -\big(f(U_m)-f(V_n)\big)^2\right).
+\end{equation}
+
+为完整起见，这里证明所需的初等加法恒等式，即
+\[
+ \big(f(U)-f(V)-f(U-V)\big)^2+f'(U)+f'(V)+f'(U-V)
+\]
+与 $U,V$ 无关。
+事实上，由 \eqref{vertical:identities} 知 $f$ 为奇函数，按 $2\pi\mathrm{i}$ 和 $\log Q$ 生成的格平移时只相差加法常数，且在原点附近满足 $f(x)=1/x+O(x)$。
+对一般的 $V$，上式是 $U$ 的椭圆函数。
+在 $U=0$ 处，平方前的差为 $1/U+O(U)$，在 $U=V$ 处则为 $-1/(U-V)+O(U-V)$。
+二阶极点与式中相应的导数相消，且没有单极点。
+这就排除了所有可能的极点，故该式关于 $U$ 为常数。由对称性，它关于 $V$ 也为常数。
+于是 \eqref{vertical:addition} 化为
+\[
+ r\sum{}^{\pm} f(U_m) f(V_n)
+ =r\big(f(U_0)-f(U_1)\big)\big(f(V_0)-f(V_1)\big)
+ =\frac{ij}{r}.
+\]
+为求全导数，在 \eqref{vertical:explicit} 上加上 $\sum_{l\in\{i,j\}}M_l\dot{P}_l/P_l$。
+由 \eqref{vertical:motion}，含 $T(P_l)$ 的各项与先前减去的项相消，且 $M_i+M_j=0$。
+由 \eqref{vertical:mixed} 得
+\[
+ \dot{M}=\frac{ij}{r}-\dot{L}_{ij}.
+\]
+由于 $X_{ij}=q^{ij/r}\exp(-M)$，两个对数导数相等。
+
+设 $i<j$，记 $A=P_i/P_j$。
+$\exp M$ 的分子、分母中的四个自变量依次为 $A,q^{i-j}A,q^{-j}A,q^iA$。
+对 $0<d<r$，由乘积公式有 $\theta_Q(q^d A)\to1$ 且
+$\theta_Q(q^{-d} A)\sim-q^{-d}A$。
+因此
+\[
+ \exp M\sim q^i\left(1-\frac{P_i(0)}{P_j(0)}\right)
+       =q^i\frac{r(j-i)}{j(r-i)}.
+\]
+从而 $X_{ij}\sim q^{-g_{ij}}\gamma_{ij}$，恰为 $\exp L_{ij}$ 的首项。
+因此，无论两个标号如何排序，恒等式均成立。
+\end{proof}
+
+\subsection{用吹起恒等式归一化}
+
+\begin{proof}[定理~\ref{vertical:theorem} 的证明]
+由引理~\ref{vertical:ratio}、\ref{vertical:firstfactor} 及 \ref{vertical:secondfactor}，
+\[
+ \left.\frac{\mathsf{C}_I^{-1}}{\mathsf{C}_{\varnothing}^{-1}}\right|_{y=1}
+ =\left(\prod_{i\in I}E_i^{-1}
+          \prod_{\substack{i\in I\\j\notin I}}X_{ij}\right)^{1/2}=R_I .
+\]
+引理~\ref{vertical:ratio} 中首项系数的正性确定了每一个平方根的选取。
+
+为确定公共因子，使用
+AKL，第 4.3 节第 29 页定理 1.6 的证明~\cite{AKL} 中作有限 Fourier 变换之前的余类恒等式。
+用该文的细化记号写成
+\[
+ \sum_{\|I\|\equiv l\bmod r}\mathsf{C}_I^{-1}
+   =\frac{\Theta_{A_{r-1},l}(q,y)}{\eta(\tau)^r}.
+\]
+此处的 eta 函数包含 $q^{1/24}$。
+theta 级数的各系数是细化变量的有限 Laurent 和，其中有理幂次固定，故有正则极限。
+当 $y=1$ 时，这个 theta 函数恰为第~\ref{sec:formula} 节的 $\Theta_l$。
+事实上，用 $\mathbb{R}^r$ 中分量之和为零的整数向量实现 $A_{r-1}$。
+从根格中减去第一基本权的 $l$ 倍，便得到该陪集，其中第一基本权由 $(1,0,\ldots,0)-(1,\ldots,1)/r$ 表示。
+将陪集取负不改变 theta 函数，得到的向量为 $(d_j-l/r)_j$，其中 $d_j$ 都是整数且 $\sum_j d_j=l$。
+
+当 $l=0$ 时，将恒等式两边同除以 $\mathsf{C}_{\varnothing}^{-1}$。
+由于各阶跃向量线性无关，对 $I\ne\varnothing$ 有 $\kappa_I>0$，故左端的比值之和以一开头。
+特化后它仍是单位元。
+因此该恒等式确定了 $\mathsf{C}_{\varnothing}^{-1}$，且其特化正则。再用刚证明的比值公式，所有 $\mathsf{C}_I^{-1}$ 均可特化。
+特别地，
+\begin{equation}\label{vertical:blowup}
+ \sum_{\|I\|\equiv l\bmod r} J_I(\tau)
+     =\frac{\Theta_l(\tau)}{\eta(\tau)^r}=B_l(\tau),
+ \qquad
+ J_I=\frac{B_0 R_I}{\displaystyle\sum_{\|A'\|\equiv0\bmod r}R_{A'}} .
+\end{equation}
+这就证明了 \eqref{vertical:individual}。
+同时也得到了 \eqref{vertical:AKL} 所需的全部因子，因为 $\mathsf{B}$、$\mathsf{C}_{ii}$ 和 $i<j$ 时 $\mathsf{C}_{ij}$ 的特化依次为
+\[
+ J_{\varnothing}^{-1},\qquad
+ R_{\{i\}}^{-1},\qquad
+ \frac{R_{\{i\}}R_{\{j\}}}{R_{\{i,j\}}}.
+\]
+提出各自的起始幂因子后，所得单位元的首项系数均非零。
+提出显式单项式后，上式中的隐函数 $P_i$ 与 theta 乘积均在尖点附近全纯。
+当自变量含 $q$ 的负次幂时，也可由 $\theta_Q$ 的反演公式看出这一点。
+因此，归一化后的平方根、商及其倒数都在该处收敛。
+这就给出 $|q|$ 充分小时，按规定的幂次展开所得级数的绝对收敛性。
+
+最后计算基本类之和。
+在除子约定下，基本类 $\beta$ 满足 $\beta^2=\beta K$，$\beta$ 与 $K-\beta$ 均有效，且
+$\operatorname{SW}(K-\beta)=(-1)^h\operatorname{SW}(\beta)$。
+这些正是 AKL，第 1.1 节及式 (25)~\cite{AKL} 所用的基本类性质，约定 $\operatorname{SW}(0)=1$。
+在极小一般型曲面上，$K$ 是大且数值有效的。
+上述两个有效类彼此正交，且自交数都非负，因为它们各自的自交数等于与 $K$ 的交数。
+若 $\beta^2>0$，则由 Hodge 指标定理，$K-\beta$ 必数值平凡。
+若 $\beta^2=0$，则 $\beta K=0$，对 $K$ 应用同一定理可知 $\beta$ 必数值平凡。
+有效且数值平凡的除子必为零，这由它与充沛除子的交数可知。
+故两个基本类就是 $0,K$。
+记 $I$ 为满足 $\beta_i=K$ 的指标所成的集合，即得 \eqref{vertical:AKL} 中的因子 $\mathsf{C}_I^k$ 以及符号 $(-1)^{h|I|}$。
+结合上面算出的高度因子，就证明了 \eqref{vertical:general}。
+
+若极小曲面的 Kodaira 维数为零或一，则 $K$ 数值有效且 $K^2=0$。
+由有效性得 $0\leq\beta K\leq K^2=0$。
+若 $K$ 的数值类非零，则在实数值除子空间中，$K^\perp$ 上的交叉型半负定，其核由 $K$ 张成。
+因此，每个基本类都因自交数为零而在数值等价意义下与 $K$ 成比例。
+若 $K$ 数值平凡，则两个类都有效，故都为零。
+无论哪种情形，\eqref{vertical:AKL} 中所有配对均为零，从而得到第~\ref{sec:formula} 节中这两种 Kodaira 维数下的基本类公式。
+
+最后，设 $\pi$ 是以 $C$ 为例外曲线的点吹起。由 Göttsche--Kool--Laarakker，第 4.4 节~\cite{GKL} 回顾的 Seiberg--Witten 吹起公式，$\beta$ 上方的基本类为 $\pi^*\beta$ 和 $\pi^*\beta+C$，二者的不变量均与原来相同。
+若 $I$ 记录加上了 $C$ 的指标，则 $K^2$ 减少一，而配对 $\beta_i\cdot\beta_j$ 恰在两个指标都属于 $I$ 时减少一。
+当行列式的例外系数为 $l$ 时，附加条件为 $\|I\|\equiv l\bmod r$。
+因而新增的乘子就是在这一条件下对 $\mathsf{C}_I^{-1}|_{y=1}$ 求和，由 \eqref{vertical:blowup} 可知它等于 $B_l$。
+逐次吹起时，每一步都可应用这一结论。
+\end{proof}

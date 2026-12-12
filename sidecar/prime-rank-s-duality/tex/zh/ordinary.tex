@@ -1,0 +1,95 @@
+\section{普通层的普适表达式}\label{sec:ordinary}
+
+\subsection{关于 Hilbert 概形的普适性}
+
+由于 Brauer 类的计算中会出现 Hodge 型不等于 $(1,1)$ 的类，我们需要以下形式的普适性。本文涉及的这类上同调类都是偶次的。取曲面上点的 Hilbert 概形的有限乘积，并允许以曲面的多个副本作为积分变量。在这些乘积上使用万有理想层、曲面上各类的拉回、曲面切丛、对角线及沿曲面投影的指标。对拓扑类使用上同调指标，即将陈特征乘以 Todd 类后推前。对于万有丛和 Ext 类，此公式来自 Riemann--Roch 定理。在这种多项式运算中也可以使用非代数类的形式线丛陈特征。
+
+\begin{lemma}\label{ordinary:egl}
+长度固定时，由上述各类组成的多项式的积分，是曲面连同指定输入类的四次特征数的普适多项式。设这些积分的长度生成级数除以非零的空项后，常数项为一，且对于带任意独立输入的不交并满足乘法性。则此归一化级数的对数的各系数都是这些特征数的线性式。
+\end{lemma}
+\begin{proof}
+按 Ellingsrud--Göttsche--Lehn~\cite{EGL} 的方法作如下约化。对每个沿曲面的推前分别引入一个曲面变量，再用投影公式。为降低正长度 $n$，在 $X^{[n-1]}\times X$ 上使用点商构造。取万有理想层的长度一解消 $[A\to B]$。其一维商所成的概形是 $B$ 的一维商空间中 $A^\vee\otimes\cO(1)$ 的零点概形。零截面类的相对虚维数为零。取核给出到 $X^{[n]}$ 的映射。此类的推前等于基本循环的 $n$ 倍，因为在各点互异处有 $n$ 种选择且截面正则。对连通光滑曲面，由不可约性知这就确定了最高维循环。不交并的情形可逐分量处理。
+
+拉回后，理想层的类等于长度少一的理想层的类减去移动图像上的线丛的类。图像的陈特征可用对角线和 Todd 类的逆表示。按式 \eqref{hecke:push} 中的射影公式推前商线丛的幂，就把长度降低了一。消去所有长度后，在每个对角线上等同相应的两个曲面变量。重复等同用到自交类 $c_2(T_X)$。于是只剩四次特征数的乘积。这个论证适用于任意上同调输入，因为只有涉及理想层、图像、对角线和切丛的运算需要几何解消。
+
+最后的结论由对数的可加性得到。数值输入形成的半群包含一组生成向量的所有非负整数组合，因而在它的线性张成空间中 Zariski 稠密。所以该半群上的可加多项式延拓为线性形式。有额外形式参数或等变参数时，论证逐系数成立。先允许输入类任意选取，取对数后才施加它们之间的关系。
+\end{proof}
+
+除子标记通过斜积的指数引入。把每个插入类分别乘以独立的整数。对数中标记次数为 $d$ 的单项式在各缩放变量中具有同样的多重次数。因此在特征数的线性表达式中，每个除子标记只能与另一个除子、某个线丛类或 $K$ 配对。每个点标记只能贡献它本身的积分。特别地，两条正交的例外曲线之间没有混合标记项。对陈特征斜积的指数求导，并使用 Newton 恒等式，就能恢复任意点类多项式的乘积。对每个固定的点类多项式，由此得到的提取系数之前的乘子对所有曲面和基本类元组都相同。
+
+\subsection{腔室公式}
+
+本节假设 $c$ 为代数类，且 $(r,cH)=1$。记
+\[
+ p=(c^2-cK)/2,\qquad y=cK,\qquad
+ a_r=c-\sum_{i<r}a_i ,
+\]
+其中 $a_1,\ldots,a_{r-1}$ 为有序基本除子。将切丛总陈类插入、点插入及式 \eqref{operator:mark} 的指数标记一起考虑。在每个系数上取次数为 $v$ 的齐次分量。中心化后，这些插入在万有层统一张量线丛时不变，并且由 Riemann--Roch 和对角线分解知，它们是层的斜积类的多项式。
+
+我们应用 \href{https://arxiv.org/pdf/2108.13413v2\#page=45}{Göttsche--Kool--Laarakker，定理 A.4 及其证明}~\cite{GKL} 中 Mochizuki 定理的腔室形式，留数的具体表达式取自 \href{https://arxiv.org/pdf/2007.12730v2\#page=31}{Göttsche--Kool，定理 6.1 和注 6.2}~\cite{GKsurvey}。这里不存在严格半稳定层。只要下列条件成立，对有序基本类元组的整个求和都满足其余假设
+\begin{equation}\label{ordinary:bounds}
+  cH>r\max(KH,\max_b bH),\qquad
+  N<2h+p .
+\end{equation}
+事实上，在前 $i-1$ 项选定之后，斜率比较所需的是
+$\sum_{j<i} a_jH+(r-i+1)a_iH<cH$。
+第一条不等式还保证与 $K$ 的约化 Hilbert 多项式比较时不等式严格。第二条就是定理要求的 Euler 示性数不等式，且等价于
+\begin{equation}\label{ordinary:boundv}
+ v<c^2-rcK+(4r-r^2+1)h .
+\end{equation}
+对任意有限次计算，张量 $\cO(LH)$，其中 $L\gg0$。行列式变为 $c+rLH$，维数不变，式 \eqref{ordinary:boundv} 右边按二次增长。由于 Hilbert 多项式的自变量只作平移，Gieseker 稳定性不变。对额外的吹起，依次选取充分靠近拉回射线而且配对次数与秩互素的腔室。每一步都可以通过选择原极化倍数的余类做到这一点。对于任意有限列系数，这些条件都可保持成立，下文将作说明。
+
+具体地，论证使用留数的以下性质。引入参数 $t_i$，其中 $1\le i<r$，令
+\[
+ T_i=-t_i+\sum_{j<i}\frac{t_j}{r-j}\quad(i<r),\qquad
+ T_r=\sum_{j<r}\frac{t_j}{r-j}.
+\]
+在 $\prod X^{[n_i]}$ 上令 $E_i=I_i(a_i)e^{T_i}$，$E=\bigoplus_i E_i$，$\chi(a)=h+(a^2-aK)/2$。用 $\mathcal{P}(E)$ 表示带标记的插入，求无迹切类时取上述直和。乘以 $\prod_{i<r}t_i$ 把留数变为常数项，得到被积式
+\begin{equation}\label{ordinary:res}
+\begin{aligned}
+ &u^{v}\mathcal{P}(E)
+ \prod_{i<r}t_i^{\,\sum_{j\ge i}(\chi(a_j)-n_j)}
+                  e(\cO(a_i)^{[n_i]})\\[-1pt]
+ &\qquad{}\cdot\prod_{i<j}
+ \frac{e(\cO(a_j)^{[n_j]}e^{T_j-T_i})}{(T_j-T_i)^{\chi(a_j)}}
+ \prod_{i\ne j}e(\RHp(E_i,E_j)).
+\end{aligned}
+\end{equation}
+其中
+\[
+ v=c^2-r\sum_i a_i^2-(r^2-1)h+2r\sum_i n_i .
+\]
+积分后，按权 $\prod_{i<r}\SW(a_i)$ 对各个长度和基本类元组求和，再施加公共线性运算，即按照所引定理的次序取迭代常数项，再乘以 $r(-1)^{r-1}$。等价地，在先展开 $t_{r-1}$ 的迭代 Laurent 级数域中运算。因子 $r$ 将定向栈的次数换为粗模空间的次数。固定 $u^v$ 后，长度之和固定，因为 $N=\sum_i n_i+\sum_{i<j}a_i a_j$。
+
+可以保留未截断的总陈类插入。事实上，令所有等变第一陈类的次数为一，则各交叉 Ext 项的次数之和为
+\[
+ \sum_{i\ne j}\left(\chi(a_j-a_i)-n_i-n_j\right).
+\]
+截面、万有丛和归一化因子合计贡献 $\sum_{i<r}\chi(a_i)=(r-1)h$。扣除 Hilbert 概形的维数 $2\sum n_i$，得到插入前的次数为 $-v$。因此常数项恰好选出次数 $v$。特别地，即使在平移后的系数比较中，所需维数为负时结果也为零。这里无须对负指标插入应用腔室定理。
+
+\subsection{单项式与例外分量的选择}
+
+提出式 \eqref{ordinary:res} 中对应于空子概形的贡献。由于标量权非零，余下所有 Euler 类的比值均可按陈类展开求值。包含指数项在内，归一化的级数关于不交并满足乘法性。指标相加，万有丛分裂，长度权为各个长度权的乘积。逐齐次次数展开后，引理~\ref{ordinary:egl} 也适用于 $c(-\RHp(E,E)+R\Gamma(\cO_X))$。空项本身只涉及线丛指标的幂、标量权、无标记的常值特征标因子以及显式的 $u$ 幂。所有指数均为数值数据的线性式。代入 $a_r$ 以及对 $i<r$ 成立的 $a_i^2=a_iK$ 后，在执行公共提取与求和之前，表达式具有如下形式
+\begin{equation}\label{ordinary:monomial}
+       A^h B^{K^2} C^p D^y
+       \prod_{i<r} E_i^{a_i K} F_i^{c a_i}
+       \prod_{i<j<r} E_{ij}^{a_i a_j}.
+\end{equation}
+此式各字母表示普适标量级数，与前面出现的层无关。在这些坐标下空项的指数为整数，因为 $\chi(a+b)=\chi(a)+\chi(b)-h+ab$，$c^2=2p+y$。各级数均为系数域上关于 $u$ 的 Laurent 级数域中的单位。对正长度部分，将线性对数取指数即可。点类多项式给出引理~\ref{ordinary:egl} 之后所述的公共线性插入。
+
+对一个新的例外类 $e'$，将 $c$ 换为 $c-ke'$。每个基本类可以不变，也可以加上 $e'$，Seiberg--Witten 数均保持不变。用 $J$ 表示作了增加的指标子集。于是 $K^2$ 减少一，$y$ 增加 $k$，$p$ 减少 $k(k+1)/2$，并且对于 $i\in J$，$ca_i$ 增加 $k$。两个基本类的交数或一个基本类的自交数恰在两因子都加上例外类时减少一。因此式 \eqref{ordinary:monomial} 的无标记乘子为
+\[
+ C^{-k(k+1)/2}\sum_J P_J Y_J^k,\quad
+ P_J=B^{-1}\prod_{i\in J}E_i^{-1}
+            \prod_{\substack{i<j\\ i,j\in J}} E_{ij}^{-1},
+ \qquad Y_J=D\prod_{i\in J}F_i .
+\]
+根据引理~\ref{ordinary:egl} 中取对数后的标记法则，每一项都要乘以
+\[
+ \exp\!\left((k\mathbf{b}+L_J)\cdot\mathbf{a}+
+                 \tfrac{1}{2}\mathbf{a}^{\mathsf{T}}Q\mathbf{a}\right),
+      \qquad L_J=L_\varnothing+\sum_{i\in J}\ell_i .
+\]
+这里 $\mathbf{a}$ 是式 \eqref{operator:mark} 的未缩放标记变量，与留数中的等变变量分开。线性项把标记除子与 $K,c$ 以及基本类配对，由此得到上述仿射形式。二次项是公共的。按式 \eqref{operator:identity} 提出 $u^{\delta_k}$ 作归一化。多个互不相交的中心所给的因子相乘。于是得到了下文式 \eqref{reconstruction:marked} 的普通情形。对原先已有的例外曲线，用总拉回作同样的计算可得其无标记因子。
+
+后面使用这些恒等式时，额外中心的个数和吹起后各维数的绝对值都是 $O(1+L)$，对固定的 $r$，所加指标有界。因此它们对式 \eqref{ordinary:boundv} 右边造成的损失关于 $L$ 只有一次增长。对目标作充分正的扭转即可保证所用的每一个系数都满足指定的不等式。带截面椭圆曲面上的测试行列式见第~\ref{sec:test}--\ref{sec:reconstruction} 节。

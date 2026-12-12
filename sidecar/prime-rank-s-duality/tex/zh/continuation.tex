@@ -1,0 +1,120 @@
+\section{延拓与第二个尖点}\label{sec:continuation}
+
+本节设 $r$ 为奇素数，从解析函数的角度证明垂直项的函数芽满足所需的变换律。在 \eqref{formula:first} 中，函数
+$T(w)-T(q^i w)-i$
+的两个极点在相应的 $Q$ 环面上始终互异，这对上半平面内的所有参数都成立，故其零除子的次数为二。由局部 Weierstrass 预备定理，在底空间的每个局部邻域上，可取有限分歧覆盖来延拓所选的点。由 theta 函数的拟周期性，表达式 $E_i,X_{ij}$ 与模 $Q^\bZ$ 所取的提升无关。因此，再在局部取一次有限覆盖，\eqref{formula:vertical} 中的平方根和商便给出亚纯函数。各点的标号未必能在整体上固定。
+
+\subsection{子集和的下降}
+
+记 $\bar{i}=r-i$。由于 $P_{\bar{i}}=1/P_i$，所有可能的变动都可由对 $\{i,\bar{i}\}$ 作如下成对交换生成
+\[
+ (P_i,P_i')\mapsto(P_{\bar{i}}',Q P_{\bar{i}}),\qquad
+ (P_{\bar{i}},P_{\bar{i}}')\mapsto(P_i',Q P_i).
+\]
+利用 $\theta_Q(Qw)=-w^{-1}\theta_Q(w)$ 和 $\theta_Q(Q/w)=\theta_Q(w)$ 可知，这一交换将 $E_i,E_{\bar{i}}$ 分别换成 $1/E_{\bar{i}},1/E_i$，保持 $X_{i,\bar{i}}$ 不变，并将 $X_{ij}$ 在 $j$ 不属于这一对时换成 $1/X_{\bar{i},j}$。在子集上，令 $\pi$ 交换这两个表示隶属关系的坐标，再把二者都取补。这样，该对中全不选与全选两种情形互换，只选其一的两种情形各自不变。此变换保持 $\|I\|$ 模 $r$ 的余类以及 $|I|$ 的奇偶性。交换后的比值的平方满足
+\begin{equation}\label{continuation:switch}
+                    \widetilde{R}_I^2=R_{\pi I}^2/R_{\pi\varnothing}^2 .
+\end{equation}
+直接比较 \eqref{formula:vertical} 中的割边示性函数即得此式。把一个端点的坐标换为其配对端点坐标的补时，凡连接已交换的一对与未交换的一对的边，其示性函数都变为原函数的补。
+
+初始函数芽满足
+\begin{equation}\label{continuation:mixed}
+           R_I=\prod_{i\in I}R_{\{i\}}
+                \prod_{\substack{i<j\\i,j\in I}}X_{ij}^{-1}.
+\end{equation}
+这由首项系数为正可知，也可从 \S\ref{sec:vertical} 的对数表达式得出。在取值为零或一的指数中，以一减去配对坐标来代换原坐标，可见未平方的比值 $R_{\pi I}/R_{\pi\varnothing}$ 仍满足 \eqref{continuation:mixed} 的混合乘法关系，其中 $X_{ij}$ 要换成交换后的值。因此，函数芽延拓后可能出现的额外符号只能有如下形式
+\[
+       \widetilde{J}_I=c(\tau)\prod_{i\in I}\epsilon_i\,J_{\pi I},
+                         \qquad \epsilon_i=\pm1 .
+\]
+无论怎样延拓，求和恒等式 \eqref{vertical:blowup} 都成立。在第一个尖点，每个余类和的最低次项只有一个来源。当 $l\ne0$ 时，它来自 $\{l\}$，否则来自 $\varnothing$。事实上，在同一余类内，可将有序的整数边数据的各分量同时平移同一个整数，使各组数据的总和相同。这不改变去掉均值后的二次指数。总和固定时，该指数恰在任意两个分量之差的绝对值至多为一时取到最小值。相邻分量的跳跃确定了子集，且边系数非零。现将延拓后的函数芽带回该尖点的一个邻域。在 $l=0$ 处比较，便可确定公共因子的首项乘以 $\pi^{-1}\varnothing$ 处全部符号所得的值。每个单元素集的原像处也必须有相同的符号乘积。这些原像都只在一个坐标上与 $\pi^{-1}\varnothing$ 不同，且遍及所有坐标。因此对每个指标都有 $\epsilon_i=1$。再用 $l=0$ 处的完整恒等式，必有 $c=1$。
+
+因此 \eqref{formula:general-v} 可下降到上半平面，分歧点处也可用亚纯下降。其他类型的极小曲面的垂直级数无须选点。吹起只需与向量 $B_l$ 作张量积。于是垂直向量 $\mathsf{V}$ 是单值亚纯的。
+
+\subsection{上三角变换}
+
+对由 $S=\left(\begin{smallmatrix}0&-1\\1&0\end{smallmatrix}\right)$ 和 $T=\left(\begin{smallmatrix}1&1\\0&1\end{smallmatrix}\right)$ 组成的字，将下列权因子依次复合，所得结果记作 $W_g$
+\[
+         W_S(\tau)=(\tau/\ii)^{-1/2},\qquad
+         W_T=e^{-2\pi\ii r/24}.
+\]
+第一个幂取右半平面上的对数。此处的群生成元 $T$ 与 \S\ref{sec:vertical} 的对数导数可由自变量区分。记 $\rho_-$ 为下列矩阵按同一个字相乘所得的矩阵
+\[
+ \rho_-(S)_{lm}=r^{-1/2}\zeta^{lm},\qquad
+ \rho_-(T)_{lm}=\one_{\{l=m\}}\zeta^{-l^2/2}.
+\]
+这里 $\zeta$ 的指数中的分数在 $\mathbb{F}_r$ 中计算。由 Poisson 求和与各陪集的指数可知，\eqref{formula:blowup} 中的向量 $B$ 满足 $B(g\tau)=W_g\rho_-(g)B(\tau)$。由于该向量是偶的，Fourier 指数的正负号无关紧要。
+
+设 $g=\left(\begin{smallmatrix}a&b\\c&d\end{smallmatrix}\right)$ 且 $r\mid c$，则
+\begin{equation}\label{continuation:triangle}
+ (\rho_-(g)f)(l)=\lambda_g\zeta^{-ab l^2/2}f(al),\qquad \lambda_g^8=1.
+\end{equation}
+可用算子 $f(l)\mapsto\zeta^{y(l+x/2)} f(l+x)$ 直接验证。两个生成元的共轭作用分别将 $(x,y)$ 变为 $(y,-x)$ 和 $(x,y+x)$。若矩阵模该素数约化后为上三角矩阵，所得结果是 $(dx,bx+ay)$，与式中的单项矩阵给出的共轭作用相同。与所有平移和调制算子交换的映射必为标量。考察行列指标均为零的矩阵元，可知该标量等于一个正的归一化因子乘以有限域上的齐次二次指数和。由对角化及初等二次 Gauss 和公式知其相位为八次单位根，由酉性知其模为一。
+
+令 $\sigma=r\tau$，$P_i=\exp(2\pi\ii u_i)$，再令
+\[
+ \phi(u;\sigma)=\frac{\vartheta_1(u\mid\sigma)}{\vartheta_1'(0\mid\sigma)},
+ \qquad \alpha_i=(p_i\sigma+t_i)/r .
+\]
+起初 $(p_i,t_i)=(i,0)$。改用加法坐标，并从 $E_i$ 中略去因子 $(-1)^i$，则 \eqref{formula:vertical} 中的两个表达式写成
+\begin{equation}\label{continuation:additive}
+ \begin{aligned}
+ \mathcal{E}_i&=e^{\pi\ii p_i(2u_i+\alpha_i)}
+              \left(\frac{\phi(u_i+\alpha_i)}{\phi(u_i)}\right)^r,\\
+ \mathcal{X}_{ij}&=e^{\pi\ii(p_i\alpha_j+p_j\alpha_i)/r}
+   \frac{\phi(u_i-u_j-\alpha_j)\phi(u_i-u_j+\alpha_i)}
+        {\phi(u_i-u_j)\phi(u_i-u_j+\alpha_i-\alpha_j)} .
+ \end{aligned}
+\end{equation}
+事实上，$\theta_Q(e^{2\pi\ii u})$ 等于一个与 $u$ 无关的常数乘以 $e^{\pi\ii u}\phi(u;\sigma)$。选点条件为 $\partial_{u_i}\log\mathcal{E}_i=0$。对 $\left(\begin{smallmatrix}A&B\\C&D\end{smallmatrix}\right)\in\mathrm{SL}_2(\bZ)$，使用 theta 变换公式
+\[
+ \phi\left(\frac{u}{C\sigma+D};\frac{A\sigma+B}{C\sigma+D}\right)
+ =(C\sigma+D)^{-1}e^{\pi\ii C u^2/(C\sigma+D)}\phi(u;\sigma).
+\]
+将行向量 $(p_i,t_i)$ 右乘此矩阵后，用原坐标写出的两个表达式就与变换后坐标下的表达式一致。第二式中交比的二次修正项等于 $2\alpha_i\alpha_j$ 乘以指数中的公共系数。求导可知选点方程也具有相同的协变性。
+
+对满足 \eqref{continuation:triangle} 条件的 $g$，作用在 $\sigma$ 上的矩阵的两行为 $(a,rb),(c/r,d)$。写成 $p_i=ai=l_i+r m_i$，$1\le l_i<r$，并令 $t_i=r n_i$，$n_i=bi$。将 $\alpha_i=l_i\sigma/r+m_i\sigma+n_i$ 对周期格取模，由 theta 函数的拟周期性，在 \eqref{continuation:additive} 第一行得到符号 $(-1)^{p_i n_i+r(m_i+n_i)}$，第二行得到因子 $e^{\pi\ii(p_i n_j+p_j n_i)/r}$。该符号与 $(-1)^{i-l_i}$ 相消，因为 $(1+a)(1+b)$ 是偶数。因此，除去刚才讨论的交换，便有
+\[
+       E_i(g\tau)=E_{l_i}(\tau),\qquad
+       X_{ij}(g\tau)=\zeta^{abij}X_{l_i l_j}(\tau).
+\]
+$i,\bar{i}$ 处所选的点互为负元，故所需的交换恰为上述成对交换。由于 $\sum_{i=1}^{r-1} i=0$ 在模 $r$ 意义下成立，$R_I^2$ 的乘子为 $\zeta^{-ab\|I\|^2}$。对未平方的表达式，$\zeta^{-ab\|I\|^2/2}$ 恰给出 \eqref{continuation:mixed} 所要求的混合比值。将余类和 \eqref{vertical:blowup} 与 \eqref{continuation:triangle} 比较，沿用 \eqref{continuation:switch} 之后关于最低次项来源唯一的论证，即可确定其余各单元素集的符号及公共因子。因此在选定的延拓下有
+\begin{equation}\label{continuation:J}
+       J_I(g\tau)=W_g\lambda_g\,\zeta^{-ab\|I\|^2/2}
+                    J_{\pi(aI)}(\tau),\qquad aI=\{ai\bmod r:i\in I\}.
+\end{equation}
+
+\subsection{第二个尖点处的识别}
+
+\begin{lemma}\label{continuation:other}
+沿正虚轴，存在若干次成对交换的乘积 $\pi$，使得
+\begin{equation}\label{continuation:match}
+              q^{r/24}(r\tau/\ii)^{1/2}J_I(-1/\tau)
+                                  =\mathcal{P}_{\pi I}(u)
+\end{equation}
+在 $\operatorname{Im}\tau\to\infty$ 时作为收敛函数芽成立。
+\end{lemma}
+\begin{proof}
+在 \eqref{continuation:additive} 中取矩阵 $S$ 作用于 $\sigma=\tau/r$。变换后的挠点坐标行向量为 $(0,-i)$，初始符号 $(-1)^i$ 与从 $\phi$ 换回乘法形式的 theta 函数时产生的符号相消。这样，除去两根的选择问题，便得到 \eqref{formula:horizontal} 中的 $E_i^*,X_{ij}^*$。其极限值正如该式之后所述，为 $1,\beta_{ij}^2$。还须确定延拓过程中的符号。
+
+对 $0<p<1$，考虑实函数
+\[
+          F(x)=\frac{d}{dx}\log\theta_p(\sqrt{p}\,e^{2\pi\ii x}).
+\]
+由乘积公式，它是奇的周期函数，在 $(0,1/2)$ 上为正，在两个端点处为零。它在此区间上严格凹。事实上，由奇 theta 函数的对数导数恒等式，$F''$ 是 $\wp'(x+\sigma/2)$ 的非零常数倍，此处取 $\sigma$ 的周期格。由于 $\wp'$ 的零点为半周期点，平移后的区间上只有两个端点是零点。因此 $F''$ 在区间内部不变号。结合函数的正性与端点值可知，此符号必为负。
+
+当 $0<d<1/2$ 时，由严格凹性及端点处的符号可知，方程 $F(x)=F(x-d)$ 有唯一的单根 $x=x(d)\in(d,1/2)$。两个自变量分别位于极大点两侧，隐式求导得到 $0<x'(d)<1$。由奇性及零除子的次数为二，模周期格的另一个解为 $1-(x-d)$。当 $j<r/2$ 时，\eqref{formula:second} 的分支为
+\[
+     w_j=\sqrt{p}\,e^{2\pi\ii x(j/r)},\qquad
+     w_j'=\sqrt{p}\,e^{2\pi\ii(x(j/r)-j/r)}
+\]
+这由 $p=0$ 处的第一谐波确定。对较大的 $j$，取反射后配对的点 $w_{r-j}=p/w_j$。由 $x(d)$ 的位置及导数所满足的严格不等式，所有这些点两两不同。一次交换将相应的两对点对调，并互换带撇和不带撇的标号。因此，无论如何作这些选择，诸点都保持互异。
+
+由于两解都是单根且已经穷尽零除子，原来的点经 $S$ 变换后，在整条正虚轴上必给出其中一解。在这条路径上，因子 $E_i,X_{ij}$ 均无零点或极点，也没有点重合。由初值和 Schwarz 反射原理，原比值 $R_I$ 为实数且始终非零，故保持为正。在另一端取 \eqref{formula:horizontal} 中的正平方根。由 \eqref{continuation:switch} 和正性可知，经成对置换后相应的比值一致。这些置换保持 $\|I\|$ 的余类与 $|I|$ 的奇偶性。现在利用 \eqref{vertical:blowup} 在 $l=0$ 处的归一化即可确定比例因子，因为
+\[
+ B_0(-1/\tau)=(r\tau/\ii)^{-1/2}\sum_{l\bmod r}B_l(\tau).
+\]
+这就证明了 \eqref{continuation:match}。
+\end{proof}
+
+特别地，提出显式的真空因子后，变换所得的函数芽可展成 $u$ 的收敛幂级数。上述论证无须在 $\tau=0$ 处对形式级数逐项代入。
