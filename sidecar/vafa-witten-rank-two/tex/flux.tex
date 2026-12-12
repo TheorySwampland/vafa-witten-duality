@@ -97,3 +97,23 @@
 \Bi{By the Jacobi triple product each is a nonzero monomial times a product of factors $1\pm q^\delta$ with $\delta>0$, normally convergent and nonzero throughout $\HH$. The same holds for eta. Removing the leading monomials, the products and their reciprocals have power series in $q^{1/4}$ converging absolutely for $|q|<1$. Finite sums, translates and the projections used above preserve that property. This proves the analytic assertions also for the entire vector $Z$.}
 {由 Jacobi 三重积公式，每一个都等于非零首单项式乘以若干 $1\pm q^\delta$（$\delta>0$）的无穷乘积，在整个 $\HH$ 上正规收敛且无零点。eta 函数亦然。去掉首单项式后，这些乘积及其倒数都有关于 $q^{1/4}$ 的幂级数，在 $|q|<1$ 内绝对收敛。有限求和、平移和上述投影保持此性质。这也为整个向量 $Z$ 证明了解析断言。}
 \end{proof}
+
+\subsection{\Bi{Blowup at an arbitrary polarization}{任意极化下的吹起}}
+
+\begin{theorem}\label{thm:blowup}
+\Bi{Let $\widehat S$ be the blowup of $S$ at a point, with exceptional class $E$. For algebraic $c$, $\widehat c=c+\ell E$ and $\epsilon=\ell\bmod2$, take arbitrary ample polarizations on the two surfaces. With flux subscripts understood modulo two,}
+{设 $\widehat S$ 是 $S$ 在一点处的吹起，例外类为 $E$。给定代数类 $c$，取 $\widehat c=c+\ell E$，$\epsilon=\ell\bmod2$，在两个曲面上分别任选充沛极化。以下通量下标按模二理解，则}
+\begin{equation}\label{eq:blowup}
+    I_{\widehat S,\widehat c}=B_\epsilon I_{S,c},\qquad
+    V_{\widehat S,\widehat c}=B_\epsilon V_{S,c},\qquad
+    U_{\widehat S,\widehat c}=B_\epsilon U_{S,c}.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+\Bi{In the unprojected horizontal series of \eqref{eq:horizontal} the two lifts of $a$ contribute, relative to the old factor, $D_+/2$ and $(-1)^\ell D_-/2$. Their sum is $D_\epsilon$. Every exponent of this multiplier is $\ell^2\bmod4$, the change in the required residue of $v$. Hence the multiplier passes through the projection. The vacuum exponent drops by $1/12$, giving $q^{-1/12}D_\epsilon=B_\epsilon$. For the vertical sum the congruence picks just $a$ if $\epsilon=0$ and $a+E$ if $\epsilon=1$. Since $K^2$ drops by one and $aK$ drops by $\epsilon$, the multiplier in \eqref{eq:vector} is again $B_\epsilon$. Add the two identities and divide by two.}
+{在 \eqref{eq:horizontal} 的水平级数投影之前，相对原来的因子，$a$ 上方的两项分别贡献 $D_+/2$ 和 $(-1)^\ell D_-/2$。二者之和为 $D_\epsilon$。这个乘子的每个指数都属于余类 $\ell^2\bmod4$，恰好是 $v$ 的指定余类的改变量，所以乘子可以移到投影之外。真空指数降低 $1/12$，从而得到 $q^{-1/12}D_\epsilon=B_\epsilon$。对垂直和，同余条件在 $\epsilon=0$ 时只选出 $a$，在 $\epsilon=1$ 时只选出 $a+E$。因 $K^2$ 降低一且 $aK$ 降低 $\epsilon$，\eqref{eq:vector} 中的乘子仍为 $B_\epsilon$。两式相加除以二即得结论。}
+\end{proof}
+
+\Bi{This argument parallels the consequence of the conjectural formula in \cite[Proposition~5.9]{GK}. Only the slope-coprime calculation of \cite{KLT} was used on the test surfaces. Formula \eqref{eq:blowup} now applies also to divisible determinants and strict semistability without a relation between the two polarizations.}
+{这一推导与 \cite[命题~5.9]{GK} 从猜想公式得到的推论相应。测试曲面上只用到了 \cite{KLT} 的斜率互素计算。现在 \eqref{eq:blowup} 也适用于行列式可被二整除及严格半稳定的情形，两个极化之间无须满足任何关系。}

@@ -1,4 +1,4 @@
-\section{\Bi{Two surfaces}{两个曲面实例}}\label{sec:example}
+\section{\Bi{Examples of the coefficient formula}{系数公式的实例}}\label{sec:example}
 
 \subsection{\Bi{A K3 surface}{K3 曲面}}
 
@@ -20,6 +20,18 @@
 \end{equation*}
 \Bi{This agrees with the rank-two case of the K3 calculation of Jiang--Kool \cite[Theorems~1.4--1.5]{JK}. Their K3 result treats every prime rank with the stated genericity assumption. For a gerbe formulation see Jiang--Tseng \cite{JT}. Here the first term for $w=0$ contributes $q^{-2}/8$ to $U_0$. The second and third terms come from the projection of $q^{-1/2}g(u)^2$. In particular a flux of square $2\bmod4$ has horizontal coefficients $1$ and $324$ in virtual dimensions zero and four, respectively. The common vacuum shift and the outer factor in \eqref{eq:su} play different roles.}
 {这与 Jiang--Kool 的 K3 计算在秩二时一致 \cite[定理~1.4--1.5]{JK}。他们的 K3 结果在相应的一般性假设下处理了所有素数秩。采用 gerbe 的表述见 Jiang--Tseng \cite{JT}。这里当 $w=0$ 时，第一项给 $U_0$ 贡献首项 $q^{-2}/8$。第二、三项来自 $q^{-1/2}g(u)^2$ 的投影。特别地，平方属于 $2\bmod4$ 的通量，其虚维数零和四的水平系数分别为 $1$ 和 $324$。共同的真空平移与 \eqref{eq:su} 外面的因子起着不同的作用。}
+
+\subsection{\Bi{A genus-one fibration}{属一纤维化}}
+
+\Bi{For a minimal properly elliptic surface with general fiber $f$ and multiple fibers $r_i f_i$, insert the polynomial preceding \eqref{mom:elliptic} in \eqref{eq:horizontal}. Since $k=aK=0$, with $d=cf$ and $d_i=cf_i$ this gives}
+{对极小的 Kodaira 维数为一的椭圆曲面，设一般纤维为 $f$，多重纤维为 $r_i f_i$。将 \eqref{mom:elliptic} 之前的多项式代入 \eqref{eq:horizontal}。因 $k=aK=0$，记 $d=cf$、$d_i=cf_i$，得到}
+\begin{equation*}
+    \mathsf{h}_{c,N}=[u^v]\, g^h
+    \left(\frac{1-(-1)^d}{2}\right)^{h-2}
+    \prod_i\sum_{j=0}^{r_i-1}(-1)^{j d_i}.
+\end{equation*}
+\Bi{The middle factor is omitted for $h=2$. When $h>2$, every even fiber degree gives zero, even if the charge admits strictly semistable sheaves. In odd fiber degree all $r_i$ and $d_i$ are odd since $r_i d_i=d$. Each finite sum is then one and the answer is $[u^v]g^h$. Thus the test value of Lemma~\ref{cal:base} propagates to arbitrary odd fiber degree without a section or a chamber condition.}
+{当 $h=2$ 时略去中间因子。当 $h>2$ 时，每个偶数纤维次数都给出零，即使给定的荷容许严格半稳定层也如此。纤维次数为奇数时，由 $r_i d_i=d$ 可知所有 $r_i$ 和 $d_i$ 都是奇数。于是每个有限和都是一，答案为 $[u^v]g^h$。由此，引理~\ref{cal:base} 的测试值适用于任意奇数纤维次数，无须截面或腔室条件。}
 
 \subsection{\Bi{A smooth quintic in projective three-space}{三维射影空间内的光滑五次曲面}}
 
