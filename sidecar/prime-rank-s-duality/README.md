@@ -22,7 +22,7 @@ This is a proposed proof in the stated cohomological theory. The two language ed
 
 ## 重现 · Reproduction
 
-在本目录运行下列命令。测试环境为 TeX Live 2025、XeLaTeX 和 latexmk 4.87。脚本逐份编译，把新文件写到 `tex/.aux/`，保留 `output/pdf/` 下的参考件。参考 PDF 取自使用标准定理环境的独立构建。若所在环境有共享的 macOS TeX 编译锁，在调用脚本之前把 `TEX_LOCK` 设为现有锁文件的路径。脚本会对每份文件分别调用 `lockf` 和 `nice -n 12`，外层无需再加锁。
+在本目录运行下列命令。测试环境为 TeX Live 2025、XeLaTeX 和 latexmk 4.87。脚本逐份编译，把新文件写到 `tex/.aux/`，保留 `output/pdf/` 下的参考件。参考 PDF 取自使用标准定理环境的独立构建。
 
 Run the following in this directory with a full TeX Live installation. The four builds run sequentially. The source needs no other repository or account. The common layout and bibliography are [style.tex](tex/style.tex) and [reference.tex](tex/reference.tex). The complete article sections are in [en](tex/en/) and [zh](tex/zh/).
 
@@ -30,7 +30,7 @@ Run the following in this directory with a full TeX Live installation. The four 
 sh script/build.sh
 ```
 
-For a single entry, run `sh script/build.sh <document>` with `paper-zh`, `paper-en`, `significance-zh` or `significance-en`. A standard installation can leave `TEX_LOCK` unset. The reference PDFs were built with the standard theorem environments in the independent configuration. Typefaces, spacing, hyphenation and PDF object identifiers may vary by installation.
+For a single entry, run `sh script/build.sh <document>` with `paper-zh`, `paper-en`, `significance-zh` or `significance-en`. The reference PDFs were built with the standard theorem environments in the independent configuration. Typefaces, spacing, hyphenation and PDF object identifiers may vary by installation.
 
 ## 检查 · Checks
 

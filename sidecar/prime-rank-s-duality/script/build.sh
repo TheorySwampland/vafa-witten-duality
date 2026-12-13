@@ -14,9 +14,5 @@ for entry do
         paper-en|paper-zh|significance-en|significance-zh) ;;
         *) printf '%s\n' "Unknown document $entry" >&2; exit 2 ;;
     esac
-    if [ -n "${TEX_LOCK:-}" ]; then
-        compile_vw_document /usr/bin/lockf -k "$TEX_LOCK" /usr/bin/nice -n 12
-    else
-        compile_vw_document
-    fi
+    compile_vw_document
 done
