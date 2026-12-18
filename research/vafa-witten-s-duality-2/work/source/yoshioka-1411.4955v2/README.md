@@ -1,8 +1,10 @@
 # Source pin
 
+> Local paper files are available in this directory at commit `f69ec9129d93`.
+
 [Kōta Yoshioka, *Wall crossing of the moduli spaces of perverse coherent sheaves on a blow-up*, arXiv:1411.4955v2](https://arxiv.org/abs/1411.4955v2), revised 2015-09-24.
 
-The versioned author source was retrieved from `https://arxiv.org/src/1411.4955v2` on 2026-11-15. The response is a gzip-compressed single TeX file, rather than a tar archive. Its decompressed content is retained as [main.tex](main.tex).
+The versioned author source was retrieved from `https://arxiv.org/src/1411.4955v2` on 2026-11-15. The response is a gzip-compressed single TeX file, rather than a tar archive. Its decompressed content is retained as [main.tex](https://arxiv.org/src/1411.4955v2).
 
 | Object | SHA-256 |
 | --- | --- |

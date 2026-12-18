@@ -1,8 +1,10 @@
 # Source pin
 
+> Local paper files are available in this directory at commit `f69ec9129d93`.
+
 [Robert Friedman and John W. Morgan, *Obstruction bundles, semiregularity, and Seiberg–Witten invariants*, arXiv:alg-geom/9509007v1](https://arxiv.org/abs/alg-geom/9509007v1), submitted 1995-09-29; published in Communications in Analysis and Geometry 7 (1999), 451–495.
 
-The versioned author source was retrieved on 2026-11-15 from `https://arxiv.org/src/alg-geom/9509007v1`. The response is a gzip-compressed single TeX file. Its decompressed content is retained unchanged as [main.tex](main.tex).
+The versioned author source was retrieved on 2026-11-15 from `https://arxiv.org/src/alg-geom/9509007v1`. The response is a gzip-compressed single TeX file. Its decompressed content is retained unchanged as [main.tex](https://arxiv.org/src/alg-geom/9509007v1).
 
 | Object | SHA-256 |
 | --- | --- |

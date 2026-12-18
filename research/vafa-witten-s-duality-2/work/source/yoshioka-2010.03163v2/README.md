@@ -1,8 +1,10 @@
 # Source pin
 
+> Local paper files are available in this directory at commit `f69ec9129d93`.
+
 [Kōta Yoshioka, *Wall crossing for moduli of stable sheaves on an elliptic surface*, arXiv:2010.03163v2](https://arxiv.org/abs/2010.03163v2), revised 2022-02-18. The published paper is [Mathematische Zeitschrift 306, article 17 (2024)](https://doi.org/10.1007/s00209-023-03410-7).
 
-The author source was retrieved from `https://arxiv.org/src/2010.03163v2` on 2026-11-15. The response is a gzip-compressed TeX file, retained after decompression as [main.tex](main.tex).
+The author source was retrieved from `https://arxiv.org/src/2010.03163v2` on 2026-11-15. The response is a gzip-compressed TeX file, retained after decompression as [main.tex](https://arxiv.org/src/2010.03163v2).
 
 | Object | SHA-256 |
 | --- | --- |

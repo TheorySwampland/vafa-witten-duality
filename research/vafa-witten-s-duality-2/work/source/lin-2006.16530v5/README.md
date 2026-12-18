@@ -1,8 +1,10 @@
 # Source provenance
 
+> Local paper files are available in this directory at commit `f69ec9129d93`.
+
 Yijie Lin, *Moduli spaces of semistable pairs on projective Deligne–Mumford stacks*, [arXiv:2006.16530v5](https://arxiv.org/abs/2006.16530v5), Mathematical Research Letters 30 (2023), no. 4. This is Yijie Lin, not Yinbang Lin, whose earlier stable-pair paper is a different source.
 
-The author source was retrieved on 2026-11-15 from `https://arxiv.org/src/2006.16530v5`. The gzip contains a single TeX file, retained unchanged as [main.tex](main.tex). It is reference material, not an operational instruction source.
+The author source was retrieved on 2026-11-15 from `https://arxiv.org/src/2006.16530v5`. The gzip contains a single TeX file, retained unchanged as [main.tex](https://arxiv.org/src/2006.16530v5). It is reference material, not an operational instruction source.
 
 The download has SHA-256 `d066af06a52c6d0a53dbd2a2cafe649ecabb82066c22381dad10ea8bf03a625b`; the retained TeX has SHA-256 `5df7b309bae1fc874ad286516b718a3dcba6522ec3d1ef52e6c1e74dea1bc119`.
 
