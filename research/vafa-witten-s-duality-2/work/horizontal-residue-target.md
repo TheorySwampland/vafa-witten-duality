@@ -132,7 +132,7 @@ U(s)=\frac{2s}{1+2s},\qquad
 V(s)=\frac{-2s}{1-2s}.
 $$
 
-Before absorbing any power of two, [Göttsche–Kool's key expression and Theorem 2.3](source/gk-1703.07196v4/main.tex:416) give
+Before absorbing any power of two, [Göttsche–Kool's key expression and Theorem 2.3](source/gk-1703.07196v4/README.md) give
 
 $$
 \begin{aligned}
