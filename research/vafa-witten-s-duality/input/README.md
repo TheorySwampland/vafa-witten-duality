@@ -2,7 +2,7 @@
 
 | 输入 | 来源 | 权威性 |
 | --- | --- | --- |
-| [Physics Atlas #23](23-vafa-witten-s-duality.md) | [theoretical-physics--problem-atlas--chimingchang](https://github.com/ACACIA0047/theoretical-physics--problem-atlas--chimingchang/blob/8de03b0e1cfa5d3eea3c967a032385b5aec6e49d/research/problems/23-vafa-witten-s-duality.md)，提交 `8de03b0` | 本次研究目标的依据 |
+| [Physics Atlas #23](23-vafa-witten-s-duality.md) | [theoretical-physics--problem-atlas--chimingchang](https://github.com/CAMELLYA8000/theoretical-physics--problem-atlas--chimingchang/blob/8de03b0e1cfa5d3eea3c967a032385b5aec6e49d/research/problems/23-vafa-witten-s-duality.md)，提交 `8de03b0` | 本次研究目标的依据 |
 | [*A virtual $\mathrm{PGL}_r$-$\mathrm{SL}_r$ correspondence for projective surfaces*](arxiv-2308.02288v2/source/main.tex) | [arXiv:2308.02288v2](https://arxiv.org/abs/2308.02288v2) | 参考；题面所引文献 |
 | [*A proof of all ranks S-duality conjecture for K3 surfaces*](arxiv-2003.09562v2/source/main.tex) | [arXiv:2003.09562v2](https://arxiv.org/abs/2003.09562v2) | 参考；题面所引文献；题面未标版本，此为获取时的最新版 |
 | [*Vafa-Witten invariants from wall-crossing for framed sheaves*](arxiv-2602.07898v1/source/VWfromInstantonArXiV.tex) | [arXiv:2602.07898v1](https://arxiv.org/abs/2602.07898v1) | 参考；题面所引文献 |

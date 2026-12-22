@@ -2,7 +2,7 @@
 
 | 输入 | 来源 | 权威性 |
 | --- | --- | --- |
-| [Physics Atlas #23](23-vafa-witten-s-duality.md) | [theoretical-physics--problem-atlas--chimingchang](https://github.com/ACACIA0047/theoretical-physics--problem-atlas--chimingchang/blob/6399d7ebff3e4746b6e5f0ecce6f7375f47ba72f/research/problems/23-vafa-witten-s-duality.md)，提交 `6399d7e` | 本次研究目标的依据 |
+| [Physics Atlas #23](23-vafa-witten-s-duality.md) | [theoretical-physics--problem-atlas--chimingchang](https://github.com/CAMELLYA8000/theoretical-physics--problem-atlas--chimingchang/blob/6399d7ebff3e4746b6e5f0ecce6f7375f47ba72f/research/problems/23-vafa-witten-s-duality.md)，提交 `6399d7e` | 本次研究目标的依据 |
 | [旧单元结果](https://github.com/ACACIA0047/vafa-witten-duality/blob/80715b6902c5db5652387952979892770d629f26/research/vafa-witten-s-duality/output/report.md) | `vafa-witten-duality`，提交 `80715b6`；[题面复核记录](https://github.com/ACACIA0047/vafa-witten-duality/blob/80715b6902c5db5652387952979892770d629f26/research/vafa-witten-s-duality/work/statement-review/README.md) | 前序成果；旧单元否定的是修正前的字面题面，正是本次修正的依据，其反例不适用于修正后的命题；直接作为出发点，不必花大量资源复核 |
 | [*A virtual $\mathrm{PGL}_r$-$\mathrm{SL}_r$ correspondence for projective surfaces*](arxiv-2308.02288v2/source/main.tex) | [arXiv:2308.02288v2](https://arxiv.org/abs/2308.02288v2) | 参考；题面所引文献 |
 | [*A proof of all ranks S-duality conjecture for K3 surfaces*](arxiv-2003.09562v2/source/main.tex) | [arXiv:2003.09562v2](https://arxiv.org/abs/2003.09562v2) | 参考；题面所引文献；题面未标版本，此为获取时的最新版 |
