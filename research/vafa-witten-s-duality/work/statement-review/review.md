@@ -10,7 +10,7 @@ The minimal correction is to restore \(q^{a}\), \(a=-\chi(\mathcal O_X)/(2r)+rK_
 
 ## Source comparison
 
-**B** is the [2025 source](../../input/arxiv-2308.02288v2/source/main.tex), **J** is [Jiang–Kool](../../input/arxiv-2006.10368v2/source/main.tex); numbers are TeX lines.
+**B** is the [2025 source](../../input/arxiv-2308.02288v2/README.md), **J** is [Jiang–Kool](../../input/arxiv-2006.10368v2/README.md); numbers are TeX lines.
 
 | Line | Content |
 | --- | --- |

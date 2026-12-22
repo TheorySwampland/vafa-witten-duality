@@ -18,7 +18,7 @@ Let
 \big(M_{\mathbb P^2}(3,n)\big)\right|_{t_1=x,\ t_2=z,\ (e_0,e_1,e_2)=(1,y^{-1},y^{-2})}.
 \]
 
-This is the rank-three adjoint Nekrasov series defined geometrically in [Arbesfeld–Kool–Laarakker](../input/arxiv-2602.07898v1/source/VWfromInstantonArXiV.tex), lines 450–460. Define, coefficientwise in $q$,
+This is the rank-three adjoint Nekrasov series defined geometrically in [Arbesfeld–Kool–Laarakker](../input/arxiv-2602.07898v1/README.md), lines 450–460. Define, coefficientwise in $q$,
 
 \[
 J(q,y)=

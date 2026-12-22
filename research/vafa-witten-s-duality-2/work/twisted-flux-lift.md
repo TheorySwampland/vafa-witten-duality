@@ -13,14 +13,14 @@ $$
 
 This gives a model for all exceptional fluxes without replacing the pulled-back Azumaya algebra at every wall. It is essential to distinguish the Brauer class, which stays $p^*\alpha$, from its $\mu_r$ lift, which changes with $k$.
 
-The sign in (1) is fixed by the source's Chern-character convention. [BGJK, Definition `def:chern-character`](../input/arxiv-2308.02288v2/source/main.tex), uses
+The sign in (1) is fixed by the source's Chern-character convention. [BGJK, Definition `def:chern-character`](../input/arxiv-2308.02288v2/README.md), uses
 
 $$
 \operatorname{ch}_{\mathcal A}^{\xi}(F)
 =e^{\xi/r}\operatorname{ch}_{\mathcal A}(F),
 $$
 
-where $[\xi]=w(\mathcal A)$. [Jiang–Kool, Proposition `integrality` and its proof](../input/arxiv-2006.10368v2/source/main.tex), proves that the integral first Chern class $D$ of this expression reduces to the object's Stiefel–Whitney class. At rank $r$,
+where $[\xi]=w(\mathcal A)$. [Jiang–Kool, Proposition `integrality` and its proof](../input/arxiv-2006.10368v2/README.md), proves that the integral first Chern class $D$ of this expression reduces to the object's Stiefel–Whitney class. At rank $r$,
 
 $$
 D=\xi+c_1^{\mathrm{tw}}(F).

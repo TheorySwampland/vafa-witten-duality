@@ -18,9 +18,9 @@ The version of Jiang–Kool supplied in the input defines the normalized nontriv
 F_w(q)=q^{a_X}\sum_n q^{v(r,\xi,n)/(2r)}e^{\mathrm{vir}}(M_{Y,\xi/r}(r,\xi,n)).
 \]
 
-See [the local source, equation `evirgenfun`](../input/arxiv-2006.10368v2/source/main.tex), lines 715–720, and the equivalent localization definition at lines 710–713. Its trivial-Brauer definition has the same vacuum factor at lines 692–698. Its SU series has an additional factor \(1/r\), at line 231, so \(F_w=rZ^{SU}_{\xi}\) for algebraic lifts \(\xi\).
+See [the local source, equation `evirgenfun`](../input/arxiv-2006.10368v2/README.md), lines 715–720, and the equivalent localization definition at lines 710–713. Its trivial-Brauer definition has the same vacuum factor at lines 692–698. Its SU series has an additional factor \(1/r\), at line 231, so \(F_w=rZ^{SU}_{\xi}\) for algebraic lifts \(\xi\).
 
-In contrast, [van Bree–Gholampour–Jiang–Kool v2](../input/arxiv-2308.02288v2/source/main.tex) defines
+In contrast, [van Bree–Gholampour–Jiang–Kool v2](../input/arxiv-2308.02288v2/README.md) defines
 
 \[
 Z^{PGL_r,Eu}_{X,w}(q)=\sum_n q^{v(r,\xi,n)/(2r)}e^{\mathrm{vir}}(M_{Y,\xi/r}(r,\xi,n))

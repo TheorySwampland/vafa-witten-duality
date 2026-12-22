@@ -12,7 +12,7 @@ A primary source beyond the supplied reference list is Kuhn–Liu–Thimm, *Wall
 
 The web HTML displayed “arXiv:2512.23012v1 … 28 Dec 2025” and an author-date line “August 24, 2026” simultaneously. No version reconciliation was attempted; preserve this caveat when pinning a local copy. The mathematical statements above were read directly, not inferred from search snippets. Their cohomological specialization applies to the target's $p_g>0$ invariants; no correction modulo a refinement parameter is needed when $h^1=0$.
 
-For nontrivial Brauer class and prime rank, polarization independence follows already from automatic stability; see [van Bree–Gholampour–Jiang–Kool, introduction and Remark on automatic stability](../input/arxiv-2308.02288v2/source/main.tex) and [Jiang–Kool, Theorem labeled `conethm`](../input/arxiv-2006.10368v2/source/main.tex). Therefore both the SU series and every sector entering the PSU sum are independent of $H$, under the cited constructions. This removes polarization choice as a potential counterexample mechanism within the target's hypotheses. It does not establish modularity.
+For nontrivial Brauer class and prime rank, polarization independence follows already from automatic stability; see [van Bree–Gholampour–Jiang–Kool, introduction and Remark on automatic stability](../input/arxiv-2308.02288v2/README.md) and [Jiang–Kool, Theorem labeled `conethm`](../input/arxiv-2006.10368v2/README.md). Therefore both the SU series and every sector entering the PSU sum are independent of $H$, under the cited constructions. This removes polarization choice as a potential counterexample mechanism within the target's hypotheses. It does not establish modularity.
 
 ## Lattice
 

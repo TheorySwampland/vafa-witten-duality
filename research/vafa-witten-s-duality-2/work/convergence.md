@@ -33,7 +33,7 @@ a_I=I+\gamma_I s,
 
 where the fixed \(\gamma_I\) account for equivariant line-bundle characters. Global torus weights are \((s,is)\); at each toric chart they become \((\alpha s,\beta s)\), where \((\alpha,\beta)\) is an integral unimodular transform of \((1,i)\). In particular, \(\alpha/\beta\) is nonreal.
 
-Let \(F(q,s)\) be the product over the fixed finite set of charts of these rank-\(r\) series, and let \(f_n(s)=[q^n]F\). The compact geometric comparison supplies coefficientwise regularity at \(s=0\); see the supplied [Arbesfeld–Kool–Laarakker source](../input/arxiv-2602.07898v1/source/VWfromInstantonArXiV.tex), Proposition `prop:main` and equation `Gfromchi`. The argument below needs only that regularity, not the stronger Laurent-polynomial wording discussed in the [old analytic note](../../vafa-witten-s-duality/work/analytic-route.md). All estimates are on the cohomological rational factors and their coefficientwise limit.
+Let \(F(q,s)\) be the product over the fixed finite set of charts of these rank-\(r\) series, and let \(f_n(s)=[q^n]F\). The compact geometric comparison supplies coefficientwise regularity at \(s=0\); see the supplied [Arbesfeld–Kool–Laarakker source](../input/arxiv-2602.07898v1/README.md), Proposition `prop:main` and equation `Gfromchi`. The argument below needs only that regularity, not the stronger Laurent-polynomial wording discussed in the [old analytic note](../../vafa-witten-s-duality/work/analytic-route.md). All estimates are on the cohomological rational factors and their coefficientwise limit.
 
 ## Shrinking contour
 

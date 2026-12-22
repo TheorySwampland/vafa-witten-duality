@@ -185,7 +185,7 @@ For a very general quartic K3 with $A=\{0,h\}$ and $h^2=4$, take $r=2$. Here $b=
 | $1$ | $0$ | $2^{20}$ |
 | $1$ | $1$ | $2^{20}$ |
 
-For derivation, the K3 flux sums in [Jiang–Kool, proof of Theorem 1.5](../input/arxiv-2006.10368v2/source/main.tex) give
+For derivation, the K3 flux sums in [Jiang–Kool, proof of Theorem 1.5](../input/arxiv-2006.10368v2/README.md) give
 
 $$
 \sum_w(-1)^{\xi^2/2}=2^{11},\qquad

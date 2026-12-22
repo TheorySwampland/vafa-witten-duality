@@ -51,7 +51,7 @@ $$
 H=rB+\beta F,\qquad \beta>rn,\qquad\gcd(\beta,r)=1.
 $$
 
-For every flux with $wF=d\neq0\pmod r$, $wH=\beta d\neq0\pmod r$. The supplied [van Bree–Gholampour–Jiang–Kool source](../input/arxiv-2308.02288v2/source/main.tex), §5.1, therefore applies its original coprime full-series PGL–SL comparison to a nonalgebraic flux. The nearby algebraic lift still has fiber degree coprime to $r$, so (1) evaluates its entire series. No reduction of that degree to one is needed. Algebraic fluxes are evaluated directly by (1), and their vertical contribution is zero.
+For every flux with $wF=d\neq0\pmod r$, $wH=\beta d\neq0\pmod r$. The supplied [van Bree–Gholampour–Jiang–Kool source](../input/arxiv-2308.02288v2/README.md), §5.1, therefore applies its original coprime full-series PGL–SL comparison to a nonalgebraic flux. The nearby algebraic lift still has fiber degree coprime to $r$, so (1) evaluates its entire series. No reduction of that degree to one is needed. Algebraic fluxes are evaluated directly by (1), and their vertical contribution is zero.
 
 For an integral lift $\xi$ define
 

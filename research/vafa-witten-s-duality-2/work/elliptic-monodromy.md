@@ -54,7 +54,7 @@ $$
 t\cdot u=1\pmod r.
 $$
 
-Use a local projective family of elliptic surfaces retaining the section and fiber classes. The elliptic example in [van Bree–Gholampour–Jiang–Kool, §5.1](../input/arxiv-2308.02288v2/source/main.tex), immediately before Proposition 5.3, establishes the required Noether–Lefschetz submersion under the hypotheses above, using Cox's Proposition 1.18. Proposition 5.3 then makes the Brauer class of the auxiliary flux $u$ trivial in every sufficiently small analytic neighborhood. Thus, arbitrarily close to the starting surface, there is an algebraic integral class $a_0$ reducing to $u$.
+Use a local projective family of elliptic surfaces retaining the section and fiber classes. The elliptic example in [van Bree–Gholampour–Jiang–Kool, §5.1](../input/arxiv-2308.02288v2/README.md), immediately before Proposition 5.3, establishes the required Noether–Lefschetz submersion under the hypotheses above, using Cox's Proposition 1.18. Proposition 5.3 then makes the Brauer class of the auxiliary flux $u$ trivial in every sufficiently small analytic neighborhood. Thus, arbitrarily close to the starting surface, there is an algebraic integral class $a_0$ reducing to $u$.
 
 Project $a_0$ integrally to $T$ along $U_B$. Since $B,F$ remain algebraic, the result $a$ remains algebraic. Since $u$ lies in $T/rT$, the subtracted $U_B$ component is divisible by $r$, so
 

@@ -16,13 +16,13 @@ v(r,\xi,n)=2rn-(r-1)\xi^2-(r^2-1)\chi(\mathcal O_X),
 a_X=-\frac{\chi(\mathcal O_X)}{2r}+\frac{rK_X^2}{24}.
 \]
 
-The [prescribed van Bree–Gholampour–Jiang–Kool source](../input/arxiv-2308.02288v2/source/main.tex), lines 901–908, defines its virtual Euler series as
+The [prescribed van Bree–Gholampour–Jiang–Kool source](../input/arxiv-2308.02288v2/README.md), lines 901–908, defines its virtual Euler series as
 
 \[
 Z^{PGL_r,Eu}_{X,w}(q)=\sum_n q^{v(r,\xi,n)/(2r)}e^{\mathrm{vir}}(M_{Y,\xi/r}(r,\xi,n)).
 \]
 
-Its §5.2, lines 1425–1428, identifies the nontrivial-Brauer sector with this series. However, the cited [Jiang–Kool construction](../input/arxiv-2006.10368v2/source/main.tex), equation `evirgenfun`, includes the factor \(q^{a_X}\). Thus the literal §5.2 sector is \(q^{-a_X}\) times the normalized one. On K3 this is \(q^{1/r}\).
+Its §5.2, lines 1425–1428, identifies the nontrivial-Brauer sector with this series. However, the cited [Jiang–Kool construction](../input/arxiv-2006.10368v2/README.md), equation `evirgenfun`, includes the factor \(q^{a_X}\). Thus the literal §5.2 sector is \(q^{-a_X}\) times the normalized one. On K3 this is \(q^{1/r}\).
 
 The problem simultaneously prescribes the exact §5.2 conventions and calls this series normalized. Restoring the factor is a mathematical correction, not a harmless change of notation. The source comparison and complete K3 calculation are in [the K3 note](../work/k3-flux.md).
 

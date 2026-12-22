@@ -10,11 +10,11 @@ There is also a useful positive consequence: on that same quintic, the rank-thre
 
 ## Source
 
-* [Arbesfeld–Kool–Laarakker, supplied v1 source](../input/arxiv-2602.07898v1/source/VWfromInstantonArXiV.tex), lines 369–384: partition-function normalization, horizontal/vertical decomposition in prime rank, and semistable definition.
+* [Arbesfeld–Kool–Laarakker, supplied v1 source](../input/arxiv-2602.07898v1/README.md), lines 369–384: partition-function normalization, horizontal/vertical decomposition in prime rank, and semistable definition.
 * The same source, lines 420–437: vertical universality and the known function $A$; lines 428–429 explicitly retain validity for strictly semistable objects.
 * The same source, lines 564–601: Theorem 1.6, rank-two determination, and the stated higher-rank deficiency.
 * The same source, lines 804–834: normalization of the universal functions and their determination by sufficient toric evaluations.
-* [van Bree–Gholampour–Jiang–Kool, supplied v2 source](../input/arxiv-2308.02288v2/source/main.tex), lines 1369–1391: the deformation comparison requires coprimality and a surjective Noether–Lefschetz variation map; lines 1398–1436: horizontal universality remains conjectural and the displayed S-duality checks assume closed universal formulas.
+* [van Bree–Gholampour–Jiang–Kool, supplied v2 source](../input/arxiv-2308.02288v2/README.md), lines 1369–1391: the deformation comparison requires coprimality and a surjective Noether–Lefschetz variation map; lines 1398–1436: horizontal universality remains conjectural and the displayed S-duality checks assume closed universal formulas.
 * The same source, lines 192 and 1506: minimal general-type surfaces have basic classes $0,K$ with invariants $1,(-1)^\chi$ in the convention used here.
 
 A targeted search on 2026-11-15 returned [the authors’ arXiv record for the 2026 wall-crossing paper](https://arxiv.org/abs/2602.07898), whose abstract also identifies the rank-two result as the vertical formula. No newer general solution was identified by that search; this is not evidence that none exists.

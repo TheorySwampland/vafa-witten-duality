@@ -123,7 +123,7 @@ $$
 
 The right vertical map is an isomorphism, so the bottom map is surjective. If the torsor family is pulled back from a Jacobian deformation base, local submersivity supplies the required surjectivity on tangent spaces before applying this square.
 
-The [supplied van Bree–Gholampour–Jiang–Kool source](../input/arxiv-2308.02288v2/source/main.tex), §5.1 immediately before Proposition `thm:deform-w-trivial-new`, invokes Cox's Proposition 1.18 to obtain a class as in (6) for regular Jacobian elliptic surfaces with no reducible fibers and $j$-invariant not identically zero. Therefore a torsor graph over that deformation base satisfies the same criterion.
+The [supplied van Bree–Gholampour–Jiang–Kool source](../input/arxiv-2308.02288v2/README.md), §5.1 immediately before Proposition `thm:deform-w-trivial-new`, invokes Cox's Proposition 1.18 to obtain a class as in (6) for regular Jacobian elliptic surfaces with no reducible fibers and $j$-invariant not identically zero. Therefore a torsor graph over that deformation base satisfies the same criterion.
 
 ## Consequence for the remaining twisted sector
 

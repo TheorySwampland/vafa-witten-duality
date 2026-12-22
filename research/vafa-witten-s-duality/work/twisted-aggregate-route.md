@@ -44,7 +44,7 @@ If $r\nmid d$, every one of the $r$ Fourier cosets contains one algebraic flux, 
 
 ## Source boundary
 
-The supplied [van Bree–Gholampour–Jiang–Kool source](../input/arxiv-2308.02288v2/source/main.tex) contains three different ingredients:
+The supplied [van Bree–Gholampour–Jiang–Kool source](../input/arxiv-2308.02288v2/README.md) contains three different ingredients:
 
 * §4.1 constructs relative perfect obstruction theories and compatible virtual cycles; the refined Gysin identity is labeled `eqn:Gysinpull`.
 * §4.3 uses $\gcd(r,wH)=1$ to make every fiber's stable moduli proper, and then proves deformation invariance.

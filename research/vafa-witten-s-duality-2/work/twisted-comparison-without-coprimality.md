@@ -31,7 +31,7 @@ The geometric inputs beyond the supplied paper are the [generalized total blowup
 
 ## Exact supplied hypothesis
 
-The [author source of van Bree–Gholampour–Jiang–Kool](../input/arxiv-2308.02288v2/source/main.tex), Proposition `thm:deform-w-trivial-new`, proves the accessibility hypothesis from (1). Its Theorem `thm:PGL-SLcorr` combines this with deformation invariance and untwisting, but assumes $\gcd(r,wH)=1$ to control stability and identify the entire ordinary moduli problem. The deformation-invariance theorem `thm:definv` has the same coprime setting when algebraic and nonalgebraic fibers are both allowed.
+The [author source of van Bree–Gholampour–Jiang–Kool](../input/arxiv-2308.02288v2/README.md), Proposition `thm:deform-w-trivial-new`, proves the accessibility hypothesis from (1). Its Theorem `thm:PGL-SLcorr` combines this with deformation invariance and untwisting, but assumes $\gcd(r,wH)=1$ to control stability and identify the entire ordinary moduli problem. The deformation-invariance theorem `thm:definv` has the same coprime setting when algebraic and nonalgebraic fibers are both allowed.
 
 The local Hodge argument is important: a submersion of the real $(1,1)$ bundle gives an open image in the real cohomology. A rational class in that image can be perturbed by $\xi/(rN)$, where $\xi$ lifts $w$, and multiplied by $rN$ to obtain an integral $(1,1)$ class in the prescribed residue. Large representatives are used only after openness has been established. Merely replacing $\xi$ by $\xi+r\gamma$ does not make the period map surjective.
 
@@ -87,7 +87,7 @@ Any algebraic lift of $\widehat w_b$ can first be adjusted by an $r$-multiple of
 
 There is a general reason why the second equality in (2) holds. In a smooth projective family with $p_g>0$, every nonzero Seiberg–Witten basic class remains of type $(1,1)$ under parallel transport. Indeed $b_2^+=1+2p_g>1$, so its differential-geometric invariant is deformation invariant, and a nonzero basic class on a Kähler surface is of type $(1,1)$. The latter statement is proved in [Brussee, Corollary 29 and Proposition 35](https://nyjm.albany.edu/j/1996/2-7.pdf). In the algebraic convention $\mathrm{SW}(a)=\widetilde{\mathrm{SW}}(2a-K)$, the same conclusion holds because $K$ is flat in the family and of type $(1,1)$ on every fiber.
 
-The [proved vertical universality formula](../input/arxiv-2602.07898v1/source/VWfromInstantonArXiV.tex), Theorem `thm:Laarakker`, has support only if
+The [proved vertical universality formula](../input/arxiv-2602.07898v1/README.md), Theorem `thm:Laarakker`, has support only if
 
 $$
 c_b\equiv\sum_{i=1}^{r-1}i a_i\pmod{rH^2(X_b,\mathbb Z)},

@@ -20,7 +20,7 @@ G(q)=P(q^2)^{-12}\left(\frac{P(q)^2}{\theta(q)}\right)^9
 \tag{1}
 \]
 
-The supplied [Arbesfeld–Kool–Laarakker source](../input/arxiv-2602.07898v1/source/VWfromInstantonArXiV.tex), equation `eqn:univdef`, gives \(\mathsf G_{S,0}=\overline A^{\chi(\mathcal O_S)}\overline B^{K_S^2}\). Its rank-two formula immediately before Corollary 1.7, together with the normalizations `eqn:defCij`, gives
+The supplied [Arbesfeld–Kool–Laarakker source](../input/arxiv-2602.07898v1/README.md), equation `eqn:univdef`, gives \(\mathsf G_{S,0}=\overline A^{\chi(\mathcal O_S)}\overline B^{K_S^2}\). Its rank-two formula immediately before Corollary 1.7, together with the normalizations `eqn:defCij`, gives
 
 \[
 \left.\overline A\right|_{y=1}=P(q^2)^{-12},

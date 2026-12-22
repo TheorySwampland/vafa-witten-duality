@@ -10,7 +10,7 @@ Write $U_c=\mathsf{VW}^{SU(r)}_{X,c}$, and decompose
 rU_c=I_c+V_c,
 \]
 
-where $I_c$ and $V_c$ are the horizontal and vertical contributions with the problem's vacuum factor included. Thus $V_c/r$, not $V_c$, is the contribution to the SU function. At prime rank, the cosection theorem eliminates the other fixed-locus partitions, including in the generalized semistable construction; see [Arbesfeld–Kool–Laarakker](../input/arxiv-2602.07898v1/source/VWfromInstantonArXiV.tex), introduction, lines 378–392.
+where $I_c$ and $V_c$ are the horizontal and vertical contributions with the problem's vacuum factor included. Thus $V_c/r$, not $V_c$, is the contribution to the SU function. At prime rank, the cosection theorem eliminates the other fixed-locus partitions, including in the generalized semistable construction; see [Arbesfeld–Kool–Laarakker](../input/arxiv-2602.07898v1/README.md), introduction, lines 378–392.
 
 The same source's Laarakker theorem, lines 428–450, applies to the vertical branch for every polarization, including strictly semistable classes. Its cohomological specialization is
 

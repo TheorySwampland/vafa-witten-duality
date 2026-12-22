@@ -102,7 +102,7 @@ $$
 (a+mF)H=m
 $$
 
-is odd. The coprime PGL deformation-invariance theorem from [van Bree–Gholampour–Jiang–Kool, §4.3](../input/arxiv-2308.02288v2/source/main.tex) transports the normalized invariant for this algebraic determinant to the nontrivial Brauer class on a very general member. Its fiber degree is even, so the twisted vanishing theorem applies.
+is odd. The coprime PGL deformation-invariance theorem from [van Bree–Gholampour–Jiang–Kool, §4.3](../input/arxiv-2308.02288v2/README.md) transports the normalized invariant for this algebraic determinant to the nontrivial Brauer class on a very general member. Its fiber degree is even, so the twisted vanishing theorem applies.
 
 On the comparison surface the flux $\bar a+F$ lies outside $\langle F\rangle$, and its vertical contribution is zero by [the elliptic vertical formula](explicit-formula.md). Therefore
 

@@ -83,7 +83,7 @@ $$
 
 The second summand is flat and of Hodge type $(1,1)$ everywhere, since it is the class of the relative exceptional divisor. The Hodge filtration on the first summand is the pullback of the base surface's filtration. The Gauss–Manin derivative of $\pi^*\beta_X+t[E]$, projected to $H^{0,2}$, is therefore exactly the derivative of $\beta_X$ in the contracted family. This proves (1), both for actual smooth families and for first-order deformations, and (4) proves (2).
 
-In particular, the surjectivity assumption in [van Bree–Gholampour–Jiang–Kool, §5.1, equation `eq:local-criterion`](../input/arxiv-2308.02288v2/source/main.tex) is preserved by point blowups. Exceptional classes cannot be used as new choices of $\beta$ to repair failure of that assumption; their entire contribution to the map is zero.
+In particular, the surjectivity assumption in [van Bree–Gholampour–Jiang–Kool, §5.1, equation `eq:local-criterion`](../input/arxiv-2308.02288v2/README.md) is preserved by point blowups. Exceptional classes cannot be used as new choices of $\beta$ to repair failure of that assumption; their entire contribution to the map is zero.
 
 ## The flux obstruction also descends
 

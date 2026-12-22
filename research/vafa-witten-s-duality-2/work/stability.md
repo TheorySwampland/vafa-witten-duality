@@ -96,7 +96,7 @@ $$
 e^{-\pi i j\xi^2/r}\Delta\!\left(\frac{\tau+j}{r}\right)^{-1},
 $$
 
-where $\xi$ is any integral lift. The even K3 lattice makes the phase lift-independent. See the [local Jiang–Kool source](../input/arxiv-2006.10368v2/source/main.tex), equation `SUK3` and the following proposition, lines 850–880.
+where $\xi$ is any integral lift. The even K3 lattice makes the phase lift-independent. See the [local Jiang–Kool source](../input/arxiv-2006.10368v2/README.md), equation `SUK3` and the following proposition, lines 850–880.
 
 The Euler product for $\Delta^{-1}$ converges absolutely for $\operatorname{Im}\tau>0$, and $\Delta$ has no zeros there. The finite formulas therefore prove both analytic clauses for arbitrary $H$. The PSU function is a finite sum of these holomorphic functions. Their transformation is the one proved in Jiang–Kool, Theorem 1.5, with $e(X)=24$ and sign $(-1)^{(r-1)\chi(\mathcal O_X)}=1$. Hence every clause extends from the generic-polarization result, without a new analytic interchange of limits.
 

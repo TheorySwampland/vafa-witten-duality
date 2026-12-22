@@ -33,7 +33,7 @@ This fails near \(q_i=1\) for fixed \(|y|\ne1\) and \(u_\alpha=y^{-\alpha}\). Mo
 
 ## Geometric specialization
 
-The [supplied Arbesfeld–Kool–Laarakker source](../input/arxiv-2602.07898v1/source/VWfromInstantonArXiV.tex), equation `adjSeries`, lines 459–461, identifies its framed-sheaf series with the K-theoretic adjoint-matter Nekrasov function. Proposition `prop:main`, lines 486–496, specializes each chart by
+The [supplied Arbesfeld–Kool–Laarakker source](../input/arxiv-2602.07898v1/README.md), equation `adjSeries`, lines 459–461, identifies its framed-sheaf series with the K-theoretic adjoint-matter Nekrasov function. Proposition `prop:main`, lines 486–496, specializes each chart by
 
 \[
 t_j\mapsto(w_\alpha)_j,\qquad e_i\mapsto L_i^{(\alpha)}y^{-i},

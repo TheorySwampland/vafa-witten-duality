@@ -116,7 +116,7 @@ $$
 
 This identity holds for arbitrary integral $d,e$, including negative values. Fixed tuples cause no extra multiplicity: $N_0=2$ supplies exactly the original term.
 
-Equation (4) is a finite rational expression in explicit eta and theta functions. Its normalized Laurent expansion converges absolutely near the cusp, and it extends meromorphically throughout $\mathbb H$. This proves both analytic properties for every rank-three vertical sector, including the strictly semistable sectors covered by the [vertical universality theorem](../input/arxiv-2602.07898v1/source/VWfromInstantonArXiV.tex:420). It proves those properties for the complete SW sum, without asserting globally meromorphic individual radicals.
+Equation (4) is a finite rational expression in explicit eta and theta functions. Its normalized Laurent expansion converges absolutely near the cusp, and it extends meromorphically throughout $\mathbb H$. This proves both analytic properties for every rank-three vertical sector, including the strictly semistable sectors covered by the [vertical universality theorem](../input/arxiv-2602.07898v1/README.md). It proves those properties for the complete SW sum, without asserting globally meromorphic individual radicals.
 
 ## A new general-type evaluation
 

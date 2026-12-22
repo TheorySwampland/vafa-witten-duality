@@ -37,7 +37,7 @@ where \(y_+(0)=4/27\) is the nonvanishing critical value of the unscaled Tate co
 
 ## Actual exceptional localization factor
 
-Let \(Z_\rho(q;x,z)\) denote the cohomological adjoint Nekrasov function with adjoint mass one and framing parameters \((0,\rho,2\rho)\). The arithmetic function used in the analytic notes is \(Z_1\). The supplied Arbesfeld–Kool–Laarakker source gives the exceptional fixed component with color degrees \(k=(1,0,-1)\): see `eqn:NYlbdef`, `lem:comb`, `eq:GfromchiBl`, and the subset correspondence in the [blowup proof](../input/arxiv-2602.07898v1/source/VWfromInstantonArXiV.tex:1264).
+Let \(Z_\rho(q;x,z)\) denote the cohomological adjoint Nekrasov function with adjoint mass one and framing parameters \((0,\rho,2\rho)\). The arithmetic function used in the analytic notes is \(Z_1\). The supplied Arbesfeld–Kool–Laarakker source gives the exceptional fixed component with color degrees \(k=(1,0,-1)\): see `eqn:NYlbdef`, `lem:comb`, `eq:GfromchiBl`, and the subset correspondence in the [blowup proof](../input/arxiv-2602.07898v1/README.md).
 
 For this vector,
 

@@ -108,7 +108,7 @@ Swapping the two coordinate axes gives
 
 The constant term is unchanged when the scaling variable is multiplied by a nonzero constant, so this identity applies to the chosen definition of the finite part.
 
-The supplied [Arbesfeld–Kool–Laarakker comparison](../input/arxiv-2602.07898v1/source/VWfromInstantonArXiV.tex), Proposition `prop:main` and equation `eqn:univdef`, identifies the coefficientwise zero-exceptional-degree blowup ratio with \(\overline B_r^{-1}\), as derived in the [old rank-three note](../../vafa-witten-s-duality/work/rank-three-route.md). Its two replacement charts have weights \((x,z-x)\) and \((x-z,z)\). Taking logarithms and finite parts gives
+The supplied [Arbesfeld–Kool–Laarakker comparison](../input/arxiv-2602.07898v1/README.md), Proposition `prop:main` and equation `eqn:univdef`, identifies the coefficientwise zero-exceptional-degree blowup ratio with \(\overline B_r^{-1}\), as derived in the [old rank-three note](../../vafa-witten-s-duality/work/rank-three-route.md). Its two replacement charts have weights \((x,z-x)\) and \((x-z,z)\). Taking logarithms and finite parts gives
 
 \[
 \Psi_r(b-1)+\Psi_r\left(\frac b{1-b}\right)-\Psi_r(b)

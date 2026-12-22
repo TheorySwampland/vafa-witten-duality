@@ -40,7 +40,7 @@ where $A=\operatorname{NS}(X)/2$ and $I_a$ is the normalized generalized horizon
 
 ## Noether–Lefschetz input
 
-The necessary elliptic Noether–Lefschetz hypothesis is already explicitly supplied by [van Bree–Gholampour–Jiang–Kool, §5.1](../input/arxiv-2308.02288v2/source/main.tex), lines 1322–1324. For relatively minimal regular elliptic surfaces with a section, $p_g\ge2$, no reducible fibers and $j$ not identically zero, their example asserts the existence of a class $\beta_0\in H^{1,1}(X)$ for which
+The necessary elliptic Noether–Lefschetz hypothesis is already explicitly supplied by [van Bree–Gholampour–Jiang–Kool, §5.1](../input/arxiv-2308.02288v2/README.md), lines 1322–1324. For relatively minimal regular elliptic surfaces with a section, $p_g\ge2$, no reducible fibers and $j$ not identically zero, their example asserts the existence of a class $\beta_0\in H^{1,1}(X)$ for which
 
 $$
 T_{\mathcal B,0}\xrightarrow{\mathrm{KS}}

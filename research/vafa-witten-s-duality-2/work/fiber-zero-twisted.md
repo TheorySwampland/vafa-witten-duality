@@ -46,7 +46,7 @@ $$
 H=B+\beta F,\qquad\beta>3.
 $$
 
-This is ample on every surface with integral fibers, and $wH=1\pmod2$ throughout the family. The original coprime deformation-invariance theorem in [van Bree–Gholampour–Jiang–Kool, §4.3](../input/arxiv-2308.02288v2/source/main.tex) now applies to the complete PGL virtual-Euler series, including fibers where the Brauer class becomes trivial. At such a fiber its ordinary untwisting is stable because the polarization degree is odd.
+This is ample on every surface with integral fibers, and $wH=1\pmod2$ throughout the family. The original coprime deformation-invariance theorem in [van Bree–Gholampour–Jiang–Kool, §4.3](../input/arxiv-2308.02288v2/README.md) now applies to the complete PGL virtual-Euler series, including fibers where the Brauer class becomes trivial. At such a fiber its ordinary untwisting is stable because the polarization degree is odd.
 
 This uses coprimality with the ample polarization, not coprimality of rank and fiber degree. The latter is zero here, so the separate Yoshioka Hilbert-scheme theorem cannot be applied.
 

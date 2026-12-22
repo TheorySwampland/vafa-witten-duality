@@ -26,7 +26,7 @@ $$
 
 This formula includes strictly semistable underlying sheaves. It converts the horizontal problem into a virtual Euler problem on a proper surface-pair scheme; it does not replace that scheme by the coarse moduli of semistable sheaves.
 
-The fixed/moving decomposition that proves (1) is supplied by Liu's symmetrized-pullback description. See [the local Liu source](../input/arxiv-2309.03673v3/source/VW-invars.tex), the shifted-cotangent example at lines 519–577 and the comparison with the Tanaka–Thomas pair obstruction theory at lines 1025–1070. At zero Higgs field, the fixed part is precisely the surface-pair tangent complex, while the moving part is its negative dual with the nontrivial scaling character:
+The fixed/moving decomposition that proves (1) is supplied by Liu's symmetrized-pullback description. See [the local Liu source](../input/arxiv-2309.03673v3/README.md), the shifted-cotangent example at lines 519–577 and the comparison with the Tanaka–Thomas pair obstruction theory at lines 1025–1070. At zero Higgs field, the fixed part is precisely the surface-pair tangent complex, while the moving part is its negative dual with the nontrivial scaling character:
 
 $$
 N^{\mathrm{vir}}=-\mathfrak t\otimes
