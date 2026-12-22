@@ -6,7 +6,7 @@ Material from the review of this unit's [report](../../output/report.md) and fro
 
 * A Claude Fable session confirmed the quartic K3 counterexample to the literal statement. It classified the fault as a normalization slip in van Bree–Gholampour–Jiang–Kool, arXiv:2308.02288v2, Section 5.2, inherited by the Atlas: the sectors of non-trivial Brauer class lack the factor \(q^{a}\), \(a=-\chi(\mathcal O_X)/(2r)+rK_X^2/24\), of Jiang–Kool, arXiv:2006.10368v2, equation (14).
 * The same session rewrote #23 as a self-contained statement. The SU(r) series carries \(1/r\) and \(q^{a}\), and every flux sector carries \(q^{a}\).
-* Owner approved the revision on 2026-11-15. Atlas commit [`6399d7e`](https://github.com/yuriever/theoretical-physics-research-atlas/commit/6399d7ebff3e4746b6e5f0ecce6f7375f47ba72f) was pushed on branch `fix/23-normalization`, based on upstream `c239c9d`, and submitted as [PR #5](https://github.com/chimingchang/theoretical-physics-research-atlas/pull/5).
+* Owner approved the revision on 2026-11-15. Atlas commit [`6399d7e`](https://github.com/ACACIA0047/theoretical-physics--problem-atlas--chimingchang/commit/6399d7ebff3e4746b6e5f0ecce6f7375f47ba72f) was pushed on branch `fix/23-normalization`, based on upstream `c239c9d`, and submitted as [PR #5](https://github.com/chimingchang/theoretical-physics-research-atlas/pull/5).
 
 ## Not independently reviewed
 
