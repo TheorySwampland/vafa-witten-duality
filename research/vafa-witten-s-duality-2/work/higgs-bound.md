@@ -100,7 +100,7 @@ The same argument for each possible intermediate total class supplies the usual 
 
 ## Application to the source
 
-The primary source [Kuhn–Liu–Thimm, arXiv:2512.23012v1](https://arxiv.org/abs/2512.23012v1) states polarization independence for $p_g>0$, including wall polarizations and slope stability. In its [pinned source](source/klt-2512.23012v1/VW.tex), the proof of `vw:lem:finite-dominant-wcs-at-alpha`, around lines 484–499, uses $\Delta\geq0$ for canonical-valued Higgs factors. The sharp example above shows that auxiliary assertion fails for general type surfaces. It does not disprove the stated polarization-independence result or the task's S-duality conjecture.
+The primary source [Kuhn–Liu–Thimm, arXiv:2512.23012v1](https://arxiv.org/abs/2512.23012v1) states polarization independence for $p_g>0$, including wall polarizations and slope stability. In its [pinned source](source/klt-2512.23012v1/README.md), the proof of `vw:lem:finite-dominant-wcs-at-alpha`, around lines 484–499, uses $\Delta\geq0$ for canonical-valued Higgs factors. The sharp example above shows that auxiliary assertion fails for general type surfaces. It does not disprove the stated polarization-independence result or the task's S-duality conjecture.
 
 Replacing the wall definition's zero bound by the uniform negative bound (1) restores the finite-wall argument at the numerical level. The fixed-polarization slope/Gieseker comparison is especially useful for [representative independence](stability.md); it does not require crossing an interval of polarizations. K3 has $K=0$, so ordinary discriminant nonnegativity already holds there.
 

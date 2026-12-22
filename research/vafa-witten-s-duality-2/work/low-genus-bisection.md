@@ -23,7 +23,7 @@ $$
 
 The equivalence also uses the absence of nonzero rational sections on this very general locus. In particular, every nontrivial rank-two Brauer sector on $X$ is unobstructed, and its complete proper moduli space in even geometric fiber degree has zero virtual Euler number. These consequences are proved below.
 
-The primary source is Douglas Ulmer, [*Rational curves on elliptic surfaces*, J. Algebraic Geometry 26 (2017), 357–377](https://dlulmer.github.io/research/papers/2017a.pdf), especially Proposition 4.4 and §5. The [published PDF](source/ulmer-2017-rational-curve.pdf) and [selected source excerpt with provenance](source/ulmer-2017-genus-excerpt.txt) are pinned locally. The published version corrects a branch-intersection sentence in arXiv:1407.7845v3. The argument here uses the published formula and its odd-order branching argument; [the source note](low-genus-source.md) records the relevant distinctions.
+The primary source is Douglas Ulmer, [*Rational curves on elliptic surfaces*, J. Algebraic Geometry 26 (2017), 357–377](https://dlulmer.github.io/research/papers/2017a.pdf), especially Proposition 4.4 and §5. The [published PDF](source/README.md) and [selected source excerpt with provenance](source/ulmer-2017-genus-excerpt.txt) are pinned locally. The published version corrects a branch-intersection sentence in arXiv:1407.7845v3. The argument here uses the published formula and its odd-order branching argument; [the source note](low-genus-source.md) records the relevant distinctions.
 
 ## Differential-form extension
 

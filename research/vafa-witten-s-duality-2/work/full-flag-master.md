@@ -184,7 +184,7 @@ The underlying line (7) is ample: $L_0$ is ample on the base, $L_{m sat}$ is re
 
 ## The actual KLT master node
 
-The master in [KLT's full-flag construction](source/klt-2512.23012v1/wall_crossing.tex), proof of `wc:prop:horizontal-wc`, adds a one-dimensional node $V_*$. Its arrows are
+The master in [KLT's full-flag construction](source/klt-2512.23012v1/README.md), proof of `wc:prop:horizontal-wc`, adds a one-dimensional node $V_*$. Its arrows are
 
 $$
 V^a\xrightarrow{u}V_*,\qquad
@@ -213,7 +213,7 @@ V_3\xrightarrow{c_i}V_i\xrightarrow{s_i}\operatorname{Fr}_i(M),
 \qquad i=1,2.
 $$
 
-Its weights are $(\epsilon,\epsilon,1)$ with $0<\epsilon<1/(2R)$; see [the retained pair-master source](source/klt-2512.23012v1/semistable_invariants.tex), equation `eq:master-pair-stability`.
+Its weights are $(\epsilon,\epsilon,1)$ with $0<\epsilon<1/(2R)$; see [the retained pair-master source](source/klt-2512.23012v1/README.md), equation `eq:master-pair-stability`.
 
 Its stability is equivalent to the following three conditions:
 

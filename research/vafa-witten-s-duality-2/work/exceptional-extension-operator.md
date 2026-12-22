@@ -167,7 +167,7 @@ This is the virtual zero-locus formula; it is independent of the section $s_\phi
 
 ## The actual surface Quot pushforward
 
-There is also a precise source-level pushforward stronger than an equality of integrated invariants. In [Kuhn–Tanaka, retained source](source/kt-2107.08155v1/main.tex), `prop:qiscohsys` presents the Quot leg $q_1$ on a Grassmannian as the zero locus
+There is also a precise source-level pushforward stronger than an equality of integrated invariants. In [Kuhn–Tanaka, retained source](source/kt-2107.08155v1/README.md), `prop:qiscohsys` presents the Quot leg $q_1$ on a Grassmannian as the zero locus
 
 $$
 \mathcal W\longrightarrow W_1
@@ -224,7 +224,7 @@ supported on the target determinant-and-trace fiber. This identification uses th
 
 At the intermediate framed master step, the same assertion uses the auxiliary quiver Hom complex: its extra framing terms are the usual ones, and the trace reduction still acts only on the positive object block. KLT's elimination of the auxiliary flags then gives (15) for the unframed wall operation. Thus (15) presupposes that the admissible master spaces in question have been constructed; it is the comparison of their mixed fixed term, not a replacement for the construction.
 
-Now apply [KLT, `background.tex`, Proposition `prop:rigidity`](source/klt-2512.23012v1/background.tex), which holds for arbitrary operational classes. It gives
+Now apply [KLT, `background.tex`, Proposition `prop:rigidity`](source/klt-2512.23012v1/README.md), which holds for arbitrary operational classes. It gives
 
 $$
 \boxed{
@@ -272,7 +272,7 @@ Every surviving iterated simple-wall term has exactly one positive-rank factor. 
 
 Accordingly, once the actual common-heart wall sequence is constructed and its ordinary endpoints are identified with total VW invariants, the total numerical exceptional operator can be identified by the already established local exceptional wall calculus. This provides an alternative to first proving a global symmetric version of (14). It uses actual operational rigidity after the mixed trace comparison, so it is not an unproved integration map from Toda's entire motivic Hall algebra.
 
-The scalarity theorem for the surface universal series remains useful: [Kuhn–Leigh–Tanaka, §4, `prop: Gamma's are constant`](source/klt-2205.12953v2/04equivariant_results.tex), proves that its $\Omega_n$ are formally independent of every local descendant variable. Its identification with the operator just described must include the same exceptional wall sequence and the standard sign/refinement normalization. It does not follow merely from equality of normal $K$-classes or from the integrated weak structure theorem. No new coefficient computation is needed after those geometric and normalization identifications.
+The scalarity theorem for the surface universal series remains useful: [Kuhn–Leigh–Tanaka, §4, `prop: Gamma's are constant`](source/klt-2205.12953v2/README.md), proves that its $\Omega_n$ are formally independent of every local descendant variable. Its identification with the operator just described must include the same exceptional wall sequence and the standard sign/refinement normalization. It does not follow merely from equality of normal $K$-classes or from the integrated weak structure theorem. No new coefficient computation is needed after those geometric and normalization identifications.
 
 Vertical contributions should be subtracted only at the ordinary local-canonical endpoints. No extraction of a horizontal term from an arbitrary perverse framing is used in (15)–(17).
 

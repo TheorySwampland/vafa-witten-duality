@@ -12,9 +12,9 @@ The source was downloaded from `https://arxiv.org/src/2512.23012v1` on 2026-11-1
 
 | File | SHA-256 |
 | --- | --- |
-| [introduction.tex](source/klt-2512.23012v1/introduction.tex) | `51afc60b2cac5c6a9854b8fb8982e238a05a2cea322e0a47f17a2508fc5bd23a` |
-| [VW.tex](source/klt-2512.23012v1/VW.tex) | `05852ad27d59cd66feb670c2c3c7f9f2540444c2594e10bf7d3ef62973164d6e` |
-| [paper.tex](source/klt-2512.23012v1/paper.tex) | `7348188b7fe8419df82fa92af61a76ece5d396c9e73b37e02369ddc4bd72c809` |
+| [introduction.tex](source/klt-2512.23012v1/README.md) | `51afc60b2cac5c6a9854b8fb8982e238a05a2cea322e0a47f17a2508fc5bd23a` |
+| [VW.tex](source/klt-2512.23012v1/README.md) | `05852ad27d59cd66feb670c2c3c7f9f2540444c2594e10bf7d3ef62973164d6e` |
+| [paper.tex](source/klt-2512.23012v1/README.md) | `7348188b7fe8419df82fa92af61a76ece5d396c9e73b37e02369ddc4bd72c809` |
 
 The abstract page records a single submission on 2025-12-28. The HTML shows an author date of 2026-08-24, but `paper.tex` uses `\date{\today}` at line 212. This explains the differing displayed dates as a rendering artifact; it does not establish an additional source revision.
 
@@ -102,7 +102,7 @@ The Euler product for $\Delta^{-1}$ converges absolutely for $\operatorname{Im}\
 
 ## Specific proof issue outside K3
 
-The [retained KLT source](source/klt-2512.23012v1/VW.tex), lines 484–488, invokes nonnegative discriminant for slope-semistable $K_X$-valued Higgs pairs in proving its finite-wall lemma. That auxiliary assertion fails in the general-type case. This observation concerns a step in the proof, not the statement of polarization independence itself.
+The [retained KLT source](source/klt-2512.23012v1/README.md), lines 484–488, invokes nonnegative discriminant for slope-semistable $K_X$-valued Higgs pairs in proving its finite-wall lemma. That auxiliary assertion fails in the general-type case. This observation concerns a step in the proof, not the statement of polarization independence itself.
 
 For example, take a smooth quintic $X\subset\mathbb P^3$, with $K_X=H$ and $K_X^2=5$. Put
 

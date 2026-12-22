@@ -26,7 +26,7 @@ There is also a concrete ambient equivariant Calabi–Yau category: $V=\operator
 
 ## Actual surface wall
 
-Use [Kuhn–Tanaka, §3.1 and §4.1](source/kt-2107.08155v1/main.tex), especially the source labels `propdefpervcoh`, `subsec:mstable`, and `def01stable3`. Their coherent sheaf $E$ is perverse precisely when
+Use [Kuhn–Tanaka, §3.1 and §4.1](source/kt-2107.08155v1/README.md), especially the source labels `propdefpervcoh`, `subsec:mstable`, and `def01stable3`. Their coherent sheaf $E$ is perverse precisely when
 
 $$
 \operatorname{Hom}_Y(E,\mathcal O_C(-1))=0;

@@ -190,7 +190,7 @@ The author sources were downloaded verbatim from the arXiv source endpoints on 2
 
 | Source | Archive SHA-256 | Retained file SHA-256 |
 | --- | --- | --- |
-| [Khelifa–Urbanik 2303.16179v2](source/ku-2303.16179v2/main.tex) | `4bfea6ebaf656771379a76eb7367b4389ca77eb5d39cd9dd4419021ead6bd220` | `c30fd1167e8700a1490793bae11466fa72fb66418340cb37f866b61989273ffd` |
-| [Mason 2410.16974v2](source/mason-2410.16974v2/main.tex) | `306b7b8d13ba2b61012bb1e35c9362af16ec43b9afb7cb53399e605e04c3efb3` | `cf2935a581a7ea01ca93790abcab068ecc9996c4f0f2b21432b97630435e8c76` |
+| [Khelifa–Urbanik 2303.16179v2](source/ku-2303.16179v2/README.md) | `4bfea6ebaf656771379a76eb7367b4389ca77eb5d39cd9dd4419021ead6bd220` | `c30fd1167e8700a1490793bae11466fa72fb66418340cb37f866b61989273ffd` |
+| [Mason 2410.16974v2](source/mason-2410.16974v2/README.md) | `306b7b8d13ba2b61012bb1e35c9362af16ec43b9afb7cb53399e605e04c3efb3` | `cf2935a581a7ea01ca93790abcab068ecc9996c4f0f2b21432b97630435e8c76` |
 
 The later published Mason paper is [Annali di Matematica 205 (2026), 739–748](https://doi.org/10.1007/s10231-025-01621-9), published online 2025-10-29. Its theorem numbering differs from the retained arXiv version; the two sources are distinguished above.

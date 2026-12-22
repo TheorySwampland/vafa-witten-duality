@@ -37,7 +37,7 @@ $$
 \tag{1}
 $$
 
-in that order. These are the assertions labelled `prop:filt` and `lem:C` in [the retained source](source/toda-1311.7476v4/main.tex). The proposition labelled `prop:bound` proves boundedness for each fixed Mukai vector, including divisible vectors. The flop equivalence identifies the two corresponding categories ${}^0\mathcal B^\mu$ and ${}^{-1}\mathcal B^\mu$.
+in that order. These are the assertions labelled `prop:filt` and `lem:C` in [the retained source](source/toda-1311.7476v4/README.md). The proposition labelled `prop:bound` proves boundedness for each fixed Mukai vector, including divisible vectors. The flop equivalence identifies the two corresponding categories ${}^0\mathcal B^\mu$ and ${}^{-1}\mathcal B^\mu$.
 
 Let $\delta_{\mathcal D}$ denote the completed Hall-algebra stack function of a category $\mathcal D$. The filtration (1) gives the exact identity
 
@@ -78,7 +78,7 @@ The second resolution contains $\operatorname{Tot}(K_X)$ as an open neighborhood
 
 ## The exact failed axiom
 
-Kuhn–Liu–Thimm define a framing functor in Definition `bg:def:framing-functor` of [their source](source/klt-2512.23012v1/background.tex). It must be a complex-linear exact functor on a full exact open subcategory, induce an injection on endomorphisms, and have dimension determined by the numerical class. Their restricted-category version retains these requirements; see `es:assump:it:framing-functor` in [the additional-feature source](source/klt-2512.23012v1/additional_features.tex).
+Kuhn–Liu–Thimm define a framing functor in Definition `bg:def:framing-functor` of [their source](source/klt-2512.23012v1/README.md). It must be a complex-linear exact functor on a full exact open subcategory, induce an injection on endomorphisms, and have dimension determined by the numerical class. Their restricted-category version retains these requirements; see `es:assump:it:framing-functor` in [the additional-feature source](source/klt-2512.23012v1/README.md).
 
 On the un-tilted perverse heart, a relative projective generator $P$ and a sufficiently large ample twist give the standard framing
 

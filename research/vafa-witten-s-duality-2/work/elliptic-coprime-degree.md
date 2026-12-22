@@ -12,7 +12,7 @@ $$
 2N+h^1(\mathcal O_X)=\dim M.
 $$
 
-The theorem and its Fourier–Mukai/wall-crossing proof are pinned in [the author source](source/yoshioka-math-0106118v1/main.tex), lines 3338–3370. The comparison covers the compactified moduli, not just an open locus or a birational correspondence. The term “virtual Hodge polynomial” in that source is the usual additive mixed-Hodge invariant; it is not a virtual-cycle Euler integral.
+The theorem and its Fourier–Mukai/wall-crossing proof are pinned in [the author source](source/yoshioka-math-0106118v1/README.md), lines 3338–3370. The comparison covers the compactified moduli, not just an open locus or a birational correspondence. The term “virtual Hodge polynomial” in that source is the usual additive mixed-Hodge invariant; it is not a virtual-cycle Euler integral.
 
 Here that distinction is resolved directly. For a fiber-suitable polarization, every sheaf $E$ in the coprime moduli is stable on the generic elliptic fiber. Any trace-free map
 

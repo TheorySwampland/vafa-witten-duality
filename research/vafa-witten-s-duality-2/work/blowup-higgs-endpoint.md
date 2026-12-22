@@ -65,7 +65,7 @@ $$
 \tag{5}
 $$
 
-See [KT, `propdefpervcoh`](source/kt-2107.08155v1/main.tex) and [Yoshioka, Proposition 2.9](source/yoshioka-1411.4955v2/main.tex). If $c_1(E)C=0$, taking the first Chern class in (5) forces $k=0$. Therefore
+See [KT, `propdefpervcoh`](source/kt-2107.08155v1/README.md) and [Yoshioka, Proposition 2.9](source/yoshioka-1411.4955v2/README.md). If $c_1(E)C=0$, taking the first Chern class in (5) forces $k=0$. Therefore
 
 $$
 \boxed{E=p^*F.}
@@ -174,7 +174,7 @@ $$
 
 Thus if $k_m\ge0$ and $2k_m+3>D(E)$, no positive $\ell$ is possible. Every such endpoint object is an ordinary torsion-free Higgs sheaf, slope-semistable for $H$.
 
-The fixed-charge family of these $\mu_H$-Higgs-semistable torsion-free sheaves is bounded by [the rank-two big-nef theorem](rank-two-nef-boundedness.md). Its proof separates Higgs-stable objects, which stay semistable at one fixed nearby ample polarization, from strictly semistable objects, which are extensions of bounded rank-one families. The underlying sheaves need not be ordinary $\mu_H$-semistable. This supplies the bounded-family input in the argument of [Yoshioka, Proposition 2.6, `prop:big-m`](source/yoshioka-1411.4955v2/main.tex), directly for the Higgs objects at every height.
+The fixed-charge family of these $\mu_H$-Higgs-semistable torsion-free sheaves is bounded by [the rank-two big-nef theorem](rank-two-nef-boundedness.md). Its proof separates Higgs-stable objects, which stay semistable at one fixed nearby ample polarization, from strictly semistable objects, which are extensions of bounded rank-one families. The underlying sheaves need not be ordinary $\mu_H$-semistable. This supplies the bounded-family input in the argument of [Yoshioka, Proposition 2.6, `prop:big-m`](source/yoshioka-1411.4955v2/README.md), directly for the Higgs objects at every height.
 
 ## Uniform invariant subobject test
 

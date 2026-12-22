@@ -183,7 +183,7 @@ $$
 c''H>2K_XH,\qquad c'H'>2K_{X'}H'.
 $$
 
-Thus all hypotheses of [Göttsche–Kool's proved Mochizuki formula, Theorem 2.3 and Corollary 3.4](source/gk-1703.07196v4/main.tex) hold on both surfaces. Their SW classes are $\ell F$ and $\ell F'$, $0\le\ell\le n-2$, with the same coefficients $(-1)^\ell\binom{n-2}{\ell}$. For each $\ell$, the seven universal inputs on both sides are
+Thus all hypotheses of [Göttsche–Kool's proved Mochizuki formula, Theorem 2.3 and Corollary 3.4](source/gk-1703.07196v4/README.md) hold on both surfaces. Their SW classes are $\ell F$ and $\ell F'$, $0\le\ell\le n-2$, with the same coefficients $(-1)^\ell\binom{n-2}{\ell}$. For each $\ell$, the seven universal inputs on both sides are
 
 $$
 (0,2\ell,C,0,2(n-2),0,n).

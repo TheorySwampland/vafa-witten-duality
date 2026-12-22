@@ -59,7 +59,7 @@ $$
 \qquad\chi(E)=m-N>0.
 $$
 
-Their degrees against $H$ are $m+2\beta-6$ and $m+2\beta-8$. Both are odd and greater than $2KH=2$. Therefore stability equals semistability, the strict inequalities in Mochizuki's sum hold for both SW classes, and every hypothesis of [Göttsche–Kool's Theorem 2.3 and Corollary 3.4](source/gk-1703.07196v4/main.tex) is satisfied.
+Their degrees against $H$ are $m+2\beta-6$ and $m+2\beta-8$. Both are odd and greater than $2KH=2$. Therefore stability equals semistability, the strict inequalities in Mochizuki's sum hold for both SW classes, and every hypothesis of [Göttsche–Kool's Theorem 2.3 and Corollary 3.4](source/gk-1703.07196v4/README.md) is satisfied.
 
 For each fixed SW class $a=0,F$, the two moduli problems have exactly the same universal numerical input
 

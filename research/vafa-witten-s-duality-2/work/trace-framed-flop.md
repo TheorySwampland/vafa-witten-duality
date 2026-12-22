@@ -62,7 +62,7 @@ R\operatorname{Hom}_Y(P,P\otimes K_Y)_0
 \tag{3}
 $$
 
-This extends the construction described in [KLT, `VW.tex`, §`sec:VW-TT-obstruction-theory`](source/klt-2512.23012v1/VW.tex), using the perfect-complex determinant and trace in place of the sheaf determinant and trace. The extension is at the level of the universal complex: the scalar and trace morphisms commute with base change and are invariant under the scalar gerbe. Thus they descend to the rigidified moduli stack and can be pulled back along the framed-stack constructions.
+This extends the construction described in [KLT, `VW.tex`, §`sec:VW-TT-obstruction-theory`](source/klt-2512.23012v1/README.md), using the perfect-complex determinant and trace in place of the sheaf determinant and trace. The extension is at the level of the universal complex: the scalar and trace morphisms commute with base change and are invariant under the scalar gerbe. Thus they descend to the rigidified moduli stack and can be pulled back along the framed-stack constructions.
 
 ## Two positive-rank factors
 
@@ -94,7 +94,7 @@ $$
 
 In particular, it yields $p_g(Y)$ surjective genuine, weight-zero cosections of the obstruction sheaf. The relative scalar (5) has master-torus weight zero, so these are cosections of the fixed obstruction theory, not of its discarded moving part.
 
-KLT's Lemma `lem:lifting-Obs-cosections` lifts these morphisms of obstruction theories through the symmetrized pullback defining the auxiliary framed fixed locus. Cosection localization then makes its virtual class, and its operational invariant, zero. This is exactly the mechanism of [KLT, `VW.tex`, §`sec:VW-proof-end`](source/klt-2512.23012v1/VW.tex), now expressed using (1) for the relevant heart.
+KLT's Lemma `lem:lifting-Obs-cosections` lifts these morphisms of obstruction theories through the symmetrized pullback defining the auxiliary framed fixed locus. Cosection localization then makes its virtual class, and its operational invariant, zero. This is exactly the mechanism of [KLT, `VW.tex`, §`sec:VW-proof-end`](source/klt-2512.23012v1/README.md), now expressed using (1) for the relevant heart.
 
 For a split into $k$ positive-rank factors, $k-1$ relative scalar blocks survive. Equivalently, at the simple-wall level every binary split with two positive-rank branches vanishes. Iterated terms can therefore survive only if they have one positive-rank leaf and exceptional leaves.
 
@@ -190,9 +190,9 @@ $$
 
 Supports are proper, so these vector spaces are finite dimensional. The module equivalence is exact; regularity kills higher cohomology, so (12) is exact on this subcategory. Global generation makes its map on endomorphisms injective. Cohomology and base change make it a vector bundle on the moduli stack, and its dimension is the Euler characteristic, hence depends only on the numerical class. The domain is open, invariant under isomorphisms and direct summands. Finally, a bounded finite union of wall families admits one common $k$.
 
-These are precisely the requirements of [KLT, `background.tex`, Definition `bg:def:framing-functor`](source/klt-2512.23012v1/background.tex). Its positive dimension also provides an additive auxiliary rank on this exact subcategory, including exceptional objects. Extending the rank function to every permissible class in a global application is a separate hypothesis; for a bounded finite collection closed under the relevant wall decompositions, the common $k$ supplies it on that collection. Ordinary surface rank would not suffice because exceptional factors have rank zero.
+These are precisely the requirements of [KLT, `background.tex`, Definition `bg:def:framing-functor`](source/klt-2512.23012v1/README.md). Its positive dimension also provides an additive auxiliary rank on this exact subcategory, including exceptional objects. Extending the rank function to every permissible class in a global application is a separate hypothesis; for a bounded finite collection closed under the relevant wall decompositions, the common $k$ supplies it on that collection. Ordinary surface rank would not suffice because exceptional factors have rank zero.
 
-This establishes an actual family of exact framings for the ordinary perverse heart. It is not a proof of HN existence, endpoint stability, boundedness of all intervening objects, or properness of framed/master fixed loci. KLT lists those separately in `es:assump:semistable-invariants` and `es:assump:wall-crossing`; see [the retained additional-feature source](source/klt-2512.23012v1/additional_features.tex).
+This establishes an actual family of exact framings for the ordinary perverse heart. It is not a proof of HN existence, endpoint stability, boundedness of all intervening objects, or properness of framed/master fixed loci. KLT lists those separately in `es:assump:semistable-invariants` and `es:assump:wall-crossing`; see [the retained additional-feature source](source/klt-2512.23012v1/README.md).
 
 ## Further tilt and remaining construction
 
@@ -210,12 +210,12 @@ $$
 
 in the tilted category. Taking $H^0\Psi$ kills $Q[-1]$. Taking $H^0\Psi\oplus H^1\Psi$ does not repair exactness: the connecting map $\Psi(F)\to\Psi(Q)$ in the long cohomology sequence is the nonzero quotient. This is a failure of the proposed framing construction, not a proof that no framing exists.
 
-KLT's perverse BS example does not supply the missing result: [its `DT-PT-BS.tex`, §`sec:PT-BS-WCF-proof-end`](source/klt-2512.23012v1/DT-PT-BS.tex) uses an equivalence of the relevant perverse category with an actual coherent-sheaf category, not an arbitrary further tilt.
+KLT's perverse BS example does not supply the missing result: [its `DT-PT-BS.tex`, §`sec:PT-BS-WCF-proof-end`](source/klt-2512.23012v1/README.md) uses an equivalence of the relevant perverse category with an actual coherent-sheaf category, not an arbitrary further tilt.
 
 The available repair is to build the adjacent exceptional wall in the single ordinary perverse heart containing the KT $0,1$ wall, use (12), and vary a King-type stability parameter for its exceptional simple. To finish this route one must identify both endpoint semistable loci with the required generalized Higgs/KT objects, prove the HN and boundedness conditions for that parameter, and establish properness of the auxiliary torus-fixed pair and master loci. Once those concrete spaces exist, the trace reduction, mixed product comparison, and vanishing of two-positive-rank terms above are available at the obstruction-theory level. Toda's Hall identity alone does not provide those operational spaces.
 
 ## Source pin
 
 * [Kuhn–Liu–Thimm, arXiv:2512.23012v1](https://arxiv.org/abs/2512.23012v1): `VW.tex`, labels `sec:VW-TT-obstruction-theory`, `sec:VW-proof-H1-H2-nonzero`, `sec:VW-proof-end`; `background.tex`, `bg:def:framing-functor`; `additional_features.tex`, `lem:lifting-Obs-cosections`, `es:assump:semistable-invariants`, `es:thm:wcf`, and the caveat distinguishing abstract reduced invariants from VW restriction. The three newly retained source files were copied unchanged from the already downloaded v1 archive.
-* [Toda, arXiv:1311.7476v4](https://arxiv.org/abs/1311.7476v4): [retained source](source/toda-1311.7476v4/main.tex), the definition of $\mathcal B_\mu$ in §`subsec:Tilt`, and the categorical wall identity discussed in the companion operational note.
+* [Toda, arXiv:1311.7476v4](https://arxiv.org/abs/1311.7476v4): [retained source](source/toda-1311.7476v4/README.md), the definition of $\mathcal B_\mu$ in §`subsec:Tilt`, and the categorical wall identity discussed in the companion operational note.
 * [The perverse-heart construction](perverse-higgs-heart.md) supplies the local conifold, relative generator, endpoint support lemma, and exact vanishing of exceptional mixed Higgs blocks used here.

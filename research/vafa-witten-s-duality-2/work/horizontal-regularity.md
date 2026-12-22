@@ -13,7 +13,7 @@ For generic auxiliary masses \((a,m,M)\), the following is a formal identity coe
 \tag{1}
 \]
 
-The coefficients are rational functions of the masses. Thus (1) also holds after any specialization of the masses at which those coefficient functions are defined. This proves the `weakNEK` assumption used in Appendix B of [Göttsche–Kool](source/gk-1703.07196v4/main.tex), after correcting the mass convention explained next.
+The coefficients are rational functions of the masses. Thus (1) also holds after any specialization of the masses at which those coefficient functions are defined. This proves the `weakNEK` assumption used in Appendix B of [Göttsche–Kool](source/gk-1703.07196v4/README.md), after correcting the mass convention explained next.
 
 The actual horizontal local integrand in their equation `Zcomb` has numerator \(c(T)\). With the displayed Euler-class definition of their \(Z^{\rm inst}\), this is **physical adjoint mass \(M=1\)**, since \(c(T)=e(T\otimes\mathbb C_1)\). The appendix writes \(M=0\); this can only be used if \(M\) is redefined as displacement from physical mass one. Its displayed definition does not make that redefinition. This note always uses physical mass.
 

@@ -141,7 +141,7 @@ c'K_X=c''K_X&=2(n-2),\\
 \tag{8}
 $$
 
-Their degrees against $H$ are $m+2(\beta-n)$ and $m-2k+2(\beta-n)$, both odd. Taking $m$ sufficiently large makes the last line of (8) positive and both degrees larger than $2K_XH=2(n-2)$. Consequently stable equals semistable and every hypothesis of [Göttsche–Kool, Theorem 2.3 and Corollary 3.4](source/gk-1703.07196v4/main.tex) holds. In particular, the strict slope inequality implies the reduced Hilbert-polynomial inequality; universal-sheaf existence is dispensable by their following remark.
+Their degrees against $H$ are $m+2(\beta-n)$ and $m-2k+2(\beta-n)$, both odd. Taking $m$ sufficiently large makes the last line of (8) positive and both degrees larger than $2K_XH=2(n-2)$. Consequently stable equals semistable and every hypothesis of [Göttsche–Kool, Theorem 2.3 and Corollary 3.4](source/gk-1703.07196v4/README.md) holds. In particular, the strict slope inequality implies the reduced Hilbert-polynomial inequality; universal-sheaf existence is dispensable by their following remark.
 
 The SW classes are $\ell F$, $0\le\ell\le n-2$, with
 

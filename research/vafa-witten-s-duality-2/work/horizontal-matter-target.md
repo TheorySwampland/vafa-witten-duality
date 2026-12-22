@@ -4,7 +4,7 @@ Date: 2026-11-15. Status: exact source identification and a new local target, aw
 
 ## Actual rank-two input
 
-The rank-two horizontal Hilbert-scheme series of Göttsche–Kool is defined directly by its total-Chern integrand in [the pinned source, lines 1697–1704](source/gk-1703.07196v4/main.tex#L1697). At a pair of partitions $(\lambda,\mu)$, let $W_{\lambda,\mu}$ be the weights of the framed rank-two tangent representation at Coulomb parameters $(-a,a)$, and let $v_\square$ be the tautological weights within each color. Its local partition function is
+The rank-two horizontal Hilbert-scheme series of Göttsche–Kool is defined directly by its total-Chern integrand in [the pinned source, lines 1697–1704](source/gk-1703.07196v4/README.md). At a pair of partitions $(\lambda,\mu)$, let $W_{\lambda,\mu}$ be the weights of the framed rank-two tangent representation at Coulomb parameters $(-a,a)$, and let $v_\square$ be the tautological weights within each color. Its local partition function is
 
 $$
 \mathcal Z_{\rm hor}
@@ -18,7 +18,7 @@ $$
 
 All weights retain the source's equivariant convention. In particular, the tautological weight at the first box is zero. Formula (1) is the unambiguous total-Chern definition, with one adjoint and one fundamental insertion.
 
-The paper's [local comparison, lines 1705–1720](source/gk-1703.07196v4/main.tex#L1705) substitutes
+The paper's [local comparison, lines 1705–1720](source/gk-1703.07196v4/README.md) substitutes
 
 $$
 a=s+\frac{c-2a_1}{2},\qquad
@@ -26,9 +26,9 @@ m=s+\frac c2,\qquad M=0.
 \tag{2}
 $$
 
-Its [compact toric expansion, lines 1748–1758](source/gk-1703.07196v4/main.tex#L1748) evaluates the required derivatives at $(a,m,M)=(s,s,0)$.
+Its [compact toric expansion, lines 1748–1758](source/gk-1703.07196v4/README.md) evaluates the required derivatives at $(a,m,M)=(s,s,0)$.
 
-There is an additive-mass convention issue to resolve before applying an external Nekrasov theorem. The paper [defines its adjoint numerator](source/gk-1703.07196v4/main.tex#L1687) as $e(T_{M(n)}\otimes e^M)$ with additive equivariant parameter $M$. Literally setting this mass to zero gives $\prod\omega$ and cancels the localization denominator, whereas its actual horizontal integrand contains $\prod(1+\omega)$. Thus (1) corresponds to ordinary additive adjoint mass one. The printed $M=0$ can represent it only after a shift $M_{\rm shifted}=M_{\rm ordinary}-1$, a shift not made explicit in that appendix. In this note the required specialization is $(a,m,M_{\rm shifted})=(s,s,0)$ and is always defined by (1). No claim is made that literal ordinary mass zero computes the horizontal invariant.
+There is an additive-mass convention issue to resolve before applying an external Nekrasov theorem. The paper [defines its adjoint numerator](source/gk-1703.07196v4/README.md) as $e(T_{M(n)}\otimes e^M)$ with additive equivariant parameter $M$. Literally setting this mass to zero gives $\prod\omega$ and cancels the localization denominator, whereas its actual horizontal integrand contains $\prod(1+\omega)$. Thus (1) corresponds to ordinary additive adjoint mass one. The printed $M=0$ can represent it only after a shift $M_{\rm shifted}=M_{\rm ordinary}-1$, a shift not made explicit in that appendix. In this note the required specialization is $(a,m,M_{\rm shifted})=(s,s,0)$ and is always defined by (1). No claim is made that literal ordinary mass zero computes the horizontal invariant.
 
 ## Seven precise responses
 
@@ -44,7 +44,7 @@ F_0+(\epsilon_1+\epsilon_2)H
 \tag{3}
 $$
 
-The source explicitly treats the analogous statement as a conjecture; see [lines 1723–1740](source/gk-1703.07196v4/main.tex#L1723). Its adjoint-plus-fundamental theory is not covered merely by citing the pure-gauge or adjoint-only Nekrasov evaluation.
+The source explicitly treats the analogous statement as a conjecture; see [lines 1723–1740](source/gk-1703.07196v4/README.md). Its adjoint-plus-fundamental theory is not covered merely by citing the pure-gauge or adjoint-only Nekrasov evaluation.
 
 Assuming (3), comparison with the proved seven-function universality gives the following exact response identities, evaluated at $a=m=s$:
 
@@ -61,7 +61,7 @@ $$
 \tag{4}
 $$
 
-Here $A_1,\ldots,A_7$ multiply respectively $a_1^2,a_1c,c^2,a_1K,cK,K^2,\chi$. These formulas follow by expanding [the source's equation at lines 1751–1755](source/gk-1703.07196v4/main.tex#L1751) and using $c_2(X)=12\chi-K^2$. They specify all the local responses needed, rather than requesting an unrestricted two-mass partition-function evaluation.
+Here $A_1,\ldots,A_7$ multiply respectively $a_1^2,a_1c,c^2,a_1K,cK,K^2,\chi$. These formulas follow by expanding [the source's equation at lines 1751–1755](source/gk-1703.07196v4/README.md) and using $c_2(X)=12\chi-K^2$. They specify all the local responses needed, rather than requesting an unrestricted two-mass partition-function evaluation.
 
 An all-order proof should therefore establish (3) for the actual series (1), determine the seven responses (4), and evaluate their one-variable Mochizuki residue into the rank-two dual-theta coefficient formula. A closed adjoint-only ratio supplies none of the fundamental-mass derivatives automatically.
 

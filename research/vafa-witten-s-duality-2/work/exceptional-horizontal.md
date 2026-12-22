@@ -115,7 +115,7 @@ $$
 (b^2,bc,c^2,bK_Y,cK_Y,K_Y^2,\chi(\mathcal O_Y))
 $$
 
-coincide, as do the common second Chern index and the explicit Euler-characteristic factors. [Göttsche–Kool, Theorem 2.3 and Corollary 3.4](source/gk-1703.07196v4/main.tex) consequently give equality of the two virtual Euler numbers, without evaluating universal series.
+coincide, as do the common second Chern index and the explicit Euler-characteristic factors. [Göttsche–Kool, Theorem 2.3 and Corollary 3.4](source/gk-1703.07196v4/README.md) consequently give equality of the two virtual Euler numbers, without evaluating universal series.
 
 Tensoring by $\mathcal O_Y(-B)$ gives
 
@@ -139,7 +139,7 @@ The determinant $e$ is also coprime throughout this family, so its virtual Euler
 
 There is a precise reason the new generalized blowup extension is plausible, and also a precise limit to what the operational framework already proves.
 
-In the [Kuhn–Liu–Thimm operational VW construction](source/klt-2512.23012v1/VW.tex), the argument in the subsection labelled `sec:VW-proof-end` treats a wall object with two positive-rank summands. Each summand has its own trace complex. Imposing total fixed determinant and total trace zero removes only the diagonal copy, leaving
+In the [Kuhn–Liu–Thimm operational VW construction](source/klt-2512.23012v1/README.md), the argument in the subsection labelled `sec:VW-proof-end` treats a wall object with two positive-rank summands. Each summand has its own trace complex. Imposing total fixed determinant and total trace zero removes only the diagonal copy, leaving
 
 $$
 R\Gamma(\mathcal O_Y)^\vee[-1]
@@ -153,7 +153,7 @@ For a perverse-blowup master space, this is a conditional local conclusion: if i
 
 Exceptional rank-zero summands behave differently. For them this scalar composite is zero, so (7) cannot be produced twice and the preceding argument does not remove their wall terms. Those terms must reproduce the local multiplier $\mathcal B_{2,1}$. The published coprime blowup algorithm evaluates precisely such exceptional terms.
 
-The source investigation gives a useful stronger fact about that local operator. In §4 of [Kuhn–Leigh–Tanaka](source/klt-2205.12953v2/04equivariant_results.tex), the proposition labelled `prop: Gamma's are constant` proves that the universal coefficients $\Omega_n$ are independent of all Chern-root variables of the sheaf at the blown-up point. This is a formal identity in the universal coefficient ring, not merely a numerical equality after integration on a coprime moduli space. Consequently, an extension which produces exactly the same exceptional operator would need no new local coefficient or descendant calculation.
+The source investigation gives a useful stronger fact about that local operator. In §4 of [Kuhn–Leigh–Tanaka](source/klt-2205.12953v2/README.md), the proposition labelled `prop: Gamma's are constant` proves that the universal coefficients $\Omega_n$ are independent of all Chern-root variables of the sheaf at the blown-up point. This is a formal identity in the universal coefficient ring, not merely a numerical equality after integration on a coprime moduli space. Consequently, an extension which produces exactly the same exceptional operator would need no new local coefficient or descendant calculation.
 
 What remains is an operational identity that combines these facts on a generalized base moduli problem. The existing proof assumes the pushforward to the base is stable; with a divisible base charge it can instead have positive-rank automorphisms and positive-rank semistable subobjects. This boundary actually occurs: the stable bundle $\ker(\mathcal O_Y^2\to i_*\mathcal O_E(1))$ has determinant $-e$ and pushforward $I_x\oplus I_x$, as proved in [the source note](divisible-blowup-source.md). One must construct the corresponding framed or perverse master space and compare its trace-reduced obstruction theory with the generalized horizontal pair operation
 

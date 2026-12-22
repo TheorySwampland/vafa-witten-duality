@@ -44,7 +44,7 @@ The first Chern class is integral and algebraic. Thus every algebraic sector has
 
 ## Seiberg–Witten input without a nodality hypothesis
 
-Choose $n-2$ distinct smooth fibers. Their disjoint union is a reduced canonical divisor by (1). [Göttsche–Kool, proved Lemma `lemm3`](source/gk-1703.07196v4/main.tex) states that on a surface with $b_1=0$, $p_g>0$ and a reduced canonical divisor with disjoint irreducible components, the basic classes are the subset sums of those components, with the specified multiplicities and signs. Each smooth fiber has trivial normal bundle and $h^0(N_{F/X})=1$. Consequently
+Choose $n-2$ distinct smooth fibers. Their disjoint union is a reduced canonical divisor by (1). [Göttsche–Kool, proved Lemma `lemm3`](source/gk-1703.07196v4/README.md) states that on a surface with $b_1=0$, $p_g>0$ and a reduced canonical divisor with disjoint irreducible components, the basic classes are the subset sums of those components, with the specified multiplicities and signs. Each smooth fiber has trivial normal bundle and $h^0(N_{F/X})=1$. Consequently
 
 $$
 \operatorname{SW}(lF)=(-1)^l\binom{n-2}{l},

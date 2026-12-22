@@ -63,7 +63,7 @@ c(T_M^{\mathrm{vir}})\cap[M]-c_{\mathrm{SM}}(1_M)
 \tag{4}
 $$
 
-The result also holds in Borel–Moore homology. It uses the global normal bundle, so a global equation cutting out $M$ is unnecessary. The fixed primary version is retained as [the source PDF](source/schurmann-math-0202175v1.pdf).
+The result also holds in Borel–Moore homology. It uses the global normal bundle, so a global equation cutting out $M$ is unnecessary. The fixed primary version is retained as [the source PDF](source/README.md).
 
 The following is the corank-one reduction of (4). The cotangent sequence gives a surjection
 
@@ -207,4 +207,4 @@ The conclusion holds at every fixed charge of rank-three twisted torsion-free sh
 The intrinsic normal-bundle input is Jörg Schürmann, *A generalized Verdier-type Riemann–Roch theorem for Chern–Schwartz–MacPherson classes*, arXiv:math/0202175v1, Theorem 0.1 and equations (15), (28)–(29). Its vertex and hypersurface properties supply the specialization values in (6). The source PDF was downloaded unchanged from [the versioned arXiv PDF](https://arxiv.org/pdf/math/0202175v1) on 2026-11-15. The normal-bundle cancellation (5)–(7) is the present derivation and avoids the ambient-only Cayley formula.
 
 
-The [retained PDF](source/schurmann-math-0202175v1.pdf) has SHA-256 `6271e50e70b0071f88027443246f1f86cd2e776f0e4b9e68715e16ae8bce1a84`.
+The [retained PDF](source/README.md) has SHA-256 `6271e50e70b0071f88027443246f1f86cd2e776f0e4b9e68715e16ae8bce1a84`.

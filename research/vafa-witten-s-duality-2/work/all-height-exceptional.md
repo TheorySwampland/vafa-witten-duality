@@ -172,7 +172,7 @@ $$
 2KH=2\bigl(L(n-2)+1\bigr).
 $$
 
-Thus stable equals semistable and all hypotheses of [Göttsche–Kool, Theorem 2.3 and Corollary 3.4](source/gk-1703.07196v4/main.tex) hold.
+Thus stable equals semistable and all hypotheses of [Göttsche–Kool, Theorem 2.3 and Corollary 3.4](source/gk-1703.07196v4/README.md) hold.
 
 The SW classes of either blowup are
 

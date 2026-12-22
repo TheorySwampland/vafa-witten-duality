@@ -50,7 +50,7 @@ $$
 
 and identifies chamber $m$ with chamber $m+1$. It preserves the actual Higgs deformation complex and discriminant; the framing change is accounted for by the projective framing master.
 
-Here is also the exact relation with [the published KT/KLT algorithm](source/klt-2205.12953v2/02algorithm.tex). Write
+Here is also the exact relation with [the published KT/KLT algorithm](source/klt-2205.12953v2/README.md). Write
 
 $$
 \alpha=\pi^*v-\ell\epsilon_0+n[\mathrm{pt}],\qquad0\le\ell<r.

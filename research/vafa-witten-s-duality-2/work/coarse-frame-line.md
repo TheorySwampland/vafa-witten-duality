@@ -56,7 +56,7 @@ The base factor is given the trivial $G$-linearization. Formula (2) allows arbit
 
 Relative ampleness of $D_n$ must be proved globally; positivity on a fixed stable-sheaf fiber alone would not suffice. It follows from the actual pair GIT polarization.
 
-In [Yijie Lin's construction](source/lin-2006.16530v5/main.tex), choose an internal framing twist $m$, a larger determinant twist $\ell$, and let $a_m=h(m)$. On the projective parameter space before quotient, the universal pair target is
+In [Yijie Lin's construction](source/lin-2006.16530v5/README.md), choose an internal framing twist $m$, a larger determinant twist $\ell$, and let $a_m=h(m)$. On the projective parameter space before quotient, the universal pair target is
 
 $$
 \mathcal F=\widetilde{\mathcal F}\otimes\mathcal O_{\mathbb P}(1),

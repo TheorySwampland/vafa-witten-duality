@@ -248,7 +248,7 @@ P_{L,0}(p^*F;n)=2P_{H_0}(F;n-L/2).
 \tag{14}
 $$
 
-Saturated invariant subsheaves $F'\subset F$ with torsion-free quotient pull back to exact perverse Higgs sequences. Conversely, both generator vertices in (14) are the same torsion-free sheaf. Saturating a perverse Higgs submodule at its generic subspace produces the two vertices of $p^*F'$, where $F'\subset F$ is saturated and Higgs invariant. The saturation increases the reduced generator polynomial. Rank-zero submodules are absent because the two vertices are torsion-free. Hence (14) identifies ordinary base Gieseker stability, semistability and equal-polynomial filtrations in every rank. This is the Higgs-compatible version of [Yoshioka, Proposition 2.9](source/yoshioka-1411.4955v2/main.tex).
+Saturated invariant subsheaves $F'\subset F$ with torsion-free quotient pull back to exact perverse Higgs sequences. Conversely, both generator vertices in (14) are the same torsion-free sheaf. Saturating a perverse Higgs submodule at its generic subspace produces the two vertices of $p^*F'$, where $F'\subset F$ is saturated and Higgs invariant. The saturation increases the reduced generator polynomial. Rank-zero submodules are absent because the two vertices are torsion-free. Hence (14) identifies ordinary base Gieseker stability, semistability and equal-polynomial filtrations in every rank. This is the Higgs-compatible version of [Yoshioka, Proposition 2.9](source/yoshioka-1411.4955v2/README.md).
 
 ## Family and obstruction theory
 

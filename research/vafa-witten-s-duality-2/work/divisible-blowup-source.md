@@ -18,7 +18,7 @@ $$
 
 on the original surface. Its virtual Euler specialization has the familiar theta-over-eta multiplier. The proof first constructs universal blowup operators from exceptional wall crossing and then determines them using framed sheaves. It does not state a generalized semistable invariant on the base. The relevant author source is retained in [the source directory](source/klt-2205.12953v2/README.md).
 
-The underlying [Kuhn–Tanaka, arXiv:2107.08155v1](https://arxiv.org/abs/2107.08155v1), §3 and §4.1, uses the same coprimality hypothesis. Its perverse stability condition requires $p_*E$ to be stable; its intermediate $0,1$ condition still requires this. The morphism lemma then excludes positive-rank proper images and makes every additional polystable summand a sum of copies of $\mathcal O_C(-1)$. This is what yields exceptional rank-zero wall terms. Relevant source locations are the labels `assumpcoprime`, `def01stable3`, `lemmapsofsstable`, and `subsec:fix` in [the retained source](source/kt-2107.08155v1/main.tex).
+The underlying [Kuhn–Tanaka, arXiv:2107.08155v1](https://arxiv.org/abs/2107.08155v1), §3 and §4.1, uses the same coprimality hypothesis. Its perverse stability condition requires $p_*E$ to be stable; its intermediate $0,1$ condition still requires this. The morphism lemma then excludes positive-rank proper images and makes every additional polystable summand a sum of copies of $\mathcal O_C(-1)$. This is what yields exceptional rank-zero wall terms. Relevant source locations are the labels `assumpcoprime`, `def01stable3`, `lemmapsofsstable`, and `subsec:fix` in [the retained source](source/kt-2107.08155v1/README.md).
 
 The more recent [Jiang–Li–Zhao, arXiv:2511.18959v2, Theorem 1.1](https://arxiv.org/html/2511.18959v2) also explicitly assumes $\gcd(r,c_1H)=1$. Its affine Lie algebra action on blowup moduli therefore does not supply the missing divisible-charge theorem either. It concerns ordinary cohomology theories and does not identify the generalized virtual Euler invariant in question.
 
@@ -34,7 +34,7 @@ $$
 \nu_i=c_i(R\operatorname{Hom}_{\pi}(\mathcal O_x,\mathcal E)).
 $$
 
-The proposition labeled `prop: Gamma's are constant` in [§4](source/klt-2205.12953v2/04equivariant_results.tex) proves independence of every $\nu_i$. This is a formal-series identity, not merely an equality after integration on a chosen coprime surface. Uniqueness is tested on framed charge-zero moduli, which is a point with independent framing characters.
+The proposition labeled `prop: Gamma's are constant` in [§4](source/klt-2205.12953v2/README.md) proves independence of every $\nu_i$. This is a formal-series identity, not merely an equality after integration on a chosen coprime surface. Uniqueness is tested on framed charge-zero moduli, which is a point with independent framing characters.
 
 Consequently, if an operational extension produces the same exceptional-wall operator and kills the extra positive-rank split terms, no new point-descendant evaluation is needed: the established universal coefficients are already scalar. The framed theorem determines these coefficients; it does not establish the missing operational wall identity.
 
