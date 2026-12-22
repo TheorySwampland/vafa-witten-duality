@@ -10,7 +10,7 @@ In Atlas Batch 11.0 the research session "Vafa-Witten #23" (Codex gpt-6-astra ul
 Owner decided that the literal statement governs that unit, so the session records the counterexample and completes its goal. The corrected proposition will run later in a new unit.
 
 * Unit (read-only for you, except as below): `$HOME/Project/Research/Topic/vafa-witten-duality/research/vafa-witten-s-duality/`. Read `output/report.md` and `work/k3-flux.md`. The statement copy and the sources are in `input/`.
-* Atlas statement: `$HOME/Project/Research/TopicRef/theoretical-physics--problem-atlas--chimingchang/research/problems/23-vafa-witten-s-duality.md`. The local clone has `origin` = the fork ACACIA0047/theoretical-physics--problem-atlas--chimingchang and `upstream` = chimingchang/theoretical-physics-research-atlas.
+* Atlas statement: `$HOME/Project/Research/TopicRef/theoretical-physics--problem-atlas--chimingchang/research/problems/23-vafa-witten-s-duality.md`. The local clone has `origin` = the private copy ACACIA0047/theoretical-physics--problem-atlas--chimingchang and `upstream` = chimingchang/theoretical-physics-research-atlas.
 
 ## Precedents
 
